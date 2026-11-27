@@ -1,0 +1,23 @@
+# Checks every link in Between on the 1st of each month (and on demand from the Actions tab).
+# If any link is broken, the run fails and GitHub emails the repository owner; the report is attached to the run.
+name: Monthly link check
+on:
+  schedule:
+    - cron: "0 13 1 * *"
+  workflow_dispatch:
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check links (app and City data websites)
+        run: python3 tools/check_links.py --data
+      - name: Save the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-report
+          path: link-report.md

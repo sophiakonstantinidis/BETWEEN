@@ -1,0 +1,16 @@
+# Secrets: never commit real keys. Set them in Netlify's environment variables instead.
+.env
+.env.*
+!.env.example
+# Local tools and output
+node_modules/
+.netlify/
+__pycache__/
+*.pyc
+shots/
+link-report.md
+*.zip
+.DS_Store
+# Raw City Open Data downloads are kept out of the repository on purpose:
+# one file (Places of Worship) contains names and phone numbers of individual contacts.
+raw/

@@ -1,0 +1,102 @@
+# BETWEEN
+
+*You're not stuck, you're in between.*
+
+A free, accessible civic navigation web app for Toronto and Ontario, built on City of Toronto open data. It was built for the 2026 Toronto Open Data Awards (Open Data Applications).
+
+## Sections
+
+- **Home**: ask what you're trying to do (typed or spoken); it opens a Between AI conversation. Eight starting points, Continue where you left off, Your next step, Near you, **Places of worship** (1,368 places from the City's Places of Worship open data, filterable by faith tradition, nearest first, with links to Maps and directions; contact names and phone numbers in the source are never shown), and essential numbers.
+- **Journey**: 67 verified guides by area (Work and school is grouped into six sections: jobs and income, school registration, child care, educational support, school transportation and costs, and education and career development), 8 **Guided tools** (step-by-step plans with key dates, formerly the Navigator page), and My progress.
+- **Maps**: City of Toronto open data on a map and list (formerly called Resources).
+- **Resources**: a directory of apps, platforms and services people can use, shown as a compact card grid (2 columns on phones, 3 on tablets, 4 on wide screens), with cost, fees, availability, sign-up needs and sources. Education and learning has five subsections and labels each listing as a public program, a non-profit or a paid business. It includes a Flexible work explainer. **Featured tools** at the top holds the built-in **resume builder** (`#/resume`): 10 guided steps for people with any background (first job, students, newcomers, returning to work, career changers, freelance and informal work), on-device writing help that turns plain notes into bullet points, job-posting tailoring, 4 templates, a live preview and a real text PDF download. The resume is stored only in this browser, is never included in Progress Codes, and is sent nowhere unless the person presses an "Improve with Between AI" button and agrees to send the text shown. The builder's own text is in English.
+- **Between AI**: a conversational assistant with voice input and read-aloud.
+- **Languages**: 21 interface languages. English, French, Spanish, Mandarin and Portuguese are fully translated; the others translate the main navigation and home screen and fall back to English elsewhere. Arabic and Farsi display right to left. Between AI replies in the chosen language.
+- **Profile**: tasks with deadlines, saved items, notes with calendar reminders, accessibility, language, privacy, Progress Codes (optionally password-encrypted), Shared Computer Mode and Delete everything.
+
+Old links keep working: `#/navigator` goes to Journey → Guided tools, and old map links (`#/resources?layers=…`) go to Maps.
+
+## What's in this folder
+
+| Path | What it is |
+|---|---|
+| `index.html` | The whole app in one file, built from `src/` |
+| `data/layers/*.json` | 10 map layers converted from the City of Toronto files (2,768 records) |
+| `data/sources.json` | Provenance for every dataset: source, download date, counts, exclusions, limitations |
+| `data/postal.json` | Postal-code and neighbourhood lookup, worked out from the open data itself |
+| `netlify/functions/chat.mjs` | The secure Between AI endpoint, which keeps the API key on the server |
+| `netlify/functions/instructions.mjs` | Between AI's instructions, generated from `src/content.js` by the build script (don't edit by hand) |
+| `netlify.toml` | Hosting configuration and security headers |
+| `sw.js`, `manifest.webmanifest`, `icon*` | Lets people install the app to their home screen and use it on weak connections |
+| `src/` | Source files: `content.js` (verified guides), `app.js`, `resume.js` (resume builder and PDF writer, inlined into `app.js` at build time), `pdf-widths.js` (standard PDF font metrics), `map.js`, `i18n.js`, `styles.css` |
+| `tools/` | The data pipeline (`build_data.py`, `shpread.py`), the build script and the browser test suite |
+
+## Publish it for free on Netlify
+
+1. Create a free account at netlify.com.
+2. Choose **Add new site → Deploy manually** and drag this whole folder onto the page. Netlify publishes the site and the AI function together.
+3. **Turn on Between AI:** go to **Site configuration → Environment variables** and add `ANTHROPIC_API_KEY`, with a key from console.anthropic.com as its value. Then redeploy (**Deploys → Trigger deploy**).
+   - Set a monthly spending limit in the Anthropic console.
+   - Optional: `ALLOWED_ORIGIN` set to your site URL, and `BETWEEN_MODEL` to change the model.
+4. Until a key is added, everything works except AI conversations. The chat screen clearly says it is in **basic mode**, which matches your words to verified guides and is not AI.
+
+GitHub Pages can host everything except Between AI, because it can't run server functions.
+
+## Why the AI needs a server
+
+A static website sends all of its code to every visitor, so an API key in the page could be copied and misused. The Netlify Function runs on Netlify's servers and reads the key from a hidden setting.
+
+When someone chats, the browser sends their messages and a short list of matching BETWEEN records. The function adds instructions, calls the AI, and sends back only the reply. It limits each visitor to 20 messages every 5 minutes.
+
+Inside the Claude preview the app uses the viewer's own Claude connection instead, so no key is needed there. The AI can search Between's verified guides and look up the nearest places in the City data. On the public site, without a key, the chat says it is in basic mode and explains what is missing.
+
+## Refreshing the data
+
+1. Download fresh files from open.toronto.ca into one folder.
+2. Run `python3 tools/build_data.py <raw-folder> data`.
+3. Run `python3 tools/build_app.py .` to rebuild `index.html`.
+
+Every input record is either written to a layer or counted as an exclusion with a reason. The script stops if any record goes missing.
+
+## Testing
+
+The test suite, `tools/e2e.py`, runs in headless Chrome with Playwright and covers 150 checks. They include:
+- Between AI consent on the public website (asked once before the first message, declining sends nothing, remembered on the device);
+- Places of worship: section order on Home, faith filter, Show more, postal-code sorting, directions, opening the exact place on Maps, the Maps faith filter, the privacy limits, and the layer's record count (1,368, all with coordinates, no phones or emails);
+- the resume builder: Featured tools placement, privacy notice, time away from work, on-device bullet writing, AI consent (declining sends nothing), job tailoring, all 4 templates producing valid text PDFs, the download, saving on the device, exclusion from Progress Codes, and Delete my resume;
+- the Resources grid (2 columns on mobile, 3 or more on desktop), the five education subsections, provider labels, ages and tutoring-centre locations, the six Work and school sections and their jump links, five new school guides, the 21-language selector, and right-to-left Arabic;
+- the homepage: the kept introduction, "What is Between?", the six Near you tiles (including cool spaces and warming centres), and tap-to-call essential numbers (911, 211, 311, 811, 988) with 911 shown as emergency-only;
+- the new navigation and redirects from old links;
+- Phase 2 guides and guided tools: the landlord-notice tool's date checks and key dates (including the September 21, 2026 rule changes), the job-loss tool, the no-OHIP emergency path, and deadlines carried into saved tasks;
+- Maps search, filters, pins, keyboard selection, and postal-code and location search (the location is checked to make sure it is never stored);
+- the Resources directory search, categories and Flexible work explainer;
+- Journey guided tools and My progress;
+- Home questions and starting points opening Between AI;
+- the AI connected to Claude through a simulated platform, checking that the context is kept, the tools are used and verified cards appear;
+- basic-mode disclosure;
+- creating, editing and completing tasks, with calendar files for tasks and notes;
+- plain and password-encrypted Progress Codes with preview, merge, replace and wrong-password handling;
+- Shared Computer Mode isolation and End session;
+- Delete everything;
+- accessibility settings, French, and mobile layout on six pages.
+
+## Known limitations and next steps
+
+- **Shelters:** the shelter files provided are from 2012, so they aren't mapped. Adding *Daily Shelter & Overnight Service Occupancy & Capacity* would allow a current layer. It would show last-reported dates and never claim a bed is available.
+- **Food programs, warming centres, showers:** there's no official dataset for these among the files used, so BETWEEN points to 211 and Daily Bread instead.
+- **Translations:** the interface is in English, French, Spanish, Chinese and Portuguese. Guides are English only, and the app says so.
+- **Dataset links:** some source links point to the Open Data catalogue search, because their exact dataset page addresses haven't been confirmed. The Data Sources page marks which ones.
+- **Typeface:** loaded from Google Fonts, with a system-font fallback. Self-host it for extra privacy.
+- **Apartment Building Registration:** reviewed and planned as a tenant building lookup; not built yet.
+
+Guides were checked against official pages on 2026-11-25. Map data © City of Toronto (Open Government Licence – Toronto). Map tiles © OpenStreetMap contributors.
+
+
+## Before you publish (checked 2026-11-27)
+
+- **Secrets:** no API keys or passwords are in this repository. `.gitignore` blocks `.env` files; `.env.example` lists the setting names only. Put the real `ANTHROPIC_API_KEY` in Netlify's environment variables and set a monthly spending limit in the Anthropic Console.
+- **Raw Open Data files are not in the repository** (`raw/` is ignored): the Places of Worship file includes contact names and phone numbers of individuals. Keep the source-data backup private.
+- **Between AI consent:** on the public site, people are told that messages go to Anthropic and asked once before their first message.
+- **Map tiles** come from OpenStreetMap's public tile server, which is meant for light use. Before heavy traffic or the app-store versions, switch to a tile provider (several have free tiers) and update `src/map.js` and the `img-src` line in `netlify.toml`.
+- **Monthly link check:** `.github/workflows/link-check.yml` runs `tools/check_links.py --data` on the 1st of each month and fails (GitHub emails the owner) if a link breaks; the report is attached to the run. Run it any time from the repository's **Actions** tab, or locally with `python3 tools/check_links.py`.
+- **Licence:** no licence file is included. Choose one before making the repository public (for example, an open-source licence if you want others to reuse the code); until then, all rights are reserved by default.
