@@ -2,6 +2,7 @@
  * the app labels them as such when another language is selected. */
 const I18N = {
   en: {
+    install_title: "Install Between",
     _name: "English",
     nav_home: "Home", nav_journey: "Journey", nav_resources: "Resources", nav_navigator: "Navigator", nav_ai: "Between AI", nav_profile: "Profile",
     welcome: "Welcome to Between.", tagline: "You're not stuck, you're in between.",
@@ -42,6 +43,7 @@ const I18N = {
     from_open_data: "From City of Toronto open data", not_listed: "Not listed in City data",
   },
   fr: {
+    install_title: "Installer Between",
     _name: "Français",
     nav_home: "Accueil", nav_journey: "Parcours", nav_resources: "Ressources", nav_navigator: "Navigateur", nav_ai: "Between IA", nav_profile: "Profil",
     welcome: "Bienvenue sur Between.", tagline: "Vous n'êtes pas bloqué, vous êtes entre deux.",
@@ -82,6 +84,7 @@ const I18N = {
     from_open_data: "Données ouvertes de la Ville de Toronto", not_listed: "Non indiqué dans les données de la Ville",
   },
   es: {
+    install_title: "Instalar Between",
     _name: "Español",
     nav_home: "Inicio", nav_journey: "Recorrido", nav_resources: "Recursos", nav_navigator: "Navegador", nav_ai: "Between IA", nav_profile: "Perfil",
     welcome: "Bienvenido a Between.", tagline: "No estás atascado, estás en medio.",
@@ -122,6 +125,7 @@ const I18N = {
     from_open_data: "Datos abiertos de la Ciudad de Toronto", not_listed: "No figura en los datos de la Ciudad",
   },
   zh: {
+    install_title: "安装 Between",
     _name: "中文（简体）",
     nav_home: "首页", nav_journey: "指南", nav_resources: "资源", nav_navigator: "导航工具", nav_ai: "Between AI", nav_profile: "我的",
     welcome: "欢迎使用 Between。", tagline: "你不是被困住了，你只是在过渡之中。",
@@ -162,6 +166,7 @@ const I18N = {
     from_open_data: "来自多伦多市开放数据", not_listed: "市政数据中未列出",
   },
   pt: {
+    install_title: "Instalar o Between",
     _name: "Português",
     nav_home: "Início", nav_journey: "Percurso", nav_resources: "Recursos", nav_navigator: "Navegador", nav_ai: "Between IA", nav_profile: "Perfil",
     welcome: "Bem-vindo ao Between.", tagline: "Você não está preso, está no meio do caminho.",

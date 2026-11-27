@@ -8,7 +8,8 @@
 <meta name="theme-color" content="#1A2B33">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Between">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
@@ -231,7 +232,7 @@ ul.plain li { margin-bottom: 4px; }
 .bm-attr { position: absolute; right: 0; bottom: 0; z-index: 3; background: rgba(255,255,255,.88); font-size: .6875rem; padding: 2px 6px; border-top-left-radius: 6px; }
 .bm-offline { position: absolute; left: 10px; right: 64px; top: 10px; z-index: 3; background: rgba(255,255,255,.95); border: 1px solid var(--mist); border-radius: var(--r-sm); padding: 8px 10px; font-size: .8125rem; }
 .panel { background: var(--surface); border: 1px solid var(--mist); border-radius: var(--r); padding: 18px; }
-@media (max-width: 1099px) { .panel.float { position: fixed; left: 8px; right: 8px; bottom: 70px; z-index: 40; max-height: 60vh; overflow: auto; box-shadow: 0 -6px 24px rgba(26,43,51,.25); } }
+@media (max-width: 1099px) { .panel.float { position: fixed; left: 8px; right: 8px; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 40; max-height: 60vh; overflow: auto; box-shadow: 0 -6px 24px rgba(26,43,51,.25); } }
 @media (min-width: 900px) and (max-width: 1099px) { .panel.float { left: calc(var(--rail) + 16px); bottom: 16px; } }
 .panel .close { float: right; }
 .res-list { display: grid; gap: 10px; }
@@ -260,7 +261,7 @@ ul.plain li { margin-bottom: 4px; }
 .msg .cards { display: grid; gap: 8px; margin-top: 10px; }
 .mini { display: grid; gap: 4px; padding: 12px; border-radius: var(--r-sm); background: var(--paper); border: 1px solid var(--mist); }
 .mini a { font-weight: 700; }
-.composer { position: sticky; bottom: 70px; display: flex; gap: 8px; align-items: flex-end; background: var(--paper); padding: 8px 0; }
+.composer { position: sticky; bottom: calc(70px + env(safe-area-inset-bottom)); display: flex; gap: 8px; align-items: flex-end; background: var(--paper); padding: 8px 0; }
 @media (min-width: 900px) { .composer { bottom: 0; } }
 .composer textarea { min-height: 52px; max-height: 160px; border-radius: 26px; padding: 13px 18px; }
 .composer .icon-btn { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--mist); background: var(--surface); display: grid; place-items: center; cursor: pointer; flex: none; }
@@ -279,7 +280,7 @@ dialog::backdrop { background: rgba(26,43,51,.55); }
 .urgent-item { padding: 12px 0; border-bottom: 1px solid var(--mist); }
 .urgent-item:last-child { border-bottom: 0; }
 .urgent-item a.tel { color: var(--alert); }
-.toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; z-index: 60; font-weight: 600; }
+.toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; z-index: 60; font-weight: 600; }
 @media (min-width: 900px) { .toast { bottom: 24px; } }
 .code-box { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8125rem; word-break: break-all; background: var(--mist-2); padding: 10px; border-radius: var(--r-sm); }
 table.ds { width: 100%; border-collapse: collapse; font-size: .9375rem; }
@@ -523,6 +524,8 @@ ul.plain.rb-issues { list-style: none; padding-left: 0; }
 /* Pre-launch accessibility fixes (2026-11-27) */
 .crumbs a { display: inline-block; padding: 4px 0; min-height: 24px; }
 .rb-tpl:has(input:checked) .muted, .rb-opt:has(input:checked) .muted { color: var(--ink-2); }
+
+.inline-ic svg { vertical-align: -3px; }
 
 </style>
 </head>
@@ -2500,6 +2503,7 @@ T({ id: "tool-skilled-trades", sub: "adult", kind: "public", name: "Skilled Trad
  * the app labels them as such when another language is selected. */
 const I18N = {
   en: {
+    install_title: "Install Between",
     _name: "English",
     nav_home: "Home", nav_journey: "Journey", nav_resources: "Resources", nav_navigator: "Navigator", nav_ai: "Between AI", nav_profile: "Profile",
     welcome: "Welcome to Between.", tagline: "You're not stuck, you're in between.",
@@ -2540,6 +2544,7 @@ const I18N = {
     from_open_data: "From City of Toronto open data", not_listed: "Not listed in City data",
   },
   fr: {
+    install_title: "Installer Between",
     _name: "Français",
     nav_home: "Accueil", nav_journey: "Parcours", nav_resources: "Ressources", nav_navigator: "Navigateur", nav_ai: "Between IA", nav_profile: "Profil",
     welcome: "Bienvenue sur Between.", tagline: "Vous n'êtes pas bloqué, vous êtes entre deux.",
@@ -2580,6 +2585,7 @@ const I18N = {
     from_open_data: "Données ouvertes de la Ville de Toronto", not_listed: "Non indiqué dans les données de la Ville",
   },
   es: {
+    install_title: "Instalar Between",
     _name: "Español",
     nav_home: "Inicio", nav_journey: "Recorrido", nav_resources: "Recursos", nav_navigator: "Navegador", nav_ai: "Between IA", nav_profile: "Perfil",
     welcome: "Bienvenido a Between.", tagline: "No estás atascado, estás en medio.",
@@ -2620,6 +2626,7 @@ const I18N = {
     from_open_data: "Datos abiertos de la Ciudad de Toronto", not_listed: "No figura en los datos de la Ciudad",
   },
   zh: {
+    install_title: "安装 Between",
     _name: "中文（简体）",
     nav_home: "首页", nav_journey: "指南", nav_resources: "资源", nav_navigator: "导航工具", nav_ai: "Between AI", nav_profile: "我的",
     welcome: "欢迎使用 Between。", tagline: "你不是被困住了，你只是在过渡之中。",
@@ -2660,6 +2667,7 @@ const I18N = {
     from_open_data: "来自多伦多市开放数据", not_listed: "市政数据中未列出",
   },
   pt: {
+    install_title: "Instalar o Between",
     _name: "Português",
     nav_home: "Início", nav_journey: "Percurso", nav_resources: "Recursos", nav_navigator: "Navegador", nav_ai: "Between IA", nav_profile: "Perfil",
     welcome: "Bem-vindo ao Between.", tagline: "Você não está preso, está no meio do caminho.",
@@ -3631,11 +3639,13 @@ for (const [k, m] of Object.entries(LANG_META)) if (I18N[k]) I18N[k]._name = m.l
     cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
+    share: '<path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/>',
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
     sms: '<path d="M4 5h16v11H9l-5 4z"/>',
     ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     warm: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
   };
+  const isInstalled = () => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch { return false; } };
   const icon = (n, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${IC[n] || ""}</svg>`;
 
   /* ================================================================ Data */
@@ -5529,6 +5539,20 @@ You have two tools: search_between (Between's verified guides, services and apps
           <p class="small muted" style="margin-top:8px">Between can't send alerts when it's closed. For a note with a date, use ${esc(t("add_cal"))} to save it to your phone or computer's calendar, which can remind you.</p>
           <div style="margin-top:12px">${S.notes.length ? S.notes.map(noteCard).join("") : `<p class="muted">${esc(t("empty_notes"))}</p>`}</div>
         </section>
+
+        <section class="section" id="install" aria-labelledby="in-h"><h2 id="in-h">${esc(t("install_title"))}</h2><div class="card">
+          ${isInstalled() ? `<p><strong>You're using the installed Between app.</strong> It opens from your home screen without the browser's address bar.</p>` : `<p>Add Between to your home screen to open it like an app, full screen and without the browser's address bar. It's free, and nothing to download from an app store.</p>
+          <h3>On iPhone or iPad (Safari)</h3>
+          <ol class="route">
+            <li><span class="step-n">1 ${esc(t("of"))} 4</span><div>Open Between in <strong>Safari</strong>.</div></li>
+            <li><span class="step-n">2 ${esc(t("of"))} 4</span><div>Tap the <strong>Share</strong> button <span class="inline-ic" aria-hidden="true">${icon("share", 18)}</span>. It's at the bottom of the screen, or at the top on iPad. If you don't see it, tap the <strong>…</strong> button first.</div></li>
+            <li><span class="step-n">3 ${esc(t("of"))} 4</span><div>Scroll down and tap <strong>Add to Home Screen</strong>.</div></li>
+            <li><span class="step-n">4 ${esc(t("of"))} 4</span><div>Tap <strong>Add</strong>. Between appears on your home screen.</div></li>
+          </ol>
+          <h3>On Android (Chrome)</h3>
+          <p>Tap the <strong>⋮</strong> menu at the top right, then <strong>Install app</strong> or <strong>Add to Home screen</strong>. Chrome may also offer to install Between by itself.</p>`}
+          <div class="notice warn" style="margin-top:12px"><p class="small"><strong>iPhone: your saved information doesn't move over automatically.</strong> The home-screen app keeps its own storage, separate from Safari. To bring across your saved items, tasks, notes and settings, create a <a href="#/profile#pcode">${esc(t("progress_code"))}</a> in Safari, copy it, then paste it into the same section in the installed app. Your resume and preferred name aren't included in the code, so add them again in the app.</p></div>
+        </div></section>
 
         <section class="section" aria-labelledby="ac-h"><h2 id="ac-h">${esc(t("access"))}</h2><div class="card">
           <div class="toggle"><label for="ts">${esc(t("text_size"))}</label><select id="ts" style="max-width:160px"><option value="md">Standard</option><option value="lg">Large</option><option value="xl">Extra large</option></select></div>

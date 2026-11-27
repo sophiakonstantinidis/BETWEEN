@@ -1,5 +1,8 @@
 [build]
-  publish = "."
+  # Only the public app files are published (see tools/build_site.sh).
+  # Source code, tools, AI instructions and docs are never served to visitors.
+  command = "sh tools/build_site.sh"
+  publish = "dist"
   functions = "netlify/functions"
 
 [[headers]]

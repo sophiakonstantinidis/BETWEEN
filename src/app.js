@@ -81,11 +81,13 @@
     cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
+    share: '<path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/>',
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
     sms: '<path d="M4 5h16v11H9l-5 4z"/>',
     ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     warm: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
   };
+  const isInstalled = () => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch { return false; } };
   const icon = (n, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${IC[n] || ""}</svg>`;
 
   /* ================================================================ Data */
@@ -1322,6 +1324,20 @@ You have two tools: search_between (Between's verified guides, services and apps
           <p class="small muted" style="margin-top:8px">Between can't send alerts when it's closed. For a note with a date, use ${esc(t("add_cal"))} to save it to your phone or computer's calendar, which can remind you.</p>
           <div style="margin-top:12px">${S.notes.length ? S.notes.map(noteCard).join("") : `<p class="muted">${esc(t("empty_notes"))}</p>`}</div>
         </section>
+
+        <section class="section" id="install" aria-labelledby="in-h"><h2 id="in-h">${esc(t("install_title"))}</h2><div class="card">
+          ${isInstalled() ? `<p><strong>You're using the installed Between app.</strong> It opens from your home screen without the browser's address bar.</p>` : `<p>Add Between to your home screen to open it like an app, full screen and without the browser's address bar. It's free, and nothing to download from an app store.</p>
+          <h3>On iPhone or iPad (Safari)</h3>
+          <ol class="route">
+            <li><span class="step-n">1 ${esc(t("of"))} 4</span><div>Open Between in <strong>Safari</strong>.</div></li>
+            <li><span class="step-n">2 ${esc(t("of"))} 4</span><div>Tap the <strong>Share</strong> button <span class="inline-ic" aria-hidden="true">${icon("share", 18)}</span>. It's at the bottom of the screen, or at the top on iPad. If you don't see it, tap the <strong>…</strong> button first.</div></li>
+            <li><span class="step-n">3 ${esc(t("of"))} 4</span><div>Scroll down and tap <strong>Add to Home Screen</strong>.</div></li>
+            <li><span class="step-n">4 ${esc(t("of"))} 4</span><div>Tap <strong>Add</strong>. Between appears on your home screen.</div></li>
+          </ol>
+          <h3>On Android (Chrome)</h3>
+          <p>Tap the <strong>⋮</strong> menu at the top right, then <strong>Install app</strong> or <strong>Add to Home screen</strong>. Chrome may also offer to install Between by itself.</p>`}
+          <div class="notice warn" style="margin-top:12px"><p class="small"><strong>iPhone: your saved information doesn't move over automatically.</strong> The home-screen app keeps its own storage, separate from Safari. To bring across your saved items, tasks, notes and settings, create a <a href="#/profile#pcode">${esc(t("progress_code"))}</a> in Safari, copy it, then paste it into the same section in the installed app. Your resume and preferred name aren't included in the code, so add them again in the app.</p></div>
+        </div></section>
 
         <section class="section" aria-labelledby="ac-h"><h2 id="ac-h">${esc(t("access"))}</h2><div class="card">
           <div class="toggle"><label for="ts">${esc(t("text_size"))}</label><select id="ts" style="max-width:160px"><option value="md">Standard</option><option value="lg">Large</option><option value="xl">Extra large</option></select></div>

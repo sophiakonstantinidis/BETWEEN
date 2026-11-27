@@ -21,26 +21,29 @@ Old links keep working: `#/navigator` goes to Journey → Guided tools, and old 
 | Path | What it is |
 |---|---|
 | `index.html` | The whole app in one file, built from `src/` |
-| `data/layers/*.json` | 10 map layers converted from the City of Toronto files (2,768 records) |
+| `data/layers/*.json` | 12 map layers converted from the City of Toronto files (4,147 records) |
 | `data/sources.json` | Provenance for every dataset: source, download date, counts, exclusions, limitations |
 | `data/postal.json` | Postal-code and neighbourhood lookup, worked out from the open data itself |
 | `netlify/functions/chat.mjs` | The secure Between AI endpoint, which keeps the API key on the server |
 | `netlify/functions/instructions.mjs` | Between AI's instructions, generated from `src/content.js` by the build script (don't edit by hand) |
 | `netlify.toml` | Hosting configuration and security headers |
-| `sw.js`, `manifest.webmanifest`, `icon*` | Lets people install the app to their home screen and use it on weak connections |
+| `sw.js`, `manifest.webmanifest`, `icon*`, `apple-touch-icon.png`, `screenshots/` | Lets people install the app to their home screen (iPhone and Android) and use it on weak connections. The Profile page explains how to install it. If the design changes, retake the screenshots at 780×1688 (phone) and 1280×800 (wide) |
 | `src/` | Source files: `content.js` (verified guides), `app.js`, `resume.js` (resume builder and PDF writer, inlined into `app.js` at build time), `pdf-widths.js` (standard PDF font metrics), `map.js`, `i18n.js`, `styles.css` |
+| `tools/build_site.sh` | Copies only the public files into `dist/` for Netlify (run automatically on each deploy) |
 | `tools/` | The data pipeline (`build_data.py`, `shpread.py`), the build script and the browser test suite |
 
 ## Publish it for free on Netlify
 
 1. Create a free account at netlify.com.
-2. Choose **Add new site → Deploy manually** and drag this whole folder onto the page. Netlify publishes the site and the AI function together.
+2. Choose **Add new site → Import an existing project → GitHub**, give Netlify access to the private `between` repository only, and select it. Netlify reads `netlify.toml` and fills in the settings itself (build command `sh tools/build_site.sh`, publish folder `dist`). Every push to GitHub then redeploys automatically.
+   - **Don't use drag-and-drop deploys.** They skip the build step, so the whole folder, including the source code and AI instructions, would be published.
+   - Only the 7 public items in `dist/` are served: `index.html`, `sw.js`, `manifest.webmanifest`, the three icons and `data/`. The source code (`src/`), the AI function and its instructions (`netlify/functions/`), `tools/`, this README, `.github/` and `.env.example` are never on the website.
 3. **Turn on Between AI:** go to **Site configuration → Environment variables** and add `ANTHROPIC_API_KEY`, with a key from console.anthropic.com as its value. Then redeploy (**Deploys → Trigger deploy**).
    - Set a monthly spending limit in the Anthropic console.
    - Optional: `ALLOWED_ORIGIN` set to your site URL, and `BETWEEN_MODEL` to change the model.
 4. Until a key is added, everything works except AI conversations. The chat screen clearly says it is in **basic mode**, which matches your words to verified guides and is not AI.
 
-GitHub Pages can host everything except Between AI, because it can't run server functions.
+GitHub Pages is not suitable: it can't run the AI function, and on most plans it requires the repository to be public.
 
 ## Why the AI needs a server
 
@@ -60,7 +63,7 @@ Every input record is either written to a layer or counted as an exclusion with 
 
 ## Testing
 
-The test suite, `tools/e2e.py`, runs in headless Chrome with Playwright and covers 150 checks. They include:
+The test suite, `tools/e2e.py`, runs in headless Chrome with Playwright and covers 156 checks. They include:
 - Between AI consent on the public website (asked once before the first message, declining sends nothing, remembered on the device);
 - Places of worship: section order on Home, faith filter, Show more, postal-code sorting, directions, opening the exact place on Maps, the Maps faith filter, the privacy limits, and the layer's record count (1,368, all with coordinates, no phones or emails);
 - the resume builder: Featured tools placement, privacy notice, time away from work, on-device bullet writing, AI consent (declining sends nothing), job tailoring, all 4 templates producing valid text PDFs, the download, saving on the device, exclusion from Progress Codes, and Delete my resume;
@@ -99,4 +102,5 @@ Guides were checked against official pages on 2026-11-25. Map data © City of To
 - **Between AI consent:** on the public site, people are told that messages go to Anthropic and asked once before their first message.
 - **Map tiles** come from OpenStreetMap's public tile server, which is meant for light use. Before heavy traffic or the app-store versions, switch to a tile provider (several have free tiers) and update `src/map.js` and the `img-src` line in `netlify.toml`.
 - **Monthly link check:** `.github/workflows/link-check.yml` runs `tools/check_links.py --data` on the 1st of each month and fails (GitHub emails the owner) if a link breaks; the report is attached to the run. Run it any time from the repository's **Actions** tab, or locally with `python3 tools/check_links.py`.
-- **Licence:** no licence file is included. Choose one before making the repository public (for example, an open-source licence if you want others to reuse the code); until then, all rights are reserved by default.
+- **Private and proprietary:** Between is closed-source. The GitHub repository must stay **private**, and no licence is granted: all rights are reserved by the owner. Don't add a LICENSE file or make the repository public. Visitors can use the website, but they have no right to copy or reuse the code.
+- **What visitors can and can't see:** any website has to send its page code to the browser, so the published `index.html` (the built, combined app) can be viewed by a visitor, as with every website. Nothing else is published: the source files, the AI instructions, the server code and the data tools stay private, and the API key never leaves Netlify's servers.

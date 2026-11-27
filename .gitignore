@@ -8,6 +8,7 @@ node_modules/
 __pycache__/
 *.pyc
 shots/
+dist/
 link-report.md
 *.zip
 .DS_Store

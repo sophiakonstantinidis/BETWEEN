@@ -238,6 +238,19 @@ async def main():
         await page.wait_for_selector(".msg.bot .mini")
         ok("search finds the new N12 guide", "N12" in await page.inner_text(".msg.bot >> nth=-1"))
 
+        # ---------------- Profile: install instructions (PWA)
+        await page.goto(BASE + "#/profile#install"); await page.wait_for_selector("#install")
+        ins = await page.inner_text("#install")
+        ok("install section shows iPhone steps", "Add to Home Screen" in ins and await page.locator("#install ol.route > li").count() == 4)
+        ok("install section explains Android", "Install app" in ins)
+        ok("install section warns Safari data doesn't transfer", "doesn't move over automatically" in ins and await page.locator("#install a[href='#/profile#pcode']").count() == 1)
+        await page.click("#install a[href='#/profile#pcode']"); await page.wait_for_timeout(400)
+        top = await page.evaluate("document.getElementById('pcode').getBoundingClientRect().top")
+        ok("Progress Code link scrolls to the code card", -5 < top < 300, f"top {top}")
+        mf = await page.evaluate("fetch('manifest.webmanifest').then(r=>r.json())")
+        ok("manifest has id, lang, maskable icon and screenshots", mf.get("id") and mf.get("lang") == "en" and any(i.get("purpose") == "maskable" for i in mf["icons"]) and len(mf.get("screenshots", [])) == 3)
+        ok("iPhone icon is 180x180 apple-touch-icon", await page.evaluate("document.querySelector('link[rel=apple-touch-icon]').getAttribute('href')") == "apple-touch-icon.png")
+
         # ---------------- Profile: tasks
         await page.goto(BASE + "#/profile")
         await page.click("#newTask")
