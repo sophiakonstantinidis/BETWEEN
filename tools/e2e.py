@@ -73,7 +73,12 @@ async def main():
         ok("numbers disclaimer present", "call 911" in await page.inner_text(".num-note"))
         await page.screenshot(path=f"{OUT}/01-home-desktop.png", full_page=True)
 
-        # Home box opens a conversation (basic mode here: no AI connected on this test server)
+        # Home box opens a conversation. The fake server says the AI is set up (so the consent
+        # question appears), then the AI turns out to be unavailable, so basic mode takes over.
+        async def ai_setup_then_unavailable(r):
+            if r.request.method == "GET": await r.fulfill(status=200, content_type="application/json", body='{"ai":true}')
+            else: await r.fulfill(status=503, content_type="application/json", body='{"error":"ai_unavailable"}')
+        await page.route("**/api/chat", ai_setup_then_unavailable)
         await page.fill("#askInput", "How do I replace my Ontario health card?")
         await page.press("#askInput", "Enter")
         await page.wait_for_selector("#urgentDlg[open]")
@@ -237,6 +242,64 @@ async def main():
         await page.goto(BASE + "#/ai"); await page.fill("#ci", "my landlord gave me an N12 notice"); await page.click(".composer .send")
         await page.wait_for_selector(".msg.bot .mini")
         ok("search finds the new N12 guide", "N12" in await page.inner_text(".msg.bot >> nth=-1"))
+
+        # ---------------- Between AI: free basic mode (no API key) and graceful fallback
+        async def chat_page(handler=None):
+            c = await b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+            pg = await c.new_page()
+            if handler: await pg.route("**/api/chat", handler)
+            await pg.goto(BASE + "#/ai"); await pg.wait_for_selector("#ci")
+            return c, pg
+        async def say(pg, text):
+            k = await pg.locator(".msg.user").count() + 1
+            await pg.fill("#ci", text); await pg.click(".composer .send")
+            await pg.wait_for_function(f"""(() => {{ const m = document.querySelectorAll('#msgs .msg'); const l = m[m.length-1];
+                return document.querySelectorAll('.msg.user').length === {k} && l && l.classList.contains('bot') && !l.querySelector('.typing') && !l.hasAttribute('aria-busy'); }})()""", timeout=8000)
+            return await pg.locator("#msgs .msg.bot").last.inner_text(), await pg.locator("#msgs .msg.bot").last.locator(".mini a").all_inner_texts()
+        async def no_key(r):  # the real Netlify function with no ANTHROPIC_API_KEY
+            if r.request.method == "GET": await r.fulfill(status=200, content_type="application/json", body='{"ai":false}')
+            else: await r.fulfill(status=503, content_type="application/json", body='{"error":"not_configured"}')
+        c1, p1 = await chat_page(no_key)
+        await p1.wait_for_timeout(400)
+        ok("no API key: banner says basic mode", "basic mode" in await p1.inner_text("#aiBanner"))
+        t1, _ = await say(p1, "Hi")
+        ok("no API key: 'Hi' gets a greeting with examples, no consent question, no error", await p1.locator("#urgentDlg[open]").count() == 0 and "couldn't answer" not in t1 and "basic helper" in t1 and "health card (OHIP)" not in t1, t1[:120])
+        t2, cards2 = await say(p1, "I need to find a job")
+        ok("no API key: 'I need to find a job' returns job guides", "couldn't answer" not in t2 and any(("job" in x.lower() or "employ" in x.lower() or "work" in x.lower()) for x in cards2), str(cards2))
+        await c1.close()
+        async def upstream_fault(r):  # AI set up, but Anthropic has a passing fault
+            if r.request.method == "GET": await r.fulfill(status=200, content_type="application/json", body='{"ai":true}')
+            else: await r.fulfill(status=502, content_type="application/json", body='{"error":"upstream_error"}')
+        c2, p2 = await chat_page(upstream_fault)
+        await p2.evaluate("(() => { const s = JSON.parse(localStorage.getItem('between.v1') || '{}'); s.settings = Object.assign(s.settings || {}, { aiOk: true }); localStorage.setItem('between.v1', JSON.stringify(s)); })()")
+        await p2.reload(); await p2.wait_for_selector("#ci")
+        t3, cards3 = await say(p2, "I need to find a job")
+        ok("upstream error: answers from basic mode instead of an error", "couldn't answer" not in t3 and "isn't available right now" in t3 and len(cards3) > 0, t3[:120])
+        await c2.close()
+        c3, p3 = await chat_page(None)  # no server function at all (static host)
+        t4, _ = await say(p3, "Hi")
+        ok("no AI server at all: basic mode still answers", "couldn't answer" not in t4 and await p3.locator("#urgentDlg[open]").count() == 0)
+        await c3.close()
+
+        # ---------------- Journey: Guided Tools grid and Categories heading
+        c4 = await b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        p4 = await c4.new_page(); await p4.goto(BASE + "#/journey"); await p4.wait_for_selector("#tools")
+        tops = await p4.eval_on_selector_all("#tools .tile", "els => els.map(e => Math.round(e.getBoundingClientRect().top))")
+        ok("Guided Tools: all 8 tools shown as a grid, 2 across on a phone", len(tops) == 8 and len(set(tops)) == 4 and tops[0] == tops[1], str(tops))
+        ok("Guided Tools keep their names, links and times", all([await p4.locator(f"#tools a[href='#/navigator/{i}']").count() == 1 for i in ["id-recovery", "benefits-check", "notice", "appointment", "which-office"]]) and "About 3 min" in await p4.inner_text("#tools"))
+        ok("'Guides by area' renamed to 'Categories'", await p4.inner_text("#ja") == "Categories" and "Guides by area" not in await p4.inner_text("main"))
+        ctops = await p4.eval_on_selector_all("section[aria-labelledby=ja] .tile", "els => els.map(e => Math.round(e.getBoundingClientRect().top))")
+        ok("Categories stay one under another on a phone", len(ctops) > 3 and len(set(ctops)) == len(ctops), str(ctops))
+        # Bottom navigation clears the bottom-right badge area (60px band) on phone sizes
+        for w, h in [(320, 568), (375, 667), (390, 844), (430, 932), (360, 800), (412, 915)]:
+            await p4.set_viewport_size({"width": w, "height": h}); await p4.wait_for_timeout(100)
+            lowest = await p4.evaluate("Math.max(...[...document.querySelectorAll('.rail a')].map(a => a.getBoundingClientRect().bottom))")
+            ok(f"bottom navigation sits above the badge area at {w}x{h}", lowest <= h - 60, f"lowest {lowest}")
+        await p4.goto(BASE + "#/ai"); await p4.wait_for_selector(".composer")
+        await p4.set_viewport_size({"width": 390, "height": 844}); await p4.wait_for_timeout(150)
+        cb = await p4.evaluate("document.querySelector('.composer').getBoundingClientRect().bottom"); rt = await p4.evaluate("document.querySelector('.rail').getBoundingClientRect().top")
+        ok("chat box sits fully above the bottom navigation", cb <= rt + 1, f"{cb} vs {rt}")
+        await c4.close()
 
         # ---------------- Profile: install instructions (PWA)
         await page.goto(BASE + "#/profile#install"); await page.wait_for_selector("#install")

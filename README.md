@@ -42,6 +42,8 @@ Old links keep working: `#/navigator` goes to Journey → Guided tools, and old 
    - Set a monthly spending limit in the Anthropic console.
    - Optional: `ALLOWED_ORIGIN` set to your site URL, and `BETWEEN_MODEL` to change the model.
 4. Until a key is added, everything works except AI conversations. The chat screen clearly says it is in **basic mode**, which matches your words to verified guides and is not AI.
+   - **Running free, with no key:** don't create `ANTHROPIC_API_KEY` at all, or delete it. A blank, placeholder or invalid value is treated the same as no key, and so is a key Anthropic refuses (for example, no credit). In basic mode the app doesn't ask the AI consent question, because nothing is sent to Anthropic.
+   - If the AI has a passing fault, Between answers that message from basic mode instead of showing an error.
 
 GitHub Pages is not suitable: it can't run the AI function, and on most plans it requires the repository to be public.
 
@@ -63,7 +65,7 @@ Every input record is either written to a layer or counted as an exclusion with 
 
 ## Testing
 
-The test suite, `tools/e2e.py`, runs in headless Chrome with Playwright and covers 156 checks. They include:
+The test suite, `tools/e2e.py`, runs in headless Chrome with Playwright and covers 172 checks. They include:
 - Between AI consent on the public website (asked once before the first message, declining sends nothing, remembered on the device);
 - Places of worship: section order on Home, faith filter, Show more, postal-code sorting, directions, opening the exact place on Maps, the Maps faith filter, the privacy limits, and the layer's record count (1,368, all with coordinates, no phones or emails);
 - the resume builder: Featured tools placement, privacy notice, time away from work, on-device bullet writing, AI consent (declining sends nothing), job tailoring, all 4 templates producing valid text PDFs, the download, saving on the device, exclusion from Progress Codes, and Delete my resume;
@@ -97,6 +99,7 @@ Guides were checked against official pages on 2026-11-25. Map data © City of To
 
 ## Before you publish (checked 2026-11-27)
 
+- **Netlify badge:** free Netlify projects show a "Powered by Netlify" badge in the bottom-right corner. Between keeps a clear band for it under the bottom navigation and the chat box, set by `--badge-gap` (60px) at the top of `src/styles.css`. If the badge is ever turned off, set it to `0px` and rebuild.
 - **Secrets:** no API keys or passwords are in this repository. `.gitignore` blocks `.env` files; `.env.example` lists the setting names only. Put the real `ANTHROPIC_API_KEY` in Netlify's environment variables and set a monthly spending limit in the Anthropic Console.
 - **Raw Open Data files are not in the repository** (`raw/` is ignored): the Places of Worship file includes contact names and phone numbers of individuals. Keep the source-data backup private.
 - **Between AI consent:** on the public site, people are told that messages go to Anthropic and asked once before their first message.

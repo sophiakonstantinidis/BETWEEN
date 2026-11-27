@@ -18,6 +18,9 @@
    Concept: a route line. You are between two stops; the interface draws the line to the next one.
    Ink slate, route teal, signage yellow (used only on dark ink), cool paper. */
 :root {
+  /* Space kept clear in the bottom-right for the "Powered by Netlify" badge (free plan).
+     Raise or lower this one number to adjust; set it to 0px if the badge is ever turned off. */
+  --badge-gap: 60px;
   --ink: #1A2B33;
   --ink-2: #3D5360;
   --ink-3: #5E7380;
@@ -78,9 +81,9 @@ p { margin: 0 0 .75rem; max-width: 68ch; }
 .lang-pick { min-height: 40px; border: 1px solid var(--mist); border-radius: 999px; padding: 4px 10px; background: var(--surface); }
 
 .shell { display: grid; grid-template-columns: 1fr; min-height: calc(100vh - 61px); }
-main { padding: 20px 16px 110px; max-width: 1040px; width: 100%; margin: 0 auto; }
+main { padding: 20px 16px calc(110px + var(--badge-gap)); max-width: 1040px; width: 100%; margin: 0 auto; }
 main:focus { outline: none; }
-.rail { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(6, 1fr); background: var(--surface); border-top: 1px solid var(--mist); padding-bottom: env(safe-area-inset-bottom); }
+.rail { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(6, 1fr); background: var(--surface); border-top: 1px solid var(--mist); padding-bottom: calc(env(safe-area-inset-bottom) + var(--badge-gap)); }
 .rail a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 60px; padding: 6px 2px; color: var(--ink-3); text-decoration: none; font-size: .6875rem; text-align: center; line-height: 1.15; }
 .rail a svg { width: 24px; height: 24px; }
 .rail a[aria-current="page"] { color: var(--route-2); font-weight: 700; }
@@ -96,7 +99,9 @@ main:focus { outline: none; }
   main { padding: 32px 40px 64px; }
 }
 @media (max-width: 899px) { .rail .rail-foot { display: none; } }
-@media (max-width: 420px) { .brand span { display: none; } .btn-urgent .lbl-long { display: none; } }
+@media (max-width: 429px) { .brand span { display: none; } }
+/* The long emergency label only fits from about 655px wide; below that, keep the short label so large phones don't zoom out. */
+@media (max-width: 659px) { .btn-urgent .lbl-long { display: none; } }
 
 /* ---------- Buttons, chips, inputs ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--route); background: var(--route); color: #fff; font-weight: 700; text-decoration: none; cursor: pointer; }
@@ -232,8 +237,8 @@ ul.plain li { margin-bottom: 4px; }
 .bm-attr { position: absolute; right: 0; bottom: 0; z-index: 3; background: rgba(255,255,255,.88); font-size: .6875rem; padding: 2px 6px; border-top-left-radius: 6px; }
 .bm-offline { position: absolute; left: 10px; right: 64px; top: 10px; z-index: 3; background: rgba(255,255,255,.95); border: 1px solid var(--mist); border-radius: var(--r-sm); padding: 8px 10px; font-size: .8125rem; }
 .panel { background: var(--surface); border: 1px solid var(--mist); border-radius: var(--r); padding: 18px; }
-@media (max-width: 1099px) { .panel.float { position: fixed; left: 8px; right: 8px; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 40; max-height: 60vh; overflow: auto; box-shadow: 0 -6px 24px rgba(26,43,51,.25); } }
-@media (min-width: 900px) and (max-width: 1099px) { .panel.float { left: calc(var(--rail) + 16px); bottom: 16px; } }
+@media (max-width: 1099px) { .panel.float { position: fixed; left: 8px; right: 8px; bottom: calc(70px + var(--badge-gap) + env(safe-area-inset-bottom)); z-index: 40; max-height: 60vh; overflow: auto; box-shadow: 0 -6px 24px rgba(26,43,51,.25); } }
+@media (min-width: 900px) and (max-width: 1099px) { .panel.float { left: calc(var(--rail) + 16px); bottom: calc(16px + var(--badge-gap)); } }
 .panel .close { float: right; }
 .res-list { display: grid; gap: 10px; }
 .res-item { display: grid; gap: 4px; padding: 14px 16px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--mist); text-align: left; cursor: pointer; width: 100%; }
@@ -261,8 +266,8 @@ ul.plain li { margin-bottom: 4px; }
 .msg .cards { display: grid; gap: 8px; margin-top: 10px; }
 .mini { display: grid; gap: 4px; padding: 12px; border-radius: var(--r-sm); background: var(--paper); border: 1px solid var(--mist); }
 .mini a { font-weight: 700; }
-.composer { position: sticky; bottom: calc(70px + env(safe-area-inset-bottom)); display: flex; gap: 8px; align-items: flex-end; background: var(--paper); padding: 8px 0; }
-@media (min-width: 900px) { .composer { bottom: 0; } }
+.composer { position: sticky; bottom: calc(70px + var(--badge-gap) + env(safe-area-inset-bottom)); display: flex; gap: 8px; align-items: flex-end; background: var(--paper); padding: 8px 0; }
+@media (min-width: 900px) { .composer { bottom: 0; padding-bottom: calc(8px + var(--badge-gap)); } }
 .composer textarea { min-height: 52px; max-height: 160px; border-radius: 26px; padding: 13px 18px; }
 .composer .icon-btn { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--mist); background: var(--surface); display: grid; place-items: center; cursor: pointer; flex: none; }
 .composer .icon-btn.send { background: var(--route); border-color: var(--route); color: #fff; }
@@ -280,7 +285,7 @@ dialog::backdrop { background: rgba(26,43,51,.55); }
 .urgent-item { padding: 12px 0; border-bottom: 1px solid var(--mist); }
 .urgent-item:last-child { border-bottom: 0; }
 .urgent-item a.tel { color: var(--alert); }
-.toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; z-index: 60; font-weight: 600; }
+.toast { position: fixed; left: 50%; bottom: calc(84px + var(--badge-gap) + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; z-index: 60; font-weight: 600; }
 @media (min-width: 900px) { .toast { bottom: 24px; } }
 .code-box { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8125rem; word-break: break-all; background: var(--mist-2); padding: 10px; border-radius: var(--r-sm); }
 table.ds { width: 100%; border-collapse: collapse; font-size: .9375rem; }
@@ -526,6 +531,14 @@ ul.plain.rb-issues { list-style: none; padding-left: 0; }
 .rb-tpl:has(input:checked) .muted, .rb-opt:has(input:checked) .muted { color: var(--ink-2); }
 
 .inline-ic svg { vertical-align: -3px; }
+
+/* Journey: Guided Tools as a grid of quick-link cards (2 across on phones, like Near You). */
+.tool-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+@media (max-width: 599px) {
+  .tool-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tool-grid .tile { min-height: 0; padding: 14px; }
+  .tool-grid .tile h3 { font-size: 1rem; }
+}
 
 </style>
 </head>
@@ -4072,9 +4085,9 @@ for (const [k, m] of Object.entries(LANG_META)) if (I18N[k]) I18N[k]._name = m.l
         }).join("")}</div>
         <p style="margin-top:10px"><a href="#/profile#tasks">${esc(t("tasks"))}</a>${open.length > 4 ? ` · ${open.length - 4} more` : ""}</p></section>` : ""}
       <section class="section" id="tools" aria-labelledby="gt"><h2 id="gt">${esc(t("guided_tools"))}</h2><p class="muted">${esc(t("guided_desc"))}</p>
-        <div class="grid" style="margin-top:12px">${C.NAVIGATOR.map((n) => `<a class="tile" href="#/navigator/${n.id}"><span class="ico">${icon("navigator", 20)}</span><h3>${esc(n.title)}</h3><span class="small muted">${esc(n.blurb)}</span><span class="small">About ${n.minutes} min</span></a>`).join("")}</div>
+        <div class="grid tool-grid" style="margin-top:12px">${C.NAVIGATOR.map((n) => `<a class="tile" href="#/navigator/${n.id}"><span class="ico">${icon("navigator", 20)}</span><h3>${esc(n.title)}</h3><span class="small muted">${esc(n.blurb)}</span><span class="small">About ${n.minutes} min</span></a>`).join("")}</div>
         <p class="small muted" style="margin-top:10px">Guided tools run on this device. Your answers aren't sent anywhere.</p></section>
-      <section class="section" aria-labelledby="ja"><h2 id="ja">Guides by area</h2>
+      <section class="section" aria-labelledby="ja"><h2 id="ja">Categories</h2>
       <div class="grid" style="margin-top:12px">${C.JOURNEY.map((j) => `<a class="tile" href="#/journey/${j.id}"><span class="ico">${icon(j.icon, 20)}</span><h3>${esc(j.title)}</h3><span class="small muted">${esc(j.blurb)}</span><span class="small">${j.topics.filter((tp) => !tp.h).length} topics</span></a>`).join("")}</div></section>`;
     if (location.hash.includes("#tools")) setTimeout(() => $("#tools")?.scrollIntoView({ block: "start" }), 0);
   });
@@ -5301,6 +5314,18 @@ const PDF_WIDTHS = {"Helvetica":[278,278,355,556,556,889,667,191,333,333,389,584
   let chat = []; // the active conversation: kept in memory only, never saved to storage
   let aiMode = null; // "claude" (preview) | "server" (public site) | "basic" (nothing connected)
   let aiAbort = null;
+  // Public website: ask the server once whether the AI is set up (it never reveals the key).
+  // No key, or no server: free basic mode, with no AI consent question.
+  let aiCheck = null;
+  const checkAI = () => aiCheck || (aiCheck = (async () => {
+    if (window.claude || aiMode) return;
+    try {
+      const c = new AbortController(); const tm = setTimeout(() => c.abort(), 6000);
+      const r = await fetch(API, { signal: c.signal }); clearTimeout(tm);
+      const d = r.ok ? await r.json().catch(() => ({})) : {};
+      if (d.ai !== true) aiMode = "basic";
+    } catch { aiMode = "basic"; }
+  })());
   const LANG_NAMES = Object.fromEntries(Object.entries(LANG_META).map(([k, m]) => [k, m.ai]));
   route(/^\/ai$/, (el, m, params) => {
     const topic = params.get("topic");
@@ -5352,6 +5377,7 @@ const PDF_WIDTHS = {"Helvetica":[278,278,355,556,556,889,667,191,333,333,389,584
     async function send(text) {
       text = text.trim();
       if (!text || busy) return;
+      await checkAI();
       // Public website: ask once before any message is sent to the AI provider (PIPEDA consent; App Store 5.1.2).
       if (!window.claude && aiMode !== "basic" && !S.settings.aiOk) {
         const ok = await confirmIt(t("ai_consent_h"), `<p>${esc(t("ai_consent_body"))}</p><p class="small muted">${esc(t("ai_consent_small"))}</p>`, t("ai_consent_yes"));
@@ -5385,6 +5411,7 @@ const PDF_WIDTHS = {"Helvetica":[278,278,355,556,556,889,667,191,333,333,389,584
     $("#hush").onclick = stopSpeech;
     paint();
     banner();
+    checkAI().then(banner);
     if (topic && C.GUIDES[topic] && !chat.length) ci.value = `I need help with: ${C.GUIDES[topic].title}`;
     if (ask) send(ask.slice(0, 500));
     cleanup = () => { aiAbort && aiAbort.abort(); };
@@ -5478,6 +5505,7 @@ You have two tools: search_between (Between's verified guides, services and apps
       }
     }
     // 2) Public site: the secure Netlify function (API key stays on the server).
+    let fellBack = false;
     if (aiMode !== "basic") {
       try {
         const cands = await candidatesFor(conv);
@@ -5486,16 +5514,24 @@ You have two tools: search_between (Between's verified guides, services and apps
           body: JSON.stringify({ messages: conv, lang: S.settings.lang, name: S.name || undefined, crisis, candidates: cands, today: new Date().toISOString().slice(0, 10), near: sessionRef ? sessionRef.label : undefined }) });
         clearTimeout(timer);
         if (r.ok) { const d = await r.json(); if (d.reply) { aiMode = "server"; return { text: d.reply, cards: [] }; } }
-        if ([404, 405, 501, 503].includes(r.status)) aiMode = "basic";
+        if ([404, 405, 501, 503].includes(r.status)) { aiMode = "basic"; banner(); }
         else if (r.status === 429) return { text: "Between AI is getting a lot of messages right now. Please wait a minute and try again. You can still use Journey, Maps and Resources.", cards: [] };
-        else { const d = await r.json().catch(() => ({})); return { text: `Between AI couldn't answer (${d.error || r.status}). Your message is still here, so you can try again.`, cards: [] }; }
-      } catch (e) { if (e && e.name === "AbortError" && aiMode) return { text: "", cards: [] }; aiMode = "basic"; }
+        else fellBack = true; // passing fault: answer with basic mode this time
+      } catch (e) { if (e && e.name === "AbortError" && aiMode) return { text: "", cards: [] }; aiMode = "basic"; banner(); }
     }
     // 3) Nothing connected: honest keyword matching, clearly labelled.
+    const lastUser = (conv.filter((mm) => mm.role === "user").pop() || {}).content || "";
+    // Greetings and thanks aren't searches ("hi" would otherwise match inside words like "OHIP").
+    const GREETING = /^\s*(hi|hii+|hello|hey|hiya|yo|good (morning|afternoon|evening|day)|bonjour|salut|hola|buenos d[ií]as|ol[aá]|oi|bom dia|你好|您好|thanks?|thank you|thx|merci|gracias|obrigad[oa]|ok|okay)( there| everyone| between)?[\s!.,?:)]*$/i;
+    if (GREETING.test(lastUser)) {
+      const thanks = /thank|thx|merci|gracias|obrigad/i.test(lastUser);
+      return { text: `${fellBack ? "Between AI isn't available right now, so I'm using basic mode. " : ""}${thanks ? "You're welcome." : `Hi${S.name ? " " + S.name : ""}.`} I'm Between's basic helper: I match a few words to Between's verified guides, but I can't hold a conversation. Tell me what you need in a few words, for example "find a job", "help with rent", "replace my health card" or "food near me". You can also browse Journey or Resources, or call 211 to talk to someone about community services.`, cards: [] };
+    }
     const userText = conv.filter((mm) => mm.role === "user").slice(-3).map((mm) => mm.content).join(" ");
     const top = searchContent(userText, 4).map((e) => e.id);
-    if (!top.length) return { text: "I couldn't match that to a guide. Try different words, open a guided tool in Your Journey, or call 211 to talk to someone about community services.", cards: ["svc-211"] };
-    return { text: "Here's what matches what you wrote. Open one to see the steps, what to bring and who to contact.", cards: top };
+    const pre = fellBack ? "Between AI isn't available right now, so here are matches from Between's verified guides instead. " : "";
+    if (!top.length) return { text: pre + "I couldn't match that to a guide. Try different words, open a guided tool in Your Journey, or call 211 to talk to someone about community services.", cards: ["svc-211"] };
+    return { text: pre + "Here's what matches what you wrote. Open one to see the steps, what to bring and who to contact.", cards: top };
   }
 
   /* ================================================================ Profile */

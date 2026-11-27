@@ -5,7 +5,7 @@
  * the Anthropic Messages API, and returns the reply text.
  *
  * Required environment variable (set in Netlify > Site configuration > Environment variables):
- *   ANTHROPIC_API_KEY   your Anthropic API key
+ *   ANTHROPIC_API_KEY   your Anthropic API key (leave it out entirely to run the free basic mode)
  * Optional:
  *   BETWEEN_MODEL       defaults to claude-sonnet-5-5
  *   ALLOWED_ORIGIN      e.g. https://your-site.netlify.app (defaults to same-origin only)
@@ -22,6 +22,11 @@ const SYSTEM = (lang, today, crisis, near) => `${INSTRUCTIONS}
 Reply in ${LANGS[lang] || "English"}. Today's date is ${today}.${near ? ` The person searched near ${near}.` : ""}
 Verified records for this request are listed below under VERIFIED RECORDS. Only use specific facts from them.${crisis ? "\nThe app detected possible crisis language in the latest message and is already showing crisis numbers above your reply. Respond with care first." : ""}`;
 
+// Anthropic answers that mean "AI isn't set up" (bad or unpaid key, unknown model) rather than a passing fault.
+// The app treats these like no key at all and switches to its free basic mode.
+const SETUP_ERROR = (status, detail) => status === 401 || status === 403 || status === 404 || (status === 400 && /credit balance|billing|model/i.test(detail));
+const keyFromEnv = () => { const k = (process.env.ANTHROPIC_API_KEY || "").trim(); return k.startsWith("sk-ant-") ? k : ""; };
+
 function json(status, body, origin) {
   return new Response(JSON.stringify(body), {
     status,
@@ -34,10 +39,12 @@ export default async (req, context) => {
   const origin = req.headers.get("origin") || "";
   const corsOrigin = allowed && origin === allowed ? allowed : "";
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsOrigin ? { "Access-Control-Allow-Origin": corsOrigin, "Access-Control-Allow-Methods": "POST", "Access-Control-Allow-Headers": "Content-Type" } : {} });
+  // Status check: tells the app whether the AI is set up, without revealing anything about the key.
+  if (req.method === "GET") return json(200, { ai: !!keyFromEnv() }, corsOrigin);
   if (req.method !== "POST") return json(405, { error: "method_not_allowed" }, corsOrigin);
   if (allowed && origin && origin !== allowed) return json(403, { error: "origin_not_allowed" });
 
-  const key = process.env.ANTHROPIC_API_KEY;
+  const key = keyFromEnv();
   if (!key) return json(503, { error: "not_configured" }, corsOrigin);
 
   // Rate limit: 20 requests / 5 minutes per IP per function instance.
@@ -64,7 +71,12 @@ export default async (req, context) => {
         headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
         body: JSON.stringify({ model: MODEL, max_tokens: 700, system: RESUME_SYSTEM, messages: [clean[clean.length - 1]] }),
       });
-      if (!r.ok) return json(r.status === 429 ? 429 : 502, { error: r.status === 429 ? "rate_limited" : "upstream_error" }, corsOrigin);
+      if (!r.ok) {
+        const detail = await r.text().catch(() => "");
+        console.error("Anthropic API error (resume)", r.status, detail.slice(0, 500));
+        if (SETUP_ERROR(r.status, detail)) return json(503, { error: "ai_unavailable" }, corsOrigin);
+        return json(r.status === 429 ? 429 : 502, { error: r.status === 429 ? "rate_limited" : "upstream_error" }, corsOrigin);
+      }
       const data = await r.json();
       return json(200, { reply: (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n").trim() }, corsOrigin);
     } catch { return json(502, { error: "upstream_unreachable" }, corsOrigin); }
@@ -89,6 +101,7 @@ export default async (req, context) => {
     if (!r.ok) {
       const detail = await r.text().catch(() => "");
       console.error("Anthropic API error", r.status, detail.slice(0, 500));
+      if (SETUP_ERROR(r.status, detail)) return json(503, { error: "ai_unavailable" }, corsOrigin);
       return json(r.status === 429 ? 429 : 502, { error: r.status === 429 ? "rate_limited" : "upstream_error" }, corsOrigin);
     }
     const data = await r.json();

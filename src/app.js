@@ -514,9 +514,9 @@
         }).join("")}</div>
         <p style="margin-top:10px"><a href="#/profile#tasks">${esc(t("tasks"))}</a>${open.length > 4 ? ` · ${open.length - 4} more` : ""}</p></section>` : ""}
       <section class="section" id="tools" aria-labelledby="gt"><h2 id="gt">${esc(t("guided_tools"))}</h2><p class="muted">${esc(t("guided_desc"))}</p>
-        <div class="grid" style="margin-top:12px">${C.NAVIGATOR.map((n) => `<a class="tile" href="#/navigator/${n.id}"><span class="ico">${icon("navigator", 20)}</span><h3>${esc(n.title)}</h3><span class="small muted">${esc(n.blurb)}</span><span class="small">About ${n.minutes} min</span></a>`).join("")}</div>
+        <div class="grid tool-grid" style="margin-top:12px">${C.NAVIGATOR.map((n) => `<a class="tile" href="#/navigator/${n.id}"><span class="ico">${icon("navigator", 20)}</span><h3>${esc(n.title)}</h3><span class="small muted">${esc(n.blurb)}</span><span class="small">About ${n.minutes} min</span></a>`).join("")}</div>
         <p class="small muted" style="margin-top:10px">Guided tools run on this device. Your answers aren't sent anywhere.</p></section>
-      <section class="section" aria-labelledby="ja"><h2 id="ja">Guides by area</h2>
+      <section class="section" aria-labelledby="ja"><h2 id="ja">Categories</h2>
       <div class="grid" style="margin-top:12px">${C.JOURNEY.map((j) => `<a class="tile" href="#/journey/${j.id}"><span class="ico">${icon(j.icon, 20)}</span><h3>${esc(j.title)}</h3><span class="small muted">${esc(j.blurb)}</span><span class="small">${j.topics.filter((tp) => !tp.h).length} topics</span></a>`).join("")}</div></section>`;
     if (location.hash.includes("#tools")) setTimeout(() => $("#tools")?.scrollIntoView({ block: "start" }), 0);
   });
@@ -1086,6 +1086,18 @@
   let chat = []; // the active conversation: kept in memory only, never saved to storage
   let aiMode = null; // "claude" (preview) | "server" (public site) | "basic" (nothing connected)
   let aiAbort = null;
+  // Public website: ask the server once whether the AI is set up (it never reveals the key).
+  // No key, or no server: free basic mode, with no AI consent question.
+  let aiCheck = null;
+  const checkAI = () => aiCheck || (aiCheck = (async () => {
+    if (window.claude || aiMode) return;
+    try {
+      const c = new AbortController(); const tm = setTimeout(() => c.abort(), 6000);
+      const r = await fetch(API, { signal: c.signal }); clearTimeout(tm);
+      const d = r.ok ? await r.json().catch(() => ({})) : {};
+      if (d.ai !== true) aiMode = "basic";
+    } catch { aiMode = "basic"; }
+  })());
   const LANG_NAMES = Object.fromEntries(Object.entries(LANG_META).map(([k, m]) => [k, m.ai]));
   route(/^\/ai$/, (el, m, params) => {
     const topic = params.get("topic");
@@ -1137,6 +1149,7 @@
     async function send(text) {
       text = text.trim();
       if (!text || busy) return;
+      await checkAI();
       // Public website: ask once before any message is sent to the AI provider (PIPEDA consent; App Store 5.1.2).
       if (!window.claude && aiMode !== "basic" && !S.settings.aiOk) {
         const ok = await confirmIt(t("ai_consent_h"), `<p>${esc(t("ai_consent_body"))}</p><p class="small muted">${esc(t("ai_consent_small"))}</p>`, t("ai_consent_yes"));
@@ -1170,6 +1183,7 @@
     $("#hush").onclick = stopSpeech;
     paint();
     banner();
+    checkAI().then(banner);
     if (topic && C.GUIDES[topic] && !chat.length) ci.value = `I need help with: ${C.GUIDES[topic].title}`;
     if (ask) send(ask.slice(0, 500));
     cleanup = () => { aiAbort && aiAbort.abort(); };
@@ -1263,6 +1277,7 @@ You have two tools: search_between (Between's verified guides, services and apps
       }
     }
     // 2) Public site: the secure Netlify function (API key stays on the server).
+    let fellBack = false;
     if (aiMode !== "basic") {
       try {
         const cands = await candidatesFor(conv);
@@ -1271,16 +1286,24 @@ You have two tools: search_between (Between's verified guides, services and apps
           body: JSON.stringify({ messages: conv, lang: S.settings.lang, name: S.name || undefined, crisis, candidates: cands, today: new Date().toISOString().slice(0, 10), near: sessionRef ? sessionRef.label : undefined }) });
         clearTimeout(timer);
         if (r.ok) { const d = await r.json(); if (d.reply) { aiMode = "server"; return { text: d.reply, cards: [] }; } }
-        if ([404, 405, 501, 503].includes(r.status)) aiMode = "basic";
+        if ([404, 405, 501, 503].includes(r.status)) { aiMode = "basic"; banner(); }
         else if (r.status === 429) return { text: "Between AI is getting a lot of messages right now. Please wait a minute and try again. You can still use Journey, Maps and Resources.", cards: [] };
-        else { const d = await r.json().catch(() => ({})); return { text: `Between AI couldn't answer (${d.error || r.status}). Your message is still here, so you can try again.`, cards: [] }; }
-      } catch (e) { if (e && e.name === "AbortError" && aiMode) return { text: "", cards: [] }; aiMode = "basic"; }
+        else fellBack = true; // passing fault: answer with basic mode this time
+      } catch (e) { if (e && e.name === "AbortError" && aiMode) return { text: "", cards: [] }; aiMode = "basic"; banner(); }
     }
     // 3) Nothing connected: honest keyword matching, clearly labelled.
+    const lastUser = (conv.filter((mm) => mm.role === "user").pop() || {}).content || "";
+    // Greetings and thanks aren't searches ("hi" would otherwise match inside words like "OHIP").
+    const GREETING = /^\s*(hi|hii+|hello|hey|hiya|yo|good (morning|afternoon|evening|day)|bonjour|salut|hola|buenos d[ií]as|ol[aá]|oi|bom dia|你好|您好|thanks?|thank you|thx|merci|gracias|obrigad[oa]|ok|okay)( there| everyone| between)?[\s!.,?:)]*$/i;
+    if (GREETING.test(lastUser)) {
+      const thanks = /thank|thx|merci|gracias|obrigad/i.test(lastUser);
+      return { text: `${fellBack ? "Between AI isn't available right now, so I'm using basic mode. " : ""}${thanks ? "You're welcome." : `Hi${S.name ? " " + S.name : ""}.`} I'm Between's basic helper: I match a few words to Between's verified guides, but I can't hold a conversation. Tell me what you need in a few words, for example "find a job", "help with rent", "replace my health card" or "food near me". You can also browse Journey or Resources, or call 211 to talk to someone about community services.`, cards: [] };
+    }
     const userText = conv.filter((mm) => mm.role === "user").slice(-3).map((mm) => mm.content).join(" ");
     const top = searchContent(userText, 4).map((e) => e.id);
-    if (!top.length) return { text: "I couldn't match that to a guide. Try different words, open a guided tool in Your Journey, or call 211 to talk to someone about community services.", cards: ["svc-211"] };
-    return { text: "Here's what matches what you wrote. Open one to see the steps, what to bring and who to contact.", cards: top };
+    const pre = fellBack ? "Between AI isn't available right now, so here are matches from Between's verified guides instead. " : "";
+    if (!top.length) return { text: pre + "I couldn't match that to a guide. Try different words, open a guided tool in Your Journey, or call 211 to talk to someone about community services.", cards: ["svc-211"] };
+    return { text: pre + "Here's what matches what you wrote. Open one to see the steps, what to bring and who to contact.", cards: top };
   }
 
   /* ================================================================ Profile */
