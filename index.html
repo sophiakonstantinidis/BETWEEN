@@ -99,9 +99,9 @@ main:focus { outline: none; }
   main { padding: 32px 40px 64px; }
 }
 @media (max-width: 899px) { .rail .rail-foot { display: none; } }
-@media (max-width: 429px) { .brand span { display: none; } }
+@media (max-width: 659px) { .brand span { display: none; } }
 /* The long emergency label only fits from about 655px wide; below that, keep the short label so large phones don't zoom out. */
-@media (max-width: 659px) { .btn-urgent .lbl-long { display: none; } }
+@media (max-width: 899px) { .btn-urgent .lbl-long { display: none; } }
 
 /* ---------- Buttons, chips, inputs ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--route); background: var(--route); color: #fff; font-weight: 700; text-decoration: none; cursor: pointer; }
@@ -539,6 +539,93 @@ ul.plain.rb-issues { list-style: none; padding-left: 0; }
   .tool-grid .tile { min-height: 0; padding: 14px; }
   .tool-grid .tile h3 { font-size: 1rem; }
 }
+
+/* ================= Resources (Phase 1): calmer landing, category and topic pages =================
+   Each category has a soft accent: a pale tint for backgrounds and a deeper shade of the same hue for icons and lines. */
+.tone-teal { --t-bg: var(--route-tint); --t-ink: var(--route-2); --t-line: #9CCBC5; }
+.tone-sage { --t-bg: #E6EFE7; --t-ink: #3C5E45; --t-line: #A9C6AF; }
+.tone-blue { --t-bg: #E5ECF4; --t-ink: #3D5875; --t-line: #A7BCD3; }
+.tone-sand { --t-bg: #F4EEE1; --t-ink: #6B5730; --t-line: #D3C29C; }
+.tone-rose { --t-bg: #F5E8E6; --t-ink: #85504A; --t-line: #DDB6B0; }
+
+.res-hero { margin: 8px 0 4px; }
+.res-hero h1 { font-size: clamp(2rem, 7vw, 2.75rem); letter-spacing: -0.01em; line-height: 1.1; }
+.res-lede { margin-top: 10px; font-size: 1.0625rem; line-height: 1.55; color: var(--ink-2); max-width: 56ch; }
+.res-search { max-width: none; border: 1px solid var(--mist); margin: 20px 0 12px; }
+.quick { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; margin: 0 -2px; scrollbar-width: none; }
+.quick::-webkit-scrollbar { display: none; }
+.quick .chip { flex: none; text-decoration: none; }
+@media (min-width: 900px) { .quick { flex-wrap: wrap; overflow: visible; } }
+.res-h2 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 14px; }
+#resBrowse .section { margin-top: 40px; }
+#resBrowse .featured { margin-top: 32px; }
+
+.cat-list, .topic-list, .also-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.cat-card { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "ico txt chev" "ico n chev"; column-gap: 16px; row-gap: 6px; align-items: center;
+  padding: 18px 16px 18px 18px; background: var(--surface); border-radius: var(--r-lg); color: var(--ink); text-decoration: none;
+  border: 1px solid transparent; box-shadow: 0 1px 2px rgba(26, 43, 51, .06); transition: border-color .15s; }
+.cat-card:hover, .cat-card:focus-visible { border-color: var(--t-line); }
+.cat-card:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.cat-ico { grid-area: ico; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--t-bg); color: var(--t-ink); align-self: start; }
+.cat-txt { grid-area: txt; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cat-txt strong { font-size: 1.1875rem; line-height: 1.25; }
+.cat-txt span { color: var(--ink-2); font-size: .9375rem; line-height: 1.45; }
+.cat-n { grid-area: n; font-size: .8125rem; color: var(--t-ink); font-weight: 600; }
+.cat-chev { grid-area: chev; color: var(--ink-3); }
+@media (min-width: 700px) { .cat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1100px) {
+  .cat-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .cat-card { grid-template-columns: 1fr auto; grid-template-areas: "ico chev" "txt txt" "n n"; row-gap: 10px; padding: 22px; height: 100%; align-content: start; }
+  .cat-ico { width: 56px; height: 56px; }
+}
+
+.back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 8px; margin: 0 0 8px -8px; border-radius: 999px;
+  font-weight: 600; color: var(--route-2); text-decoration: none; }
+.back:hover, .back:focus-visible { background: var(--route-tint); }
+.cat-hero { display: flex; gap: 18px; align-items: flex-start; background: var(--t-bg); border-radius: var(--r-lg); padding: 24px 22px; }
+.cat-hero .cat-ico.lg { width: 60px; height: 60px; background: var(--surface); flex: none; }
+.cat-hero h1, .sub-hero h1 { font-size: clamp(1.75rem, 6vw, 2.25rem); line-height: 1.15; letter-spacing: -0.01em; }
+.cat-hero p, .sub-hero p { margin-top: 8px; font-size: 1.0625rem; line-height: 1.5; color: var(--ink-2); max-width: 56ch; }
+@media (max-width: 480px) { .cat-hero { flex-direction: column; gap: 14px; padding: 20px 18px; } }
+.sub-hero { padding: 4px 0 4px 18px; border-left: var(--line) solid var(--t-line); margin-bottom: 8px; }
+.sub-grid { margin-top: 20px; }
+
+.topic { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "txt chev" "n chev"; gap: 6px 12px; align-items: center;
+  padding: 18px 16px 18px 20px; background: var(--surface); border-radius: var(--r); color: var(--ink); text-decoration: none;
+  border-left: 4px solid var(--t-line); box-shadow: 0 1px 2px rgba(26, 43, 51, .06); }
+.topic:hover strong, .topic:focus-visible strong { text-decoration: underline; text-underline-offset: 3px; }
+.topic:hover, .topic:focus-visible { border-left-color: var(--t-ink); }
+.topic-txt { grid-area: txt; display: flex; flex-direction: column; gap: 4px; }
+.topic-txt strong { font-size: 1.0625rem; }
+.topic-txt span { color: var(--ink-2); font-size: .9375rem; line-height: 1.45; }
+.topic-n { grid-area: n; font-size: .8125rem; font-weight: 600; color: var(--t-ink); }
+@media (min-width: 800px) { .topic-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+
+.also { margin-top: 44px; }
+.also-link { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 14px 16px; border-radius: var(--r); background: var(--mist-2); color: var(--ink); text-decoration: none; }
+.also-link:hover strong { text-decoration: underline; }
+.also-link > span:nth-child(2) { display: flex; flex-direction: column; gap: 2px; }
+.also-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--surface); color: var(--route-2); }
+@media (min-width: 800px) { .also-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.res-foot { margin-top: 40px; }
+.res-sub a { color: inherit; }
+/* Resource cards on the new category and topic pages: one per row on phones, softer edges, more room. */
+.sub-grid, #tlist .res-grid, .res-sec .res-grid { gap: 12px; }
+.sub-grid .rcard, .res-sec .rcard { border-color: transparent; box-shadow: 0 1px 2px rgba(26, 43, 51, .06); padding: 16px 18px; gap: 8px; border-radius: var(--r-lg); }
+.sub-grid .rcard:hover, .res-sec .rcard:hover, .sub-grid .rcard:focus-visible, .res-sec .rcard:focus-visible { border-color: var(--route); }
+.sub-grid .rcard h3, .res-sec .rcard h3 { font-size: 1.0625rem; }
+.sub-grid .rcard .rdesc, .res-sec .rcard .rdesc { font-size: .9375rem; }
+@media (max-width: 699px) { .sub-grid, .res-sec .res-grid { grid-template-columns: 1fr; } }
+
+/* Emergency button on phones: a short visible label and a 44px tap target. */
+.btn-urgent .lbl-short { display: none; }
+@media (max-width: 899px) {
+  .btn-urgent { min-height: 44px; padding: 6px 12px; gap: 6px; }
+  .btn-urgent .lbl-short { display: inline; }
+  .top select.lang-pick { min-height: 44px; }
+}
+@media (max-width: 400px) { .btn-urgent { padding: 6px 10px; } .top select.lang-pick { max-width: 34vw; } }
+.cat-note { margin: -6px 0 14px; }
 
 </style>
 </head>
@@ -2510,6 +2597,88 @@ T({ id: "tool-skilled-trades", sub: "adult", kind: "public", name: "Skilled Trad
   sources: ["https://www.skilledtradesontario.ca/apprenticeship/starting-your-apprenticeship/"] });
 })();
 
+/* Resources: the 9 main categories (Phase 1). This only regroups existing items by id;
+   nothing here adds, removes or rewrites a resource. An item can appear in more than one category.
+   Categories with "subs" open a topic list first; small categories show their resources directly, grouped. */
+(function () {
+  const C5 = window.BETWEEN_CONTENT;
+  const RES_HOME = [
+    { id: "help", icon: "lifebuoy", tone: "blue", title: "Help & Support",
+      sub: "Talk to someone now: crisis lines, helplines and free legal help.",
+      subs: [
+        { id: "crisis", title: "Crisis and emotional support", blurb: "Free, confidential lines you can call or text, many 24/7.", items: ["svc-988", "svc-tccs", "svc-khp", "svc-awhl", "svc-connex"] },
+        { id: "helplines", title: "Helplines and information", blurb: "Not sure where to start? These lines connect you to the right service.", items: ["svc-211", "svc-health811", "svc-seniors-helpline"] },
+        { id: "legal", title: "Free legal help", blurb: "Advice on housing, work and other legal problems at no cost.", items: ["svc-legal-aid", "svc-tenant-hotline", "svc-esa-info", "svc-clasp-id"] } ],
+      journey: ["housing", "health"] },
+    { id: "food", icon: "basket", tone: "sage", title: "Food & Everyday Savings",
+      sub: "Find affordable groceries, food assistance and ways to save money.",
+      groups: [
+        { title: "Food help", items: ["svc-daily-bread", "svc-211"] },
+        { title: "Save on groceries", items: ["tool-tgtg", "tool-flashfood"] },
+        { title: "Lower your bills", items: ["tool-connecting-families", "svc-tpl-wifi"] } ],
+      layers: ["wifi"] },
+    { id: "housing", icon: "home", tone: "sand", title: "Housing & Living",
+      sub: "Shelter, help with rent and bills, subsidized housing and your rights as a tenant.",
+      subs: [
+        { id: "shelter", title: "Shelter and urgent housing", blurb: "Somewhere safe to stay tonight.", items: ["svc-central-intake", "svc-211"] },
+        { id: "rent", title: "Help paying rent and bills", blurb: "Grants and emergency funds for rent, deposits and utility arrears.", items: ["svc-rent-bank", "svc-eef"] },
+        { id: "subsidized", title: "Subsidized housing", blurb: "Rent based on your income.", items: ["svc-rgi"] },
+        { id: "tenant", title: "Tenant rights and help", blurb: "Notices, rent increases, repairs and hearings.", items: ["svc-ltb", "svc-tenant-hotline", "svc-cics-housing", "svc-legal-aid"] } ],
+      journey: ["housing"], layers: ["cooling"] },
+    { id: "money", icon: "money", tone: "teal", title: "Money & Benefits",
+      sub: "Discover financial assistance, government benefits, grants and tax credits.",
+      groups: [
+        { title: "Income support", items: ["svc-ow", "svc-odsp", "svc-ei"] },
+        { title: "Family and tax benefits", items: ["svc-ccb", "svc-gst"] },
+        { title: "Free tax help", items: ["tool-cvitp"] } ],
+      journey: ["money"] },
+    { id: "work", icon: "work", tone: "blue", title: "Work & Income",
+      sub: "Find a job, pick up flexible work and know your rights at work.",
+      subs: [
+        { id: "find", title: "Find a job", blurb: "Free job search help and listings.", items: ["svc-employment-ontario", "tool-jobbank"] },
+        { id: "flexible", title: "Flexible and gig work", blurb: "Delivery, task and freelance platforms. These are businesses, not government services.", items: ["tool-taskrabbit", "tool-ubereats", "tool-doordash", "tool-fiverr", "tool-upwork"], flex: true },
+        { id: "rights", title: "Your rights at work", blurb: "Pay, hours, time off and losing your job.", items: ["svc-esa-info", "svc-ei"] } ],
+      journey: ["work"] },
+    { id: "learning", icon: "book", tone: "sage", title: "Education & Learning",
+      sub: "Find tutoring, free courses, academic support and educational opportunities.",
+      fromTools: "learning", journey: ["work"], layers: ["libraries", "earlyon", "childcare"] },
+    { id: "documents", icon: "doc", tone: "sand", title: "Documents & Applications",
+      sub: "Replace ID, get documents and sign forms online.",
+      groups: [
+        { title: "ID and government documents", items: ["svc-serviceontario", "svc-clasp-id"] },
+        { title: "Sign documents online", items: ["tool-docusign"] } ],
+      journey: ["id"] },
+    { id: "health", icon: "health", tone: "rose", title: "Health & Family",
+      sub: "Health care with or without OHIP, mental health, child care and support for seniors.",
+      subs: [
+        { id: "care", title: "Health care", blurb: "Health advice, care without OHIP and care at home.", items: ["svc-health811", "svc-uninsured", "svc-ohah"] },
+        { id: "mental", title: "Mental health and addictions", blurb: "Crisis support and help finding treatment.", items: ["svc-988", "svc-tccs", "svc-connex"] },
+        { id: "family", title: "Children and families", blurb: "Child care costs, child benefits and support for kids and parents.", items: ["svc-fee-subsidy", "svc-ccb", "svc-khp", "svc-awhl"] },
+        { id: "seniors", title: "Seniors", blurb: "Help at home and a helpline for older adults.", items: ["svc-seniors-helpline", "svc-ohah"] } ],
+      journey: ["health", "family", "seniors"], layers: ["ltc", "retirement"] },
+    { id: "transit", icon: "bus", tone: "blue", title: "Transportation",
+      sub: "PRESTO cards and fares for getting around Toronto.",
+      groups: [ { title: "Fares and PRESTO", items: ["tool-presto-app", "svc-tpl-presto"] } ],
+      layers: ["presto"] }
+  ];
+  // Education keeps its existing five subsections, built from the tools themselves.
+  const L = C5.TOOL_CATS.find((c) => c.id === "learning");
+  const edu = RES_HOME.find((c) => c.id === "learning");
+  edu.subs = L.subs.map((s) => ({ id: s.id, title: s.title, blurb: s.blurb, items: C5.TOOLS.filter((t) => t.cat === "learning" && (t.sub || L.subs[0].id) === s.id).map((t) => t.id) }));
+  // Quick links: shortcuts to popular topics (they replace the old category filter buttons).
+  const RES_QUICK = [
+    { label: "Crisis lines", href: "#/resources/help/crisis" },
+    { label: "Rent help", href: "#/resources/housing/rent" },
+    { label: "Food help", href: "#/resources/food" },
+    { label: "Tutoring", href: "#/resources/learning/tutoring" },
+    { label: "Free courses", href: "#/resources/learning/free" },
+    { label: "Flexible work", href: "#/resources/work/flexible" },
+    { label: "Free tax help", href: "#/resources/money" } ];
+  // Old filter links (#/resources?type=…) open the matching new category.
+  const RES_TYPE_MAP = { services: "help", food: "food", documents: "documents", learning: "learning", jobs: "work", flexible: "work", money: "money", transit: "transit" };
+  Object.assign(C5, { RES_HOME, RES_QUICK, RES_TYPE_MAP });
+})();
+
 </script>
 <script>
 /* Interface strings. Guide content, resource descriptions and City data are English only;
@@ -2523,7 +2692,7 @@ const I18N = {
     ask: "What are you trying to do?", search_ph: "Try “replace my health card” or “washroom near me”",
     search_btn: "Search", mic: "Speak instead of typing", talk_ai: "Talk it through with Between AI",
     what_is: "Between helps you work out which service to contact, what to bring and what happens next. It's free, and you don't need an account.",
-    urgent: "Need help right now?", urgent_open: "Urgent help lines",
+    urgent: "Need help right now?", urgent_open: "Urgent help lines", urgent_short: "Help now",
     next_step: "Your next step", continue: "Continue where you left off", saved: "Saved", recent: "Recently viewed",
     near: "Near you", near_desc: "Find washrooms, libraries, Wi-Fi and more on the map.", open_map: "Open the map",
     q_id: "I need identification", q_housing: "I need housing", q_job: "I need a job", q_money: "I need financial assistance",
@@ -2564,7 +2733,7 @@ const I18N = {
     ask: "Que cherchez-vous à faire?", search_ph: "Essayez « remplacer ma carte santé » ou « toilettes près de moi »",
     search_btn: "Rechercher", mic: "Parler au lieu d'écrire", talk_ai: "En parler avec Between IA",
     what_is: "Between vous aide à savoir quel service contacter, quoi apporter et ce qui se passe ensuite. C'est gratuit et sans compte.",
-    urgent: "Besoin d'aide tout de suite?", urgent_open: "Lignes d'aide urgente",
+    urgent: "Besoin d'aide tout de suite?", urgent_open: "Lignes d'aide urgente", urgent_short: "Urgence",
     next_step: "Votre prochaine étape", continue: "Reprendre où vous étiez", saved: "Enregistré", recent: "Consultés récemment",
     near: "Près de vous", near_desc: "Trouvez toilettes, bibliothèques, Wi-Fi et plus sur la carte.", open_map: "Ouvrir la carte",
     q_id: "J'ai besoin de pièces d'identité", q_housing: "J'ai besoin d'un logement", q_job: "J'ai besoin d'un emploi", q_money: "J'ai besoin d'aide financière",
@@ -2605,7 +2774,7 @@ const I18N = {
     ask: "¿Qué estás intentando hacer?", search_ph: "Prueba «reemplazar mi tarjeta de salud» o «baño cerca de mí»",
     search_btn: "Buscar", mic: "Hablar en lugar de escribir", talk_ai: "Habla con Between IA",
     what_is: "Between te ayuda a saber a qué servicio acudir, qué llevar y qué pasa después. Es gratis y no necesitas una cuenta.",
-    urgent: "¿Necesitas ayuda ahora mismo?", urgent_open: "Líneas de ayuda urgente",
+    urgent: "¿Necesitas ayuda ahora mismo?", urgent_open: "Líneas de ayuda urgente", urgent_short: "Ayuda ya",
     next_step: "Tu próximo paso", continue: "Continúa donde lo dejaste", saved: "Guardado", recent: "Vistos recientemente",
     near: "Cerca de ti", near_desc: "Encuentra baños, bibliotecas, Wi-Fi y más en el mapa.", open_map: "Abrir el mapa",
     q_id: "Necesito identificación", q_housing: "Necesito vivienda", q_job: "Necesito trabajo", q_money: "Necesito ayuda económica",
@@ -2646,7 +2815,7 @@ const I18N = {
     ask: "你想做什么？", search_ph: "例如“补办健康卡”或“附近的洗手间”",
     search_btn: "搜索", mic: "用语音代替打字", talk_ai: "和 Between AI 聊一聊",
     what_is: "Between 帮你弄清该联系哪个部门、需要带什么、接下来会发生什么。完全免费，无需注册账户。",
-    urgent: "现在就需要帮助？", urgent_open: "紧急求助热线",
+    urgent: "现在就需要帮助？", urgent_open: "紧急求助热线", urgent_short: "紧急求助",
     next_step: "你的下一步", continue: "从上次离开的地方继续", saved: "已保存", recent: "最近浏览",
     near: "你附近", near_desc: "在地图上查找洗手间、图书馆、免费 Wi-Fi 等。", open_map: "打开地图",
     q_id: "我需要身份证件", q_housing: "我需要住房", q_job: "我需要工作", q_money: "我需要经济援助",
@@ -2687,7 +2856,7 @@ const I18N = {
     ask: "O que você está tentando fazer?", search_ph: "Tente “substituir meu cartão de saúde” ou “banheiro perto de mim”",
     search_btn: "Pesquisar", mic: "Falar em vez de digitar", talk_ai: "Converse com o Between IA",
     what_is: "O Between ajuda você a saber qual serviço procurar, o que levar e o que acontece depois. É gratuito e não precisa de conta.",
-    urgent: "Precisa de ajuda agora?", urgent_open: "Linhas de ajuda urgente",
+    urgent: "Precisa de ajuda agora?", urgent_open: "Linhas de ajuda urgente", urgent_short: "Ajuda já",
     next_step: "Seu próximo passo", continue: "Continue de onde parou", saved: "Salvos", recent: "Vistos recentemente",
     near: "Perto de você", near_desc: "Encontre banheiros, bibliotecas, Wi-Fi e mais no mapa.", open_map: "Abrir o mapa",
     q_id: "Preciso de identificação", q_housing: "Preciso de moradia", q_job: "Preciso de emprego", q_money: "Preciso de ajuda financeira",
@@ -3652,6 +3821,13 @@ for (const [k, m] of Object.entries(LANG_META)) if (I18N[k]) I18N[k]._name = m.l
     cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
+    back: '<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>',
+    chev: '<path d="M9 6l6 6-6 6"/>',
+    lifebuoy: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/>',
+    basket: '<path d="M5 9h14l-1.4 9.1a2 2 0 0 1-2 1.7H8.4a2 2 0 0 1-2-1.7z"/><path d="M9 9l3-5 3 5"/><path d="M10 13v3M14 13v3"/>',
+    book: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>',
+    bus: '<rect x="5" y="3.5" width="14" height="14" rx="3"/><path d="M5 11h14M8.5 17.5V20M15.5 17.5V20"/><circle cx="8.5" cy="14.3" r=".6" fill="currentColor"/><circle cx="15.5" cy="14.3" r=".6" fill="currentColor"/>',
+    doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
     share: '<path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/>',
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
     sms: '<path d="M4 5h16v11H9l-5 4z"/>',
@@ -3819,9 +3995,28 @@ for (const [k, m] of Object.entries(LANG_META)) if (I18N[k]) I18N[k]._name = m.l
   let cleanup = null;
   let booted = false;
   let renderSeq = 0;
+  // Navigation memory for the Resources back arrows: the pages visited in this tab, and how far down each one was.
+  // It is only used to restore Resources pages; other sections keep their existing behaviour.
+  const navStack = [];
+  const scrollMem = {};
+  // A page that rewrites its own address (for example, search words) keeps its place in that memory.
+  const replaceHash = (h) => { const old = location.hash || "#/"; history.replaceState(null, "", h); if (navStack[navStack.length - 1] === old) navStack[navStack.length - 1] = h; scrollMem[h] = scrollMem[old] || 0; };
+  // Back arrow: return to the previous page (keeping its scroll position and search) when that page
+  // is the parent; otherwise open the parent page.
+  const backLink = (label, href) => `<a class="back" href="${href}" data-back="${href}">${icon("back", 20)}<span>${esc(label)}</span></a>`;
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[data-back]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const prev = navStack[navStack.length - 2];
+    if (prev && prev.split("?")[0] === a.dataset.back.split("?")[0]) { e.preventDefault(); history.back(); }
+  });
   async function render() {
     const seq = ++renderSeq;
     const hash = location.hash || "#/";
+    // Going back to the page just before this one? Then restore where the person was on it.
+    const isBack = navStack.length > 1 && navStack[navStack.length - 2] === hash;
+    if (isBack) navStack.pop(); else if (navStack[navStack.length - 1] !== hash) navStack.push(hash);
+    if (navStack.length > 50) navStack.splice(0, navStack.length - 50);
     const [path, qs] = hash.slice(1).split("?");
     const params = new URLSearchParams(qs || "");
     if (cleanup) { try { cleanup(); } catch {} cleanup = null; }
@@ -3839,7 +4034,8 @@ for (const [k, m] of Object.entries(LANG_META)) if (I18N[k]) I18N[k]._name = m.l
         const h = main.querySelector("h1");
         if (h && booted) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
         booted = true;
-        window.scrollTo(0, 0);
+        // Only the Resources section restores the scroll position on Back; every other page opens at the top, as before.
+        window.scrollTo(0, isBack && path.startsWith("/resources") ? (scrollMem[hash] || 0) : 0);
         document.title = (h ? h.textContent + " – " : "") + "Between";
         return;
       }
@@ -3865,7 +4061,7 @@ for (const [k, m] of Object.entries(LANG_META)) if (I18N[k]) I18N[k]._name = m.l
         <div class="spacer"></div>
         <label class="sr" for="lang">${esc(t("language"))}</label>
         <select id="lang" class="lang-pick">${langOptions()}</select>
-        <button type="button" class="btn-urgent" id="urgentBtn">${icon("alert", 18)}<span class="lbl-long">${esc(t("urgent"))}</span><span class="sr">${esc(t("urgent_open"))}</span></button>
+        <button type="button" class="btn-urgent" id="urgentBtn">${icon("alert", 18)}<span class="lbl-long">${esc(t("urgent"))}</span><span class="lbl-short" aria-hidden="true">${esc(t("urgent_short"))}</span><span class="sr">${esc(t("urgent_open"))}</span></button>
       </header>
       ${isShared() ? `<div class="shared-bar" role="region" aria-label="${esc(t("shared_mode"))}"><span>${icon("profile", 18)} ${esc(t("shared_on"))}. What you add is cleared when you end the session.</span><button type="button" class="btn sm" data-endsession>${esc(t("end_session"))}</button></div>` : ""}
       <div class="shell">
@@ -4178,63 +4374,96 @@ for (const [k, m] of Object.entries(LANG_META)) if (I18N[k]) I18N[k]._name = m.l
   /* ================================================================ Resources: apps, platforms and services */
   const costBadge = (c) => `<span class="badge ${c === "free" ? "open" : c === "paid" ? "warn" : ""}">${esc(t(c === "free" ? "c_free" : c === "paid" ? "c_paid" : "c_mixed"))}</span>`;
   const host = (u) => u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
+  /* ---------------- Resources: landing page, category pages and topic pages (Phase 1) */
+  const resItem = (id) => C.SERVICES.find((x) => x.id === id) || C.TOOLS.find((x) => x.id === id);
+  const resRow = (id) => { const x = resItem(id); return !x ? "" : id.startsWith("svc-") ? serviceRow(x) : toolRow(x); };
+  const catItems = (c) => [...new Set([...(c.subs || []), ...(c.groups || [])].flatMap((g) => g.items))].filter(resItem);
+  const resText = (id) => { const x = resItem(id); return id.startsWith("svc-") ? [x.name, x.desc, x.eligibility, x.next, ...(x.cats || [])].join(" ").toLowerCase() : [x.name, x.what, x.who, x.fees, x.where, x.signup, x.ages, x.aid, ...(x.tags || []), ...(x.locations || [])].join(" ").toLowerCase(); };
+  const countLabel = (n) => `${n} ${n === 1 ? "listing" : "listings"}`;
+  const resFoot = () => `<p class="small muted res-foot">Between isn't affiliated with any company listed and doesn't earn money from them. Costs and requirements were checked ${esc(C.TOOLS_CHECKED)}; they can change, so confirm on the official site.</p>`;
+  const alsoIn = (c) => {
+    const links = [
+      ...(c.journey || []).map((id) => { const j = C.JOURNEY.find((x) => x.id === id); return j ? `<li><a class="also-link" href="#/journey/${j.id}"><span class="also-ico">${icon(j.icon, 22)}</span><span><strong>${esc(j.title)}</strong><span class="small muted">Step-by-step guides</span></span>${icon("chev", 18)}</a></li>` : ""; }),
+      ...(c.layers || []).map((id) => { const l = C.LAYERS[id]; return l ? `<li><a class="also-link" href="#/maps?view=map&layers=${id}"><span class="also-ico">${icon("pin", 22)}</span><span><strong>${esc(l.label || l.title || id)}</strong><span class="small muted">See them on the map</span></span>${icon("chev", 18)}</a></li>` : ""; }) ].filter(Boolean);
+    return links.length ? `<section class="section also" aria-labelledby="alsoH"><h2 id="alsoH" class="res-h2">Also in Between</h2><ul class="also-list">${links.join("")}</ul></section>` : "";
+  };
+
   route(/^\/resources$/, (el, m, params) => {
     // Links saved before Maps existed (#/resources?layers=… etc.) go to Maps.
     if (["view", "layers", "cat"].some((k) => params.has(k))) { location.replace(`#/maps?${params}`); return; }
-    let cat = params.get("type") || "";
+    // Old category filter links open the new category page.
+    if (params.has("type")) { const to = C.RES_TYPE_MAP[params.get("type")]; location.replace(to ? `#/resources/${to}` : "#/resources"); return; }
     let q = params.get("q") || "";
-    el.innerHTML = `<h1>${esc(t("resources_title"))}</h1><p class="muted">${esc(t("resources_desc"))}</p>${langNote()}
-      <form class="ask" id="tq" role="search" style="max-width:none;border:1px solid var(--mist);margin:12px 0">
+    el.innerHTML = `<header class="res-hero"><h1>${esc(t("resources_title"))}</h1>
+        <p class="res-lede">Free and low-cost help in Toronto and Ontario, sorted so it's easy to find. Choose a category, or search for what you need.</p></header>
+      ${langNote()}
+      <form class="ask res-search" id="tq" role="search">
         <label class="sr" for="tqi">${esc(t("search"))}</label>
-        <input id="tqi" type="search" value="${esc(q)}" placeholder="Try “sign a document”, “free courses” or “delivery work”" autocomplete="off">
+        <input id="tqi" type="search" value="${esc(q)}" placeholder="Try “tutoring” or “rent help”" autocomplete="off">
         <button class="icon-btn go" aria-label="${esc(t("search_btn"))}">${icon("search", 22)}</button>
       </form>
-      <div class="layer-row" role="group" aria-label="${esc(t("category"))}" style="flex-wrap:wrap">
-        <button type="button" class="chip" data-tc="" aria-pressed="${!cat}">${esc(t("all"))}</button>
-        ${C.TOOL_CATS.map((c) => `<button type="button" class="chip" data-tc="${c.id}" aria-pressed="${cat === c.id}">${esc(c.title)}</button>`).join("")}
+      <nav class="quick" aria-label="Quick links">${C.RES_QUICK.map((x) => `<a class="chip" href="${x.href}">${esc(x.label)}</a>`).join("")}</nav>
+      <div id="tlist" aria-live="polite"></div>
+      <div id="resBrowse">
+        <section class="section featured" aria-labelledby="featH"><h2 id="featH" class="res-h2">${esc(t("featured_h"))}</h2>
+          <a class="feat-card" href="#/resume${rbHas() ? "?step=preview" : ""}">
+            <span class="feat-ico" aria-hidden="true">${icon("doc", 28)}</span>
+            <span class="feat-txt"><strong class="feat-title">${esc(t("rb_card_title"))}</strong><span>${esc(t("rb_card_sub"))}</span>
+              <span class="small muted">${rbHas() ? `Continue your resume · last edited ${esc(new Date(S.resume.updated || Date.now()).toLocaleDateString(htmlLang(), { month: "short", day: "numeric" }))}` : "Guided steps, writing help, 4 templates and a PDF download. Saved only on this device."}</span></span>
+            <span class="btn sm feat-cta">${rbHas() ? esc(t("continue")) : esc(t("rb_card_cta"))}</span>
+          </a>
+        </section>
+        <section class="section" aria-labelledby="catH"><h2 id="catH" class="res-h2">Browse by category</h2>
+          <p class="small muted cat-note">${C.SERVICES.length + C.TOOLS.length} resources in all. Some appear in more than one category, so the listing counts overlap.</p>
+          <ul class="cat-list">${C.RES_HOME.map((c) => `<li><a class="cat-card tone-${c.tone}" href="#/resources/${c.id}">
+            <span class="cat-ico">${icon(c.icon, 26)}</span>
+            <span class="cat-txt"><strong>${esc(c.title)}</strong><span>${esc(c.sub)}</span></span>
+            <span class="cat-n">${countLabel(catItems(c).length)}</span><span class="cat-chev">${icon("chev", 20)}</span></a></li>`).join("")}</ul>
+        </section>
       </div>
-      <section class="section featured" aria-labelledby="featH"><h2 id="featH">${esc(t("featured_h"))}</h2>
-        <a class="feat-card" href="#/resume${rbHas() ? "?step=preview" : ""}">
-          <span class="feat-ico" aria-hidden="true">${icon("doc", 28)}</span>
-          <span class="feat-txt"><strong class="feat-title">${esc(t("rb_card_title"))}</strong><span>${esc(t("rb_card_sub"))}</span>
-            <span class="small muted">${rbHas() ? `Continue your resume · last edited ${esc(new Date(S.resume.updated || Date.now()).toLocaleDateString(htmlLang(), { month: "short", day: "numeric" }))}` : "Guided steps, writing help, 4 templates and a PDF download. Saved only on this device."}</span></span>
-          <span class="btn sm feat-cta">${rbHas() ? esc(t("continue")) : esc(t("rb_card_cta"))}</span>
-        </a>
-      </section>
-      <div id="tlist" style="margin-top:16px" aria-live="polite"></div>
-      <p class="small muted" style="margin-top:20px">Between isn't affiliated with any company listed and doesn't earn money from them. Costs and requirements were checked ${esc(C.TOOLS_CHECKED)}; they can change, so confirm on the official site.</p>`;
-    const toolText = (x) => [x.name, x.what, x.who, x.fees, x.where, x.signup, x.ages, x.aid, ...(x.tags || []), ...(x.locations || [])].join(" ").toLowerCase();
+      ${resFoot()}`;
     function draw() {
       const ws = words(q).filter((w) => !STOP.has(w));
-      const match = (txt) => !ws.length || ws.some((w) => txt.includes(w));
-      const sections = [];
-      for (const c of C.TOOL_CATS) {
-        if (cat && cat !== c.id) continue;
-        let items;
-        if (c.id === "services") items = C.SERVICES.filter((sv) => match([sv.name, sv.desc, sv.eligibility, sv.next, ...(sv.cats || [])].join(" ").toLowerCase())).map(serviceRow);
-        else {
-          const tools = C.TOOLS.filter((x) => x.cat === c.id && match(toolText(x)));
-          // Categories with subcategories (like Education and learning) group their cards under small headings.
-          if (c.subs && tools.some((x) => x.sub)) {
-            items = c.subs.map((sb) => { const xs = tools.filter((x) => (x.sub || c.subs[0].id) === sb.id); return xs.length ? `<h3 class="res-sub" id="ts-${sb.id}">${esc(sb.title)}</h3>${sb.blurb ? `<p class="muted small res-sub-blurb">${esc(sb.blurb)}</p>` : ""}<div class="res-grid">${xs.map(toolRow).join("")}</div>` : ""; }).filter(Boolean);
-            if (!items.length) continue;
-            sections.push(`<section class="section res-sec" aria-labelledby="tc-${c.id}"><h2 id="tc-${c.id}">${esc(c.title)}</h2><p class="muted small">${esc(c.blurb)}</p>${items.join("")}</section>`);
-            continue;
-          }
-          items = tools.map(toolRow);
-        }
-        if (!items.length) continue;
-        sections.push(`<section class="section res-sec" aria-labelledby="tc-${c.id}"><h2 id="tc-${c.id}">${esc(c.title)}</h2><p class="muted small">${esc(c.blurb)}</p>
-          ${c.id === "flexible" ? flexCard() : ""}<div class="res-grid">${items.join("")}</div></section>`);
+      const browse = $("#resBrowse");
+      if (!ws.length) { $("#tlist").innerHTML = ""; browse.hidden = false; }
+      else {
+        browse.hidden = true;
+        const seen = new Set(); let total = 0;
+        const blocks = C.RES_HOME.map((c) => {
+          const hits = catItems(c).filter((id) => !seen.has(id) && ws.some((w) => resText(id).includes(w)));
+          hits.forEach((id) => seen.add(id)); total += hits.length;
+          return hits.length ? `<section class="section res-sec"><h2 class="res-sub"><a href="#/resources/${c.id}">${esc(c.title)}</a></h2><div class="res-grid">${hits.map(resRow).join("")}</div></section>` : "";
+        }).join("");
+        $("#tlist").innerHTML = total ? `<p class="small muted" style="margin-top:16px">${total} ${total === 1 ? "result" : "results"} for “${esc(q)}”</p>${blocks}` : `<p style="margin-top:16px">${esc(t("no_results"))}</p>`;
       }
-      $("#tlist").innerHTML = sections.join("") || `<p>${esc(t("no_results"))}</p>`;
-      const p = new URLSearchParams(); if (q) p.set("q", q); if (cat) p.set("type", cat);
-      history.replaceState(null, "", `#/resources${p.toString() ? "?" + p : ""}`);
+      replaceHash(`#/resources${q ? "?q=" + encodeURIComponent(q) : ""}`);
     }
-    $$("[data-tc]").forEach((b) => (b.onclick = () => { cat = b.dataset.tc; $$("[data-tc]").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
     $("#tq").onsubmit = (e) => { e.preventDefault(); q = $("#tqi").value.trim(); draw(); };
     $("#tqi").addEventListener("input", () => { q = $("#tqi").value.trim(); draw(); });
     draw();
+  });
+
+  route(/^\/resources\/([\w-]+)$/, (el, m) => {
+    const c = C.RES_HOME.find((x) => x.id === m[1]);
+    if (!c) { location.replace("#/resources"); return; }
+    const body = c.subs
+      ? `<section class="section" aria-labelledby="topH"><h2 id="topH" class="res-h2">Choose a topic</h2><ul class="topic-list">${c.subs.map((sb) => { const n = sb.items.filter(resItem).length; return n ? `<li><a class="topic tone-${c.tone}" href="#/resources/${c.id}/${sb.id}"><span class="topic-txt"><strong>${esc(sb.title)}</strong>${sb.blurb ? `<span>${esc(sb.blurb)}</span>` : ""}</span><span class="topic-n">${countLabel(n)}</span><span class="cat-chev">${icon("chev", 20)}</span></a></li>` : ""; }).join("")}</ul></section>`
+      : c.groups.map((g) => `<section class="section res-sec"><h2 class="res-sub">${esc(g.title)}</h2><div class="res-grid">${g.items.map(resRow).join("")}</div></section>`).join("");
+    el.innerHTML = `${backLink(t("resources_title"), "#/resources")}
+      <header class="cat-hero tone-${c.tone}"><span class="cat-ico lg">${icon(c.icon, 30)}</span><div><h1>${esc(c.title)}</h1><p>${esc(c.sub)}</p></div></header>
+      ${langNote()}${body}${alsoIn(c)}${resFoot()}`;
+  });
+
+  route(/^\/resources\/([\w-]+)\/([\w-]+)$/, (el, m) => {
+    const c = C.RES_HOME.find((x) => x.id === m[1]);
+    const sb = c && (c.subs || []).find((x) => x.id === m[2]);
+    if (!sb) { location.replace(c ? `#/resources/${c.id}` : "#/resources"); return; }
+    el.innerHTML = `${backLink(c.title, `#/resources/${c.id}`)}
+      <header class="sub-hero tone-${c.tone}"><h1>${esc(sb.title)}</h1>${sb.blurb ? `<p>${esc(sb.blurb)}</p>` : ""}</header>
+      ${langNote()}
+      ${sb.flex ? flexCard() : ""}
+      <div class="res-grid sub-grid">${sb.items.map(resRow).join("")}</div>
+      ${resFoot()}`;
   });
   // Compact cards for the Resources dashboard. Full details stay on each card's own page.
   function toolRow(x) {
@@ -4914,7 +5143,7 @@ const PDF_WIDTHS = {"Helvetica":[278,278,355,556,556,889,667,191,333,333,389,584
     if (!x) { location.hash = "#/resources"; return; }
     trackRecent(x.id);
     const catT = C.TOOL_CATS.find((c) => c.id === x.cat);
-    el.innerHTML = `<nav class="crumbs"><a href="#/resources">${esc(t("resources_title"))}</a> / <a href="#/resources?type=${x.cat}">${esc(catT.title)}</a></nav>
+    el.innerHTML = `<nav class="crumbs"><a href="#/resources">${esc(t("resources_title"))}</a> / <a href="#/resources/${C.RES_TYPE_MAP[x.cat] || ""}">${esc((C.RES_HOME.find((r) => r.id === C.RES_TYPE_MAP[x.cat]) || catT).title)}</a></nav>
       <div class="guide-head"><div class="row">${costBadge(x.cost)}<span class="small muted">${esc(KIND_LABEL[x.kind] || KIND_LABEL.business)}</span></div><h1>${esc(x.name)}</h1><p style="font-size:1.0625rem">${esc(x.what)}</p>
         <div class="row"><a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(t("open_site"))}<span class="sr"> (opens in a new tab)</span></a>${saveBtn(x.id)}</div></div>
       ${langNote()}
@@ -5923,6 +6152,7 @@ You have two tools: search_between (Between's verified guides, services and apps
   shell();
   armIdle();
   window.addEventListener("hashchange", render);
+  window.addEventListener("scroll", () => { scrollMem[location.hash || "#/"] = window.scrollY; }, { passive: true });
   render();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   window.__between = { state: () => S, searchContent, geocode };

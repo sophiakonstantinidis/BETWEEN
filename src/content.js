@@ -1962,3 +1962,85 @@ T({ id: "tool-skilled-trades", sub: "adult", kind: "public", name: "Skilled Trad
   cost: "free", fees: "Apprentices pay no fees to Skilled Trades Ontario. Some exams and certificates have fees.", where: "Ontario.", signup: "Registration is done with a sponsor through the STO Portal.",
   sources: ["https://www.skilledtradesontario.ca/apprenticeship/starting-your-apprenticeship/"] });
 })();
+
+/* Resources: the 9 main categories (Phase 1). This only regroups existing items by id;
+   nothing here adds, removes or rewrites a resource. An item can appear in more than one category.
+   Categories with "subs" open a topic list first; small categories show their resources directly, grouped. */
+(function () {
+  const C5 = window.BETWEEN_CONTENT;
+  const RES_HOME = [
+    { id: "help", icon: "lifebuoy", tone: "blue", title: "Help & Support",
+      sub: "Talk to someone now: crisis lines, helplines and free legal help.",
+      subs: [
+        { id: "crisis", title: "Crisis and emotional support", blurb: "Free, confidential lines you can call or text, many 24/7.", items: ["svc-988", "svc-tccs", "svc-khp", "svc-awhl", "svc-connex"] },
+        { id: "helplines", title: "Helplines and information", blurb: "Not sure where to start? These lines connect you to the right service.", items: ["svc-211", "svc-health811", "svc-seniors-helpline"] },
+        { id: "legal", title: "Free legal help", blurb: "Advice on housing, work and other legal problems at no cost.", items: ["svc-legal-aid", "svc-tenant-hotline", "svc-esa-info", "svc-clasp-id"] } ],
+      journey: ["housing", "health"] },
+    { id: "food", icon: "basket", tone: "sage", title: "Food & Everyday Savings",
+      sub: "Find affordable groceries, food assistance and ways to save money.",
+      groups: [
+        { title: "Food help", items: ["svc-daily-bread", "svc-211"] },
+        { title: "Save on groceries", items: ["tool-tgtg", "tool-flashfood"] },
+        { title: "Lower your bills", items: ["tool-connecting-families", "svc-tpl-wifi"] } ],
+      layers: ["wifi"] },
+    { id: "housing", icon: "home", tone: "sand", title: "Housing & Living",
+      sub: "Shelter, help with rent and bills, subsidized housing and your rights as a tenant.",
+      subs: [
+        { id: "shelter", title: "Shelter and urgent housing", blurb: "Somewhere safe to stay tonight.", items: ["svc-central-intake", "svc-211"] },
+        { id: "rent", title: "Help paying rent and bills", blurb: "Grants and emergency funds for rent, deposits and utility arrears.", items: ["svc-rent-bank", "svc-eef"] },
+        { id: "subsidized", title: "Subsidized housing", blurb: "Rent based on your income.", items: ["svc-rgi"] },
+        { id: "tenant", title: "Tenant rights and help", blurb: "Notices, rent increases, repairs and hearings.", items: ["svc-ltb", "svc-tenant-hotline", "svc-cics-housing", "svc-legal-aid"] } ],
+      journey: ["housing"], layers: ["cooling"] },
+    { id: "money", icon: "money", tone: "teal", title: "Money & Benefits",
+      sub: "Discover financial assistance, government benefits, grants and tax credits.",
+      groups: [
+        { title: "Income support", items: ["svc-ow", "svc-odsp", "svc-ei"] },
+        { title: "Family and tax benefits", items: ["svc-ccb", "svc-gst"] },
+        { title: "Free tax help", items: ["tool-cvitp"] } ],
+      journey: ["money"] },
+    { id: "work", icon: "work", tone: "blue", title: "Work & Income",
+      sub: "Find a job, pick up flexible work and know your rights at work.",
+      subs: [
+        { id: "find", title: "Find a job", blurb: "Free job search help and listings.", items: ["svc-employment-ontario", "tool-jobbank"] },
+        { id: "flexible", title: "Flexible and gig work", blurb: "Delivery, task and freelance platforms. These are businesses, not government services.", items: ["tool-taskrabbit", "tool-ubereats", "tool-doordash", "tool-fiverr", "tool-upwork"], flex: true },
+        { id: "rights", title: "Your rights at work", blurb: "Pay, hours, time off and losing your job.", items: ["svc-esa-info", "svc-ei"] } ],
+      journey: ["work"] },
+    { id: "learning", icon: "book", tone: "sage", title: "Education & Learning",
+      sub: "Find tutoring, free courses, academic support and educational opportunities.",
+      fromTools: "learning", journey: ["work"], layers: ["libraries", "earlyon", "childcare"] },
+    { id: "documents", icon: "doc", tone: "sand", title: "Documents & Applications",
+      sub: "Replace ID, get documents and sign forms online.",
+      groups: [
+        { title: "ID and government documents", items: ["svc-serviceontario", "svc-clasp-id"] },
+        { title: "Sign documents online", items: ["tool-docusign"] } ],
+      journey: ["id"] },
+    { id: "health", icon: "health", tone: "rose", title: "Health & Family",
+      sub: "Health care with or without OHIP, mental health, child care and support for seniors.",
+      subs: [
+        { id: "care", title: "Health care", blurb: "Health advice, care without OHIP and care at home.", items: ["svc-health811", "svc-uninsured", "svc-ohah"] },
+        { id: "mental", title: "Mental health and addictions", blurb: "Crisis support and help finding treatment.", items: ["svc-988", "svc-tccs", "svc-connex"] },
+        { id: "family", title: "Children and families", blurb: "Child care costs, child benefits and support for kids and parents.", items: ["svc-fee-subsidy", "svc-ccb", "svc-khp", "svc-awhl"] },
+        { id: "seniors", title: "Seniors", blurb: "Help at home and a helpline for older adults.", items: ["svc-seniors-helpline", "svc-ohah"] } ],
+      journey: ["health", "family", "seniors"], layers: ["ltc", "retirement"] },
+    { id: "transit", icon: "bus", tone: "blue", title: "Transportation",
+      sub: "PRESTO cards and fares for getting around Toronto.",
+      groups: [ { title: "Fares and PRESTO", items: ["tool-presto-app", "svc-tpl-presto"] } ],
+      layers: ["presto"] }
+  ];
+  // Education keeps its existing five subsections, built from the tools themselves.
+  const L = C5.TOOL_CATS.find((c) => c.id === "learning");
+  const edu = RES_HOME.find((c) => c.id === "learning");
+  edu.subs = L.subs.map((s) => ({ id: s.id, title: s.title, blurb: s.blurb, items: C5.TOOLS.filter((t) => t.cat === "learning" && (t.sub || L.subs[0].id) === s.id).map((t) => t.id) }));
+  // Quick links: shortcuts to popular topics (they replace the old category filter buttons).
+  const RES_QUICK = [
+    { label: "Crisis lines", href: "#/resources/help/crisis" },
+    { label: "Rent help", href: "#/resources/housing/rent" },
+    { label: "Food help", href: "#/resources/food" },
+    { label: "Tutoring", href: "#/resources/learning/tutoring" },
+    { label: "Free courses", href: "#/resources/learning/free" },
+    { label: "Flexible work", href: "#/resources/work/flexible" },
+    { label: "Free tax help", href: "#/resources/money" } ];
+  // Old filter links (#/resources?type=…) open the matching new category.
+  const RES_TYPE_MAP = { services: "help", food: "food", documents: "documents", learning: "learning", jobs: "work", flexible: "work", money: "money", transit: "transit" };
+  Object.assign(C5, { RES_HOME, RES_QUICK, RES_TYPE_MAP });
+})();

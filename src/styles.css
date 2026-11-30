@@ -83,9 +83,9 @@ main:focus { outline: none; }
   main { padding: 32px 40px 64px; }
 }
 @media (max-width: 899px) { .rail .rail-foot { display: none; } }
-@media (max-width: 429px) { .brand span { display: none; } }
+@media (max-width: 659px) { .brand span { display: none; } }
 /* The long emergency label only fits from about 655px wide; below that, keep the short label so large phones don't zoom out. */
-@media (max-width: 659px) { .btn-urgent .lbl-long { display: none; } }
+@media (max-width: 899px) { .btn-urgent .lbl-long { display: none; } }
 
 /* ---------- Buttons, chips, inputs ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--route); background: var(--route); color: #fff; font-weight: 700; text-decoration: none; cursor: pointer; }
@@ -523,3 +523,90 @@ ul.plain.rb-issues { list-style: none; padding-left: 0; }
   .tool-grid .tile { min-height: 0; padding: 14px; }
   .tool-grid .tile h3 { font-size: 1rem; }
 }
+
+/* ================= Resources (Phase 1): calmer landing, category and topic pages =================
+   Each category has a soft accent: a pale tint for backgrounds and a deeper shade of the same hue for icons and lines. */
+.tone-teal { --t-bg: var(--route-tint); --t-ink: var(--route-2); --t-line: #9CCBC5; }
+.tone-sage { --t-bg: #E6EFE7; --t-ink: #3C5E45; --t-line: #A9C6AF; }
+.tone-blue { --t-bg: #E5ECF4; --t-ink: #3D5875; --t-line: #A7BCD3; }
+.tone-sand { --t-bg: #F4EEE1; --t-ink: #6B5730; --t-line: #D3C29C; }
+.tone-rose { --t-bg: #F5E8E6; --t-ink: #85504A; --t-line: #DDB6B0; }
+
+.res-hero { margin: 8px 0 4px; }
+.res-hero h1 { font-size: clamp(2rem, 7vw, 2.75rem); letter-spacing: -0.01em; line-height: 1.1; }
+.res-lede { margin-top: 10px; font-size: 1.0625rem; line-height: 1.55; color: var(--ink-2); max-width: 56ch; }
+.res-search { max-width: none; border: 1px solid var(--mist); margin: 20px 0 12px; }
+.quick { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; margin: 0 -2px; scrollbar-width: none; }
+.quick::-webkit-scrollbar { display: none; }
+.quick .chip { flex: none; text-decoration: none; }
+@media (min-width: 900px) { .quick { flex-wrap: wrap; overflow: visible; } }
+.res-h2 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 14px; }
+#resBrowse .section { margin-top: 40px; }
+#resBrowse .featured { margin-top: 32px; }
+
+.cat-list, .topic-list, .also-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.cat-card { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "ico txt chev" "ico n chev"; column-gap: 16px; row-gap: 6px; align-items: center;
+  padding: 18px 16px 18px 18px; background: var(--surface); border-radius: var(--r-lg); color: var(--ink); text-decoration: none;
+  border: 1px solid transparent; box-shadow: 0 1px 2px rgba(26, 43, 51, .06); transition: border-color .15s; }
+.cat-card:hover, .cat-card:focus-visible { border-color: var(--t-line); }
+.cat-card:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.cat-ico { grid-area: ico; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--t-bg); color: var(--t-ink); align-self: start; }
+.cat-txt { grid-area: txt; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cat-txt strong { font-size: 1.1875rem; line-height: 1.25; }
+.cat-txt span { color: var(--ink-2); font-size: .9375rem; line-height: 1.45; }
+.cat-n { grid-area: n; font-size: .8125rem; color: var(--t-ink); font-weight: 600; }
+.cat-chev { grid-area: chev; color: var(--ink-3); }
+@media (min-width: 700px) { .cat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1100px) {
+  .cat-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .cat-card { grid-template-columns: 1fr auto; grid-template-areas: "ico chev" "txt txt" "n n"; row-gap: 10px; padding: 22px; height: 100%; align-content: start; }
+  .cat-ico { width: 56px; height: 56px; }
+}
+
+.back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 8px; margin: 0 0 8px -8px; border-radius: 999px;
+  font-weight: 600; color: var(--route-2); text-decoration: none; }
+.back:hover, .back:focus-visible { background: var(--route-tint); }
+.cat-hero { display: flex; gap: 18px; align-items: flex-start; background: var(--t-bg); border-radius: var(--r-lg); padding: 24px 22px; }
+.cat-hero .cat-ico.lg { width: 60px; height: 60px; background: var(--surface); flex: none; }
+.cat-hero h1, .sub-hero h1 { font-size: clamp(1.75rem, 6vw, 2.25rem); line-height: 1.15; letter-spacing: -0.01em; }
+.cat-hero p, .sub-hero p { margin-top: 8px; font-size: 1.0625rem; line-height: 1.5; color: var(--ink-2); max-width: 56ch; }
+@media (max-width: 480px) { .cat-hero { flex-direction: column; gap: 14px; padding: 20px 18px; } }
+.sub-hero { padding: 4px 0 4px 18px; border-left: var(--line) solid var(--t-line); margin-bottom: 8px; }
+.sub-grid { margin-top: 20px; }
+
+.topic { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "txt chev" "n chev"; gap: 6px 12px; align-items: center;
+  padding: 18px 16px 18px 20px; background: var(--surface); border-radius: var(--r); color: var(--ink); text-decoration: none;
+  border-left: 4px solid var(--t-line); box-shadow: 0 1px 2px rgba(26, 43, 51, .06); }
+.topic:hover strong, .topic:focus-visible strong { text-decoration: underline; text-underline-offset: 3px; }
+.topic:hover, .topic:focus-visible { border-left-color: var(--t-ink); }
+.topic-txt { grid-area: txt; display: flex; flex-direction: column; gap: 4px; }
+.topic-txt strong { font-size: 1.0625rem; }
+.topic-txt span { color: var(--ink-2); font-size: .9375rem; line-height: 1.45; }
+.topic-n { grid-area: n; font-size: .8125rem; font-weight: 600; color: var(--t-ink); }
+@media (min-width: 800px) { .topic-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+
+.also { margin-top: 44px; }
+.also-link { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 14px 16px; border-radius: var(--r); background: var(--mist-2); color: var(--ink); text-decoration: none; }
+.also-link:hover strong { text-decoration: underline; }
+.also-link > span:nth-child(2) { display: flex; flex-direction: column; gap: 2px; }
+.also-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--surface); color: var(--route-2); }
+@media (min-width: 800px) { .also-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.res-foot { margin-top: 40px; }
+.res-sub a { color: inherit; }
+/* Resource cards on the new category and topic pages: one per row on phones, softer edges, more room. */
+.sub-grid, #tlist .res-grid, .res-sec .res-grid { gap: 12px; }
+.sub-grid .rcard, .res-sec .rcard { border-color: transparent; box-shadow: 0 1px 2px rgba(26, 43, 51, .06); padding: 16px 18px; gap: 8px; border-radius: var(--r-lg); }
+.sub-grid .rcard:hover, .res-sec .rcard:hover, .sub-grid .rcard:focus-visible, .res-sec .rcard:focus-visible { border-color: var(--route); }
+.sub-grid .rcard h3, .res-sec .rcard h3 { font-size: 1.0625rem; }
+.sub-grid .rcard .rdesc, .res-sec .rcard .rdesc { font-size: .9375rem; }
+@media (max-width: 699px) { .sub-grid, .res-sec .res-grid { grid-template-columns: 1fr; } }
+
+/* Emergency button on phones: a short visible label and a 44px tap target. */
+.btn-urgent .lbl-short { display: none; }
+@media (max-width: 899px) {
+  .btn-urgent { min-height: 44px; padding: 6px 12px; gap: 6px; }
+  .btn-urgent .lbl-short { display: inline; }
+  .top select.lang-pick { min-height: 44px; }
+}
+@media (max-width: 400px) { .btn-urgent { padding: 6px 10px; } .top select.lang-pick { max-width: 34vw; } }
+.cat-note { margin: -6px 0 14px; }

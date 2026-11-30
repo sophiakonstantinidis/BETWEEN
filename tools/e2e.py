@@ -147,9 +147,10 @@ async def main():
 
         # ---------------- Resources directory (the old Navigator page)
         await page.goto(BASE + "#/resources")
-        await page.wait_for_selector("#tlist h2")
-        heads = await page.locator("#tlist h2").all_inner_texts()
-        ok("Resources directory shows categories of apps, platforms and services", len(heads) >= 7 and "Flexible work and income" in heads, "; ".join(heads))
+        await page.wait_for_selector(".cat-card")
+        heads = await page.locator(".cat-card strong").all_inner_texts()
+        ok("Resources landing shows the 9 main categories", len(heads) == 9 and "Work & Income" in heads and "Education & Learning" in heads, "; ".join(heads))
+        ok("Resources landing doesn't list every resource at once", await page.locator("main .rcard").count() == 0)
         try:
             await page.wait_for_function("document.querySelector('.rail a[data-nav=resources]').getAttribute('aria-current')==='page'", timeout=5000)
             navok = True
@@ -160,9 +161,9 @@ async def main():
         await page.wait_for_timeout(200)
         names = await page.locator("#tlist .rcard h3").all_inner_texts()
         ok("Resources search 'delivery' finds delivery platforms", any("Uber Eats" in n for n in names) and any("DoorDash" in n for n in names), "; ".join(names))
-        await page.fill("#tqi", ""); await page.click("[data-tc=flexible]"); await page.wait_for_timeout(200)
+        await page.fill("#tqi", ""); await page.goto(BASE + "#/resources/work/flexible"); await page.wait_for_selector(".sub-grid")
         await page.click("summary:has-text('Before you start gig')")
-        flex = await page.inner_text("#tlist details")
+        flex = await page.inner_text("main details")
         ok("Flexible work explainer covers contractors, taxes, GST/HST, Ontario rights, no guaranteed earnings", all(k in flex for k in ["independent contractor", "T2125", "$30,000", "July 1, 2025", "No guaranteed earnings"]))
         await page.screenshot(path=f"{OUT}/03-resources-directory.png", full_page=True)
         await page.goto(BASE + "#/tool/tool-taskrabbit")
@@ -170,8 +171,43 @@ async def main():
         ok("tool page shows cost, availability, sign-up needs and sources", all(k in txt for k in ["$25", "19", "Toronto", "Sources"]))
         await page.click("[data-save=tool-taskrabbit]")
         await page.goto(BASE + "#/resources?type=services")
-        await page.wait_for_selector("#tlist .rcard")
-        ok("Resources includes verified help lines and programs", await page.locator("#tlist .rcard", has_text="Central Intake").count() > 0)
+        await page.wait_for_function("location.hash === '#/resources/help'")
+        ok("old 'help lines and programs' link opens Help & Support", await page.locator(".topic").count() == 3)
+        await page.goto(BASE + "#/resources/housing/shelter"); await page.wait_for_selector(".sub-grid .rcard")
+        ok("Resources includes verified help lines and programs", await page.locator(".sub-grid .rcard", has_text="Central Intake").count() > 0)
+        # Every existing resource is still reachable from a category page
+        reach = await page.evaluate("""(() => { const C = window.BETWEEN_CONTENT; const ids = [...C.SERVICES, ...C.TOOLS].map(x => x.id);
+            const placed = new Set(C.RES_HOME.flatMap(c => [...(c.subs || []), ...(c.groups || [])].flatMap(g => g.items)));
+            return [ids.length, ids.filter(i => !placed.has(i))]; })()""")
+        ok("all 75 existing resources are placed in a category", reach[0] == 75 and reach[1] == [], str(reach))
+        hrefs = set()
+        for c in await page.evaluate("window.BETWEEN_CONTENT.RES_HOME.map(c => [c.id, (c.subs || []).map(s => s.id)])"):
+            for path in ([f"#/resources/{c[0]}/{sid}" for sid in c[1]] or [f"#/resources/{c[0]}"]):
+                await page.goto(BASE + path); await page.wait_for_selector("main h1")
+                hrefs.update(await page.eval_on_selector_all("main a.rcard", "els => els.map(e => e.getAttribute('href'))"))
+        ok("every resource card opens from its category or topic page", len(hrefs) == 75, f"{len(hrefs)} unique cards")
+        # Back arrows return to the previous page at the same place, with the search kept
+        await page.goto(BASE + "#/resources"); await page.wait_for_selector(".cat-card")
+        await page.evaluate("window.scrollTo(0, 700)"); await page.wait_for_timeout(150); y0 = await page.evaluate("scrollY")
+        await page.click("a[href='#/resources/learning']"); await page.wait_for_selector(".topic")
+        ok("category page opens at the top with a back arrow", await page.evaluate("scrollY") == 0 and await page.locator("a.back").count() == 1)
+        await page.click("a[href='#/resources/learning/tutoring']"); await page.wait_for_selector(".sub-grid")
+        await page.click("a.back"); await page.wait_for_selector(".topic")
+        await page.click("a.back"); await page.wait_for_selector(".cat-card"); await page.wait_for_timeout(200)
+        ok("back arrows return to Resources at the same scroll position", abs(await page.evaluate("scrollY") - y0) < 5, f"{await page.evaluate('scrollY')} vs {y0}")
+        await page.fill("#tqi", "tutoring"); await page.wait_for_timeout(200)
+        await page.click("#tlist a.rcard >> nth=0"); await page.wait_for_selector("main h1"); await page.go_back(); await page.wait_for_selector("#tqi")
+        ok("going back keeps the search words and results", await page.input_value("#tqi") == "tutoring" and await page.locator("#tlist .rcard").count() > 0)
+        await page.fill("#tqi", "")
+        # Other sections keep their existing navigation: Back opens the previous page at the top, as before
+        await page.goto(BASE + "#/journey"); await page.wait_for_selector("#tools .tile")
+        await page.evaluate("window.scrollTo(0, 800)"); await page.wait_for_timeout(150)
+        await page.click("#tools a.tile >> nth=0"); await page.wait_for_selector("main h1"); await page.go_back(); await page.wait_for_selector("#tools .tile"); await page.wait_for_timeout(200)
+        ok("Journey keeps its existing Back behaviour (opens at the top)", await page.evaluate("scrollY") == 0 and await page.locator("main a.back").count() == 0)
+        for pth in ["#/", "#/profile", "#/maps"]:
+            await page.goto(BASE + pth); await page.wait_for_selector("main h1")
+            if await page.locator("main a.back").count(): break
+        ok("Home, Profile and Maps have no new back arrow", await page.locator("main a.back").count() == 0)
 
         # ---------------- Journey + guided tools
         await page.goto(BASE + "#/journey")
@@ -453,13 +489,19 @@ async def main():
         await cc.close()
 
         # ---------------- Resources grid, education subsections, Work and school, languages
-        await page.goto(BASE + "#/resources"); await page.wait_for_selector(".res-grid .rcard")
+        await page.goto(BASE + "#/resources/learning/tutoring"); await page.wait_for_selector(".res-grid .rcard")
         cols = await page.evaluate("getComputedStyle(document.querySelector('.res-grid')).gridTemplateColumns.split(' ').length")
         ok("resources grid shows 3+ columns on desktop", cols >= 3, f"{cols} columns")
-        hs = await page.evaluate("[...document.querySelectorAll('.res-sub')].map(h=>h.textContent.trim())")
+        await page.goto(BASE + "#/resources/learning"); await page.wait_for_selector(".topic")
+        hs = await page.evaluate("[...document.querySelectorAll('.topic strong')].map(h=>h.textContent.trim())")
         ok("education has 5 subsections", all(any(x in h for h in hs) for x in ["Tutoring", "Free learning", "Children", "Parent and family", "Adult education"]), "; ".join(hs))
-        ok("education lists Kumon, Mathify and Leading to Reading", await page.evaluate("['Kumon','TVO Learn Mathify','Leading to Reading'].every(n=>[...document.querySelectorAll('.rcard h3')].some(h=>h.textContent.includes(n)))"))
-        ok("existing listings preserved (Uber Eats, Khan Academy)", await page.evaluate("['Uber Eats','Khan Academy','LinkedIn Learning'].every(n=>[...document.querySelectorAll('.rcard h3')].some(h=>h.textContent.includes(n)))"))
+        async def names_on(path):
+            await page.goto(BASE + path); await page.wait_for_selector(".sub-grid .rcard")
+            return " | ".join(await page.locator(".rcard h3").all_inner_texts())
+        tut = await names_on("#/resources/learning/tutoring")
+        ok("education lists Kumon, Mathify and Leading to Reading", all(n in tut for n in ["Kumon", "TVO Learn Mathify", "Leading to Reading"]), tut)
+        found = await names_on("#/resources/work/flexible") + await names_on("#/resources/learning/free") + await names_on("#/resources/learning/adult")
+        ok("existing listings preserved (Uber Eats, Khan Academy)", all(n in found for n in ["Uber Eats", "Khan Academy", "LinkedIn Learning"]), found)
         await page.goto(BASE + "#/tool/tool-kumon"); await page.wait_for_selector("h1")
         body = await page.inner_text("main")
         ok("tutoring centre shows paid label, ages and Toronto locations", "not a government service" in body and "Ages or grades" in body and "6464 Yonge" in body)
@@ -516,7 +558,7 @@ async def main():
 
         # ---------------- Resume builder
         await page.goto(BASE + "#/resources"); await page.wait_for_selector(".feat-card")
-        pos = await page.evaluate("(()=>{const f=document.querySelector('.featured');return f.previousElementSibling.classList.contains('layer-row') && f.nextElementSibling.id==='tlist'})()")
+        pos = await page.evaluate("(()=>{const f=document.querySelector('.featured');const q=document.querySelector('.quick');return !!(q && (q.compareDocumentPosition(f) & 4) && f.parentElement.id==='resBrowse' && f===f.parentElement.firstElementChild && f.nextElementSibling.querySelector('.cat-list'))})()")
         ok("Featured tools sits under search and quick links, before categories", pos)
         await page.click(".feat-card"); await page.wait_for_selector(".rb-steps")
         ok("resume builder has 10 guided steps", await page.locator(".rb-steps li").count() == 10)
@@ -580,14 +622,14 @@ async def main():
         await m.route("https://**/*", lambda r: r.abort())
         mp = await m.new_page()
         mp.on("pageerror", lambda e: errors.append("mobile: " + str(e)))
-        for name, url in [("home", ""), ("maps", "#/maps?view=map&layers=libraries"), ("resources", "#/resources"), ("journey", "#/journey"), ("profile", "#/profile"), ("tool", "#/tool/tool-ubereats"), ("notice-tool", "#/navigator/notice"), ("guide-n12", "#/guide/landlord-use"), ("work-school", "#/journey/work"), ("kumon", "#/tool/tool-kumon"), ("resume-start", "#/resume"), ("resume-skills", "#/resume?step=skills"), ("resume-preview", "#/resume?step=preview")]:
+        for name, url in [("home", ""), ("maps", "#/maps?view=map&layers=libraries"), ("resources", "#/resources"), ("res-category", "#/resources/learning"), ("res-topic", "#/resources/learning/tutoring"), ("res-small", "#/resources/food"), ("journey", "#/journey"), ("profile", "#/profile"), ("tool", "#/tool/tool-ubereats"), ("notice-tool", "#/navigator/notice"), ("guide-n12", "#/guide/landlord-use"), ("work-school", "#/journey/work"), ("kumon", "#/tool/tool-kumon"), ("resume-start", "#/resume"), ("resume-skills", "#/resume?step=skills"), ("resume-preview", "#/resume?step=preview")]:
             await mp.goto(BASE + url); await mp.wait_for_selector("h1")
             await mp.wait_for_timeout(300)
             sw = await mp.evaluate("document.documentElement.scrollWidth")
             ok(f"mobile {name} has no horizontal overflow", sw <= 376, f"scrollWidth {sw}")
             if name == "resources":
-                mc = await mp.evaluate("getComputedStyle(document.querySelector('.res-grid')).gridTemplateColumns.split(' ').length")
-                ok("resources grid shows 2 columns on mobile", mc == 2, f"{mc}")
+                mc = await mp.evaluate("getComputedStyle(document.querySelector('.cat-list')).gridTemplateColumns.split(' ').length")
+                ok("resources categories show 1 column on mobile", mc == 1, f"{mc}")
             await mp.screenshot(path=f"{OUT}/m-{name}.png", full_page=name != "maps")
         await m.close()
 

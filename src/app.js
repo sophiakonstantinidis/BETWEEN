@@ -81,6 +81,13 @@
     cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
+    back: '<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>',
+    chev: '<path d="M9 6l6 6-6 6"/>',
+    lifebuoy: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/>',
+    basket: '<path d="M5 9h14l-1.4 9.1a2 2 0 0 1-2 1.7H8.4a2 2 0 0 1-2-1.7z"/><path d="M9 9l3-5 3 5"/><path d="M10 13v3M14 13v3"/>',
+    book: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>',
+    bus: '<rect x="5" y="3.5" width="14" height="14" rx="3"/><path d="M5 11h14M8.5 17.5V20M15.5 17.5V20"/><circle cx="8.5" cy="14.3" r=".6" fill="currentColor"/><circle cx="15.5" cy="14.3" r=".6" fill="currentColor"/>',
+    doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
     share: '<path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/>',
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
     sms: '<path d="M4 5h16v11H9l-5 4z"/>',
@@ -248,9 +255,28 @@
   let cleanup = null;
   let booted = false;
   let renderSeq = 0;
+  // Navigation memory for the Resources back arrows: the pages visited in this tab, and how far down each one was.
+  // It is only used to restore Resources pages; other sections keep their existing behaviour.
+  const navStack = [];
+  const scrollMem = {};
+  // A page that rewrites its own address (for example, search words) keeps its place in that memory.
+  const replaceHash = (h) => { const old = location.hash || "#/"; history.replaceState(null, "", h); if (navStack[navStack.length - 1] === old) navStack[navStack.length - 1] = h; scrollMem[h] = scrollMem[old] || 0; };
+  // Back arrow: return to the previous page (keeping its scroll position and search) when that page
+  // is the parent; otherwise open the parent page.
+  const backLink = (label, href) => `<a class="back" href="${href}" data-back="${href}">${icon("back", 20)}<span>${esc(label)}</span></a>`;
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[data-back]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const prev = navStack[navStack.length - 2];
+    if (prev && prev.split("?")[0] === a.dataset.back.split("?")[0]) { e.preventDefault(); history.back(); }
+  });
   async function render() {
     const seq = ++renderSeq;
     const hash = location.hash || "#/";
+    // Going back to the page just before this one? Then restore where the person was on it.
+    const isBack = navStack.length > 1 && navStack[navStack.length - 2] === hash;
+    if (isBack) navStack.pop(); else if (navStack[navStack.length - 1] !== hash) navStack.push(hash);
+    if (navStack.length > 50) navStack.splice(0, navStack.length - 50);
     const [path, qs] = hash.slice(1).split("?");
     const params = new URLSearchParams(qs || "");
     if (cleanup) { try { cleanup(); } catch {} cleanup = null; }
@@ -268,7 +294,8 @@
         const h = main.querySelector("h1");
         if (h && booted) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
         booted = true;
-        window.scrollTo(0, 0);
+        // Only the Resources section restores the scroll position on Back; every other page opens at the top, as before.
+        window.scrollTo(0, isBack && path.startsWith("/resources") ? (scrollMem[hash] || 0) : 0);
         document.title = (h ? h.textContent + " – " : "") + "Between";
         return;
       }
@@ -294,7 +321,7 @@
         <div class="spacer"></div>
         <label class="sr" for="lang">${esc(t("language"))}</label>
         <select id="lang" class="lang-pick">${langOptions()}</select>
-        <button type="button" class="btn-urgent" id="urgentBtn">${icon("alert", 18)}<span class="lbl-long">${esc(t("urgent"))}</span><span class="sr">${esc(t("urgent_open"))}</span></button>
+        <button type="button" class="btn-urgent" id="urgentBtn">${icon("alert", 18)}<span class="lbl-long">${esc(t("urgent"))}</span><span class="lbl-short" aria-hidden="true">${esc(t("urgent_short"))}</span><span class="sr">${esc(t("urgent_open"))}</span></button>
       </header>
       ${isShared() ? `<div class="shared-bar" role="region" aria-label="${esc(t("shared_mode"))}"><span>${icon("profile", 18)} ${esc(t("shared_on"))}. What you add is cleared when you end the session.</span><button type="button" class="btn sm" data-endsession>${esc(t("end_session"))}</button></div>` : ""}
       <div class="shell">
@@ -607,63 +634,96 @@
   /* ================================================================ Resources: apps, platforms and services */
   const costBadge = (c) => `<span class="badge ${c === "free" ? "open" : c === "paid" ? "warn" : ""}">${esc(t(c === "free" ? "c_free" : c === "paid" ? "c_paid" : "c_mixed"))}</span>`;
   const host = (u) => u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
+  /* ---------------- Resources: landing page, category pages and topic pages (Phase 1) */
+  const resItem = (id) => C.SERVICES.find((x) => x.id === id) || C.TOOLS.find((x) => x.id === id);
+  const resRow = (id) => { const x = resItem(id); return !x ? "" : id.startsWith("svc-") ? serviceRow(x) : toolRow(x); };
+  const catItems = (c) => [...new Set([...(c.subs || []), ...(c.groups || [])].flatMap((g) => g.items))].filter(resItem);
+  const resText = (id) => { const x = resItem(id); return id.startsWith("svc-") ? [x.name, x.desc, x.eligibility, x.next, ...(x.cats || [])].join(" ").toLowerCase() : [x.name, x.what, x.who, x.fees, x.where, x.signup, x.ages, x.aid, ...(x.tags || []), ...(x.locations || [])].join(" ").toLowerCase(); };
+  const countLabel = (n) => `${n} ${n === 1 ? "listing" : "listings"}`;
+  const resFoot = () => `<p class="small muted res-foot">Between isn't affiliated with any company listed and doesn't earn money from them. Costs and requirements were checked ${esc(C.TOOLS_CHECKED)}; they can change, so confirm on the official site.</p>`;
+  const alsoIn = (c) => {
+    const links = [
+      ...(c.journey || []).map((id) => { const j = C.JOURNEY.find((x) => x.id === id); return j ? `<li><a class="also-link" href="#/journey/${j.id}"><span class="also-ico">${icon(j.icon, 22)}</span><span><strong>${esc(j.title)}</strong><span class="small muted">Step-by-step guides</span></span>${icon("chev", 18)}</a></li>` : ""; }),
+      ...(c.layers || []).map((id) => { const l = C.LAYERS[id]; return l ? `<li><a class="also-link" href="#/maps?view=map&layers=${id}"><span class="also-ico">${icon("pin", 22)}</span><span><strong>${esc(l.label || l.title || id)}</strong><span class="small muted">See them on the map</span></span>${icon("chev", 18)}</a></li>` : ""; }) ].filter(Boolean);
+    return links.length ? `<section class="section also" aria-labelledby="alsoH"><h2 id="alsoH" class="res-h2">Also in Between</h2><ul class="also-list">${links.join("")}</ul></section>` : "";
+  };
+
   route(/^\/resources$/, (el, m, params) => {
     // Links saved before Maps existed (#/resources?layers=… etc.) go to Maps.
     if (["view", "layers", "cat"].some((k) => params.has(k))) { location.replace(`#/maps?${params}`); return; }
-    let cat = params.get("type") || "";
+    // Old category filter links open the new category page.
+    if (params.has("type")) { const to = C.RES_TYPE_MAP[params.get("type")]; location.replace(to ? `#/resources/${to}` : "#/resources"); return; }
     let q = params.get("q") || "";
-    el.innerHTML = `<h1>${esc(t("resources_title"))}</h1><p class="muted">${esc(t("resources_desc"))}</p>${langNote()}
-      <form class="ask" id="tq" role="search" style="max-width:none;border:1px solid var(--mist);margin:12px 0">
+    el.innerHTML = `<header class="res-hero"><h1>${esc(t("resources_title"))}</h1>
+        <p class="res-lede">Free and low-cost help in Toronto and Ontario, sorted so it's easy to find. Choose a category, or search for what you need.</p></header>
+      ${langNote()}
+      <form class="ask res-search" id="tq" role="search">
         <label class="sr" for="tqi">${esc(t("search"))}</label>
-        <input id="tqi" type="search" value="${esc(q)}" placeholder="Try “sign a document”, “free courses” or “delivery work”" autocomplete="off">
+        <input id="tqi" type="search" value="${esc(q)}" placeholder="Try “tutoring” or “rent help”" autocomplete="off">
         <button class="icon-btn go" aria-label="${esc(t("search_btn"))}">${icon("search", 22)}</button>
       </form>
-      <div class="layer-row" role="group" aria-label="${esc(t("category"))}" style="flex-wrap:wrap">
-        <button type="button" class="chip" data-tc="" aria-pressed="${!cat}">${esc(t("all"))}</button>
-        ${C.TOOL_CATS.map((c) => `<button type="button" class="chip" data-tc="${c.id}" aria-pressed="${cat === c.id}">${esc(c.title)}</button>`).join("")}
+      <nav class="quick" aria-label="Quick links">${C.RES_QUICK.map((x) => `<a class="chip" href="${x.href}">${esc(x.label)}</a>`).join("")}</nav>
+      <div id="tlist" aria-live="polite"></div>
+      <div id="resBrowse">
+        <section class="section featured" aria-labelledby="featH"><h2 id="featH" class="res-h2">${esc(t("featured_h"))}</h2>
+          <a class="feat-card" href="#/resume${rbHas() ? "?step=preview" : ""}">
+            <span class="feat-ico" aria-hidden="true">${icon("doc", 28)}</span>
+            <span class="feat-txt"><strong class="feat-title">${esc(t("rb_card_title"))}</strong><span>${esc(t("rb_card_sub"))}</span>
+              <span class="small muted">${rbHas() ? `Continue your resume · last edited ${esc(new Date(S.resume.updated || Date.now()).toLocaleDateString(htmlLang(), { month: "short", day: "numeric" }))}` : "Guided steps, writing help, 4 templates and a PDF download. Saved only on this device."}</span></span>
+            <span class="btn sm feat-cta">${rbHas() ? esc(t("continue")) : esc(t("rb_card_cta"))}</span>
+          </a>
+        </section>
+        <section class="section" aria-labelledby="catH"><h2 id="catH" class="res-h2">Browse by category</h2>
+          <p class="small muted cat-note">${C.SERVICES.length + C.TOOLS.length} resources in all. Some appear in more than one category, so the listing counts overlap.</p>
+          <ul class="cat-list">${C.RES_HOME.map((c) => `<li><a class="cat-card tone-${c.tone}" href="#/resources/${c.id}">
+            <span class="cat-ico">${icon(c.icon, 26)}</span>
+            <span class="cat-txt"><strong>${esc(c.title)}</strong><span>${esc(c.sub)}</span></span>
+            <span class="cat-n">${countLabel(catItems(c).length)}</span><span class="cat-chev">${icon("chev", 20)}</span></a></li>`).join("")}</ul>
+        </section>
       </div>
-      <section class="section featured" aria-labelledby="featH"><h2 id="featH">${esc(t("featured_h"))}</h2>
-        <a class="feat-card" href="#/resume${rbHas() ? "?step=preview" : ""}">
-          <span class="feat-ico" aria-hidden="true">${icon("doc", 28)}</span>
-          <span class="feat-txt"><strong class="feat-title">${esc(t("rb_card_title"))}</strong><span>${esc(t("rb_card_sub"))}</span>
-            <span class="small muted">${rbHas() ? `Continue your resume · last edited ${esc(new Date(S.resume.updated || Date.now()).toLocaleDateString(htmlLang(), { month: "short", day: "numeric" }))}` : "Guided steps, writing help, 4 templates and a PDF download. Saved only on this device."}</span></span>
-          <span class="btn sm feat-cta">${rbHas() ? esc(t("continue")) : esc(t("rb_card_cta"))}</span>
-        </a>
-      </section>
-      <div id="tlist" style="margin-top:16px" aria-live="polite"></div>
-      <p class="small muted" style="margin-top:20px">Between isn't affiliated with any company listed and doesn't earn money from them. Costs and requirements were checked ${esc(C.TOOLS_CHECKED)}; they can change, so confirm on the official site.</p>`;
-    const toolText = (x) => [x.name, x.what, x.who, x.fees, x.where, x.signup, x.ages, x.aid, ...(x.tags || []), ...(x.locations || [])].join(" ").toLowerCase();
+      ${resFoot()}`;
     function draw() {
       const ws = words(q).filter((w) => !STOP.has(w));
-      const match = (txt) => !ws.length || ws.some((w) => txt.includes(w));
-      const sections = [];
-      for (const c of C.TOOL_CATS) {
-        if (cat && cat !== c.id) continue;
-        let items;
-        if (c.id === "services") items = C.SERVICES.filter((sv) => match([sv.name, sv.desc, sv.eligibility, sv.next, ...(sv.cats || [])].join(" ").toLowerCase())).map(serviceRow);
-        else {
-          const tools = C.TOOLS.filter((x) => x.cat === c.id && match(toolText(x)));
-          // Categories with subcategories (like Education and learning) group their cards under small headings.
-          if (c.subs && tools.some((x) => x.sub)) {
-            items = c.subs.map((sb) => { const xs = tools.filter((x) => (x.sub || c.subs[0].id) === sb.id); return xs.length ? `<h3 class="res-sub" id="ts-${sb.id}">${esc(sb.title)}</h3>${sb.blurb ? `<p class="muted small res-sub-blurb">${esc(sb.blurb)}</p>` : ""}<div class="res-grid">${xs.map(toolRow).join("")}</div>` : ""; }).filter(Boolean);
-            if (!items.length) continue;
-            sections.push(`<section class="section res-sec" aria-labelledby="tc-${c.id}"><h2 id="tc-${c.id}">${esc(c.title)}</h2><p class="muted small">${esc(c.blurb)}</p>${items.join("")}</section>`);
-            continue;
-          }
-          items = tools.map(toolRow);
-        }
-        if (!items.length) continue;
-        sections.push(`<section class="section res-sec" aria-labelledby="tc-${c.id}"><h2 id="tc-${c.id}">${esc(c.title)}</h2><p class="muted small">${esc(c.blurb)}</p>
-          ${c.id === "flexible" ? flexCard() : ""}<div class="res-grid">${items.join("")}</div></section>`);
+      const browse = $("#resBrowse");
+      if (!ws.length) { $("#tlist").innerHTML = ""; browse.hidden = false; }
+      else {
+        browse.hidden = true;
+        const seen = new Set(); let total = 0;
+        const blocks = C.RES_HOME.map((c) => {
+          const hits = catItems(c).filter((id) => !seen.has(id) && ws.some((w) => resText(id).includes(w)));
+          hits.forEach((id) => seen.add(id)); total += hits.length;
+          return hits.length ? `<section class="section res-sec"><h2 class="res-sub"><a href="#/resources/${c.id}">${esc(c.title)}</a></h2><div class="res-grid">${hits.map(resRow).join("")}</div></section>` : "";
+        }).join("");
+        $("#tlist").innerHTML = total ? `<p class="small muted" style="margin-top:16px">${total} ${total === 1 ? "result" : "results"} for “${esc(q)}”</p>${blocks}` : `<p style="margin-top:16px">${esc(t("no_results"))}</p>`;
       }
-      $("#tlist").innerHTML = sections.join("") || `<p>${esc(t("no_results"))}</p>`;
-      const p = new URLSearchParams(); if (q) p.set("q", q); if (cat) p.set("type", cat);
-      history.replaceState(null, "", `#/resources${p.toString() ? "?" + p : ""}`);
+      replaceHash(`#/resources${q ? "?q=" + encodeURIComponent(q) : ""}`);
     }
-    $$("[data-tc]").forEach((b) => (b.onclick = () => { cat = b.dataset.tc; $$("[data-tc]").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
     $("#tq").onsubmit = (e) => { e.preventDefault(); q = $("#tqi").value.trim(); draw(); };
     $("#tqi").addEventListener("input", () => { q = $("#tqi").value.trim(); draw(); });
     draw();
+  });
+
+  route(/^\/resources\/([\w-]+)$/, (el, m) => {
+    const c = C.RES_HOME.find((x) => x.id === m[1]);
+    if (!c) { location.replace("#/resources"); return; }
+    const body = c.subs
+      ? `<section class="section" aria-labelledby="topH"><h2 id="topH" class="res-h2">Choose a topic</h2><ul class="topic-list">${c.subs.map((sb) => { const n = sb.items.filter(resItem).length; return n ? `<li><a class="topic tone-${c.tone}" href="#/resources/${c.id}/${sb.id}"><span class="topic-txt"><strong>${esc(sb.title)}</strong>${sb.blurb ? `<span>${esc(sb.blurb)}</span>` : ""}</span><span class="topic-n">${countLabel(n)}</span><span class="cat-chev">${icon("chev", 20)}</span></a></li>` : ""; }).join("")}</ul></section>`
+      : c.groups.map((g) => `<section class="section res-sec"><h2 class="res-sub">${esc(g.title)}</h2><div class="res-grid">${g.items.map(resRow).join("")}</div></section>`).join("");
+    el.innerHTML = `${backLink(t("resources_title"), "#/resources")}
+      <header class="cat-hero tone-${c.tone}"><span class="cat-ico lg">${icon(c.icon, 30)}</span><div><h1>${esc(c.title)}</h1><p>${esc(c.sub)}</p></div></header>
+      ${langNote()}${body}${alsoIn(c)}${resFoot()}`;
+  });
+
+  route(/^\/resources\/([\w-]+)\/([\w-]+)$/, (el, m) => {
+    const c = C.RES_HOME.find((x) => x.id === m[1]);
+    const sb = c && (c.subs || []).find((x) => x.id === m[2]);
+    if (!sb) { location.replace(c ? `#/resources/${c.id}` : "#/resources"); return; }
+    el.innerHTML = `${backLink(c.title, `#/resources/${c.id}`)}
+      <header class="sub-hero tone-${c.tone}"><h1>${esc(sb.title)}</h1>${sb.blurb ? `<p>${esc(sb.blurb)}</p>` : ""}</header>
+      ${langNote()}
+      ${sb.flex ? flexCard() : ""}
+      <div class="res-grid sub-grid">${sb.items.map(resRow).join("")}</div>
+      ${resFoot()}`;
   });
   // Compact cards for the Resources dashboard. Full details stay on each card's own page.
   function toolRow(x) {
@@ -686,7 +746,7 @@
     if (!x) { location.hash = "#/resources"; return; }
     trackRecent(x.id);
     const catT = C.TOOL_CATS.find((c) => c.id === x.cat);
-    el.innerHTML = `<nav class="crumbs"><a href="#/resources">${esc(t("resources_title"))}</a> / <a href="#/resources?type=${x.cat}">${esc(catT.title)}</a></nav>
+    el.innerHTML = `<nav class="crumbs"><a href="#/resources">${esc(t("resources_title"))}</a> / <a href="#/resources/${C.RES_TYPE_MAP[x.cat] || ""}">${esc((C.RES_HOME.find((r) => r.id === C.RES_TYPE_MAP[x.cat]) || catT).title)}</a></nav>
       <div class="guide-head"><div class="row">${costBadge(x.cost)}<span class="small muted">${esc(KIND_LABEL[x.kind] || KIND_LABEL.business)}</span></div><h1>${esc(x.name)}</h1><p style="font-size:1.0625rem">${esc(x.what)}</p>
         <div class="row"><a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(t("open_site"))}<span class="sr"> (opens in a new tab)</span></a>${saveBtn(x.id)}</div></div>
       ${langNote()}
@@ -1695,6 +1755,7 @@ You have two tools: search_between (Between's verified guides, services and apps
   shell();
   armIdle();
   window.addEventListener("hashchange", render);
+  window.addEventListener("scroll", () => { scrollMem[location.hash || "#/"] = window.scrollY; }, { passive: true });
   render();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   window.__between = { state: () => S, searchContent, geocode };
