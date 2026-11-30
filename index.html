@@ -627,6 +627,31 @@ ul.plain.rb-issues { list-style: none; padding-left: 0; }
 @media (max-width: 400px) { .btn-urgent { padding: 6px 10px; } .top select.lang-pick { max-width: 34vw; } }
 .cat-note { margin: -6px 0 14px; }
 
+/* ================= Benefits & Grants (Batch 1) ================= */
+.ben-tax { margin-top: 20px; }
+.ben-entry { margin: 20px 0 4px; grid-template-areas: "txt chev"; }
+.ben-card .ben-max { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; font-size: .9375rem; }
+.ben-glance { margin-top: 16px; }
+.ben-glance dl.kv dd { line-height: 1.5; }
+.ben-qa { display: grid; gap: 12px; }
+.ben-q { background: var(--surface); border-radius: var(--r-lg); padding: 16px 18px; box-shadow: 0 1px 2px rgba(26, 43, 51, .06); }
+.ben-q h3 { font-size: 1.0625rem; margin-bottom: 6px; }
+.ben-q p { line-height: 1.55; }
+.ben-q .row { margin-top: 10px; }
+.ben-src { margin-top: 6px; color: var(--ink-2); }
+.ben-legend { list-style: none; padding: 0; margin: -4px 0 16px; display: grid; gap: 8px; color: var(--ink-2); }
+.ben-legend li { display: flex; gap: 10px; align-items: baseline; }
+.ben-legend .ben-lbl { flex: none; }
+.ben-aka { margin: -4px 0 8px; }
+.ben-lbl { display: inline-block; font-size: .8125rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1px solid transparent; }
+.lbl-c { background: #E6EFE7; color: #2F4F38; border-color: #A9C6AF; }
+.lbl-g { background: #E5ECF4; color: #324B66; border-color: #A7BCD3; }
+.lbl-n { background: #F1EFEA; color: #4D4A42; border-color: #CFCAC0; }
+.lbl-m { background: #FFFFFF; color: #2F4F38; border-color: #7FA488; border-style: dashed; }
+.lbl-u { background: #F5E8E6; color: #7A3F39; border-color: #DDB6B0; }
+@media (min-width: 900px) { .ben-qa { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ben-need { color: var(--ink-2); font-style: italic; }
+
 </style>
 </head>
 <body>
@@ -667,7 +692,7 @@ const SERVICES = [
   { id: "svc-ei", cats: ["financial", "work"], level: "federal", name: "Employment Insurance (EI) regular benefits", desc: "Temporary income for people who lost their job through no fault of their own.", phone: "1-800-622-6232", eligibility: "Decided by Service Canada after you apply.", next: "Apply online right away. If you apply more than 4 weeks after your last day of work, you may lose benefits. You can apply before you have your Record of Employment.", url: "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html", sources: ["https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html"] },
   { id: "svc-ccb", cats: ["financial", "family"], level: "federal", name: "Canada child benefit (CCB)", desc: "A monthly tax-free payment for eligible families with children under 18.", eligibility: "Set by the Canada Revenue Agency. You must file taxes every year to keep receiving it.", next: "Apply once (usually when your child is born or when you become a resident), then file your taxes every year.", url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits.html", sources: ["https://www.canada.ca/en/revenue-agency/services/child-family-benefits.html", "https://www.canada.ca/en/services/taxes/child-and-family-benefits.html"] },
   { id: "svc-gst", cats: ["financial"], level: "federal", name: "Canada Groceries and Essentials Benefit (formerly the GST/HST credit)", desc: "A tax-free quarterly payment for individuals and families with low or modest income.", eligibility: "The CRA decides when you file your taxes.", next: "Most people don't need to apply: file your tax return every year, even with no income. New residents apply with Form RC151 (or RC66 if you have children).", url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html", sources: ["https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html", "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/gsthstc-apply.html", "https://www.canada.ca/en/services/taxes/child-and-family-benefits.html"] },
-  { id: "svc-eef", cats: ["financial", "shelter"], level: "city", name: "Emergency Energy Fund (utility arrears)", desc: "City help for Toronto residents who need assistance paying utility arrears. The Rent Bank covers rent only.", phone: "416-397-7368", next: "Call to ask about eligibility and how to apply.", url: "https://www.toronto.ca/community-people/housing-shelter/homeless-help/toronto-rent-bank/", sources: ["https://www.toronto.ca/community-people/housing-shelter/homeless-help/toronto-rent-bank/"] },
+  { id: "svc-eef", cats: ["financial", "shelter"], level: "city", name: "Emergency Energy Fund (utility arrears)", desc: "City help for low-income Toronto residents who are behind on hydro, gas or oil bills, or facing disconnection. Not for people on Ontario Works or ODSP (they ask their caseworker). The Rent Bank covers rent only.", phone: "647-727-8988", next: "Phone number being confirmed: the City's Emergency Energy Fund page lists 647-727-8988, and another City page lists 416-397-7368. If one doesn't work, try the other, or call 211. Neighbourhood Information Post answers Monday to Friday, 9 a.m. to 4:30 p.m.", url: "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/emergency-energy-fund-eef/", sources: ["https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/emergency-energy-fund-eef/", "https://www.toronto.ca/community-people/employment-social-support/housing-support/financial-housing-support/toronto-rent-bank/"] },
   { id: "svc-health811", cats: ["health"], level: "provincial", name: "Health811", desc: "Free, confidential health advice from a registered nurse, by phone or online chat, 24/7. Can also help you look for a family doctor. Not for emergencies.", phone: "811", altPhone: "1-866-797-0000", hours: "24 hours", eligibility: "Ontario residents. An OHIP number is not required.", url: "https://www.ontario.ca/health811", sources: ["https://ontariohealth.ca/content/dam/ontariohealth/documents/health811-printerable-poster3-11x17.pdf", "https://www.ontario.ca/locations/health"] },
   { id: "svc-tccs", cats: ["health"], level: "city", name: "Toronto Community Crisis Service", desc: "Free, confidential, in-person mental health crisis support from mobile crisis teams. Non-police-led. For non-emergency mental health crises.", phone: "211", hours: "24 hours", eligibility: "Toronto residents aged 16 or older.", next: "Call 211 and ask for crisis support. In an emergency, call 911.", url: "https://www.toronto.ca/CrisisService", sources: ["https://www.toronto.ca/CrisisService", "https://www.toronto.ca/tccs"] },
   { id: "svc-988", cats: ["health"], level: "federal", name: "9-8-8 Suicide Crisis Helpline", desc: "Call or text 9-8-8 any time if you are thinking about suicide or worried about someone.", phone: "988", hours: "24 hours", url: "https://988.ca/", sources: ["https://988.ca/get-help/what-to-expect"] },
@@ -822,7 +847,7 @@ const GUIDES = {
     where: "Online at the Toronto Rent Bank application site, or by phone.",
     steps: ["Check the screening questions.", "Apply online or call 416-397-7368 (Mon–Fri, 9 a.m.–4:30 p.m.).", "An intake worker reviews your situation."],
     expect: "The maximum grant for rent arrears is listed by the City as up to $5,000. You may still apply if you owe more.",
-    next: "Behind on hydro or gas instead? Ask about the Emergency Energy Fund at the same number.",
+    next: "Behind on hydro or gas instead? See the Emergency Energy Fund and LEAP in Resources, Benefits & Grants. On Ontario Works or ODSP? Ask your caseworker about the Housing Stabilization Fund.",
     contacts: [{ label: "Toronto Rent Bank", phone: "416-397-7368" }],
     links: [{ label: "Toronto Rent Bank (toronto.ca)", url: "https://www.toronto.ca/rentbank" }, { label: "Apply online", url: "https://applicant.torontorentbank.ca/" }],
     related: ["svc-rent-bank", "svc-eef"],
@@ -1093,7 +1118,7 @@ const NAVIGATOR = [
       if (a.now === "y") steps.push({ t: "Ontario Works may be worth applying for. Apply online or call 1-888-999-1142.", g: "ontario-works" });
       if (a.dis === "y") steps.push({ t: "ODSP may be worth looking into. You can apply for Ontario Works and ODSP together.", g: "odsp" });
       if (a.job === "y") steps.push({ t: "Apply for Employment Insurance now. Waiting more than 4 weeks after your last day may cost you benefits.", g: "ei" });
-      if (a.rent === "y") steps.push({ t: "Contact the Toronto Rent Bank (rent) or ask about the Emergency Energy Fund (utilities): 416-397-7368.", g: "rent-help" });
+      if (a.rent === "y") steps.push({ t: "Behind on rent: call the Toronto Rent Bank at 416-397-7368. Behind on utilities: see the Emergency Energy Fund (its phone number is being confirmed) and LEAP.", g: "rent-help" });
       if (a.kids === "y") steps.push({ t: "Make sure you receive the Canada child benefit, and consider a Child Care Fee Subsidy.", s: "svc-ccb" });
       if (a.tax !== "y") steps.push({ t: "File your taxes, even with no income. Many benefits depend on it.", g: "benefits-taxes" });
       if (!steps.length) steps.push({ t: "None of these programs stood out from your answers. Call 211 to talk through other options.", s: "svc-211" });
@@ -2667,6 +2692,7 @@ T({ id: "tool-skilled-trades", sub: "adult", kind: "public", name: "Skilled Trad
   edu.subs = L.subs.map((s) => ({ id: s.id, title: s.title, blurb: s.blurb, items: C5.TOOLS.filter((t) => t.cat === "learning" && (t.sub || L.subs[0].id) === s.id).map((t) => t.id) }));
   // Quick links: shortcuts to popular topics (they replace the old category filter buttons).
   const RES_QUICK = [
+    { label: "Benefits & Grants", href: "#/resources/benefits" },
     { label: "Crisis lines", href: "#/resources/help/crisis" },
     { label: "Rent help", href: "#/resources/housing/rent" },
     { label: "Food help", href: "#/resources/food" },
@@ -2678,6 +2704,2470 @@ T({ id: "tool-skilled-trades", sub: "adult", kind: "public", name: "Skilled Trad
   const RES_TYPE_MAP = { services: "help", food: "food", documents: "documents", learning: "learning", jobs: "work", flexible: "work", money: "money", transit: "transit" };
   Object.assign(C5, { RES_HOME, RES_QUICK, RES_TYPE_MAP });
 })();
+
+/* BENEFITS:BEGIN — generated by tools/benefits_data.py from the approved Batch 1 review; edit there, not here. */
+Object.assign(window.BETWEEN_CONTENT, {
+ "BENEFITS": [
+  {
+   "name": "Ontario Works",
+   "short": "Ontario Works (OW)",
+   "level": "provincial",
+   "levelNote": "Government of Ontario, delivered by the City of Toronto",
+   "type": "G",
+   "sit": [
+    "now"
+   ],
+   "guide": "ontario-works",
+   "svc": "svc-ow",
+   "lead": "Monthly money for food and housing for people in financial need, plus health benefits and help finding work. It's the program to apply for first when you can't pay for food or housing right now.",
+   "max": "Up to $733 a month for a single person",
+   "period": "Rates in effect since October 1, 2018, and still current on November 29, 2026",
+   "apply": "Online at ontario.ca/SocialAssistance, or call 1-888-999-1142",
+   "verified": "2026-11-29",
+   "link": [
+    "Apply for social assistance (ontario.ca)",
+    "https://www.ontario.ca/page/social-assistance"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "Monthly money for food and housing for people in financial need, plus health-related benefits (such as prescription drugs and eye exams) and help finding and keeping a job.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Works (Ontario)",
+       "https://www.ontario.ca/page/ontario-works"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "People in financial need who live in Ontario, are at least 16, and are willing to take part in activities that help them find work. Only Ontario Works can decide if you qualify.",
+     "l": "c",
+     "s": [
+      [
+       "Eligibility for Ontario Works (Ontario)",
+       "https://www.ontario.ca/page/eligibility-ontario-works-financial-assistance"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "Assets: up to $10,000 for a single person, $15,000 for a couple, $10,500 for a single parent with one child, plus $500 for each extra dependant. Your home isn't counted. Income: there's no fixed cut-off; your income must be lower than what Ontario Works would pay for your household.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Works directive 4.2: asset limits",
+       "https://www.ontario.ca/document/ontario-works-policy-directives/42-asset-limits"
+      ],
+      [
+       "Ontario Works assets policy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/assets/"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "At least 16 and an Ontario resident. People aged 16 or 17 have extra rules, so they should contact the office first.",
+     "l": "c",
+     "s": [
+      [
+       "Eligibility for Ontario Works (Ontario)",
+       "https://www.ontario.ca/page/eligibility-ontario-works-financial-assistance"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "Single person: $343 for basic needs plus up to $390 for housing, so up to $733 a month. Single parent with 1 child: $360 plus up to $642. Couple: $494 plus up to $642. Couple with 1 child: $494 plus up to $697. The housing part covers your actual rent or housing costs, up to the maximum. These rates have been in effect since October 1, 2018, and were still current on November 29, 2026.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Works (ontario.ca/ontarioworks)",
+       "https://www.ontario.ca/ontarioworks"
+      ],
+      [
+       "Ontario Works rates (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/employment-support/employment-seekers-in-financial-need/ontario-works-rates"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Monthly. Separate short-term Emergency Assistance is available for people in a crisis.",
+     "l": "c",
+     "s": [
+      [
+       "Emergency Assistance (City of Toronto)",
+       "https://www.toronto.ca/services-payments/assistance/"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "The official pages don't say whether payments can be backdated.",
+     "l": "n",
+     "s": []
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "You can apply for ODSP while on Ontario Works. Child benefits such as the Canada Child Benefit and Ontario Child Benefit must be reported but aren't deducted (as explained by a municipal Ontario Works office). Most other income is counted.",
+     "l": "g",
+     "s": [
+      [
+       "ODSP directive 1.1: applications",
+       "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/11-applications"
+      ],
+      [
+       "Ontario Works rates (Simcoe County, a municipal OW office)",
+       "https://simcoe.ca/residents/ontario-works/rates/"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "For everyone applying: SIN, birth certificate or immigration papers, and health card. Also bank information, income and asset details, and an email address to apply online. You can apply before you have everything.",
+     "l": "g",
+     "s": [
+      [
+       "Ontario Works (York Region, a municipal OW office)",
+       "https://www.york.ca/node/44096"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "Online, 24/7, in about 20 to 30 minutes (you need an email address), or by phone at 1-888-999-1142 (TTY 1-800-387-5559), Monday to Friday, 8:30 a.m. to 5 p.m. A caseworker then contacts you to check your information.",
+     "l": "c",
+     "s": [
+      [
+       "How to apply for Ontario Works (City of Toronto)",
+       "https://www.toronto.ca/wp-content/uploads/2025/01/944f-How-to-Apply-for-Ontario-WorksENGLISHFINAL.pdf"
+      ],
+      [
+       "Apply for social assistance (Ontario)",
+       "https://www.ontario.ca/page/social-assistance"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "Apply for social assistance (ontario.ca)",
+     "l": "c",
+     "s": [
+      [
+       "Apply for social assistance (ontario.ca)",
+       "https://www.ontario.ca/page/social-assistance"
+      ]
+     ]
+    }
+   ],
+   "works": [
+    {
+     "id": "odsp",
+     "note": "If you have a disability, you can apply for ODSP while on Ontario Works.",
+     "need": "ODSP's own disability review"
+    },
+    {
+     "id": "hsf",
+     "note": "On Ontario Works and behind on rent or utilities? Ask your caseworker about the Housing Stabilization Fund.",
+     "need": "an emergency housing need"
+    },
+    {
+     "id": "ccb-ocb",
+     "note": "Families on Ontario Works can also get the Canada Child Benefit and Ontario Child Benefit.",
+     "need": "a tax return filed every year"
+    }
+   ],
+   "id": "ontario-works",
+   "sources": [
+    [
+     "Ontario Works (Ontario)",
+     "https://www.ontario.ca/page/ontario-works"
+    ],
+    [
+     "Eligibility for Ontario Works (Ontario)",
+     "https://www.ontario.ca/page/eligibility-ontario-works-financial-assistance"
+    ],
+    [
+     "Ontario Works directive 4.2: asset limits",
+     "https://www.ontario.ca/document/ontario-works-policy-directives/42-asset-limits"
+    ],
+    [
+     "Ontario Works assets policy (City of Toronto)",
+     "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/assets/"
+    ],
+    [
+     "Ontario Works (ontario.ca/ontarioworks)",
+     "https://www.ontario.ca/ontarioworks"
+    ],
+    [
+     "Ontario Works rates (City of Toronto)",
+     "https://www.toronto.ca/community-people/employment-social-support/employment-support/employment-seekers-in-financial-need/ontario-works-rates"
+    ],
+    [
+     "Emergency Assistance (City of Toronto)",
+     "https://www.toronto.ca/services-payments/assistance/"
+    ],
+    [
+     "ODSP directive 1.1: applications",
+     "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/11-applications"
+    ],
+    [
+     "Ontario Works rates (Simcoe County, a municipal OW office)",
+     "https://simcoe.ca/residents/ontario-works/rates/"
+    ],
+    [
+     "Ontario Works (York Region, a municipal OW office)",
+     "https://www.york.ca/node/44096"
+    ],
+    [
+     "How to apply for Ontario Works (City of Toronto)",
+     "https://www.toronto.ca/wp-content/uploads/2025/01/944f-How-to-Apply-for-Ontario-WorksENGLISHFINAL.pdf"
+    ],
+    [
+     "Apply for social assistance (Ontario)",
+     "https://www.ontario.ca/page/social-assistance"
+    ],
+    [
+     "Apply for social assistance (ontario.ca)",
+     "https://www.ontario.ca/page/social-assistance"
+    ]
+   ]
+  },
+  {
+   "name": "Ontario Disability Support Program",
+   "short": "ODSP",
+   "level": "provincial",
+   "type": "C",
+   "sit": [
+    "disability"
+   ],
+   "guide": "odsp",
+   "svc": "svc-odsp",
+   "lead": "Monthly money and health benefits for people with a disability who are in financial need. You can keep the first $1,000 a month you earn from work, and the amount rises with inflation every July.",
+   "max": "Up to $1,436 a month for a single person",
+   "period": "From July 1, 2026 (changes each July)",
+   "apply": "Online at ontario.ca/SocialAssistance, by phone at 1-888-999-1142, or through your Ontario Works caseworker",
+   "verified": "2026-11-30",
+   "link": [
+    "ODSP (ontario.ca)",
+    "https://www.ontario.ca/odsp"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "Monthly money for living costs such as food and rent, plus health benefits, for people with a disability who are in financial need.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Disability Support Program (Ontario)",
+       "https://www.ontario.ca/odsp"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "You must be in financial need and meet ODSP's definition of disability: a substantial physical or mental impairment, continuous or recurrent, expected to last a year or more, that substantially restricts your ability to work, care for yourself or take part in community life, verified by an approved health care professional. Some people (\"prescribed classes\") don't need the disability review.",
+     "l": "c",
+     "s": [
+      [
+       "ODSP eligibility (Ontario)",
+       "https://www.ontario.ca/page/ontario-disability-support-program-eligibility-income-support"
+      ],
+      [
+       "ODSP directive 1.2: disability",
+       "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/12-disability"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "Assets: up to $40,000 for a single person, $50,000 for a couple, plus $500 for each other dependant. ODSP can approve a higher limit to save for an approved disability-related item. Work income: the first $1,000 a month of take-home pay isn't counted; after that, your payment goes down by 75 cents for each extra dollar (you keep 25%).",
+     "l": "c",
+     "s": [
+      [
+       "ODSP directive 4.1: assets",
+       "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/41-definition-and"
+      ],
+      [
+       "ODSP directive 5.3: earnings",
+       "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/53-deductions"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "Ontario resident. The pages I could read don't state a separate minimum age for ODSP itself.",
+     "l": "n",
+     "s": [
+      [
+       "ODSP eligibility (Ontario)",
+       "https://www.ontario.ca/page/ontario-disability-support-program-eligibility-income-support"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "Single person: $825 for basic needs plus up to $611 for housing, so up to $1,436 a month, from July 1, 2026. Couples and families get different amounts, and ODSP tells you yours. More may be paid for some needs, such as transportation to medical appointments.",
+     "l": "c",
+     "s": [
+      [
+       "Income support from ODSP (Ontario)",
+       "https://www.ontario.ca/page/income-support-odsp"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Monthly, adjusted for inflation each July.",
+     "l": "c",
+     "s": [
+      [
+       "Working and earning on ODSP (Ontario)",
+       "https://www.ontario.ca/page/working-and-earning-ontario-disability-support-program"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "Yes. Payments start from when your application was complete: that date if you applied directly to ODSP, or the first day of the next month if you applied through Ontario Works. The old four-month limit on back pay was removed in 2006.",
+     "l": "c",
+     "s": [
+      [
+       "ODSP directive 1.4: date of grant",
+       "https://ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/14-date-grant"
+      ]
+     ]
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "If you need money right away, Ontario Works checks your eligibility first and can pay you while ODSP reviews your application. CPP and CPP Disability count as income and are deducted from ODSP; CPP benefits paid for children are exempt. The Canada Child Benefit and Ontario Child Benefit aren't counted. In Ontario, the Canada Disability Benefit doesn't affect ODSP.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Disability Support Program (Ontario)",
+       "https://www.ontario.ca/odsp"
+      ],
+      [
+       "ODSP directive 1.1: applications",
+       "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/11-applications"
+      ],
+      [
+       "ODSP directive 5.1: income",
+       "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/51-definition-and"
+      ],
+      [
+       "ODSP directive 5.14: benefits for families with children",
+       "https://ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/514-treatment-federal"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "Financial information for you and your family first. If you qualify financially, you get a Disability Determination Package: 4 forms, 2 completed by you and 2 by your health care professional, at no cost to you.",
+     "l": "c",
+     "s": [
+      [
+       "Applying for ODSP through Ontario Works (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/applying-for-ontario-disability-support-program-through-ontario-works/"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "Online at ontario.ca/SocialAssistance, by phone at 1-888-999-1142, or through your Ontario Works caseworker. After the financial check, you have 90 days to return the Disability Determination Package; you can ask in writing for more time.",
+     "l": "c",
+     "s": [
+      [
+       "ODSP eligibility (Ontario)",
+       "https://www.ontario.ca/page/ontario-disability-support-program-eligibility-income-support"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "ODSP (ontario.ca)",
+     "l": "c",
+     "s": [
+      [
+       "ODSP (ontario.ca)",
+       "https://www.ontario.ca/odsp"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "Decisions can take months, which is why people in urgent need apply through Ontario Works first. A community legal clinic can help with refusals and appeals."
+   ],
+   "works": [
+    {
+     "id": "cdb",
+     "note": "You might also be able to get the Canada Disability Benefit. In Ontario it doesn't reduce ODSP.",
+     "need": "Disability Tax Credit approval, age 18 to 64, and a tax return for you and your partner"
+    },
+    {
+     "id": "dtc",
+     "note": "ODSP and the Disability Tax Credit use different definitions of disability. Approval for one doesn't mean approval for the other.",
+     "need": "a separate application on Form T2201"
+    },
+    {
+     "id": "hsf",
+     "note": "On ODSP and behind on rent or utilities? Ask your caseworker about the Housing Stabilization Fund.",
+     "need": "a referral from your ODSP caseworker"
+    },
+    {
+     "id": "trillium",
+     "note": "You might also be able to get the Ontario Trillium Benefit.",
+     "need": "a tax return with Form ON-BEN"
+    }
+   ],
+   "id": "odsp",
+   "sources": [
+    [
+     "Ontario Disability Support Program (Ontario)",
+     "https://www.ontario.ca/odsp"
+    ],
+    [
+     "ODSP eligibility (Ontario)",
+     "https://www.ontario.ca/page/ontario-disability-support-program-eligibility-income-support"
+    ],
+    [
+     "ODSP directive 1.2: disability",
+     "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/12-disability"
+    ],
+    [
+     "ODSP directive 4.1: assets",
+     "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/41-definition-and"
+    ],
+    [
+     "ODSP directive 5.3: earnings",
+     "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/53-deductions"
+    ],
+    [
+     "Income support from ODSP (Ontario)",
+     "https://www.ontario.ca/page/income-support-odsp"
+    ],
+    [
+     "Working and earning on ODSP (Ontario)",
+     "https://www.ontario.ca/page/working-and-earning-ontario-disability-support-program"
+    ],
+    [
+     "ODSP directive 1.4: date of grant",
+     "https://ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/14-date-grant"
+    ],
+    [
+     "ODSP directive 1.1: applications",
+     "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/11-applications"
+    ],
+    [
+     "ODSP directive 5.1: income",
+     "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/51-definition-and"
+    ],
+    [
+     "ODSP directive 5.14: benefits for families with children",
+     "https://ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/514-treatment-federal"
+    ],
+    [
+     "Applying for ODSP through Ontario Works (City of Toronto)",
+     "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/applying-for-ontario-disability-support-program-through-ontario-works/"
+    ],
+    [
+     "ODSP (ontario.ca)",
+     "https://www.ontario.ca/odsp"
+    ]
+   ]
+  },
+  {
+   "name": "Canada Disability Benefit",
+   "short": "Canada Disability Benefit",
+   "level": "federal",
+   "type": "C",
+   "sit": [
+    "disability"
+   ],
+   "guide": "cdb",
+   "lead": "A federal monthly payment for working-age people with a disability and a low income who are approved for the Disability Tax Credit. In Ontario it doesn't reduce ODSP.",
+   "max": "Up to $204.20 a month",
+   "period": "July 2026 to June 2027",
+   "apply": "Online (fastest), by phone, in person at Service Canada, or by mail",
+   "verified": "2026-11-30",
+   "link": [
+    "Canada Disability Benefit (canada.ca)",
+    "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit.html"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "A federal monthly payment for people aged 18 to 64 with a disability and a low income.",
+     "l": "c",
+     "s": [
+      [
+       "Canada Disability Benefit (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit.html"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "All of these: aged 18 to 64; approved for the Disability Tax Credit; a Canadian resident for tax purposes; you (and your spouse or common-law partner, if you have one) filed a 2025 tax return; and you're a citizen, permanent resident, registered (or entitled to be registered) under the Indian Act, a protected person, or a temporary resident who has lived in Canada for the past 18 months.",
+     "l": "c",
+     "s": [
+      [
+       "Canada Disability Benefit: eligibility (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/eligibility.html"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "No asset test. Canada.ca says the payment starts going down once adjusted family net income passes $23,000 (single) or $32,500 (couple), counted after a working income exemption, by 20% of the income above that line (10% each if both partners qualify). These income lines are the figures Canada.ca currently lists; its own note says its examples still use July 2025 to June 2026 data, so they may be adjusted for 2026 to 2027.",
+     "l": "c",
+     "s": [
+      [
+       "Canada Disability Benefit: how much (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/amount.html"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "18 to 64. You can apply up to 6 months before turning 18, but nothing is paid until you're 18.",
+     "l": "c",
+     "s": [
+      [
+       "Canada Disability Benefit: eligibility (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/eligibility.html"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "Up to $204.20 a month from July 2026 to June 2027 (it was $200 the year before). Working income exemption for this period: $10,210 single, $14,294 couple.",
+     "l": "c",
+     "s": [
+      [
+       "Canada Disability Benefit: how much (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/amount.html"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Monthly, on the third Thursday of the month.",
+     "l": "c",
+     "s": [
+      [
+       "Canada Disability Benefit (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit.html"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "Yes: up to 24 months back from when your application is received, but never for months before June 2025. People 65 or older can still get back pay up to the month they turned 65.",
+     "l": "c",
+     "s": [
+      [
+       "Canada Disability Benefit (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit.html"
+      ],
+      [
+       "Canada Disability Benefit: eligibility (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/eligibility.html"
+      ]
+     ]
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "In Ontario, the Canada Disability Benefit doesn't affect your ODSP eligibility or payment. Qualifying for the Disability Tax Credit doesn't mean you'll get this benefit: income, age and tax filing rules still apply.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Disability Support Program (Ontario)",
+       "https://www.ontario.ca/odsp"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "Your SIN, legal status in Canada and mailing address (and the 6-digit code if Service Canada sent you a letter). Helpful: banking details for direct deposit and your 2024 net income (line 23600).",
+     "l": "c",
+     "s": [
+      [
+       "Canada Disability Benefit: apply (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/apply.html"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "Online (fastest), by phone with Service Canada, in person at a Service Canada office, or by mailing a paper form. A trusted person can help, or a legal representative can apply with proof of authority.",
+     "l": "c",
+     "s": [
+      [
+       "Canada Disability Benefit: apply (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/apply.html"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "Canada Disability Benefit (canada.ca)",
+     "l": "c",
+     "s": [
+      [
+       "Canada Disability Benefit (canada.ca)",
+       "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit.html"
+      ]
+     ]
+    }
+   ],
+   "works": [
+    {
+     "id": "dtc",
+     "note": "You need Disability Tax Credit approval first.",
+     "need": "a medical practitioner to complete Form T2201"
+    },
+    {
+     "id": "odsp",
+     "note": "You can get this benefit and ODSP at the same time in Ontario.",
+     "need": "ODSP's own eligibility rules"
+    }
+   ],
+   "id": "cdb",
+   "sources": [
+    [
+     "Canada Disability Benefit (Canada.ca)",
+     "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit.html"
+    ],
+    [
+     "Canada Disability Benefit: eligibility (Canada.ca)",
+     "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/eligibility.html"
+    ],
+    [
+     "Canada Disability Benefit: how much (Canada.ca)",
+     "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/amount.html"
+    ],
+    [
+     "Ontario Disability Support Program (Ontario)",
+     "https://www.ontario.ca/odsp"
+    ],
+    [
+     "Canada Disability Benefit: apply (Canada.ca)",
+     "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/apply.html"
+    ],
+    [
+     "Canada Disability Benefit (canada.ca)",
+     "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit.html"
+    ]
+   ]
+  },
+  {
+   "name": "Disability Tax Credit",
+   "short": "Disability Tax Credit (DTC)",
+   "level": "federal",
+   "type": "A",
+   "sit": [
+    "disability",
+    "children"
+   ],
+   "lead": "A tax credit for people with a severe, long-lasting impairment, or the family members who support them. Approval also opens the door to several other programs, each with its own rules.",
+   "max": "A $10,138 disability amount, plus up to $5,914 for a child under 18 (claimed on the tax return, not paid as cash)",
+   "period": "2025 tax year",
+   "apply": "Form T2201, Disability Tax Credit Certificate, sent with the digital application or by mail",
+   "verified": "2026-11-29",
+   "link": [
+    "Disability tax credit (canada.ca)",
+    "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "A tax credit that reduces the income tax a person with a disability, or a family member supporting them, may have to pay. It's \"non-refundable\": it lowers tax owed but isn't paid out as cash on its own.",
+     "l": "c",
+     "s": [
+      [
+       "Disability tax credit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "A medical practitioner must certify one of these: a severe and prolonged impairment in one area; significant limitations in two or more areas that together equal one severe impairment; or therapy to support a vital function. Areas: walking, mental functions, dressing, feeding, eliminating, hearing, speaking, vision. The restriction must last, or be expected to last, at least 12 months in a row and be present nearly all the time (generally 90%).",
+     "l": "c",
+     "s": [
+      [
+       "Disability tax credit: who is eligible (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/eligible-dtc.html"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "None for approval. The credit only saves money if someone has income tax to reduce; if the person has little income, a supporting family member may be able to use it.",
+     "l": "c",
+     "s": [
+      [
+       "Disability tax credit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "Any age. People 18 or older claim the disability amount; for a child under 18 a supplement is added.",
+     "l": "c",
+     "s": [
+      [
+       "Disability tax credit: claiming (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/claiming-dtc.html"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "2025 tax year: disability amount of $10,138; supplement for children under 18 of up to $5,914. These are amounts claimed on the tax return, not cash payments.",
+     "l": "c",
+     "s": [
+      [
+       "Disability tax credit: claiming (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/claiming-dtc.html"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Claimed on each year's tax return while approved.",
+     "l": "g",
+     "s": []
+    },
+    {
+     "q": "Back pay?",
+     "a": "The CRA lists amounts you may claim for the past 10 years, by changing earlier tax returns.",
+     "l": "c",
+     "s": [
+      [
+       "Disability tax credit: claiming (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/claiming-dtc.html"
+      ]
+     ]
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "Approval is needed for the Child Disability Benefit, the Canada Workers Benefit disability supplement, the RDSP and the Canada Disability Benefit. Each still has its own rules: approval alone doesn't mean you'll get any of them.",
+     "l": "c",
+     "s": [
+      [
+       "CRA webinar for persons with disabilities",
+       "https://www.canada.ca/en/revenue-agency/news/cra-multimedia-library/individuals-video-gallery/webinar-persons-disabilities.html"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "Form T2201, Disability Tax Credit Certificate: one part for you, and one part your medical practitioner completes.",
+     "l": "c",
+     "s": [
+      [
+       "Disability tax credit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "Send the two-part application with the CRA's digital DTC application or by mail, not through \"submit documents\" in a CRA account.",
+     "l": "c",
+     "s": [
+      [
+       "Disability tax credit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "Disability tax credit (canada.ca)",
+     "l": "c",
+     "s": [
+      [
+       "Disability tax credit (canada.ca)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "Not stated on the official pages: how long processing takes, and whether medical practitioners can charge to complete the form.",
+    "Beware of companies that charge a percentage of your refund to apply for you. Applying directly with the CRA is free."
+   ],
+   "works": [
+    {
+     "id": "cdb",
+     "note": "You might also be able to get the Canada Disability Benefit.",
+     "need": "age 18 to 64, a low income and a tax return for you and your partner"
+    },
+    {
+     "id": "cwb",
+     "note": "Working on a low income? You might also get the Canada Workers Benefit disability supplement.",
+     "need": "income from work below the limits"
+    },
+    {
+     "id": "ccb-ocb",
+     "note": "For a child under 18, the family might also get the Child Disability Benefit with the Canada Child Benefit.",
+     "need": "eligibility for the Canada Child Benefit"
+    }
+   ],
+   "id": "dtc",
+   "sources": [
+    [
+     "Disability tax credit (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html"
+    ],
+    [
+     "Disability tax credit: who is eligible (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/eligible-dtc.html"
+    ],
+    [
+     "Disability tax credit: claiming (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/claiming-dtc.html"
+    ],
+    [
+     "CRA webinar for persons with disabilities",
+     "https://www.canada.ca/en/revenue-agency/news/cra-multimedia-library/individuals-video-gallery/webinar-persons-disabilities.html"
+    ],
+    [
+     "Disability tax credit (canada.ca)",
+     "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html"
+    ]
+   ]
+  },
+  {
+   "name": "Canada Child Benefit and Ontario Child Benefit",
+   "short": "Canada Child Benefit + Ontario Child Benefit",
+   "level": "federal",
+   "levelNote": "Government of Canada and Government of Ontario, paid together by the CRA",
+   "type": "D",
+   "sit": [
+    "children",
+    "newcomer"
+   ],
+   "svc": "svc-ccb",
+   "guide": "benefits-taxes",
+   "lead": "Tax-free monthly payments for families with children under 18. One application covers both, and they arrive in the same deposit.",
+   "max": "Up to $8,157 a year per child under 6 and $6,883 per child aged 6 to 17, plus up to $146.66 a month per child from the Ontario Child Benefit",
+   "period": "July 2026 to June 2027",
+   "apply": "Tick the box when registering a birth, add the child in your CRA account, or mail Form RC66",
+   "verified": "2026-11-30",
+   "link": [
+    "Canada child benefit (canada.ca)",
+    "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview.html"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "Tax-free monthly payments to help with the cost of raising children under 18. The Ontario Child Benefit is funded by Ontario and paid by the CRA in the same deposit as the Canada Child Benefit.",
+     "l": "c",
+     "s": [
+      [
+       "Province of Ontario programs (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "All of these: you live with a child under 18; you're mainly responsible for their care; you're a Canadian resident for tax purposes; and you or your spouse or partner is a citizen, permanent resident, protected person, registered (or entitled to be) under the Indian Act, or a temporary resident who has lived in Canada for the past 18 months and has a valid permit in the 19th month. People holding only a Refugee Protection Claimant Document aren't eligible.",
+     "l": "c",
+     "s": [
+      [
+       "Canada child benefit: before you apply (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview/canada-child-benefit-before-you-apply.html"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "No asset test. Both are income-tested on adjusted family net income: the Ontario Child Benefit starts going down above $26,865. The Canada Child Benefit threshold for July 2026 to June 2027 isn't on the CRA's page yet, so use the CRA's calculator to estimate your amount.",
+     "l": "c",
+     "s": [
+      [
+       "Province of Ontario programs (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html"
+      ],
+      [
+       "Child and family benefits calculator (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/child-family-benefits-calculator.html"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "For children under 18. Canadian resident for tax purposes.",
+     "l": "c",
+     "s": [
+      [
+       "Canada child benefit: before you apply (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview/canada-child-benefit-before-you-apply.html"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "July 2026 to June 2027: Canada Child Benefit up to $8,157 per child under 6 and up to $6,883 per child aged 6 to 17 per year; Ontario Child Benefit up to $146.66 per child per month. Families with a child approved for the Disability Tax Credit may also get the Child Disability Benefit: up to $3,480 a year for July 2026 to June 2027.",
+     "l": "c",
+     "s": [
+      [
+       "Canada Child Benefit payments increasing in 2026-2027 (Government of Canada)",
+       "https://www.canada.ca/en/employment-social-development/news/2026/07/canada-child-benefit-payments-increasing-in-2026-2027.html"
+      ],
+      [
+       "Province of Ontario programs (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html"
+      ],
+      [
+       "Child disability benefit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/child-disability-benefit.html"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Monthly. Recalculated every July from the previous year's tax return.",
+     "l": "c",
+     "s": [
+      [
+       "Canada child benefit: keep getting your payments (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/get-payments.html"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "You can apply for past periods. For periods starting more than 11 months ago, the CRA asks for extra proof (citizenship, residence, birth and primary care). The page doesn't state an overall limit.",
+     "l": "c",
+     "s": [
+      [
+       "Canada child benefit: how to apply (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview/canada-child-benefit-apply.html"
+      ]
+     ]
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "ODSP doesn't count these child benefits as income. For Ontario Works, a municipal office explains that they're reported but not deducted. The Child Disability Benefit needs the child to be approved for the Disability Tax Credit.",
+     "l": "m",
+     "s": [
+      [
+       "ODSP directive 5.14: benefits for families with children",
+       "https://ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/514-treatment-federal"
+      ],
+      [
+       "Ontario Works rates (Simcoe County, a municipal OW office)",
+       "https://simcoe.ca/residents/ontario-works/rates/"
+      ],
+      [
+       "Child disability benefit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/child-disability-benefit.html"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "Proof of birth (such as a birth certificate) if the CRA has never paid benefits for the child and you apply online or by mail. Newcomers also complete Schedule RC66SCH. Documents not in English or French need a translation.",
+     "l": "c",
+     "s": [
+      [
+       "Canada child benefit: how to apply (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview/canada-child-benefit-apply.html"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "Easiest: tick the box when registering a newborn's birth. Or add the child in your CRA account, or mail Form RC66. After that, you and your spouse or partner must file taxes every year, by April 30, even with no income, or payments stop.",
+     "l": "c",
+     "s": [
+      [
+       "Canada child benefit: how to apply (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview/canada-child-benefit-apply.html"
+      ],
+      [
+       "Canada child benefit: keep getting your payments (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/get-payments.html"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "Canada child benefit (canada.ca)",
+     "l": "c",
+     "s": [
+      [
+       "Canada child benefit (canada.ca)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview.html"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "If you left an abusive partner, you can apply without contacting that partner: the CRA accepts a letter from a shelter, a police report or a protection order instead."
+   ],
+   "noteSrc": [
+    [
+     "Women in shelters factsheet (CRA)",
+     "https://www.canada.ca/content/dam/cra-arc/camp-promo/factsheet/fctsht_wmn_shltrs-en.pdf"
+    ]
+   ],
+   "works": [
+    {
+     "id": "cgeb",
+     "note": "You might also get the child amount of the Canada Groceries and Essentials Benefit.",
+     "need": "a tax return every year"
+    },
+    {
+     "id": "dtc",
+     "note": "For a child with a disability, Disability Tax Credit approval can add the Child Disability Benefit.",
+     "need": "Form T2201 approved by the CRA"
+    }
+   ],
+   "id": "ccb-ocb",
+   "sources": [
+    [
+     "Province of Ontario programs (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html"
+    ],
+    [
+     "Canada child benefit: before you apply (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview/canada-child-benefit-before-you-apply.html"
+    ],
+    [
+     "Child and family benefits calculator (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/child-family-benefits-calculator.html"
+    ],
+    [
+     "Canada Child Benefit payments increasing in 2026-2027 (Government of Canada)",
+     "https://www.canada.ca/en/employment-social-development/news/2026/07/canada-child-benefit-payments-increasing-in-2026-2027.html"
+    ],
+    [
+     "Child disability benefit (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/child-disability-benefit.html"
+    ],
+    [
+     "Canada child benefit: keep getting your payments (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/get-payments.html"
+    ],
+    [
+     "Canada child benefit: how to apply (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview/canada-child-benefit-apply.html"
+    ],
+    [
+     "ODSP directive 5.14: benefits for families with children",
+     "https://ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/514-treatment-federal"
+    ],
+    [
+     "Ontario Works rates (Simcoe County, a municipal OW office)",
+     "https://simcoe.ca/residents/ontario-works/rates/"
+    ],
+    [
+     "Canada child benefit (canada.ca)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview.html"
+    ]
+   ]
+  },
+  {
+   "name": "Canada Groceries and Essentials Benefit",
+   "short": "Canada Groceries and Essentials Benefit (formerly the GST/HST credit)",
+   "level": "federal",
+   "type": "A",
+   "sit": [
+    "senior",
+    "children",
+    "student",
+    "lowpay",
+    "newcomer"
+   ],
+   "svc": "svc-gst",
+   "guide": "benefits-taxes",
+   "lead": "A tax-free payment every three months to help with groceries and everyday essentials. It replaced the GST/HST credit in July 2026, with the same rules and 25% more money for five years.",
+   "max": "Up to $679 a year for a single person, $890 for a couple, plus $234 per child under 19",
+   "period": "July 2026 to June 2027",
+   "apply": "File your tax return every year, even with no income",
+   "verified": "2026-11-30",
+   "link": [
+    "Canada Groceries and Essentials Benefit (canada.ca)",
+    "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "A tax-free payment every three months to help people with low and modest incomes pay for groceries and everyday essentials. It replaced the GST/HST credit in July 2026; who qualifies and how it's calculated didn't change.",
+     "l": "c",
+     "s": [
+      [
+       "Canada Groceries and Essentials Benefit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "You're a resident of Canada for income tax purposes when payments are made, and you're 19 or older, or younger but have (or had) a spouse or partner, or are (or were) a parent living with your child. Your income must be low enough; the CRA works this out from your tax return.",
+     "l": "c",
+     "s": [
+      [
+       "CRA guide RC4210, 2026-2027",
+       "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/canada-groceries-essentials-benefit.html"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "No asset test. Based on adjusted family net income from your 2025 tax return. The CRA doesn't publish the income levels where it stops, so use its calculator to estimate your amount.",
+     "l": "c",
+     "s": [
+      [
+       "Canada Groceries and Essentials Benefit: how much (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/how-much.html"
+      ],
+      [
+       "Child and family benefits calculator (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/child-family-benefits-calculator.html"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "19 or older (or the exceptions above); Canadian resident for tax purposes.",
+     "l": "c",
+     "s": [
+      [
+       "CRA guide RC4210, 2026-2027",
+       "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/canada-groceries-essentials-benefit.html"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "July 2026 to June 2027: up to $679 for a single person, up to $890 for a couple, and up to $234 for each child under 19.",
+     "l": "c",
+     "s": [
+      [
+       "Canada Groceries and Essentials Benefit: how much (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/how-much.html"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Paid four times a year and recalculated every July. The 25% increase lasts five years (2026 to 2031).",
+     "l": "c",
+     "s": [
+      [
+       "Canada Groceries and Essentials Benefit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "The official pages don't say.",
+     "l": "n",
+     "s": []
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "It's separate from, and paid in addition to, the Canada Child Benefit. Couples get one payment for the family; the amount is the same whichever partner gets it.",
+     "l": "c",
+     "s": [
+      [
+       "CRA guide RC4210, 2026-2027",
+       "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/canada-groceries-essentials-benefit.html"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "None beyond your tax return.",
+     "l": "c",
+     "s": [
+      [
+       "Canada Groceries and Essentials Benefit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "File your tax return every year, even with no income; the CRA checks automatically. People new to Canada can apply before their first tax return (Form RC151).",
+     "l": "c",
+     "s": [
+      [
+       "Canada Groceries and Essentials Benefit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "Canada Groceries and Essentials Benefit (canada.ca)",
+     "l": "c",
+     "s": [
+      [
+       "Canada Groceries and Essentials Benefit (canada.ca)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html"
+      ]
+     ]
+    }
+   ],
+   "works": [
+    {
+     "id": "trillium",
+     "note": "You might also be able to get the Ontario Trillium Benefit.",
+     "need": "a tax return with Form ON-BEN"
+    },
+    {
+     "id": "ccb-ocb",
+     "note": "With children, you might also get the Canada Child Benefit and Ontario Child Benefit.",
+     "need": "a child under 18 in your care"
+    }
+   ],
+   "id": "cgeb",
+   "sources": [
+    [
+     "Canada Groceries and Essentials Benefit (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html"
+    ],
+    [
+     "CRA guide RC4210, 2026-2027",
+     "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/canada-groceries-essentials-benefit.html"
+    ],
+    [
+     "Canada Groceries and Essentials Benefit: how much (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/how-much.html"
+    ],
+    [
+     "Child and family benefits calculator (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/child-family-benefits-calculator.html"
+    ],
+    [
+     "Canada Groceries and Essentials Benefit (canada.ca)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html"
+    ]
+   ]
+  },
+  {
+   "name": "Ontario Trillium Benefit",
+   "short": "Ontario Trillium Benefit (OTB)",
+   "level": "provincial",
+   "type": "A",
+   "sit": [
+    "senior",
+    "student",
+    "lowpay"
+   ],
+   "guide": "trillium-benefit",
+   "lead": "Ontario's tax-free help with rent or property tax, energy costs and sales tax. Renters often miss it because it needs one extra form with the tax return.",
+   "max": "Up to $1,307 a year for energy and property tax (ages 18 to 64; $1,488 at 65+), plus up to $378 per person in sales tax relief",
+   "period": "2026 benefit year (July 2026 to June 2027)",
+   "apply": "File your 2025 tax return and fill in Form ON-BEN",
+   "verified": "2026-11-30",
+   "link": [
+    "Ontario Trillium Benefit (ontario.ca)",
+    "https://www.ontario.ca/trilliumbenefit"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "One tax-free payment combining three Ontario credits: the Ontario Energy and Property Tax Credit (help with rent or property tax and energy costs), the Ontario Sales Tax Credit, and the Northern Ontario Energy Credit. You need to qualify for at least one.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Trillium Benefit (Ontario)",
+       "https://www.ontario.ca/trilliumbenefit"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "Energy and Property Tax Credit: an Ontario resident on December 31, 2025, aged 18 or older (or meeting another listed condition), who paid rent or property tax for their main home, paid to live in a public long-term care home, or paid home energy costs on a reserve.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Energy and Property Tax Credit (Ontario)",
+       "https://www.ontario.ca/energypropertycredit"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "No asset test. The Sales Tax Credit goes down by 4% of income above $29,047 (single, no children) or $36,309 (single parent or couple), for July 2026 to June 2027. The Energy and Property Tax Credit is also income-tested; the rule for single people isn't on the official pages, so use the CRA's calculator.",
+     "l": "c",
+     "s": [
+      [
+       "Province of Ontario programs (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html"
+      ],
+      [
+       "Child and family benefits calculator (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/child-family-benefits-calculator.html"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "Ontario resident on December 31, 2025. Energy and Property Tax Credit: generally 18 or older.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Energy and Property Tax Credit (Ontario)",
+       "https://www.ontario.ca/energypropertycredit"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "2026 benefit year (July 2026 to June 2027): Energy and Property Tax Credit up to $1,307 (ages 18 to 64), $1,488 (65 or older), or $290 (on a reserve or in a public long-term care home). Sales Tax Credit up to $378 per adult and per child. Northern Ontario Energy Credit up to $189 single or $290 for a family.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Energy and Property Tax Credit (Ontario)",
+       "https://www.ontario.ca/energypropertycredit"
+      ],
+      [
+       "Northern Ontario Energy Credit (Ontario)",
+       "https://www.ontario.ca/northernenergycredit"
+      ],
+      [
+       "Province of Ontario programs (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Usually paid monthly on the 10th, starting July 2026. If your yearly amount is $500 or less, it comes as one payment in July. You can choose one payment in June 2027 instead.",
+     "l": "c",
+     "s": [
+      [
+       "Province of Ontario programs (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "The official pages don't say how many past years you can claim.",
+     "l": "n",
+     "s": []
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "Separate from the federal Canada Groceries and Essentials Benefit; you can get both. Seniors who own their home may also get the Ontario Senior Homeowners' Property Tax Grant (up to $500), claimed on the same form.",
+     "l": "c",
+     "s": [
+      [
+       "Province of Ontario programs (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "Your tax return, and the amount of rent or property tax you paid in 2025. Keeping rent receipts helps if the CRA asks.",
+     "l": "c",
+     "s": [
+      [
+       "Province of Ontario programs (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "File your 2025 tax return and fill in Form ON-BEN with it to apply for the Energy and Property Tax Credit. The Sales Tax Credit needs no application.",
+     "l": "c",
+     "s": [
+      [
+       "Province of Ontario programs (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "Ontario Trillium Benefit (ontario.ca)",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Trillium Benefit (ontario.ca)",
+       "https://www.ontario.ca/trilliumbenefit"
+      ]
+     ]
+    }
+   ],
+   "works": [
+    {
+     "id": "cgeb",
+     "note": "You might also get the Canada Groceries and Essentials Benefit.",
+     "need": "a tax return every year"
+    }
+   ],
+   "id": "trillium",
+   "sources": [
+    [
+     "Ontario Trillium Benefit (Ontario)",
+     "https://www.ontario.ca/trilliumbenefit"
+    ],
+    [
+     "Ontario Energy and Property Tax Credit (Ontario)",
+     "https://www.ontario.ca/energypropertycredit"
+    ],
+    [
+     "Province of Ontario programs (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html"
+    ],
+    [
+     "Child and family benefits calculator (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/child-family-benefits-calculator.html"
+    ],
+    [
+     "Northern Ontario Energy Credit (Ontario)",
+     "https://www.ontario.ca/northernenergycredit"
+    ],
+    [
+     "Ontario Trillium Benefit (ontario.ca)",
+     "https://www.ontario.ca/trilliumbenefit"
+    ]
+   ]
+  },
+  {
+   "name": "Canada Workers Benefit",
+   "short": "Canada Workers Benefit (CWB)",
+   "level": "federal",
+   "type": "A",
+   "sit": [
+    "lowpay",
+    "disability"
+   ],
+   "lead": "A refundable tax credit for people who work but earn little. You can get it as money even if you owe no tax, and up to half can come early.",
+   "max": "Up to $1,633 (single) or $2,813 (family), plus up to $843 with Disability Tax Credit approval",
+   "period": "2025 tax year",
+   "apply": "Claim it on your tax return (line 45300)",
+   "verified": "2026-11-29",
+   "link": [
+    "Canada workers benefit (canada.ca)",
+    "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-workers-benefit.html"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "A refundable tax credit for working people and families with low income. \"Refundable\" means you can get it as money even if you owe no tax. It has a basic amount and a disability supplement.",
+     "l": "c",
+     "s": [
+      [
+       "Canada workers benefit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-workers-benefit.html"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "You earned income from work in the year; your net income is below the limit; you were a Canadian resident all year; and you were 19 or older on December 31, or lived with a spouse, partner or child. Not eligible: full-time students for more than 13 weeks of the year (unless they have a dependant), people in prison for 90 days or more, and diplomats.",
+     "l": "c",
+     "s": [
+      [
+       "Canada workers benefit: who is eligible (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/acwb-eligibility.html"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "No asset test. 2025 basic amount (Ontario): single, reduced above $26,855 net income and ends at $37,742; family, reduced above $30,639 and ends at $49,393. Disability supplement: single, reduced above $37,740 and ends at $43,360.",
+     "l": "c",
+     "s": [
+      [
+       "Canada workers benefit: how much (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/acwb-amount.html"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "19 or older on December 31 (or living with a spouse, partner or child); Canadian resident for the whole year.",
+     "l": "c",
+     "s": [
+      [
+       "Canada workers benefit: who is eligible (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/acwb-eligibility.html"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "2025 tax year: up to $1,633 single or $2,813 for a family, plus a disability supplement of up to $843 if you're approved for the Disability Tax Credit.",
+     "l": "c",
+     "s": [
+      [
+       "Canada workers benefit: how much (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/acwb-amount.html"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Yearly, through your tax return. Up to half can be paid in advance in three instalments (July, October and January); the rest comes when you file.",
+     "l": "c",
+     "s": [
+      [
+       "Canada workers benefit: how much (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/acwb-amount.html"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "The official pages don't say.",
+     "l": "n",
+     "s": []
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "The disability supplement needs Disability Tax Credit approval, but approval alone doesn't qualify you: you still need work income below the limits.",
+     "l": "c",
+     "s": [
+      [
+       "Canada workers benefit: how much (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/acwb-amount.html"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "Your tax return with your work income.",
+     "l": "c",
+     "s": [
+      [
+       "Canada workers benefit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-workers-benefit.html"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "When you file your tax return (line 45300). Advance payments are automatic; you don't need to apply for them.",
+     "l": "c",
+     "s": [
+      [
+       "Canada workers benefit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-workers-benefit.html"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "Canada workers benefit (canada.ca)",
+     "l": "c",
+     "s": [
+      [
+       "Canada workers benefit (canada.ca)",
+       "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-workers-benefit.html"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "2026 amounts will be set for 2026 tax returns, filed in spring 2027."
+   ],
+   "works": [
+    {
+     "id": "dtc",
+     "note": "Disability Tax Credit approval can add the disability supplement.",
+     "need": "work income below the limits"
+    },
+    {
+     "id": "cgeb",
+     "note": "You might also get the Canada Groceries and Essentials Benefit.",
+     "need": "a tax return every year"
+    }
+   ],
+   "id": "cwb",
+   "sources": [
+    [
+     "Canada workers benefit (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-workers-benefit.html"
+    ],
+    [
+     "Canada workers benefit: who is eligible (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/acwb-eligibility.html"
+    ],
+    [
+     "Canada workers benefit: how much (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/acwb-amount.html"
+    ],
+    [
+     "Canada workers benefit (canada.ca)",
+     "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-workers-benefit.html"
+    ]
+   ]
+  },
+  {
+   "name": "Toronto Rent Bank",
+   "short": "Toronto Rent Bank",
+   "level": "city",
+   "type": "B",
+   "sit": [
+    "behind",
+    "now"
+   ],
+   "guide": "rent-help",
+   "svc": "svc-rent-bank",
+   "lead": "A City of Toronto grant (not a loan) for renters who are behind on rent or need help with a first and last month's rent deposit. It's for people who aren't on Ontario Works or ODSP.",
+   "max": "Up to $5,000 or four months of rent owed, whichever is less; deposits up to $2,000 to $3,500",
+   "period": "Arrears limit since March 1, 2024; deposit amounts current on November 29, 2026",
+   "apply": "Call 416-397-RENT (7368), Monday to Friday, 9 a.m. to 4:30 p.m.",
+   "verified": "2026-11-29",
+   "link": [
+    "Toronto Rent Bank (toronto.ca)",
+    "https://www.toronto.ca/rentbank"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "A City of Toronto grant for renters who are behind on rent, or who need help with a first and last month's rent deposit, so they can stay housed. The money goes to the landlord (per the City's partner agency).",
+     "l": "m",
+     "s": [
+      [
+       "Toronto Rent Bank (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/housing-support/financial-support-for-renters/toronto-rent-bank/"
+      ],
+      [
+       "Neighbourhood Information Post (the City's Rent Bank partner)",
+       "https://nipost.org/toronto-rent-bank-1/"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "Renters who are behind on rent (or need a deposit), live in or are moving to Toronto, pay market rent for a unit covered by the Residential Tenancies Act, are within the income limits, and aren't receiving Ontario Works or ODSP.",
+     "l": "c",
+     "s": [
+      [
+       "Toronto Rent Bank eligibility (City of Toronto)",
+       "https://www.toronto.ca/community-people/housing-shelter/homeless-help/toronto-rent-bank/"
+      ],
+      [
+       "Toronto Rent Bank flyer (City of Toronto)",
+       "https://www.toronto.ca/wp-content/uploads/2021/08/8c2d-DS-21-0190TorontoRentBankflyerC3.pdf"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "Household income up to $46,500 a year for 1 person, $52,000 for 2, $58,000 for 3 (higher for larger households). The Rent Bank's application site adds: rent no more than 85% of household income, no real estate, and other assets under the program's limits.",
+     "l": "m",
+     "s": [
+      [
+       "Toronto Rent Bank income limits (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/housing-support/financial-housing-support/toronto-rent-bank/"
+      ],
+      [
+       "Toronto Rent Bank application site",
+       "https://applicant.torontorentbank.ca/eligibility-criteria"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "Living in Toronto or moving to Toronto. Moving out of Toronto doesn't qualify for a deposit. The official pages don't state an age.",
+     "l": "m",
+     "s": [
+      [
+       "Toronto Rent Bank eligibility (City of Toronto)",
+       "https://www.toronto.ca/community-people/housing-shelter/homeless-help/toronto-rent-bank/"
+      ],
+      [
+       "Neighbourhood Information Post (the City's Rent Bank partner)",
+       "https://nipost.org/toronto-rent-bank-1/"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "Rent owed: up to $5,000 or four months of rent, whichever is less. If you owe more, you can still apply and an intake worker helps negotiate a repayment plan with your landlord. Deposit: up to $2,000 (bachelor), $2,500 (1-bedroom), $3,000 (2-bedroom), $3,500 (3-bedroom). The arrears limit has applied since March 1, 2024; the deposit amounts were current on November 29, 2026.",
+     "l": "c",
+     "s": [
+      [
+       "Toronto Rent Bank (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/housing-support/financial-support-for-renters/toronto-rent-bank/"
+      ],
+      [
+       "toronto.ca/rentbank",
+       "https://www.toronto.ca/rentbank"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "One-time grant. You can't have had a Rent Bank grant in the past 12 months.",
+     "l": "g",
+     "s": [
+      [
+       "Toronto Rent Bank application site",
+       "https://applicant.torontorentbank.ca/eligibility-criteria"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "Not applicable: it pays rent already owed.",
+     "l": "n",
+     "s": []
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "Not for people on Ontario Works or ODSP: they should ask their caseworker about the Housing Stabilization Fund instead. It covers rent only; for utility bills, see the Emergency Energy Fund and LEAP.",
+     "l": "c",
+     "s": [
+      [
+       "Toronto Rent Bank flyer (City of Toronto)",
+       "https://www.toronto.ca/wp-content/uploads/2021/08/8c2d-DS-21-0190TorontoRentBankflyerC3.pdf"
+      ],
+      [
+       "Toronto Rent Bank income limits (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/housing-support/financial-housing-support/toronto-rent-bank/"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "The official pages don't list them. An intake worker tells you what's needed.",
+     "l": "n",
+     "s": []
+    },
+    {
+     "q": "How to apply",
+     "a": "Call 416-397-RENT (7368), Monday to Friday, 9 a.m. to 4:30 p.m. Service is also offered in Arabic, Cantonese, French, Mandarin, Italian, Serbian, Spanish and Tamil (per the City's partner agency).",
+     "l": "m",
+     "s": [
+      [
+       "Toronto Rent Bank flyer (City of Toronto)",
+       "https://www.toronto.ca/wp-content/uploads/2021/08/8c2d-DS-21-0190TorontoRentBankflyerC3.pdf"
+      ],
+      [
+       "Neighbourhood Information Post (the City's Rent Bank partner)",
+       "https://nipost.org/toronto-rent-bank-1/"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "Toronto Rent Bank (toronto.ca)",
+     "l": "c",
+     "s": [
+      [
+       "Toronto Rent Bank (toronto.ca)",
+       "https://www.toronto.ca/rentbank"
+      ]
+     ]
+    }
+   ],
+   "works": [
+    {
+     "id": "hsf",
+     "note": "On Ontario Works or ODSP? Use the Housing Stabilization Fund instead.",
+     "need": "a request through your caseworker"
+    },
+    {
+     "id": "eef-leap",
+     "note": "Behind on hydro or gas? See the Emergency Energy Fund and LEAP.",
+     "need": "a past-due bill or disconnection notice"
+    }
+   ],
+   "id": "rent-bank",
+   "sources": [
+    [
+     "Toronto Rent Bank (City of Toronto)",
+     "https://www.toronto.ca/community-people/employment-social-support/housing-support/financial-support-for-renters/toronto-rent-bank/"
+    ],
+    [
+     "Neighbourhood Information Post (the City's Rent Bank partner)",
+     "https://nipost.org/toronto-rent-bank-1/"
+    ],
+    [
+     "Toronto Rent Bank eligibility (City of Toronto)",
+     "https://www.toronto.ca/community-people/housing-shelter/homeless-help/toronto-rent-bank/"
+    ],
+    [
+     "Toronto Rent Bank flyer (City of Toronto)",
+     "https://www.toronto.ca/wp-content/uploads/2021/08/8c2d-DS-21-0190TorontoRentBankflyerC3.pdf"
+    ],
+    [
+     "Toronto Rent Bank income limits (City of Toronto)",
+     "https://www.toronto.ca/community-people/employment-social-support/housing-support/financial-housing-support/toronto-rent-bank/"
+    ],
+    [
+     "Toronto Rent Bank application site",
+     "https://applicant.torontorentbank.ca/eligibility-criteria"
+    ],
+    [
+     "toronto.ca/rentbank",
+     "https://www.toronto.ca/rentbank"
+    ],
+    [
+     "Toronto Rent Bank (toronto.ca)",
+     "https://www.toronto.ca/rentbank"
+    ]
+   ]
+  },
+  {
+   "name": "Housing Stabilization Fund",
+   "short": "Housing Stabilization Fund (HSF)",
+   "level": "city",
+   "type": "B",
+   "sit": [
+    "behind",
+    "now",
+    "disability",
+    "children"
+   ],
+   "lead": "Toronto's emergency housing money for people on Ontario Works or ODSP: rent or energy arrears, last month's rent, moving costs, and setting up a home. It's the option for people who can't use the Rent Bank or the Emergency Energy Fund.",
+   "max": "Up to $1,600 a year (single person or couple), $2,000 (family with dependent adults), $3,000 (family with children)",
+   "period": "Per calendar year, as published on the City policy page last updated April 11, 2025",
+   "apply": "Through your Ontario Works caseworker (assessment) or ODSP caseworker (referral)",
+   "verified": "2026-11-29",
+   "link": [
+    "Housing Stabilization Fund (toronto.ca)",
+    "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/housing-stabilization-fund"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "City of Toronto money for emergency housing needs, to prevent homelessness and help people find or keep housing.",
+     "l": "c",
+     "s": [
+      [
+       "Housing Stabilization Fund policy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/housing-stabilization-fund"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "Toronto residents receiving Ontario Works (including Temporary Care Assistance) or ODSP income support, or migrants receiving Emergency Assistance under a humanitarian authorization. It can help people leaving a shelter or the street, and housed people who must move because of domestic violence, fire or flood, a change in family size, rent they can't afford, or eviction.",
+     "l": "c",
+     "s": [
+      [
+       "Housing Stabilization Fund policy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/housing-stabilization-fund"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "No separate test: you must already be on Ontario Works or ODSP. Your housing costs must be affordable for you, at no more than 85% of your monthly income.",
+     "l": "c",
+     "s": [
+      [
+       "Housing Stabilization Fund policy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/housing-stabilization-fund"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "Toronto residents.",
+     "l": "c",
+     "s": [
+      [
+       "Housing Stabilization Fund policy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/housing-stabilization-fund"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "Yearly maximum per calendar year: $1,600 (single person or couple), $2,000 (family with dependent adults), $3,000 (family with children), plus $560 per child in temporary care. Set amounts within that: setting up a new home $800, $1,000 or $1,500; moving costs $350 (single or couple) or $425 (family); bed bug replacements of $45 to $500 per item. Amounts as published on the City policy page last updated April 11, 2025.",
+     "l": "c",
+     "s": [
+      [
+       "Housing Stabilization Fund policy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/housing-stabilization-fund"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "As needed, up to the yearly maximum. Bed bug replacements only once every 24 months.",
+     "l": "c",
+     "s": [
+      [
+       "Housing Stabilization Fund policy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/housing-stabilization-fund"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "No: it doesn't pay back costs you already paid before asking.",
+     "l": "c",
+     "s": [
+      [
+       "Housing Stabilization Fund policy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/housing-stabilization-fund"
+      ]
+     ]
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "Used instead of the Toronto Rent Bank and Emergency Energy Fund, which aren't open to Ontario Works or ODSP recipients. For rent or energy arrears, future payments must go directly to the landlord or utility (\"pay direct\").",
+     "l": "c",
+     "s": [
+      [
+       "Housing Stabilization Fund policy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/housing-stabilization-fund"
+      ],
+      [
+       "Toronto Rent Bank flyer (City of Toronto)",
+       "https://www.toronto.ca/wp-content/uploads/2021/08/8c2d-DS-21-0190TorontoRentBankflyerC3.pdf"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "Depends on the need. Last month's rent: lease, landlord letter or Promise of Address. Rent arrears: landlord letter, N4 or other late or eviction notice. Energy arrears: the bill or disconnection notice, in your name. Setting up a home: your own written statement. Moving: tell your caseworker. Fire or flood: landlord, police or insurance letter. Bed bugs: proof of treatment, requested within 60 days.",
+     "l": "c",
+     "s": [
+      [
+       "Housing Stabilization Fund policy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/housing-stabilization-fund"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "Ontario Works: ask your caseworker for an assessment. ODSP: ask your ODSP caseworker for a referral. There's no public phone line for the fund itself.",
+     "l": "c",
+     "s": [
+      [
+       "Housing Stabilization Fund policy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/housing-stabilization-fund"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "Housing Stabilization Fund (toronto.ca)",
+     "l": "c",
+     "s": [
+      [
+       "Housing Stabilization Fund (toronto.ca)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/housing-stabilization-fund"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "Rent and rent arrears are paid to the landlord, and energy arrears to the utility, not to you."
+   ],
+   "works": [
+    {
+     "id": "ontario-works",
+     "note": "You need to be on Ontario Works or ODSP to use this fund.",
+     "need": "an emergency housing need"
+    },
+    {
+     "id": "rent-bank",
+     "note": "Not on Ontario Works or ODSP? The Toronto Rent Bank is the matching program.",
+     "need": "income under the Rent Bank limits"
+    }
+   ],
+   "id": "hsf",
+   "sources": [
+    [
+     "Housing Stabilization Fund policy (City of Toronto)",
+     "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/housing-stabilization-fund"
+    ],
+    [
+     "Toronto Rent Bank flyer (City of Toronto)",
+     "https://www.toronto.ca/wp-content/uploads/2021/08/8c2d-DS-21-0190TorontoRentBankflyerC3.pdf"
+    ],
+    [
+     "Housing Stabilization Fund (toronto.ca)",
+     "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/housing-stabilization-fund"
+    ]
+   ]
+  },
+  {
+   "name": "Emergency Energy Fund and LEAP",
+   "short": "Emergency Energy Fund and LEAP",
+   "level": "city",
+   "levelNote": "City of Toronto (Emergency Energy Fund) and the Ontario Energy Board (LEAP)",
+   "type": "B",
+   "sit": [
+    "behind",
+    "now"
+   ],
+   "svc": "svc-eef",
+   "guide": "electricity-help",
+   "lead": "Two programs for Toronto households behind on hydro or gas bills: the City's Emergency Energy Fund, and the Ontario Energy Board's LEAP grant. The money goes straight to the utility.",
+   "max": "LEAP: up to $650 for electricity ($780 if electrically heated) and up to $650 for natural gas. Emergency Energy Fund: amount not published",
+   "period": "LEAP amounts current on November 29, 2026 (the Energy Board's page shows no effective date)",
+   "apply": "Emergency Energy Fund: call Neighbourhood Information Post (phone number being confirmed). LEAP: through an intake agency; in Toronto, 416-924-2543",
+   "verified": "2026-11-29",
+   "link": [
+    "LEAP (oeb.ca)",
+    "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "Emergency Energy Fund (City of Toronto): help with energy emergencies, such as reconnecting service, stopping a disconnection, or paying arrears for hydro, gas or oil. LEAP (Ontario Energy Board): a one-time emergency grant toward electricity or natural gas arrears.",
+     "l": "c",
+     "s": [
+      [
+       "Emergency Energy Fund (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/emergency-energy-fund-eef/"
+      ],
+      [
+       "Low-income Energy Assistance Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "Emergency Energy Fund: low-income Toronto residents who aren't on Ontario Works or ODSP. LEAP: households behind on their bill and facing possible disconnection, within the income limits.",
+     "l": "c",
+     "s": [
+      [
+       "Emergency Energy Fund (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/emergency-energy-fund-eef/"
+      ],
+      [
+       "Low-income Energy Assistance Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "Emergency Energy Fund: the official page doesn't list income or asset limits. LEAP: after-tax household income up to $38,000 (1 person), $54,000 (2), $65,000 (3 or 4), or $71,000 (5 to 7).",
+     "l": "c",
+     "s": [
+      [
+       "Emergency Energy Fund (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/emergency-energy-fund-eef/"
+      ],
+      [
+       "Low-income Energy Assistance Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "Emergency Energy Fund: Toronto residents. LEAP: Ontario electricity or gas customers.",
+     "l": "c",
+     "s": [
+      [
+       "Emergency Energy Fund (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/emergency-energy-fund-eef/"
+      ],
+      [
+       "Low-income Energy Assistance Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "LEAP: electricity up to $650 ($780 if electrically heated); natural gas up to $650; never more than you owe. Current on November 29, 2026; the Energy Board's page shows no effective date. Emergency Energy Fund: the amount isn't published.",
+     "l": "c",
+     "s": [
+      [
+       "Low-income Energy Assistance Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program"
+      ],
+      [
+       "Emergency Energy Fund (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/emergency-energy-fund-eef/"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Both are for emergencies, not ongoing help. For ongoing help with electricity bills, see OESP.",
+     "l": "c",
+     "s": [
+      [
+       "Low-income Energy Assistance Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "Not applicable: both pay arrears.",
+     "l": "n",
+     "s": []
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "The Emergency Energy Fund isn't for Ontario Works or ODSP recipients: they ask their caseworker, who may use the Housing Stabilization Fund. People who got LEAP in the past two years, or who are on OESP, get extra protection under utility collection rules.",
+     "l": "c",
+     "s": [
+      [
+       "Emergency Energy Fund (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/emergency-energy-fund-eef/"
+      ],
+      [
+       "Low-income Energy Assistance Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "Emergency Energy Fund: not listed on the official page. LEAP: ID, current electricity and gas bills, any disconnection notice, proof of address (lease or rent receipt), proof of income and a recent bank statement.",
+     "l": "c",
+     "s": [
+      [
+       "Emergency Energy Fund (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/emergency-energy-fund-eef/"
+      ],
+      [
+       "Low-income Energy Assistance Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "Emergency Energy Fund: call Neighbourhood Information Post, Monday to Friday, 9 a.m. to 4:30 p.m. LEAP: through an intake agency, with an interview; the agency can ask your utility to pause a disconnection while it decides. In Toronto, call 416-924-2543 (as listed by the City).",
+     "l": "c",
+     "s": [
+      [
+       "Emergency Energy Fund (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/emergency-energy-fund-eef/"
+      ],
+      [
+       "Low-income Energy Assistance Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program"
+      ],
+      [
+       "Toronto Rent Bank income limits (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/housing-support/financial-housing-support/toronto-rent-bank/"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "LEAP (oeb.ca)",
+     "l": "c",
+     "s": [
+      [
+       "LEAP (oeb.ca)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program"
+      ]
+     ]
+    }
+   ],
+   "unconfirmed": [
+    "Emergency Energy Fund phone number: being confirmed. The City's Emergency Energy Fund page lists 647-727-8988; another City page lists 416-397-7368. If one doesn't work, try the other, or call 211."
+   ],
+   "works": [
+    {
+     "id": "oesp",
+     "note": "For ongoing help with your electricity bill, you might also get OESP.",
+     "need": "income under the OESP limits"
+    },
+    {
+     "id": "hsf",
+     "note": "On Ontario Works or ODSP? Ask your caseworker about the Housing Stabilization Fund.",
+     "need": "a request through your caseworker"
+    }
+   ],
+   "id": "eef-leap",
+   "sources": [
+    [
+     "Emergency Energy Fund (City of Toronto)",
+     "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/emergency-energy-fund-eef/"
+    ],
+    [
+     "Low-income Energy Assistance Program (Ontario Energy Board)",
+     "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program"
+    ],
+    [
+     "Toronto Rent Bank income limits (City of Toronto)",
+     "https://www.toronto.ca/community-people/employment-social-support/housing-support/financial-housing-support/toronto-rent-bank/"
+    ],
+    [
+     "LEAP (oeb.ca)",
+     "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program"
+    ]
+   ]
+  },
+  {
+   "name": "Ontario Electricity Support Program",
+   "short": "Ontario Electricity Support Program (OESP)",
+   "level": "provincial",
+   "levelNote": "Ontario Energy Board",
+   "type": "B",
+   "sit": [
+    "senior",
+    "lowpay",
+    "behind"
+   ],
+   "guide": "electricity-help",
+   "lead": "A monthly credit on the electricity bill for lower-income households, for two years at a time. Unlike LEAP, it's ongoing help, and you don't need to be behind on your bill.",
+   "max": "About $35 to $75 off your bill each month",
+   "period": "Current on November 29, 2026 (the Energy Board's page shows no effective date)",
+   "apply": "Online at OntarioElectricitySupport.ca, by paper form, or with an intake agency; phone 1-855-831-8151",
+   "verified": "2026-11-30",
+   "link": [
+    "OESP (oeb.ca)",
+    "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/ontario-electricity-support-program"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "A monthly credit on the electricity bill for lower-income households. People in sub-metered apartments and condos can qualify too.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Electricity Support Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/ontario-electricity-support-program"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "Households whose combined after-tax income is under the limit for the number of people living there.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Electricity Support Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/ontario-electricity-support-program"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "No asset test. Combined after-tax household income up to $38,000 (1 person), $54,000 (2 people), $65,000 (3 or 4 people) or $71,000 (5 to 7 people).",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Electricity Support Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/ontario-electricity-support-program"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "Ontario electricity customers.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Electricity Support Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/ontario-electricity-support-program"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "About $35 to $75 a month, depending on household size and income (current on November 29, 2026; the Energy Board's page shows no effective date). Higher credits for electrically heated homes, people who rely on certain medical devices, and lower-income Indigenous Ontarians.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Electricity Support Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/ontario-electricity-support-program"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Monthly, for 2 years; then you reapply.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Electricity Support Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/ontario-electricity-support-program"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "The official page doesn't say.",
+     "l": "n",
+     "s": []
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "You can get OESP and still apply for LEAP in an emergency. Being on OESP also gives you extra protection under utility collection rules.",
+     "l": "c",
+     "s": [
+      [
+       "Low-income Energy Assistance Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "Your electricity bill; names and birthdates of everyone in the home, as registered with the CRA; SINs (or tax numbers) for everyone 18 or older; and a signed consent form so the CRA can confirm your income. If you haven't filed taxes recently, apply through an intake agency with proof of income.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Electricity Support Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/ontario-electricity-support-program"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "Online at OntarioElectricitySupport.ca (fastest; you then mail the consent form), by paper form, or with free help from an intake agency. Phone 1-855-831-8151, 8:30 a.m. to 5 p.m. A decision takes about 4 to 6 weeks; credits show on your bill about 6 to 8 weeks after that.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Electricity Support Program (Ontario Energy Board)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/ontario-electricity-support-program"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "OESP (oeb.ca)",
+     "l": "c",
+     "s": [
+      [
+       "OESP (oeb.ca)",
+       "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/ontario-electricity-support-program"
+      ]
+     ]
+    }
+   ],
+   "works": [
+    {
+     "id": "eef-leap",
+     "note": "Behind on your bill right now? LEAP is the emergency grant.",
+     "need": "a past-due bill and possible disconnection"
+    }
+   ],
+   "id": "oesp",
+   "sources": [
+    [
+     "Ontario Electricity Support Program (Ontario Energy Board)",
+     "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/ontario-electricity-support-program"
+    ],
+    [
+     "Low-income Energy Assistance Program (Ontario Energy Board)",
+     "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program"
+    ],
+    [
+     "OESP (oeb.ca)",
+     "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/ontario-electricity-support-program"
+    ]
+   ]
+  }
+ ],
+ "BEN_TYPES": [
+  {
+   "id": "A",
+   "title": "Government benefits and tax credits",
+   "sub": "Payments and credits through your tax return.",
+   "has": true
+  },
+  {
+   "id": "B",
+   "title": "Housing and household help",
+   "sub": "Rent, deposits and energy bills.",
+   "has": true
+  },
+  {
+   "id": "C",
+   "title": "Disability and medical",
+   "sub": "Income support and benefits for people with a disability.",
+   "has": true
+  },
+  {
+   "id": "D",
+   "title": "Family and caregiver",
+   "sub": "Help with the cost of raising children.",
+   "has": true
+  },
+  {
+   "id": "E",
+   "title": "Seniors and retirement",
+   "sub": "Coming in a later update.",
+   "has": false
+  },
+  {
+   "id": "F",
+   "title": "Education and employment funding",
+   "sub": "Coming in a later update.",
+   "has": false
+  },
+  {
+   "id": "G",
+   "title": "Emergency and crisis",
+   "sub": "Money when you can't pay for food or housing right now.",
+   "has": true
+  },
+  {
+   "id": "H",
+   "title": "Special circumstances",
+   "sub": "Coming in a later update.",
+   "has": false
+  }
+ ],
+ "BEN_SITUATIONS": [
+  {
+   "id": "now",
+   "icon": "alert",
+   "title": "I need money right now"
+  },
+  {
+   "id": "behind",
+   "icon": "home",
+   "title": "I'm behind on rent or bills"
+  },
+  {
+   "id": "disability",
+   "icon": "health",
+   "title": "I have a disability"
+  },
+  {
+   "id": "children",
+   "icon": "family",
+   "title": "I have children"
+  },
+  {
+   "id": "lowpay",
+   "icon": "work",
+   "title": "I'm working but earning little"
+  },
+  {
+   "id": "senior",
+   "icon": "seniors",
+   "title": "I'm 65 or older"
+  },
+  {
+   "id": "student",
+   "icon": "book",
+   "title": "I'm a student"
+  },
+  {
+   "id": "newcomer",
+   "icon": "globe",
+   "title": "I'm new to Canada"
+  }
+ ]
+});
+/* BENEFITS:END */
 
 </script>
 <script>
@@ -4332,6 +6822,7 @@ for (const [k, m] of Object.entries(LANG_META)) if (I18N[k]) I18N[k]._name = m.l
           ${g.mapLayers ? `<div class="card"><h2>${esc(t("near"))}</h2><div class="row">${g.mapLayers.map((l) => `<a class="chip" href="#/maps?view=map&layers=${l}"><span class="dot" style="--c:${C.LAYERS[l].color}"></span>${esc(C.LAYERS[l].title)}</a>`).join("")}</div></div>` : ""}
         </div>
         <aside class="guide-side">
+          ${(C.BENEFITS || []).filter((b) => b.guide === id).map((b) => `<div class="card ben-link"><h2>Amounts and rules</h2><p><a href="#/resources/benefits/p/${b.id}">${esc(b.short)}</a>: who qualifies, how much, and official sources, last verified ${esc(benDate(b.verified))}.</p></div>`).join("")}
           ${g.contacts?.length ? `<div class="card"><h2>${esc(t("contacts"))}</h2>${g.contacts.map((c) => `<div class="contact-line"><span>${esc(c.label)}</span>${tel(c.phone)}</div>`).join("")}</div>` : ""}
           ${g.links?.length ? `<div class="card"><h2>${esc(t("official"))}</h2><ul class="plain">${g.links.map((l) => `<li>${ext(l.url, l.label)}</li>`).join("")}</ul></div>` : ""}
           ${rel.length ? `<div class="card"><h2>Related</h2><ul class="plain">${rel.map((r) => `<li><a href="${r.href}">${esc(r.title)}</a> ${badge(r.level)}</li>`).join("")}</ul></div>` : ""}
@@ -4362,7 +6853,8 @@ for (const [k, m] of Object.entries(LANG_META)) if (I18N[k]) I18N[k]._name = m.l
           ${s.hours ? `<dt>${esc(t("hours"))}</dt><dd>${esc(s.hours)}</dd>` : ""}
           ${s.next ? `<dt>${esc(t("after"))}</dt><dd>${esc(s.next)}</dd>` : ""}
           <dt>Location</dt><dd>${s.address ? esc(s.address) : "Phone or online service. See the official page for in-person locations."}</dd>
-        </dl></div></div>
+        </dl></div>
+        ${(C.BENEFITS || []).filter((b) => b.svc === s.id).map((b) => `<div class="card ben-link"><h2>Amounts and rules</h2><p><a href="#/resources/benefits/p/${b.id}">${esc(b.short)}</a>: who qualifies, how much, and official sources, last verified ${esc(benDate(b.verified))}.</p></div>`).join("")}</div>
         <aside class="guide-side">
           ${s.phone ? `<div class="card"><h2>${esc(t("contacts"))}</h2><div class="contact-line"><span>${esc(t("call"))}</span>${tel(s.phone)}</div>${s.altPhone ? `<p class="small" style="margin-top:8px">${esc(s.altPhone)}</p>` : ""}</div>` : ""}
           ${s.url ? `<div class="card"><h2>${esc(t("official"))}</h2>${ext(s.url, s.url.replace(/^https?:\/\/(www\.)?/, "").slice(0, 60))}</div>` : ""}
@@ -4412,6 +6904,12 @@ for (const [k, m] of Object.entries(LANG_META)) if (I18N[k]) I18N[k]._name = m.l
               <span class="small muted">${rbHas() ? `Continue your resume · last edited ${esc(new Date(S.resume.updated || Date.now()).toLocaleDateString(htmlLang(), { month: "short", day: "numeric" }))}` : "Guided steps, writing help, 4 templates and a PDF download. Saved only on this device."}</span></span>
             <span class="btn sm feat-cta">${rbHas() ? esc(t("continue")) : esc(t("rb_card_cta"))}</span>
           </a>
+          <a class="feat-card feat-ben" href="#/resources/benefits">
+            <span class="feat-ico" aria-hidden="true">${icon("money", 28)}</span>
+            <span class="feat-txt"><strong class="feat-title">Benefits & Grants</strong><span>Find money and support you might not know about, by situation or by type.</span>
+              <span class="small muted">${C.BENEFITS.length} pages checked against official sources, with amounts and dates.</span></span>
+            <span class="btn sm feat-cta">Explore</span>
+          </a>
         </section>
         <section class="section" aria-labelledby="catH"><h2 id="catH" class="res-h2">Browse by category</h2>
           <p class="small muted cat-note">${C.SERVICES.length + C.TOOLS.length} resources in all. Some appear in more than one category, so the listing counts overlap.</p>
@@ -4428,19 +6926,87 @@ for (const [k, m] of Object.entries(LANG_META)) if (I18N[k]) I18N[k]._name = m.l
       if (!ws.length) { $("#tlist").innerHTML = ""; browse.hidden = false; }
       else {
         browse.hidden = true;
-        const seen = new Set(); let total = 0;
+        const seen = new Set();
+        const benHits = C.BENEFITS.filter((b) => ws.some((w) => [b.name, b.short, b.lead, ...b.q.map((q) => q.a)].join(" ").toLowerCase().includes(w)));
+        let total = benHits.length;
         const blocks = C.RES_HOME.map((c) => {
           const hits = catItems(c).filter((id) => !seen.has(id) && ws.some((w) => resText(id).includes(w)));
           hits.forEach((id) => seen.add(id)); total += hits.length;
           return hits.length ? `<section class="section res-sec"><h2 class="res-sub"><a href="#/resources/${c.id}">${esc(c.title)}</a></h2><div class="res-grid">${hits.map(resRow).join("")}</div></section>` : "";
         }).join("");
-        $("#tlist").innerHTML = total ? `<p class="small muted" style="margin-top:16px">${total} ${total === 1 ? "result" : "results"} for “${esc(q)}”</p>${blocks}` : `<p style="margin-top:16px">${esc(t("no_results"))}</p>`;
+        const benBlock = benHits.length ? `<section class="section res-sec"><h2 class="res-sub"><a href="#/resources/benefits">Benefits & Grants</a></h2><div class="res-grid">${benHits.map(benCard).join("")}</div></section>` : "";
+        $("#tlist").innerHTML = total ? `<p class="small muted" style="margin-top:16px">${total} ${total === 1 ? "result" : "results"} for “${esc(q)}”</p>${benBlock}${blocks}` : `<p style="margin-top:16px">${esc(t("no_results"))}</p>`;
       }
       replaceHash(`#/resources${q ? "?q=" + encodeURIComponent(q) : ""}`);
     }
     $("#tq").onsubmit = (e) => { e.preventDefault(); q = $("#tqi").value.trim(); draw(); };
     $("#tqi").addEventListener("input", () => { q = $("#tqi").value.trim(); draw(); });
     draw();
+  });
+
+  /* ---------------- Benefits & Grants (Batch 1). Content: C.BENEFITS, generated from the approved review. */
+  const BEN_LBL = { c: ["Confirmed", "Stated on the official source linked below."], g: ["Good to know", "General guidance, not an eligibility rule."], n: ["Not stated", "The official source doesn't say."], m: ["Partly confirmed", "An official rule plus a detail from a partner agency or municipal office, named in the answer."], u: ["Unconfirmed", "Official sources disagree; this is being verified."] };
+  const benLabel = (l) => `<span class="ben-lbl lbl-${l}" title="${esc(BEN_LBL[l][1])}">${esc(BEN_LBL[l][0])}</span>`;
+  const benDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-CA", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const benById = (id) => C.BENEFITS.find((b) => b.id === id);
+  const benLevel = (b) => `<div class="row">${badge(b.level)}<span class="small muted">${esc(b.levelNote || C.LEVELS[b.level].label)}</span></div>`;
+  const benCard = (b) => `<a class="rcard ben-card" href="#/resources/benefits/p/${b.id}">
+      <div class="row">${badge(b.level)}</div><h3>${esc(b.short)}</h3><p class="rdesc">${esc(b.lead)}</p>
+      <p class="ben-max"><strong>${esc(b.max)}</strong><span class="small muted">${esc(b.period)}</span></p></a>`;
+  const benFoot = () => `<p class="small muted res-foot">Benefits & Grants summarizes official government information in plain language. It isn't official advice, and only each program can decide if you qualify. Every page shows when it was last checked and links to its official sources.</p>`;
+
+  route(/^\/resources\/benefits$/, (el) => {
+    const count = (f) => C.BENEFITS.filter(f).length;
+    el.innerHTML = `${backLink(t("resources_title"), "#/resources")}
+      <header class="cat-hero tone-teal"><span class="cat-ico lg">${icon("money", 30)}</span><div><h1>Benefits & Grants</h1>
+        <p>Government benefits, credits and grants you might qualify for, checked against official sources. Start with your situation, or browse by type.</p></div></header>
+      ${langNote()}
+      <div class="notice ben-tax"><p><strong>File your taxes every year, even with no income.</strong> Many of these benefits only reach you through your tax return. <a href="#/guide/benefits-taxes">How to file for benefits</a></p></div>
+      <section class="section" aria-labelledby="sitH"><h2 id="sitH" class="res-h2">Start with your situation</h2>
+        <ul class="topic-list">${C.BEN_SITUATIONS.map((x) => { const n = count((b) => b.sit.includes(x.id)); return `<li><a class="topic tone-teal" href="#/resources/benefits/s/${x.id}"><span class="topic-txt"><strong>${esc(x.title)}</strong></span><span class="topic-n">${n} ${n === 1 ? "program" : "programs"}</span><span class="cat-chev">${icon("chev", 20)}</span></a></li>`; }).join("")}</ul></section>
+      <section class="section" aria-labelledby="typH"><h2 id="typH" class="res-h2">Browse by type</h2>
+        <ul class="topic-list">${C.BEN_TYPES.filter((x) => x.has).map((x) => { const n = count((b) => b.type === x.id); return `<li><a class="topic tone-blue" href="#/resources/benefits/t/${x.id}"><span class="topic-txt"><strong>${esc(x.title)}</strong><span>${esc(x.sub)}</span></span><span class="topic-n">${n} ${n === 1 ? "program" : "programs"}</span><span class="cat-chev">${icon("chev", 20)}</span></a></li>`; }).join("")}</ul>
+        <p class="small muted" style="margin-top:10px">More programs, including seniors' benefits, education funding and help in special circumstances, will be added as they're checked.</p></section>
+      ${benFoot()}`;
+  });
+
+  route(/^\/resources\/benefits\/(s|t)\/([\w-]+)$/, (el, m) => {
+    const isSit = m[1] === "s";
+    const meta = isSit ? C.BEN_SITUATIONS.find((x) => x.id === m[2]) : C.BEN_TYPES.find((x) => x.id === m[2] && x.has);
+    if (!meta) { location.replace("#/resources/benefits"); return; }
+    const list = C.BENEFITS.filter((b) => isSit ? b.sit.includes(meta.id) : b.type === meta.id);
+    el.innerHTML = `${backLink("Benefits & Grants", "#/resources/benefits")}
+      <header class="sub-hero tone-teal"><h1>${esc(meta.title)}</h1><p>${isSit ? "Programs that might help. Each page explains who qualifies; getting one doesn't mean you'll get another." : esc(meta.sub)}</p></header>
+      ${langNote()}
+      <div class="res-grid sub-grid">${list.map(benCard).join("")}</div>
+      ${benFoot()}`;
+  });
+
+  route(/^\/resources\/benefits\/p\/([\w-]+)$/, (el, m) => {
+    const b = benById(m[1]);
+    if (!b) { location.replace("#/resources/benefits"); return; }
+    const srcLinks = (s) => s.length ? `<p class="ben-src small">${s.map((x) => ext(x[1], x[0])).join(" · ")}</p>` : "";
+    const works = (b.works || []).map((w) => { const o = benById(w.id); return o ? `<li><a class="also-link" href="#/resources/benefits/p/${o.id}"><span class="also-ico">${icon("chev", 20)}</span><span><strong>${esc(o.short)}</strong><span class="small">${esc(w.note)}</span><span class="small ben-need">Still needs: ${esc(w.need)}.</span></span>${icon("chev", 18)}</a></li>` : ""; }).join("");
+    const guide = b.guide && C.GUIDES[b.guide];
+    el.innerHTML = `${backLink("Benefits & Grants", "#/resources/benefits")}
+      <div class="guide-head">${benLevel(b)}<h1>${esc(b.name)}</h1>${(() => { const a = (b.short.match(/\(([^)]+)\)$/) || [])[1]; return a ? `<p class="muted ben-aka">${/^formerly/i.test(a) ? esc(a[0].toUpperCase() + a.slice(1)) : "Also called " + esc(a)}</p>` : ""; })()}<p style="font-size:1.0625rem">${esc(b.lead)}</p></div>
+      ${langNote()}
+      ${(b.unconfirmed || []).map((u) => `<div class="notice warn" role="note"><p>${benLabel("u")} ${esc(u)}</p></div>`).join("")}
+      <div class="card ben-glance"><h2>At a glance</h2><dl class="kv">
+        <dt>Most you can get</dt><dd>${esc(b.max)}</dd>
+        <dt>Period</dt><dd>${esc(b.period)}</dd>
+        <dt>How to apply</dt><dd>${esc(b.apply)}</dd>
+        <dt>Last verified</dt><dd>${esc(benDate(b.verified))}</dd></dl>
+        <p style="margin-top:12px">${ext(b.link[1], b.link[0])}</p></div>
+      <section class="section" aria-labelledby="qaH"><h2 id="qaH" class="res-h2">Your questions, answered</h2>
+        <ul class="ben-legend small">${Object.keys(BEN_LBL).filter((k) => b.q.some((q) => q.l === k) || (k === "u" && (b.unconfirmed || []).length)).map((k) => `<li>${benLabel(k)}<span>${esc(BEN_LBL[k][1])}</span></li>`).join("")}</ul>
+        <div class="ben-qa">${b.q.map((q) => `<div class="ben-q"><h3>${esc(q.q)}</h3><p>${esc(q.a)}</p><div class="row">${benLabel(q.l)}</div>${srcLinks(q.s)}</div>`).join("")}
+          <div class="ben-q"><h3>Last verified</h3><p>${esc(benDate(b.verified))}, against the official sources listed on this page.</p></div></div></section>
+      ${(b.notes || []).length ? `<div class="card"><h2>Good to know</h2><ul class="plain">${b.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>${b.noteSrc ? srcLinks(b.noteSrc) : ""}</div>` : ""}
+      ${works ? `<section class="section also" aria-labelledby="wwH"><h2 id="wwH" class="res-h2">Works with</h2><p class="small muted" style="margin:-6px 0 12px">You might also be able to get these. Each has its own rules: qualifying for one doesn't mean you qualify for another.</p><ul class="also-list">${works}</ul></section>` : ""}
+      ${guide ? `<div class="card" style="margin-top:20px"><h2>Step-by-step guide</h2><p><a href="#/guide/${b.guide}">${esc(guide.title)}</a>: what to bring, where to go and what happens next.</p></div>` : ""}
+      <div class="card src-list" style="margin-top:20px"><strong>${esc(t("sources"))}</strong> · Last verified ${esc(benDate(b.verified))}<ul class="plain">${b.sources.map((x) => `<li>${ext(x[1], x[0])}</li>`).join("")}</ul>
+        <p style="margin-top:8px">Only the program can decide if you qualify. Amounts change, often each July or January; always confirm on the official page.</p></div>`;
   });
 
   route(/^\/resources\/([\w-]+)$/, (el, m) => {
@@ -4451,7 +7017,7 @@ for (const [k, m] of Object.entries(LANG_META)) if (I18N[k]) I18N[k]._name = m.l
       : c.groups.map((g) => `<section class="section res-sec"><h2 class="res-sub">${esc(g.title)}</h2><div class="res-grid">${g.items.map(resRow).join("")}</div></section>`).join("");
     el.innerHTML = `${backLink(t("resources_title"), "#/resources")}
       <header class="cat-hero tone-${c.tone}"><span class="cat-ico lg">${icon(c.icon, 30)}</span><div><h1>${esc(c.title)}</h1><p>${esc(c.sub)}</p></div></header>
-      ${langNote()}${body}${alsoIn(c)}${resFoot()}`;
+      ${langNote()}${c.id === "money" ? `<a class="topic tone-teal ben-entry" href="#/resources/benefits"><span class="topic-txt"><strong>Benefits & Grants</strong><span>Explore ${C.BENEFITS.length} benefit pages by situation or type, with amounts, rules and official sources.</span></span><span class="cat-chev">${icon("chev", 20)}</span></a>` : ""}${body}${alsoIn(c)}${resFoot()}`;
   });
 
   route(/^\/resources\/([\w-]+)\/([\w-]+)$/, (el, m) => {

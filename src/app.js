@@ -592,6 +592,7 @@
           ${g.mapLayers ? `<div class="card"><h2>${esc(t("near"))}</h2><div class="row">${g.mapLayers.map((l) => `<a class="chip" href="#/maps?view=map&layers=${l}"><span class="dot" style="--c:${C.LAYERS[l].color}"></span>${esc(C.LAYERS[l].title)}</a>`).join("")}</div></div>` : ""}
         </div>
         <aside class="guide-side">
+          ${(C.BENEFITS || []).filter((b) => b.guide === id).map((b) => `<div class="card ben-link"><h2>Amounts and rules</h2><p><a href="#/resources/benefits/p/${b.id}">${esc(b.short)}</a>: who qualifies, how much, and official sources, last verified ${esc(benDate(b.verified))}.</p></div>`).join("")}
           ${g.contacts?.length ? `<div class="card"><h2>${esc(t("contacts"))}</h2>${g.contacts.map((c) => `<div class="contact-line"><span>${esc(c.label)}</span>${tel(c.phone)}</div>`).join("")}</div>` : ""}
           ${g.links?.length ? `<div class="card"><h2>${esc(t("official"))}</h2><ul class="plain">${g.links.map((l) => `<li>${ext(l.url, l.label)}</li>`).join("")}</ul></div>` : ""}
           ${rel.length ? `<div class="card"><h2>Related</h2><ul class="plain">${rel.map((r) => `<li><a href="${r.href}">${esc(r.title)}</a> ${badge(r.level)}</li>`).join("")}</ul></div>` : ""}
@@ -622,7 +623,8 @@
           ${s.hours ? `<dt>${esc(t("hours"))}</dt><dd>${esc(s.hours)}</dd>` : ""}
           ${s.next ? `<dt>${esc(t("after"))}</dt><dd>${esc(s.next)}</dd>` : ""}
           <dt>Location</dt><dd>${s.address ? esc(s.address) : "Phone or online service. See the official page for in-person locations."}</dd>
-        </dl></div></div>
+        </dl></div>
+        ${(C.BENEFITS || []).filter((b) => b.svc === s.id).map((b) => `<div class="card ben-link"><h2>Amounts and rules</h2><p><a href="#/resources/benefits/p/${b.id}">${esc(b.short)}</a>: who qualifies, how much, and official sources, last verified ${esc(benDate(b.verified))}.</p></div>`).join("")}</div>
         <aside class="guide-side">
           ${s.phone ? `<div class="card"><h2>${esc(t("contacts"))}</h2><div class="contact-line"><span>${esc(t("call"))}</span>${tel(s.phone)}</div>${s.altPhone ? `<p class="small" style="margin-top:8px">${esc(s.altPhone)}</p>` : ""}</div>` : ""}
           ${s.url ? `<div class="card"><h2>${esc(t("official"))}</h2>${ext(s.url, s.url.replace(/^https?:\/\/(www\.)?/, "").slice(0, 60))}</div>` : ""}
@@ -672,6 +674,12 @@
               <span class="small muted">${rbHas() ? `Continue your resume · last edited ${esc(new Date(S.resume.updated || Date.now()).toLocaleDateString(htmlLang(), { month: "short", day: "numeric" }))}` : "Guided steps, writing help, 4 templates and a PDF download. Saved only on this device."}</span></span>
             <span class="btn sm feat-cta">${rbHas() ? esc(t("continue")) : esc(t("rb_card_cta"))}</span>
           </a>
+          <a class="feat-card feat-ben" href="#/resources/benefits">
+            <span class="feat-ico" aria-hidden="true">${icon("money", 28)}</span>
+            <span class="feat-txt"><strong class="feat-title">Benefits & Grants</strong><span>Find money and support you might not know about, by situation or by type.</span>
+              <span class="small muted">${C.BENEFITS.length} pages checked against official sources, with amounts and dates.</span></span>
+            <span class="btn sm feat-cta">Explore</span>
+          </a>
         </section>
         <section class="section" aria-labelledby="catH"><h2 id="catH" class="res-h2">Browse by category</h2>
           <p class="small muted cat-note">${C.SERVICES.length + C.TOOLS.length} resources in all. Some appear in more than one category, so the listing counts overlap.</p>
@@ -688,19 +696,87 @@
       if (!ws.length) { $("#tlist").innerHTML = ""; browse.hidden = false; }
       else {
         browse.hidden = true;
-        const seen = new Set(); let total = 0;
+        const seen = new Set();
+        const benHits = C.BENEFITS.filter((b) => ws.some((w) => [b.name, b.short, b.lead, ...b.q.map((q) => q.a)].join(" ").toLowerCase().includes(w)));
+        let total = benHits.length;
         const blocks = C.RES_HOME.map((c) => {
           const hits = catItems(c).filter((id) => !seen.has(id) && ws.some((w) => resText(id).includes(w)));
           hits.forEach((id) => seen.add(id)); total += hits.length;
           return hits.length ? `<section class="section res-sec"><h2 class="res-sub"><a href="#/resources/${c.id}">${esc(c.title)}</a></h2><div class="res-grid">${hits.map(resRow).join("")}</div></section>` : "";
         }).join("");
-        $("#tlist").innerHTML = total ? `<p class="small muted" style="margin-top:16px">${total} ${total === 1 ? "result" : "results"} for “${esc(q)}”</p>${blocks}` : `<p style="margin-top:16px">${esc(t("no_results"))}</p>`;
+        const benBlock = benHits.length ? `<section class="section res-sec"><h2 class="res-sub"><a href="#/resources/benefits">Benefits & Grants</a></h2><div class="res-grid">${benHits.map(benCard).join("")}</div></section>` : "";
+        $("#tlist").innerHTML = total ? `<p class="small muted" style="margin-top:16px">${total} ${total === 1 ? "result" : "results"} for “${esc(q)}”</p>${benBlock}${blocks}` : `<p style="margin-top:16px">${esc(t("no_results"))}</p>`;
       }
       replaceHash(`#/resources${q ? "?q=" + encodeURIComponent(q) : ""}`);
     }
     $("#tq").onsubmit = (e) => { e.preventDefault(); q = $("#tqi").value.trim(); draw(); };
     $("#tqi").addEventListener("input", () => { q = $("#tqi").value.trim(); draw(); });
     draw();
+  });
+
+  /* ---------------- Benefits & Grants (Batch 1). Content: C.BENEFITS, generated from the approved review. */
+  const BEN_LBL = { c: ["Confirmed", "Stated on the official source linked below."], g: ["Good to know", "General guidance, not an eligibility rule."], n: ["Not stated", "The official source doesn't say."], m: ["Partly confirmed", "An official rule plus a detail from a partner agency or municipal office, named in the answer."], u: ["Unconfirmed", "Official sources disagree; this is being verified."] };
+  const benLabel = (l) => `<span class="ben-lbl lbl-${l}" title="${esc(BEN_LBL[l][1])}">${esc(BEN_LBL[l][0])}</span>`;
+  const benDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-CA", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const benById = (id) => C.BENEFITS.find((b) => b.id === id);
+  const benLevel = (b) => `<div class="row">${badge(b.level)}<span class="small muted">${esc(b.levelNote || C.LEVELS[b.level].label)}</span></div>`;
+  const benCard = (b) => `<a class="rcard ben-card" href="#/resources/benefits/p/${b.id}">
+      <div class="row">${badge(b.level)}</div><h3>${esc(b.short)}</h3><p class="rdesc">${esc(b.lead)}</p>
+      <p class="ben-max"><strong>${esc(b.max)}</strong><span class="small muted">${esc(b.period)}</span></p></a>`;
+  const benFoot = () => `<p class="small muted res-foot">Benefits & Grants summarizes official government information in plain language. It isn't official advice, and only each program can decide if you qualify. Every page shows when it was last checked and links to its official sources.</p>`;
+
+  route(/^\/resources\/benefits$/, (el) => {
+    const count = (f) => C.BENEFITS.filter(f).length;
+    el.innerHTML = `${backLink(t("resources_title"), "#/resources")}
+      <header class="cat-hero tone-teal"><span class="cat-ico lg">${icon("money", 30)}</span><div><h1>Benefits & Grants</h1>
+        <p>Government benefits, credits and grants you might qualify for, checked against official sources. Start with your situation, or browse by type.</p></div></header>
+      ${langNote()}
+      <div class="notice ben-tax"><p><strong>File your taxes every year, even with no income.</strong> Many of these benefits only reach you through your tax return. <a href="#/guide/benefits-taxes">How to file for benefits</a></p></div>
+      <section class="section" aria-labelledby="sitH"><h2 id="sitH" class="res-h2">Start with your situation</h2>
+        <ul class="topic-list">${C.BEN_SITUATIONS.map((x) => { const n = count((b) => b.sit.includes(x.id)); return `<li><a class="topic tone-teal" href="#/resources/benefits/s/${x.id}"><span class="topic-txt"><strong>${esc(x.title)}</strong></span><span class="topic-n">${n} ${n === 1 ? "program" : "programs"}</span><span class="cat-chev">${icon("chev", 20)}</span></a></li>`; }).join("")}</ul></section>
+      <section class="section" aria-labelledby="typH"><h2 id="typH" class="res-h2">Browse by type</h2>
+        <ul class="topic-list">${C.BEN_TYPES.filter((x) => x.has).map((x) => { const n = count((b) => b.type === x.id); return `<li><a class="topic tone-blue" href="#/resources/benefits/t/${x.id}"><span class="topic-txt"><strong>${esc(x.title)}</strong><span>${esc(x.sub)}</span></span><span class="topic-n">${n} ${n === 1 ? "program" : "programs"}</span><span class="cat-chev">${icon("chev", 20)}</span></a></li>`; }).join("")}</ul>
+        <p class="small muted" style="margin-top:10px">More programs, including seniors' benefits, education funding and help in special circumstances, will be added as they're checked.</p></section>
+      ${benFoot()}`;
+  });
+
+  route(/^\/resources\/benefits\/(s|t)\/([\w-]+)$/, (el, m) => {
+    const isSit = m[1] === "s";
+    const meta = isSit ? C.BEN_SITUATIONS.find((x) => x.id === m[2]) : C.BEN_TYPES.find((x) => x.id === m[2] && x.has);
+    if (!meta) { location.replace("#/resources/benefits"); return; }
+    const list = C.BENEFITS.filter((b) => isSit ? b.sit.includes(meta.id) : b.type === meta.id);
+    el.innerHTML = `${backLink("Benefits & Grants", "#/resources/benefits")}
+      <header class="sub-hero tone-teal"><h1>${esc(meta.title)}</h1><p>${isSit ? "Programs that might help. Each page explains who qualifies; getting one doesn't mean you'll get another." : esc(meta.sub)}</p></header>
+      ${langNote()}
+      <div class="res-grid sub-grid">${list.map(benCard).join("")}</div>
+      ${benFoot()}`;
+  });
+
+  route(/^\/resources\/benefits\/p\/([\w-]+)$/, (el, m) => {
+    const b = benById(m[1]);
+    if (!b) { location.replace("#/resources/benefits"); return; }
+    const srcLinks = (s) => s.length ? `<p class="ben-src small">${s.map((x) => ext(x[1], x[0])).join(" · ")}</p>` : "";
+    const works = (b.works || []).map((w) => { const o = benById(w.id); return o ? `<li><a class="also-link" href="#/resources/benefits/p/${o.id}"><span class="also-ico">${icon("chev", 20)}</span><span><strong>${esc(o.short)}</strong><span class="small">${esc(w.note)}</span><span class="small ben-need">Still needs: ${esc(w.need)}.</span></span>${icon("chev", 18)}</a></li>` : ""; }).join("");
+    const guide = b.guide && C.GUIDES[b.guide];
+    el.innerHTML = `${backLink("Benefits & Grants", "#/resources/benefits")}
+      <div class="guide-head">${benLevel(b)}<h1>${esc(b.name)}</h1>${(() => { const a = (b.short.match(/\(([^)]+)\)$/) || [])[1]; return a ? `<p class="muted ben-aka">${/^formerly/i.test(a) ? esc(a[0].toUpperCase() + a.slice(1)) : "Also called " + esc(a)}</p>` : ""; })()}<p style="font-size:1.0625rem">${esc(b.lead)}</p></div>
+      ${langNote()}
+      ${(b.unconfirmed || []).map((u) => `<div class="notice warn" role="note"><p>${benLabel("u")} ${esc(u)}</p></div>`).join("")}
+      <div class="card ben-glance"><h2>At a glance</h2><dl class="kv">
+        <dt>Most you can get</dt><dd>${esc(b.max)}</dd>
+        <dt>Period</dt><dd>${esc(b.period)}</dd>
+        <dt>How to apply</dt><dd>${esc(b.apply)}</dd>
+        <dt>Last verified</dt><dd>${esc(benDate(b.verified))}</dd></dl>
+        <p style="margin-top:12px">${ext(b.link[1], b.link[0])}</p></div>
+      <section class="section" aria-labelledby="qaH"><h2 id="qaH" class="res-h2">Your questions, answered</h2>
+        <ul class="ben-legend small">${Object.keys(BEN_LBL).filter((k) => b.q.some((q) => q.l === k) || (k === "u" && (b.unconfirmed || []).length)).map((k) => `<li>${benLabel(k)}<span>${esc(BEN_LBL[k][1])}</span></li>`).join("")}</ul>
+        <div class="ben-qa">${b.q.map((q) => `<div class="ben-q"><h3>${esc(q.q)}</h3><p>${esc(q.a)}</p><div class="row">${benLabel(q.l)}</div>${srcLinks(q.s)}</div>`).join("")}
+          <div class="ben-q"><h3>Last verified</h3><p>${esc(benDate(b.verified))}, against the official sources listed on this page.</p></div></div></section>
+      ${(b.notes || []).length ? `<div class="card"><h2>Good to know</h2><ul class="plain">${b.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>${b.noteSrc ? srcLinks(b.noteSrc) : ""}</div>` : ""}
+      ${works ? `<section class="section also" aria-labelledby="wwH"><h2 id="wwH" class="res-h2">Works with</h2><p class="small muted" style="margin:-6px 0 12px">You might also be able to get these. Each has its own rules: qualifying for one doesn't mean you qualify for another.</p><ul class="also-list">${works}</ul></section>` : ""}
+      ${guide ? `<div class="card" style="margin-top:20px"><h2>Step-by-step guide</h2><p><a href="#/guide/${b.guide}">${esc(guide.title)}</a>: what to bring, where to go and what happens next.</p></div>` : ""}
+      <div class="card src-list" style="margin-top:20px"><strong>${esc(t("sources"))}</strong> · Last verified ${esc(benDate(b.verified))}<ul class="plain">${b.sources.map((x) => `<li>${ext(x[1], x[0])}</li>`).join("")}</ul>
+        <p style="margin-top:8px">Only the program can decide if you qualify. Amounts change, often each July or January; always confirm on the official page.</p></div>`;
   });
 
   route(/^\/resources\/([\w-]+)$/, (el, m) => {
@@ -711,7 +787,7 @@
       : c.groups.map((g) => `<section class="section res-sec"><h2 class="res-sub">${esc(g.title)}</h2><div class="res-grid">${g.items.map(resRow).join("")}</div></section>`).join("");
     el.innerHTML = `${backLink(t("resources_title"), "#/resources")}
       <header class="cat-hero tone-${c.tone}"><span class="cat-ico lg">${icon(c.icon, 30)}</span><div><h1>${esc(c.title)}</h1><p>${esc(c.sub)}</p></div></header>
-      ${langNote()}${body}${alsoIn(c)}${resFoot()}`;
+      ${langNote()}${c.id === "money" ? `<a class="topic tone-teal ben-entry" href="#/resources/benefits"><span class="topic-txt"><strong>Benefits & Grants</strong><span>Explore ${C.BENEFITS.length} benefit pages by situation or type, with amounts, rules and official sources.</span></span><span class="cat-chev">${icon("chev", 20)}</span></a>` : ""}${body}${alsoIn(c)}${resFoot()}`;
   });
 
   route(/^\/resources\/([\w-]+)\/([\w-]+)$/, (el, m) => {

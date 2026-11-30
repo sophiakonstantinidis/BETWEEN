@@ -610,3 +610,28 @@ ul.plain.rb-issues { list-style: none; padding-left: 0; }
 }
 @media (max-width: 400px) { .btn-urgent { padding: 6px 10px; } .top select.lang-pick { max-width: 34vw; } }
 .cat-note { margin: -6px 0 14px; }
+
+/* ================= Benefits & Grants (Batch 1) ================= */
+.ben-tax { margin-top: 20px; }
+.ben-entry { margin: 20px 0 4px; grid-template-areas: "txt chev"; }
+.ben-card .ben-max { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; font-size: .9375rem; }
+.ben-glance { margin-top: 16px; }
+.ben-glance dl.kv dd { line-height: 1.5; }
+.ben-qa { display: grid; gap: 12px; }
+.ben-q { background: var(--surface); border-radius: var(--r-lg); padding: 16px 18px; box-shadow: 0 1px 2px rgba(26, 43, 51, .06); }
+.ben-q h3 { font-size: 1.0625rem; margin-bottom: 6px; }
+.ben-q p { line-height: 1.55; }
+.ben-q .row { margin-top: 10px; }
+.ben-src { margin-top: 6px; color: var(--ink-2); }
+.ben-legend { list-style: none; padding: 0; margin: -4px 0 16px; display: grid; gap: 8px; color: var(--ink-2); }
+.ben-legend li { display: flex; gap: 10px; align-items: baseline; }
+.ben-legend .ben-lbl { flex: none; }
+.ben-aka { margin: -4px 0 8px; }
+.ben-lbl { display: inline-block; font-size: .8125rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1px solid transparent; }
+.lbl-c { background: #E6EFE7; color: #2F4F38; border-color: #A9C6AF; }
+.lbl-g { background: #E5ECF4; color: #324B66; border-color: #A7BCD3; }
+.lbl-n { background: #F1EFEA; color: #4D4A42; border-color: #CFCAC0; }
+.lbl-m { background: #FFFFFF; color: #2F4F38; border-color: #7FA488; border-style: dashed; }
+.lbl-u { background: #F5E8E6; color: #7A3F39; border-color: #DDB6B0; }
+@media (min-width: 900px) { .ben-qa { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ben-need { color: var(--ink-2); font-style: italic; }
