@@ -648,7 +648,7 @@ ul.plain.rb-issues { list-style: none; padding-left: 0; }
 .ben-table thead th { font-size: .9375rem; background: var(--mist-2, #eef2f3); }
 .ben-table tbody th { font-weight: 700; width: 22%; }
 .ben-table tr:last-child th, .ben-table tr:last-child td { border-bottom: 0; }
-.ben-health { margin-top: 20px; }
+.ben-health, .ben-list { margin-top: 20px; }
 .ben-q .ben-qh { margin-top: 0; }
 @media (max-width: 659px) {
   .ben-table { min-width: 0; }

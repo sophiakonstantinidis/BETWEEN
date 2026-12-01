@@ -372,6 +372,7 @@ def qx(*rows):
     return [{"q": q, "a": a, "l": l, "s": src} for q, a, l, src in rows]
 
 exec(compile((pathlib.Path(__file__).parent / "benefits_batch2.py").read_text(encoding="utf8"), "benefits_batch2.py", "exec"))
+exec(compile((pathlib.Path(__file__).parent / "benefits_batch3.py").read_text(encoding="utf8"), "benefits_batch3.py", "exec"))
 
 def build():
     ids = {x["id"] for x in BENEFITS}
@@ -402,15 +403,20 @@ def build():
         y["q"] = q
         if "compare" in x:
             y["compare"] = dict(x["compare"], src=[list(S[k]) for k in x["compare"]["src"]])
-        if "health" in x:
-            y["health"] = {"items": [list(i) for i in x["health"]["items"]], "src": [list(S[k]) for k in x["health"]["src"]]}
+        y.pop("health", None); y.pop("family", None)
+        lists = []
+        for key, title in (("health", "Health benefits"), ("family", "Family benefits")):
+            if key in x:
+                for k in x[key]["src"]: assert k in S, (x["id"], k)
+                lists.append({"key": key, "title": title, "items": [list(i) for i in x[key]["items"]], "src": [list(S[k]) for k in x[key]["src"]]})
+        if lists: y["lists"] = lists
         if "related" in x:
             y["related"] = [{"label": a, "href": h, "note": n} for a, h, n in x["related"]]
         y["link"] = list(x["link"])
         y["works"] = [{"id": w[0], "note": w[1], "need": w[2]} for w in x.get("works", [])]
         if "noteSrc" in x: y["noteSrc"] = [list(S[k]) for k in x["noteSrc"]]
         allsrc = []
-        extra = (y.get("compare", {}).get("src", []) + y.get("health", {}).get("src", []) + y.get("noteSrc", []))
+        extra = (y.get("compare", {}).get("src", []) + [s2 for l in y.get("lists", []) for s2 in l["src"]] + y.get("noteSrc", []))
         for s in [s for r in q for s in r["s"]] + extra:
             if s not in allsrc: allsrc.append(s)
         y["sources"] = allsrc

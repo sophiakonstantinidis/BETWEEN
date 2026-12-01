@@ -664,7 +664,7 @@ ul.plain.rb-issues { list-style: none; padding-left: 0; }
 .ben-table thead th { font-size: .9375rem; background: var(--mist-2, #eef2f3); }
 .ben-table tbody th { font-weight: 700; width: 22%; }
 .ben-table tr:last-child th, .ben-table tr:last-child td { border-bottom: 0; }
-.ben-health { margin-top: 20px; }
+.ben-health, .ben-list { margin-top: 20px; }
 .ben-q .ben-qh { margin-top: 0; }
 @media (max-width: 659px) {
   .ben-table { min-width: 0; }
@@ -2348,13 +2348,14 @@ Object.assign(C3.GUIDES, {
       "Open an RESP and ask for the Canada Learning Bond.",
       "The government deposits $500 for the first eligible year, then $100 for each eligible year up to age 15.",
       "Missed earlier years? The bond can be claimed for past eligible years. Young adults can apply themselves from age 18 until the day before they turn 21.",
+      "Coming in April 2028: the Government of Canada will open an RESP automatically for eligible children born in 2024 or later who don't have one by age 4. Families can ask to opt out starting in 2027.",
     ],
     expect: "If you also put money in, the Canada Education Savings Grant adds 20% of the first $2,500 you contribute each year, plus a little more for low- and middle-income families.",
     next: "The money can be used for full- or part-time studies after high school, including college, university and apprenticeships.",
     contacts: [{ label: "Service Canada", phone: "1-800-622-6232" }],
     links: [{ label: "Canada Learning Bond (Canada.ca)", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/canada-education-savings-programs-cesp/canada-learning-bond.html" }],
     related: ["svc-ccb"],
-    sources: ["https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/canada-education-savings-programs-cesp/canada-learning-bond.html", "https://www.canada.ca/en/services/benefits/education/education-savings/savings-grant.html", "https://www.canada.ca/en/employment-social-development/services/student-financial-aid/education-savings/reports/learning-bond-under-18-brochure.html", "https://www.canada.ca/en/employment-social-development/services/student-financial-aid/education-savings/reports/learning-bond-18-20-brochure.html"],
+    sources: ["https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/canada-education-savings-programs-cesp/canada-learning-bond.html", "https://www.canada.ca/en/services/benefits/education/education-savings/savings-grant.html", "https://www.canada.ca/en/services/benefits/education/education-savings/canada-learning-bond.html", "https://www.canada.ca/en/employment-social-development/services/student-financial-aid/education-savings/reports/learning-bond-under-18-brochure.html", "https://www.canada.ca/en/employment-social-development/services/student-financial-aid/education-savings/reports/learning-bond-18-20-brochure.html"],
   },
 
   /* ---------------- Education and career development */
@@ -2740,7 +2741,8 @@ Object.assign(window.BETWEEN_CONTENT, {
    "levelNote": "Government of Ontario, delivered by the City of Toronto",
    "type": "G",
    "sit": [
-    "now"
+    "now",
+    "pregnant"
    ],
    "guide": "ontario-works",
    "svc": "svc-ow",
@@ -2907,55 +2909,100 @@ Object.assign(window.BETWEEN_CONTENT, {
      "id": "medical-travel",
      "note": "Ontario Works can help with travel to medical appointments.",
      "need": "costs over $15 a month, confirmed by a health provider"
+    },
+    {
+     "id": "temporary-care",
+     "note": "Caring for a child who isn't yours? See Temporary Care Assistance.",
+     "need": "the child's financial need"
     }
    ],
    "id": "ontario-works",
-   "health": {
-    "items": [
-     [
-      "Prescription drugs",
-      "Covered if on the Ontario Drug Benefit list."
+   "lists": [
+    {
+     "key": "health",
+     "title": "Health benefits",
+     "items": [
+      [
+       "Prescription drugs",
+       "Covered if on the Ontario Drug Benefit list."
+      ],
+      [
+       "Vision",
+       "Routine eye exams every 24 months if OHIP doesn't cover them."
+      ],
+      [
+       "Dental",
+       "Adult dental care is a discretionary benefit; ask your caseworker."
+      ],
+      [
+       "Mobility devices",
+       "Assistive devices, batteries and repairs (Ontario Works directive 7.8)."
+      ],
+      [
+       "Medical travel",
+       "Costs over $15 a month; see Getting to Medical Appointments."
+      ],
+      [
+       "After leaving",
+       "Health benefits may continue for a time when you leave for work (Extended Employment Health Benefit), or if your health costs are high (Extended Health Benefit)."
+      ]
      ],
-     [
-      "Vision",
-      "Routine eye exams every 24 months if OHIP doesn't cover them."
-     ],
-     [
-      "Dental",
-      "Adult dental care is a discretionary benefit; ask your caseworker."
-     ],
-     [
-      "Mobility devices",
-      "Assistive devices, batteries and repairs (Ontario Works directive 7.8)."
-     ],
-     [
-      "Medical travel",
-      "Costs over $15 a month; see Getting to Medical Appointments."
-     ],
-     [
-      "After leaving",
-      "Health benefits may continue for a time when you leave for work (Extended Employment Health Benefit), or if your health costs are high (Extended Health Benefit)."
+     "src": [
+      [
+       "Ontario Works health-related benefits (Ontario)",
+       "https://www.ontario.ca/page/ontario-works-health-related-benefits"
+      ],
+      [
+       "Ontario Works directive 7.1: summary of benefits",
+       "https://www.ontario.ca/document/ontario-works-policy-directives/71-summary-benefits"
+      ],
+      [
+       "Ontario Works directive 7.2: health benefits",
+       "https://ontario.ca/document/ontario-works-policy-directives/72-health-benefits"
+      ],
+      [
+       "Employment seekers in financial need: health benefits when leaving Ontario Works (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/employment-support/employment-seekers-in-financial-need"
+      ]
      ]
-    ],
-    "src": [
-     [
-      "Ontario Works health-related benefits (Ontario)",
-      "https://www.ontario.ca/page/ontario-works-health-related-benefits"
+    },
+    {
+     "key": "family",
+     "title": "Family benefits",
+     "items": [
+      [
+       "Newborn Child Allowance",
+       "Up to $260 for a crib and up to $100 for other items, from 4 months before the due date to 1 year after birth or adoption."
+      ],
+      [
+       "Pregnancy and breast/chest-feeding nutritional allowance",
+       "$40 a month ($50 if lactose intolerant), from pregnancy until the child is 12 months old."
+      ],
+      [
+       "Child Care Start-Up Benefit",
+       "One month of child care fees paid in advance when needed to start work or training: up to $600 per child for informal care, no maximum for licensed care; once every 12 months."
+      ],
+      [
+       "Transition Child Benefit",
+       "Up to $230 a month per child, automatically, for families not yet getting the full Ontario Child Benefit; it may be recovered later."
+      ],
+      [
+       "Learning, Earning and Parenting (LEAP)",
+       "$233 a month per parent plus $500 on completion, for parents 16 to 17 (automatic) or 18 to 25 without high school (opt in). Not the same as LEAP for energy bills."
+      ],
+      [
+       "Temporary Care Assistance",
+       "For an adult caring short-term for a child who isn't theirs: see the Temporary Care Assistance page."
+      ]
      ],
-     [
-      "Ontario Works directive 7.1: summary of benefits",
-      "https://www.ontario.ca/document/ontario-works-policy-directives/71-summary-benefits"
-     ],
-     [
-      "Ontario Works directive 7.2: health benefits",
-      "https://ontario.ca/document/ontario-works-policy-directives/72-health-benefits"
-     ],
-     [
-      "Employment seekers in financial need: health benefits when leaving Ontario Works (City of Toronto)",
-      "https://www.toronto.ca/community-people/employment-social-support/employment-support/employment-seekers-in-financial-need"
+     "src": [
+      [
+       "Ontario Works child-related benefits (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/ontario-works-child-related-benefits/"
+      ]
      ]
-    ]
-   },
+    }
+   ],
    "sources": [
     [
      "Ontario Works (Ontario)",
@@ -3024,6 +3071,10 @@ Object.assign(window.BETWEEN_CONTENT, {
     [
      "Employment seekers in financial need: health benefits when leaving Ontario Works (City of Toronto)",
      "https://www.toronto.ca/community-people/employment-social-support/employment-support/employment-seekers-in-financial-need"
+    ],
+    [
+     "Ontario Works child-related benefits (City of Toronto)",
+     "https://www.toronto.ca/community-people/employment-social-support/child-family-support/ontario-works-child-related-benefits/"
     ]
    ]
   },
@@ -3230,44 +3281,48 @@ Object.assign(window.BETWEEN_CONTENT, {
     }
    ],
    "id": "odsp",
-   "health": {
-    "items": [
-     [
-      "Prescription drugs",
-      "Covered if on the Ontario Drug Benefit list; some pharmacies charge up to $2 per prescription at 25 or older."
+   "lists": [
+    {
+     "key": "health",
+     "title": "Health benefits",
+     "items": [
+      [
+       "Prescription drugs",
+       "Covered if on the Ontario Drug Benefit list; some pharmacies charge up to $2 per prescription at 25 or older."
+      ],
+      [
+       "Dental",
+       "Basic dental care for you and your spouse (more if your disability affects your oral health); children through Healthy Smiles Ontario."
+      ],
+      [
+       "Vision",
+       "Eye exams every 2 years and glasses every 3 years, if OHIP doesn't cover them."
+      ],
+      [
+       "Mobility devices",
+       "Batteries and repairs for wheelchairs, scooters and walkers, if no other funding; ask first."
+      ],
+      [
+       "Guide or service dog",
+       "$84 a month per certified dog."
+      ],
+      [
+       "Medical travel",
+       "Travel costs of $15 or more a month; see Getting to Medical Appointments."
+      ],
+      [
+       "After leaving ODSP",
+       "The Extended Health Benefit may continue health coverage if your health costs are high."
+      ]
      ],
-     [
-      "Dental",
-      "Basic dental care for you and your spouse (more if your disability affects your oral health); children through Healthy Smiles Ontario."
-     ],
-     [
-      "Vision",
-      "Eye exams every 2 years and glasses every 3 years, if OHIP doesn't cover them."
-     ],
-     [
-      "Mobility devices",
-      "Batteries and repairs for wheelchairs, scooters and walkers, if no other funding; ask first."
-     ],
-     [
-      "Guide or service dog",
-      "$84 a month per certified dog."
-     ],
-     [
-      "Medical travel",
-      "Travel costs of $15 or more a month; see Getting to Medical Appointments."
-     ],
-     [
-      "After leaving ODSP",
-      "The Extended Health Benefit may continue health coverage if your health costs are high."
+     "src": [
+      [
+       "ODSP health and disability benefits (Ontario)",
+       "https://www.ontario.ca/page/ontario-disability-support-program-health-and-disability-benefits"
+      ]
      ]
-    ],
-    "src": [
-     [
-      "ODSP health and disability benefits (Ontario)",
-      "https://www.ontario.ca/page/ontario-disability-support-program-health-and-disability-benefits"
-     ]
-    ]
-   },
+    }
+   ],
    "sources": [
     [
      "Ontario Disability Support Program (Ontario)",
@@ -3709,7 +3764,8 @@ Object.assign(window.BETWEEN_CONTENT, {
    "type": "D",
    "sit": [
     "children",
-    "newcomer"
+    "newcomer",
+    "pregnant"
    ],
    "svc": "svc-ccb",
    "guide": "benefits-taxes",
@@ -3893,6 +3949,11 @@ Object.assign(window.BETWEEN_CONTENT, {
      "id": "child-disability",
      "note": "For a child approved for the Disability Tax Credit, the Child Disability Benefit is added automatically.",
      "need": "Disability Tax Credit approval for the child (Form T2201)"
+    },
+    {
+     "id": "ei-maternity-parental",
+     "note": "Taking time off work for a new baby? See EI maternity and parental benefits.",
+     "need": "600 insured hours"
     }
    ],
    "id": "ccb-ocb",
@@ -5058,6 +5119,9 @@ Object.assign(window.BETWEEN_CONTENT, {
     }
    ],
    "id": "eef-leap",
+   "notes": [
+    "Not the same as Ontario Works' Learning, Earning and Parenting (LEAP) program for young parents."
+   ],
    "sources": [
     [
      "Emergency Energy Fund (City of Toronto)",
@@ -5836,7 +5900,8 @@ Object.assign(window.BETWEEN_CONTENT, {
    "type": "C",
    "sit": [
     "children",
-    "disability"
+    "disability",
+    "caregiver"
    ],
    "lead": "Monthly help for parents with the extra costs of raising a child under 18 with a severe disability, plus health coverage for the child such as full Assistive Devices Program coverage, dental and vision care.",
    "max": "$25 to $678 a month",
@@ -6671,7 +6736,8 @@ Object.assign(window.BETWEEN_CONTENT, {
    "type": "C",
    "sit": [
     "children",
-    "disability"
+    "disability",
+    "caregiver"
    ],
    "lead": "Funding for families caring for a child with a developmental or physical disability, for respite, skill-building and activities that help the child and family.",
    "max": "No published amount: set by assessed need and available funding",
@@ -6817,6 +6883,11 @@ Object.assign(window.BETWEEN_CONTENT, {
      "id": "passport",
      "note": "At 18, Passport is the adult program for people with a developmental disability.",
      "need": "eligibility through Developmental Services Ontario"
+    },
+    {
+     "id": "enhanced-respite",
+     "note": "For a medically fragile child needing 24-hour care, look at Enhanced Respite.",
+     "need": "a request through your regional office"
     }
    ],
    "id": "ssah",
@@ -6841,7 +6912,8 @@ Object.assign(window.BETWEEN_CONTENT, {
    "level": "provincial",
    "type": "C",
    "sit": [
-    "disability"
+    "disability",
+    "caregiver"
    ],
    "lead": "Funding that adults with a developmental disability, and their caregivers, use for community activities, life skills, support workers and respite. You pay, then get reimbursed.",
    "max": "$5,665 a year for everyone eligible; up to $45,604 a year based on assessed need",
@@ -7726,6 +7798,1807 @@ Object.assign(window.BETWEEN_CONTENT, {
      "https://www.ontario.ca/page/get-accessible-parking-permit"
     ]
    ]
+  },
+  {
+   "name": "EI maternity and parental benefits",
+   "short": "EI maternity and parental benefits",
+   "level": "federal",
+   "type": "D",
+   "sit": [
+    "pregnant",
+    "children"
+   ],
+   "guide": "ei",
+   "guides": [
+    "ei",
+    "newborn"
+   ],
+   "lead": "Employment Insurance pays part of your earnings while you're off work to give birth, or to care for a new baby or a newly adopted child.",
+   "max": "55% of earnings, up to $729 a week (extended parental: 33%, up to $437 a week)",
+   "period": "2026 weekly maximum",
+   "apply": "Online with Service Canada, as soon as you stop working",
+   "verified": "2026-11-30",
+   "link": [
+    "EI maternity and parental benefits (canada.ca)",
+    "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental.html"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "EI maternity benefits are for people away from work because they're pregnant or recently gave birth. EI parental benefits are for parents caring for a newborn or newly adopted child.",
+     "l": "c",
+     "s": [
+      [
+       "EI maternity and parental benefits (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental.html"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "You need 600 insured hours of work in the 52 weeks before your claim starts (or since your last claim, if that's shorter), and your regular weekly earnings must drop by more than 40% for at least one week. Maternity benefits are available whatever your gender identity. People who aren't citizens may qualify with a valid SIN.",
+     "l": "c",
+     "s": [
+      [
+       "EI maternity and parental benefits: eligibility (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental/eligibility.html"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "No income or asset test; it's based on your insured work.",
+     "l": "c",
+     "s": [
+      [
+       "EI maternity and parental benefits: eligibility (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental/eligibility.html"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "No age rule is stated. People living in Quebec use the Quebec Parental Insurance Plan instead.",
+     "l": "c",
+     "s": [
+      [
+       "EI maternity and parental benefits (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental.html"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "Maternity and standard parental: 55% of your earnings, up to $729 a week in 2026. Extended parental: 33% of your earnings, up to $437 a week.",
+     "l": "c",
+     "s": [
+      [
+       "EI maternity and parental benefits (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental.html"
+      ],
+      [
+       "EI caregiving benefits: how much you could get (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/caregiving/benefits-amounts.html"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Weekly. Maternity: up to 15 weeks, only for the person who gave birth. Standard parental: up to 40 weeks shared between parents (no more than 35 for one parent), used within 52 weeks of the birth or placement. Extended parental: up to 69 weeks shared (no more than 61 for one parent), within 78 weeks. You choose standard or extended once and can't switch after payments start.",
+     "l": "c",
+     "s": [
+      [
+       "EI maternity and parental benefits (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental.html"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "Apply as soon as you stop working: if you apply more than 4 weeks after your last day of work, you may lose benefits. Rules for backdating a late claim aren't on these pages.",
+     "l": "n",
+     "s": [
+      [
+       "EI maternity and parental benefits: apply (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental/apply.html"
+      ]
+     ]
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "Pregnancy complications may qualify you for EI sickness benefits or earlier maternity benefits, and a recent EI claim may reduce your weeks. How EI maternity or parental benefits affect Ontario Works or the Canada Child Benefit isn't stated on these pages.",
+     "l": "n",
+     "s": [
+      [
+       "EI maternity and parental benefits: eligibility (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental/eligibility.html"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "Your SIN (and the other parent's, if sharing); employers and dates for the past 52 weeks; banking details for direct deposit; the child's expected or actual birth date, or the adoption placement date and agency. Records of Employment: electronic ones go to Service Canada; ask for copies of paper ones.",
+     "l": "c",
+     "s": [
+      [
+       "EI maternity and parental benefits: apply (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental/apply.html"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "Apply online (about an hour); don't wait for your documents. Maternity benefits can start up to 12 weeks before your due date. A benefit statement with an access code comes by mail; check your claim in My Service Canada Account.",
+     "l": "c",
+     "s": [
+      [
+       "EI maternity and parental benefits: apply (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental/apply.html"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "EI maternity and parental benefits (canada.ca)",
+     "l": "c",
+     "s": [
+      [
+       "EI maternity and parental benefits (canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental.html"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "Job-protected leave from your employer is a separate right under Ontario's employment standards, not part of EI."
+   ],
+   "works": [
+    {
+     "id": "ccb-ocb",
+     "note": "Register the birth and sign up for the Canada Child Benefit at the same time.",
+     "need": "the birth registered and a tax return filed every year"
+    },
+    {
+     "id": "child-care-costs",
+     "note": "Planning child care? See reduced fees and the Ontario Child Care Tax Credit.",
+     "need": "a licensed program or eligible child care costs"
+    }
+   ],
+   "id": "ei-maternity-parental",
+   "sources": [
+    [
+     "EI maternity and parental benefits (Canada.ca)",
+     "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental.html"
+    ],
+    [
+     "EI maternity and parental benefits: eligibility (Canada.ca)",
+     "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental/eligibility.html"
+    ],
+    [
+     "EI caregiving benefits: how much you could get (Canada.ca)",
+     "https://www.canada.ca/en/services/benefits/ei/caregiving/benefits-amounts.html"
+    ],
+    [
+     "EI maternity and parental benefits: apply (Canada.ca)",
+     "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental/apply.html"
+    ],
+    [
+     "EI maternity and parental benefits (canada.ca)",
+     "https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental.html"
+    ]
+   ]
+  },
+  {
+   "name": "EI caregiving benefits",
+   "short": "EI caregiving benefits",
+   "level": "federal",
+   "type": "D",
+   "sit": [
+    "caregiver",
+    "disability"
+   ],
+   "guide": "ei",
+   "guides": [
+    "ei"
+   ],
+   "lead": "Employment Insurance pays part of your earnings while you're off work to care for a critically ill or injured family member, or someone at the end of life.",
+   "max": "55% of earnings, up to $729 a week; up to 35, 15 or 26 weeks depending on the benefit",
+   "period": "2026 weekly maximum",
+   "apply": "Online with Service Canada, with a medical certificate",
+   "verified": "2026-11-30",
+   "link": [
+    "EI caregiving benefits (canada.ca)",
+    "https://www.canada.ca/en/services/benefits/ei/caregiving.html"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "Three benefits: the family caregiver benefit for children (up to 35 weeks, for a critically ill or injured child under 18); the family caregiver benefit for adults (up to 15 weeks, for a critically ill or injured person 18 or older); and compassionate care benefits (up to 26 weeks, for someone who needs end-of-life care).",
+     "l": "c",
+     "s": [
+      [
+       "EI caregiving benefits (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/caregiving.html"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "Employees: 600 insured hours in the 52 weeks before your claim, and weekly earnings down by more than 40% for at least a week because of caregiving. A medical doctor or nurse practitioner must certify the person's condition, and you must be family or considered \"like family\".",
+     "l": "c",
+     "s": [
+      [
+       "EI caregiving benefits (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/caregiving.html"
+      ],
+      [
+       "EI caregiving benefits: eligibility (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/caregiving/eligibility.html"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "No income or asset test. Self-employed people need an EI agreement for at least 12 months and at least $9,254 in net self-employed earnings in 2025 (for benefits in 2026).",
+     "l": "c",
+     "s": [
+      [
+       "EI caregiving benefits: eligibility (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/caregiving/eligibility.html"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "No age rule for the caregiver. The person you care for: under 18 for the children's benefit, 18 or older for the adults' benefit.",
+     "l": "c",
+     "s": [
+      [
+       "EI caregiving benefits (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/caregiving.html"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "55% of your earnings, up to $729 a week in 2026.",
+     "l": "c",
+     "s": [
+      [
+       "EI caregiving benefits: how much you could get (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/caregiving/benefits-amounts.html"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Weekly. Caregivers can share the weeks, at the same time or one after another. Compassionate care can be paid in the 52 weeks after the person is certified as needing end-of-life care. A waiting period may apply.",
+     "l": "c",
+     "s": [
+      [
+       "EI caregiving benefits (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/caregiving.html"
+      ],
+      [
+       "EI caregiving benefits: apply (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/caregiving/apply.html"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "Apply as soon as you stop working or your earnings drop, or you may lose benefits. Backdating rules aren't on these pages.",
+     "l": "n",
+     "s": [
+      [
+       "EI caregiving benefits: apply (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/caregiving/apply.html"
+      ]
+     ]
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "You may switch to a different caregiving benefit if the person's health changes, if you meet its rules. How these benefits affect Ontario Works or ODSP isn't stated on these pages.",
+     "l": "n",
+     "s": [
+      [
+       "EI caregiving benefits (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/caregiving.html"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "A medical certificate (INS5242B for family caregiver benefits, INS5216B for compassionate care), an Authorization to Release Medical Information (INS5257), and, if you're not related, a Family Member Attestation (INS5223) signed by the person you care for.",
+     "l": "c",
+     "s": [
+      [
+       "EI caregiving benefits: apply (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/caregiving/apply.html"
+      ],
+      [
+       "EI caregiving benefits: eligibility (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/caregiving/eligibility.html"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "Apply online; saved applications are kept for 72 hours. Then upload documents in My Service Canada Account, mail them, or drop them off at Service Canada.",
+     "l": "c",
+     "s": [
+      [
+       "EI caregiving benefits: apply (Canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/caregiving/apply.html"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "EI caregiving benefits (canada.ca)",
+     "l": "c",
+     "s": [
+      [
+       "EI caregiving benefits (canada.ca)",
+       "https://www.canada.ca/en/services/benefits/ei/caregiving.html"
+      ]
+     ]
+    }
+   ],
+   "works": [
+    {
+     "id": "caregiver-credits",
+     "note": "You might also be able to claim caregiver amounts on your tax return.",
+     "need": "a relative who depends on you because of an impairment"
+    },
+    {
+     "id": "passport",
+     "note": "Caring for an adult with a developmental disability? Passport includes caregiver respite.",
+     "need": "eligibility through Developmental Services Ontario"
+    }
+   ],
+   "id": "ei-caregiving",
+   "sources": [
+    [
+     "EI caregiving benefits (Canada.ca)",
+     "https://www.canada.ca/en/services/benefits/ei/caregiving.html"
+    ],
+    [
+     "EI caregiving benefits: eligibility (Canada.ca)",
+     "https://www.canada.ca/en/services/benefits/ei/caregiving/eligibility.html"
+    ],
+    [
+     "EI caregiving benefits: how much you could get (Canada.ca)",
+     "https://www.canada.ca/en/services/benefits/ei/caregiving/benefits-amounts.html"
+    ],
+    [
+     "EI caregiving benefits: apply (Canada.ca)",
+     "https://www.canada.ca/en/services/benefits/ei/caregiving/apply.html"
+    ],
+    [
+     "EI caregiving benefits (canada.ca)",
+     "https://www.canada.ca/en/services/benefits/ei/caregiving.html"
+    ]
+   ]
+  },
+  {
+   "name": "Caregiver tax credits",
+   "short": "Caregiver tax credits (Canada and Ontario)",
+   "level": "federal",
+   "levelNote": "Government of Canada and Government of Ontario, claimed through your tax return",
+   "type": "A",
+   "sit": [
+    "caregiver",
+    "disability"
+   ],
+   "lead": "Amounts you claim on your tax return when someone depends on you because of a physical or mental impairment. They lower the income tax you owe; they aren't paid to you as cash.",
+   "max": "Canada caregiver amount: $2,687 per child under 18, or up to $8,601 for an adult dependant (2025 tax year; $2,740 and $8,773 for 2026). These are amounts claimed on the return, not cash",
+   "period": "2025 tax year (filed in 2026); 2026 amounts confirmed for next year's return",
+   "apply": "Claim on your tax return (Schedule 5, and Form ON428 line 58185 for Ontario)",
+   "verified": "2026-11-30",
+   "link": [
+    "Canada caregiver credit (canada.ca)",
+    "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "Two non-refundable tax credits: the federal Canada caregiver amount and the Ontario caregiver amount. You claim them on your tax return; they lower the tax you owe, and they're not paid to you if you owe no tax.",
+     "l": "c",
+     "s": [
+      [
+       "Canada caregiver credit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html"
+      ],
+      [
+       "Ontario tax information for 2025 (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "Canada: you support a spouse or partner with an infirmity, or a child, grandchild, parent, grandparent, sibling, aunt, uncle, niece or nephew (yours or your spouse's) who relies on you for basic necessities because of a mental or physical infirmity. Ontario: an eligible relative 18 or older who depended on you because of an impairment, if you meet the rules for line 30400 or 30450.",
+     "l": "c",
+     "s": [
+      [
+       "Canada caregiver credit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html"
+      ],
+      [
+       "Ontario tax information for 2025 (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "No limit on your own income. The amount goes down as the dependant's net income rises: the Canada amount starts to go down above $20,197 (2025) or $20,601 (2026). For the Ontario amount, the dependant's net income must be less than $26,562 (2025).",
+     "l": "c",
+     "s": [
+      [
+       "Adjustment of personal income tax and benefit amounts, 2025 and 2026 (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html"
+      ],
+      [
+       "Ontario tax information for 2025 (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "Dependants must have lived in Canada at some time in the year. The Ontario amount is for Ontario residents at the end of the year.",
+     "l": "c",
+     "s": [
+      [
+       "Canada caregiver credit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html"
+      ],
+      [
+       "Ontario tax information for 2025 (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "Canada caregiver amount for 2025: $2,687 for an infirm child under 18 (or added to the spouse or eligible dependant amount), and up to $8,601 for an infirm dependant 18 or older. For 2026: $2,740 and $8,773. These are amounts claimed on your return, not cash. The Ontario caregiver amount isn't stated on the pages we checked.",
+     "l": "c",
+     "s": [
+      [
+       "Canada caregiver credit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html"
+      ],
+      [
+       "Adjustment of personal income tax and benefit amounts, 2025 and 2026 (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Yearly, on each tax return.",
+     "l": "c",
+     "s": [
+      [
+       "Canada caregiver credit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "You can ask the CRA to change an earlier return to claim a missed amount; the pages above don't set a separate time limit.",
+     "l": "n",
+     "s": []
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "Disability Tax Credit approval for the person can stand in for the medical statement the CRA may ask for. Claiming a caregiver amount doesn't depend on getting EI caregiving benefits.",
+     "l": "c",
+     "s": [
+      [
+       "Canada caregiver credit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "Nothing is sent with the return, but the CRA may ask for a signed statement from a medical practitioner showing when the infirmity began and how long it's expected to last. Not needed if the CRA already has an approved Form T2201 for that period.",
+     "l": "c",
+     "s": [
+      [
+       "Canada caregiver credit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "Claim on your tax return: Schedule 5 for most federal lines (30300, 30400, 30425, 30450), line 30500 for a child under 18, and Form ON428 line 58185 for the Ontario caregiver amount.",
+     "l": "c",
+     "s": [
+      [
+       "Canada caregiver credit (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html"
+      ],
+      [
+       "Ontario tax information for 2025 (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "Canada caregiver credit (canada.ca)",
+     "l": "c",
+     "s": [
+      [
+       "Canada caregiver credit (canada.ca)",
+       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "Ontario caregiver amount: Between will add the dollar amount once it's confirmed on an official page. The 2025 income limit ($26,562) is confirmed by the CRA."
+   ],
+   "works": [
+    {
+     "id": "dtc",
+     "note": "If the person you care for has a severe, long-lasting impairment, look at the Disability Tax Credit too.",
+     "need": "Form T2201 completed by a medical practitioner"
+    },
+    {
+     "id": "ei-caregiving",
+     "note": "Taking time off work to care for someone? See EI caregiving benefits.",
+     "need": "600 insured hours and a medical certificate"
+    }
+   ],
+   "id": "caregiver-credits",
+   "sources": [
+    [
+     "Canada caregiver credit (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html"
+    ],
+    [
+     "Ontario tax information for 2025 (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html"
+    ],
+    [
+     "Adjustment of personal income tax and benefit amounts, 2025 and 2026 (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html"
+    ],
+    [
+     "Canada caregiver credit (canada.ca)",
+     "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html"
+    ]
+   ]
+  },
+  {
+   "name": "Child care costs",
+   "short": "Child care costs: reduced fees and the Ontario Child Care Tax Credit",
+   "level": "provincial",
+   "levelNote": "Government of Ontario (with the Government of Canada), and the City of Toronto for the fee subsidy",
+   "type": "D",
+   "sit": [
+    "children",
+    "pregnant",
+    "lowpay"
+   ],
+   "guide": "childcare-subsidy",
+   "guides": [
+    "childcare-subsidy",
+    "childcare-waitlist",
+    "earlyon"
+   ],
+   "lead": "Three kinds of help with child care: fees capped at $22 a day for children under 6 in enrolled programs, Toronto's fee subsidy for families who qualify, and Ontario's Child Care Tax Credit when you file your taxes.",
+   "max": "Fees no more than $22 a day (under 6, enrolled programs). Tax credit: 75% to 1% of your claimed child care expenses, for family income up to $150,000",
+   "period": "Fee cap since January 1, 2025; tax credit rates from the 2025 Schedule ON479-A",
+   "apply": "Fee cap: automatic. Fee subsidy: online or 416-338-8888. Tax credit: Schedule ON479-A with your tax return",
+   "verified": "2026-11-30",
+   "link": [
+    "Ontario Child Care Tax Credit (ontario.ca)",
+    "https://www.ontario.ca/childcarecredit"
+   ],
+   "sections": [
+    {
+     "h": "Reduced fees (Canada-wide child care)",
+     "q": [
+      {
+       "q": "What is it?",
+       "a": "Lower fees for children under 6 in licensed child care programs enrolled in the Canada-wide Early Learning and Child Care system. Ontario is working toward an average of $10 a day.",
+       "l": "c",
+       "s": [
+        [
+         "Canada-Ontario early learning and child care agreement (Ontario)",
+         "https://www.ontario.ca/page/quality-child-care-more-families"
+        ]
+       ]
+      },
+      {
+       "q": "How much?",
+       "a": "Fees have been capped at $22 a day since January 1, 2025, in enrolled programs; programs that already charged less kept their lower fee.",
+       "l": "c",
+       "s": [
+        [
+         "Canada-Ontario early learning and child care agreement (Ontario)",
+         "https://www.ontario.ca/page/quality-child-care-more-families"
+        ],
+        [
+         "Canada-wide Early Learning and Child Care (City of Toronto)",
+         "https://www.toronto.ca/community-people/community-partners/early-learning-child-care-partners/canada-wide-early-learning-child-care-agreement-cwelcc"
+        ]
+       ]
+      },
+      {
+       "q": "Who qualifies?",
+       "a": "Children under 6 in an enrolled licensed program. No income test. Programs must tell parents in their handbook whether they're enrolled.",
+       "l": "c",
+       "s": [
+        [
+         "Canada-Ontario early learning and child care agreement (Ontario)",
+         "https://www.ontario.ca/page/quality-child-care-more-families"
+        ]
+       ]
+      },
+      {
+       "q": "How to apply",
+       "a": "No application: you don't need to apply to get the reduced fee. If your program isn't enrolled, fees aren't reduced.",
+       "l": "c",
+       "s": [
+        [
+         "Canada-Ontario early learning and child care agreement (Ontario)",
+         "https://www.ontario.ca/page/quality-child-care-more-families"
+        ]
+       ]
+      },
+      {
+       "q": "When will fees go lower?",
+       "a": "Ontario hasn't published a date or amount for fees below $22 a day.",
+       "l": "n",
+       "s": []
+      }
+     ]
+    },
+    {
+     "h": "Toronto Child Care Fee Subsidy",
+     "q": [
+      {
+       "q": "Who qualifies?",
+       "a": "Families living in or moving to Toronto, with a child up to 12 who needs licensed care, where each parent is working, in school (or planning to be), or a parent or child has extra support needs, and each parent filed taxes for the latest year (newcomers this year and applicants under 18 are exceptions).",
+       "l": "c",
+       "s": [
+        [
+         "Child Care Fee Subsidy (City of Toronto)",
+         "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program"
+        ]
+       ]
+      },
+      {
+       "q": "Income and fees",
+       "a": "The City's page doesn't list income limits or fees; use the City's Fee Subsidy Calculator to estimate.",
+       "l": "n",
+       "s": [
+        [
+         "Child Care Fee Subsidy (City of Toronto)",
+         "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program"
+        ]
+       ]
+      },
+      {
+       "q": "How to apply",
+       "a": "Apply online or call 416-338-8888 (on Ontario Works, ask your caseworker). There's a waitlist, so apply early, even while pregnant. Step-by-step help is in Between's fee subsidy guide.",
+       "l": "c",
+       "s": [
+        [
+         "Child Care Fee Subsidy (City of Toronto)",
+         "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Ontario Child Care Tax Credit (CARE)",
+     "q": [
+      {
+       "q": "What is it?",
+       "a": "An Ontario tax credit worked out as a percentage of the federal child care expenses deduction you claim (line 21400). It's claimed on your tax return. If your Ontario credits are more than the tax you owe, the CRA says you may get a refund for the difference.",
+       "l": "c",
+       "s": [
+        [
+         "Ontario Child Care Tax Credit (Ontario)",
+         "https://www.ontario.ca/childcarecredit"
+        ],
+        [
+         "Ontario tax information for 2025 (CRA)",
+         "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html"
+        ]
+       ]
+      },
+      {
+       "q": "Who qualifies?",
+       "a": "You can claim the federal child care expenses deduction, your family income is $150,000 or less, and you lived in Ontario at the end of the tax year.",
+       "l": "c",
+       "s": [
+        [
+         "Ontario Child Care Tax Credit (Ontario)",
+         "https://www.ontario.ca/childcarecredit"
+        ],
+        [
+         "Ontario tax information for 2025 (CRA)",
+         "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html"
+        ]
+       ]
+      },
+      {
+       "q": "How much?",
+       "a": "Your claimed child care expenses multiplied by a rate based on family adjusted income: 75% up to $20,000, then lower in steps (for example 55% at $45,000 to $50,000, 51% at $55,000 to $60,000), down to 1% at $146,400 to $150,000, and 0% above $150,000 (2025 Schedule ON479-A).",
+       "l": "c",
+       "s": [
+        [
+         "Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA)",
+         "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-tca.html"
+        ]
+       ]
+      },
+      {
+       "q": "Most per child",
+       "a": "Ontario's tax credit page lists $6,000 (under 7), $3,750 (7 to 16) and $8,250 (severe disability) as the most per child, but the page is undated and the 2025 tax form doesn't show these figures, so they aren't confirmed for the current tax year.",
+       "l": "u",
+       "s": [
+        [
+         "Ontario Child Care Tax Credit (Ontario)",
+         "https://www.ontario.ca/childcarecredit"
+        ]
+       ]
+      },
+      {
+       "q": "What counts",
+       "a": "Caregivers, child care centres and day nurseries, camps (including overnight camps), and the child care part of school fees. Not: medical care, clothing, transportation, tuition, recreation fees, or care by a parent or a sibling under 18.",
+       "l": "c",
+       "s": [
+        [
+         "Ontario Child Care Tax Credit (Ontario)",
+         "https://www.ontario.ca/childcarecredit"
+        ]
+       ]
+      },
+      {
+       "q": "Combined with the fee subsidy",
+       "a": "Whether a fee subsidy changes what you can claim isn't stated on these pages; you can only claim costs you paid.",
+       "l": "n",
+       "s": []
+      },
+      {
+       "q": "How to claim",
+       "a": "File your tax return with Schedule ON479-A and keep your receipts.",
+       "l": "c",
+       "s": [
+        [
+         "Ontario Child Care Tax Credit (Ontario)",
+         "https://www.ontario.ca/childcarecredit"
+        ],
+        [
+         "Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA)",
+         "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-tca.html"
+        ]
+       ]
+      },
+      {
+       "q": "Official link",
+       "a": "Ontario Child Care Tax Credit (ontario.ca)",
+       "l": "c",
+       "s": [
+        [
+         "Ontario Child Care Tax Credit (ontario.ca)",
+         "https://www.ontario.ca/childcarecredit"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "works": [
+    {
+     "id": "welcome-policy",
+     "note": "For City recreation programs and after-school care, the Welcome Policy credit may help.",
+     "need": "family income below the City's limit"
+    },
+    {
+     "id": "ontario-works",
+     "note": "On Ontario Works? Ask about the Child Care Start-Up Benefit.",
+     "need": "a job or training start that needs fees paid in advance"
+    }
+   ],
+   "id": "child-care-costs",
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "Lower fees for children under 6 in licensed child care programs enrolled in the Canada-wide Early Learning and Child Care system. Ontario is working toward an average of $10 a day.",
+     "l": "c",
+     "s": [
+      [
+       "Canada-Ontario early learning and child care agreement (Ontario)",
+       "https://www.ontario.ca/page/quality-child-care-more-families"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "Fees have been capped at $22 a day since January 1, 2025, in enrolled programs; programs that already charged less kept their lower fee.",
+     "l": "c",
+     "s": [
+      [
+       "Canada-Ontario early learning and child care agreement (Ontario)",
+       "https://www.ontario.ca/page/quality-child-care-more-families"
+      ],
+      [
+       "Canada-wide Early Learning and Child Care (City of Toronto)",
+       "https://www.toronto.ca/community-people/community-partners/early-learning-child-care-partners/canada-wide-early-learning-child-care-agreement-cwelcc"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "Children under 6 in an enrolled licensed program. No income test. Programs must tell parents in their handbook whether they're enrolled.",
+     "l": "c",
+     "s": [
+      [
+       "Canada-Ontario early learning and child care agreement (Ontario)",
+       "https://www.ontario.ca/page/quality-child-care-more-families"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "No application: you don't need to apply to get the reduced fee. If your program isn't enrolled, fees aren't reduced.",
+     "l": "c",
+     "s": [
+      [
+       "Canada-Ontario early learning and child care agreement (Ontario)",
+       "https://www.ontario.ca/page/quality-child-care-more-families"
+      ]
+     ]
+    },
+    {
+     "q": "When will fees go lower?",
+     "a": "Ontario hasn't published a date or amount for fees below $22 a day.",
+     "l": "n",
+     "s": []
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "Families living in or moving to Toronto, with a child up to 12 who needs licensed care, where each parent is working, in school (or planning to be), or a parent or child has extra support needs, and each parent filed taxes for the latest year (newcomers this year and applicants under 18 are exceptions).",
+     "l": "c",
+     "s": [
+      [
+       "Child Care Fee Subsidy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program"
+      ]
+     ]
+    },
+    {
+     "q": "Income and fees",
+     "a": "The City's page doesn't list income limits or fees; use the City's Fee Subsidy Calculator to estimate.",
+     "l": "n",
+     "s": [
+      [
+       "Child Care Fee Subsidy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "Apply online or call 416-338-8888 (on Ontario Works, ask your caseworker). There's a waitlist, so apply early, even while pregnant. Step-by-step help is in Between's fee subsidy guide.",
+     "l": "c",
+     "s": [
+      [
+       "Child Care Fee Subsidy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program"
+      ]
+     ]
+    },
+    {
+     "q": "What is it?",
+     "a": "An Ontario tax credit worked out as a percentage of the federal child care expenses deduction you claim (line 21400). It's claimed on your tax return. If your Ontario credits are more than the tax you owe, the CRA says you may get a refund for the difference.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Child Care Tax Credit (Ontario)",
+       "https://www.ontario.ca/childcarecredit"
+      ],
+      [
+       "Ontario tax information for 2025 (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "You can claim the federal child care expenses deduction, your family income is $150,000 or less, and you lived in Ontario at the end of the tax year.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Child Care Tax Credit (Ontario)",
+       "https://www.ontario.ca/childcarecredit"
+      ],
+      [
+       "Ontario tax information for 2025 (CRA)",
+       "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "Your claimed child care expenses multiplied by a rate based on family adjusted income: 75% up to $20,000, then lower in steps (for example 55% at $45,000 to $50,000, 51% at $55,000 to $60,000), down to 1% at $146,400 to $150,000, and 0% above $150,000 (2025 Schedule ON479-A).",
+     "l": "c",
+     "s": [
+      [
+       "Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA)",
+       "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-tca.html"
+      ]
+     ]
+    },
+    {
+     "q": "Most per child",
+     "a": "Ontario's tax credit page lists $6,000 (under 7), $3,750 (7 to 16) and $8,250 (severe disability) as the most per child, but the page is undated and the 2025 tax form doesn't show these figures, so they aren't confirmed for the current tax year.",
+     "l": "u",
+     "s": [
+      [
+       "Ontario Child Care Tax Credit (Ontario)",
+       "https://www.ontario.ca/childcarecredit"
+      ]
+     ]
+    },
+    {
+     "q": "What counts",
+     "a": "Caregivers, child care centres and day nurseries, camps (including overnight camps), and the child care part of school fees. Not: medical care, clothing, transportation, tuition, recreation fees, or care by a parent or a sibling under 18.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Child Care Tax Credit (Ontario)",
+       "https://www.ontario.ca/childcarecredit"
+      ]
+     ]
+    },
+    {
+     "q": "Combined with the fee subsidy",
+     "a": "Whether a fee subsidy changes what you can claim isn't stated on these pages; you can only claim costs you paid.",
+     "l": "n",
+     "s": []
+    },
+    {
+     "q": "How to claim",
+     "a": "File your tax return with Schedule ON479-A and keep your receipts.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Child Care Tax Credit (Ontario)",
+       "https://www.ontario.ca/childcarecredit"
+      ],
+      [
+       "Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA)",
+       "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-tca.html"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "Ontario Child Care Tax Credit (ontario.ca)",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Child Care Tax Credit (ontario.ca)",
+       "https://www.ontario.ca/childcarecredit"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    [
+     "Canada-Ontario early learning and child care agreement (Ontario)",
+     "https://www.ontario.ca/page/quality-child-care-more-families"
+    ],
+    [
+     "Canada-wide Early Learning and Child Care (City of Toronto)",
+     "https://www.toronto.ca/community-people/community-partners/early-learning-child-care-partners/canada-wide-early-learning-child-care-agreement-cwelcc"
+    ],
+    [
+     "Child Care Fee Subsidy (City of Toronto)",
+     "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program"
+    ],
+    [
+     "Ontario Child Care Tax Credit (Ontario)",
+     "https://www.ontario.ca/childcarecredit"
+    ],
+    [
+     "Ontario tax information for 2025 (CRA)",
+     "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html"
+    ],
+    [
+     "Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA)",
+     "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-tca.html"
+    ],
+    [
+     "Ontario Child Care Tax Credit (ontario.ca)",
+     "https://www.ontario.ca/childcarecredit"
+    ]
+   ]
+  },
+  {
+   "name": "Ontario Autism Program",
+   "short": "Ontario Autism Program (OAP)",
+   "level": "provincial",
+   "type": "C",
+   "sit": [
+    "children",
+    "disability",
+    "caregiver"
+   ],
+   "lead": "Ontario's program for children and youth under 18 with an autism diagnosis. Register once, then your family can get services as they become available, including needs-based funding for core clinical services.",
+   "max": "Core clinical services: funding set by a needs assessment (amounts not published). Interim one-time funding: $22,000 (under 6) or $5,500 (6 to 17) for children registered by March 31, 2021",
+   "period": "Interim amounts based on age on April 1, 2026",
+   "apply": "Register with AccessOAP: 1-833-425-2445 or accessoap.ca",
+   "verified": "2026-11-30",
+   "link": [
+    "Ontario Autism Program (ontario.ca)",
+    "https://www.ontario.ca/page/ontario-autism-program"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "Services and funding for autistic children and youth and their families: foundational family services (for everyone registered), caregiver-mediated early years programs (12 to 48 months), the entry to school program, urgent response services, and core clinical services.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Autism Program (Ontario)",
+       "https://www.ontario.ca/page/ontario-autism-program"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "A child or youth under 18 who lives in Ontario and has a written autism diagnosis from a qualified professional. The letter must include the child's full name and birth date, the assessment date, a statement that the child meets the criteria for autism spectrum disorder, and the professional's name and credentials.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Autism Program (Ontario)",
+       "https://www.ontario.ca/page/ontario-autism-program"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "No income or asset test is mentioned.",
+     "l": "n",
+     "s": [
+      [
+       "Ontario Autism Program (Ontario)",
+       "https://www.ontario.ca/page/ontario-autism-program"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "Under 18; services continue until 18. Ontario resident.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Autism Program (Ontario)",
+       "https://www.ontario.ca/page/ontario-autism-program"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "Core clinical services: an AccessOAP care coordinator works out your child's needs and funding; Ontario doesn't publish amounts. Interim one-time funding, only for children registered by March 31, 2021: $22,000 for a child under 6 or $5,500 for ages 6 to 17, based on age on April 1, 2026, with up to two payments.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Autism Program: core clinical services (Ontario)",
+       "https://www.ontario.ca/page/ontario-autism-program-core-clinical-services"
+      ],
+      [
+       "Ontario Autism Program: interim one-time funding (Ontario)",
+       "https://www.ontario.ca/page/ontario-autism-program-interim-one-time-funding"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Core clinical services: AccessOAP issues the funding, and expenses are reported before the next payment; the funding period isn't stated. Interim funding: spend it within a year (up to 18 months).",
+     "l": "n",
+     "s": [
+      [
+       "Ontario Autism Program: core clinical services (Ontario)",
+       "https://www.ontario.ca/page/ontario-autism-program-core-clinical-services"
+      ],
+      [
+       "Ontario Autism Program: interim one-time funding (Ontario)",
+       "https://www.ontario.ca/page/ontario-autism-program-interim-one-time-funding"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "Not stated. Interim funding can't pay for anything bought before the funding starts.",
+     "l": "n",
+     "s": [
+      [
+       "Ontario Autism Program: interim one-time funding (Ontario)",
+       "https://www.ontario.ca/page/ontario-autism-program-interim-one-time-funding"
+      ]
+     ]
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "Children are invited to core clinical services in the order they registered. Children in core clinical services can't use a caregiver-mediated early years program at the same time; the entry to school program can be combined with other OAP supports except core clinical services. Taking interim funding doesn't change your place for core clinical services. Whether OAP funding affects ACSD isn't stated.",
+     "l": "n",
+     "s": [
+      [
+       "Ontario Autism Program: core clinical services (Ontario)",
+       "https://www.ontario.ca/page/ontario-autism-program-core-clinical-services"
+      ],
+      [
+       "2026-27 service objectives: caregiver-mediated early years programs (Ontario)",
+       "https://www.ontario.ca/document/2026-2027-mccss-service-objectives-children-community-supports/67"
+      ],
+      [
+       "Ontario Autism Program: entry to school program (Ontario)",
+       "https://www.ontario.ca/page/ontario-autism-program-entry-school-program"
+      ],
+      [
+       "Ontario Autism Program: interim one-time funding (Ontario)",
+       "https://www.ontario.ca/page/ontario-autism-program-interim-one-time-funding"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "The diagnosis letter described above, plus documents AccessOAP asks for when you register.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Autism Program (Ontario)",
+       "https://www.ontario.ca/page/ontario-autism-program"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "Create an AccessOAP account and register online. AccessOAP, the program's independent intake organization: 1-833-425-2445 or info@AccessOAP.ca. Questions about funding you already have go to the ministry (see Ontario's contact page).",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Autism Program (Ontario)",
+       "https://www.ontario.ca/page/ontario-autism-program"
+      ],
+      [
+       "AccessOAP contact page (the program's independent intake organization)",
+       "https://www.accessoap.ca/contact-us/"
+      ],
+      [
+       "Contact information for autism services (Ontario)",
+       "https://www.ontario.ca/page/contact-information-autism-services"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "Ontario Autism Program (ontario.ca)",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Autism Program (ontario.ca)",
+       "https://www.ontario.ca/page/ontario-autism-program"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "Childhood budgets were for children registered before April 2021; new families can't get them."
+   ],
+   "works": [
+    {
+     "id": "acsd",
+     "note": "You might also qualify for Assistance for Children with Severe Disabilities.",
+     "need": "household income of $77,640 or less"
+    },
+    {
+     "id": "ssah",
+     "note": "Special Services at Home can help with respite and activities.",
+     "need": "a separate application"
+    },
+    {
+     "id": "child-disability",
+     "note": "If your child is approved for the Disability Tax Credit, the Child Disability Benefit is added to the Canada Child Benefit.",
+     "need": "Disability Tax Credit approval for the child"
+    }
+   ],
+   "id": "autism-program",
+   "sources": [
+    [
+     "Ontario Autism Program (Ontario)",
+     "https://www.ontario.ca/page/ontario-autism-program"
+    ],
+    [
+     "Ontario Autism Program: core clinical services (Ontario)",
+     "https://www.ontario.ca/page/ontario-autism-program-core-clinical-services"
+    ],
+    [
+     "Ontario Autism Program: interim one-time funding (Ontario)",
+     "https://www.ontario.ca/page/ontario-autism-program-interim-one-time-funding"
+    ],
+    [
+     "2026-27 service objectives: caregiver-mediated early years programs (Ontario)",
+     "https://www.ontario.ca/document/2026-2027-mccss-service-objectives-children-community-supports/67"
+    ],
+    [
+     "Ontario Autism Program: entry to school program (Ontario)",
+     "https://www.ontario.ca/page/ontario-autism-program-entry-school-program"
+    ],
+    [
+     "AccessOAP contact page (the program's independent intake organization)",
+     "https://www.accessoap.ca/contact-us/"
+    ],
+    [
+     "Contact information for autism services (Ontario)",
+     "https://www.ontario.ca/page/contact-information-autism-services"
+    ],
+    [
+     "Ontario Autism Program (ontario.ca)",
+     "https://www.ontario.ca/page/ontario-autism-program"
+    ]
+   ]
+  },
+  {
+   "name": "Enhanced Respite for Medically Fragile and/or Technology Dependent Children",
+   "short": "Enhanced Respite (medically fragile children)",
+   "level": "provincial",
+   "type": "C",
+   "sit": [
+    "children",
+    "disability",
+    "caregiver"
+   ],
+   "lead": "A yearly grant to pay for respite care, for families caring at home for a child under 18 who needs care 24 hours a day because they're medically fragile or depend on medical technology.",
+   "max": "Up to $4,130 a year per child (the latest amount Ontario has published)",
+   "period": "Ontario lists $4,130 as \"beginning in 2023-24\"; its 2026-27 service objectives repeat the same figure",
+   "apply": "Contact your Ministry of Children, Community and Social Services regional office",
+   "verified": "2026-11-30",
+   "link": [
+    "Family support and respite (ontario.ca)",
+    "https://www.ontario.ca/page/family-support-and-respite-children-and-youth-special-needs"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "A grant paid to families to buy respite care: you pay for respite, then claim it back.",
+     "l": "c",
+     "s": [
+      [
+       "Family support and respite for children and youth with special needs (Ontario)",
+       "https://www.ontario.ca/page/family-support-and-respite-children-and-youth-special-needs"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "A child under 18 who lives at home, needs care and monitoring 24 hours a day, 365 days a year, and fits one of five groups: on a mechanical ventilator for part of each day; prolonged intravenous nutrition or drugs; prolonged device-based tracheotomy care, suctioning, oxygen or tube feeding; devices that replace vital body functions plus daily or near-daily nursing care; or medically fragile without a device.",
+     "l": "c",
+     "s": [
+      [
+       "2026-27 service objectives: Enhanced Respite (Ontario)",
+       "https://www.ontario.ca/document/2026-2027-mccss-service-objectives-children-community-supports/80"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "No income or asset test is stated.",
+     "l": "n",
+     "s": [
+      [
+       "Family support and respite for children and youth with special needs (Ontario)",
+       "https://www.ontario.ca/page/family-support-and-respite-children-and-youth-special-needs"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "Under 18; Ontario resident and legally entitled to live in Canada (the same rules as Special Services at Home).",
+     "l": "c",
+     "s": [
+      [
+       "Special Services at Home program guidelines (Ontario)",
+       "https://www.ontario.ca/document/special-services-home-program-guidelines"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "Up to $4,130 a year per child. This is the latest amount Ontario has published: its respite page gives it for 2023-24, and its 2026-27 service objectives document says families may get up to $4,130 \"beginning in 2023-24\". Neither page shows a newer amount.",
+     "l": "c",
+     "s": [
+      [
+       "Family support and respite for children and youth with special needs (Ontario)",
+       "https://www.ontario.ca/page/family-support-and-respite-children-and-youth-special-needs"
+      ],
+      [
+       "2026-27 service objectives: Enhanced Respite (Ontario)",
+       "https://www.ontario.ca/document/2026-2027-mccss-service-objectives-children-community-supports/80"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Yearly, paid back against your claims. It covers the same respite services and supports as Special Services at Home.",
+     "l": "c",
+     "s": [
+      [
+       "Family support and respite for children and youth with special needs (Ontario)",
+       "https://www.ontario.ca/page/family-support-and-respite-children-and-youth-special-needs"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "The official pages don't say.",
+     "l": "n",
+     "s": []
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "It shares Special Services at Home's expense rules. Whether one child can get both SSAH and Enhanced Respite isn't stated.",
+     "l": "n",
+     "s": [
+      [
+       "Family support and respite for children and youth with special needs (Ontario)",
+       "https://www.ontario.ca/page/family-support-and-respite-children-and-youth-special-needs"
+      ],
+      [
+       "Special Services at Home program guidelines (Ontario)",
+       "https://www.ontario.ca/document/special-services-home-program-guidelines"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "Proof of the child's age and Ontario residency (as for SSAH). Medical documents aren't listed.",
+     "l": "c",
+     "s": [
+      [
+       "Special Services at Home program guidelines (Ontario)",
+       "https://www.ontario.ca/document/special-services-home-program-guidelines"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "Contact your ministry regional office; Ontario doesn't describe an online application. The regional office can also tell you about in-home and out-of-home respite from local agencies.",
+     "l": "c",
+     "s": [
+      [
+       "Family support and respite for children and youth with special needs (Ontario)",
+       "https://www.ontario.ca/page/family-support-and-respite-children-and-youth-special-needs"
+      ],
+      [
+       "Regional offices, Ministry of Children, Community and Social Services (Ontario)",
+       "https://www.ontario.ca/page/regional-offices-ministry-children-community-and-social-services"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "Family support and respite (ontario.ca)",
+     "l": "c",
+     "s": [
+      [
+       "Family support and respite (ontario.ca)",
+       "https://www.ontario.ca/page/family-support-and-respite-children-and-youth-special-needs"
+      ]
+     ]
+    }
+   ],
+   "works": [
+    {
+     "id": "ssah",
+     "note": "Special Services at Home funds respite and activities for children with disabilities.",
+     "need": "a separate application"
+    },
+    {
+     "id": "acsd",
+     "note": "You might also qualify for Assistance for Children with Severe Disabilities.",
+     "need": "household income of $77,640 or less"
+    },
+    {
+     "id": "ei-caregiving",
+     "note": "Taking time off work to care for a critically ill child? See EI caregiving benefits.",
+     "need": "600 insured hours and a medical certificate"
+    }
+   ],
+   "id": "enhanced-respite",
+   "sources": [
+    [
+     "Family support and respite for children and youth with special needs (Ontario)",
+     "https://www.ontario.ca/page/family-support-and-respite-children-and-youth-special-needs"
+    ],
+    [
+     "2026-27 service objectives: Enhanced Respite (Ontario)",
+     "https://www.ontario.ca/document/2026-2027-mccss-service-objectives-children-community-supports/80"
+    ],
+    [
+     "Special Services at Home program guidelines (Ontario)",
+     "https://www.ontario.ca/document/special-services-home-program-guidelines"
+    ],
+    [
+     "Regional offices, Ministry of Children, Community and Social Services (Ontario)",
+     "https://www.ontario.ca/page/regional-offices-ministry-children-community-and-social-services"
+    ],
+    [
+     "Family support and respite (ontario.ca)",
+     "https://www.ontario.ca/page/family-support-and-respite-children-and-youth-special-needs"
+    ]
+   ]
+  },
+  {
+   "name": "Temporary Care Assistance",
+   "short": "Temporary Care Assistance",
+   "level": "provincial",
+   "levelNote": "Ontario Works, delivered by the City of Toronto",
+   "type": "D",
+   "sit": [
+    "caregiver",
+    "children",
+    "now"
+   ],
+   "lead": "Monthly money from Ontario Works for an adult who is caring short-term for a child who isn't their own, when the child is in financial need. The caregiver's own income isn't counted.",
+   "max": "$274 a month for the first child and $224 for each additional child",
+   "period": "Ontario Works directive dated April 2026",
+   "apply": "Apply for Ontario Works as a temporary caregiver: online or 1-888-999-1142",
+   "verified": "2026-11-30",
+   "link": [
+    "Ontario Works child-related benefits (toronto.ca)",
+    "https://www.toronto.ca/community-people/employment-social-support/child-family-support/ontario-works-child-related-benefits/"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "Ontario Works money paid to an adult on behalf of a child who is living with them for a short time and is expected to go back to their parents as soon as possible.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Works directive 3.10: temporary care assistance (April 2026)",
+       "https://ontario.ca/document/ontario-works-policy-directives/310-temporary-care-assistance"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "The child lives with you temporarily and is in financial need; the child isn't a dependant on someone's Ontario Works or ODSP; you have no legal obligation to support the child; and you aren't paid to care for the child under child welfare law.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Works directive 3.10: temporary care assistance (April 2026)",
+       "https://ontario.ca/document/ontario-works-policy-directives/310-temporary-care-assistance"
+      ],
+      [
+       "Ontario Works child-related benefits (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/ontario-works-child-related-benefits/"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "Only the child's income and assets count: the child can have up to $500 in assets. The caregiver's income and assets aren't assessed.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Works directive 3.10: temporary care assistance (April 2026)",
+       "https://ontario.ca/document/ontario-works-policy-directives/310-temporary-care-assistance"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "A child under 18 living with you in Ontario.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Works directive 3.10: temporary care assistance (April 2026)",
+       "https://ontario.ca/document/ontario-works-policy-directives/310-temporary-care-assistance"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "$274 a month for the first child and $224 for each additional child (more in parts of the far North).",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Works directive 3.10: temporary care assistance (April 2026)",
+       "https://ontario.ca/document/ontario-works-policy-directives/310-temporary-care-assistance"
+      ],
+      [
+       "Ontario Works child-related benefits (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/ontario-works-child-related-benefits/"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Monthly, while the child is in your temporary care. The child also gets Ontario Works health benefits, including drug, dental and vision coverage.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Works directive 3.10: temporary care assistance (April 2026)",
+       "https://ontario.ca/document/ontario-works-policy-directives/310-temporary-care-assistance"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "The official pages don't say.",
+     "l": "n",
+     "s": []
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "Housing Stabilization Fund help is available to Ontario Works households, including Temporary Care Assistance. Who gets the Canada Child Benefit for the child isn't stated on these pages.",
+     "l": "n",
+     "s": [
+      [
+       "Housing Stabilization Fund policy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/housing-stabilization-fund"
+      ],
+      [
+       "Ontario Works directive 3.10: temporary care assistance (April 2026)",
+       "https://ontario.ca/document/ontario-works-policy-directives/310-temporary-care-assistance"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "The temporary care application and a Declaration of Support and Maintenance (Form 2212), plus other documents Ontario Works asks for. You sign the application; a child aged 16 or 17 signs too.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Works directive 3.10: temporary care assistance (April 2026)",
+       "https://ontario.ca/document/ontario-works-policy-directives/310-temporary-care-assistance"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "Apply for Ontario Works and say you're applying as an adult caring for a child who isn't yours: online or 1-888-999-1142.",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Works child-related benefits (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/ontario-works-child-related-benefits/"
+      ],
+      [
+       "Apply for social assistance (Ontario)",
+       "https://www.ontario.ca/page/social-assistance"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "Ontario Works child-related benefits (toronto.ca)",
+     "l": "c",
+     "s": [
+      [
+       "Ontario Works child-related benefits (toronto.ca)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/ontario-works-child-related-benefits/"
+      ]
+     ]
+    }
+   ],
+   "works": [
+    {
+     "id": "hsf",
+     "note": "Facing a housing emergency? The Housing Stabilization Fund covers Temporary Care Assistance households.",
+     "need": "a request through your caseworker"
+    },
+    {
+     "id": "welcome-policy",
+     "note": "For recreation programs and camps, look at the Welcome Policy credit.",
+     "need": "family income below the City's limit"
+    }
+   ],
+   "id": "temporary-care",
+   "sources": [
+    [
+     "Ontario Works directive 3.10: temporary care assistance (April 2026)",
+     "https://ontario.ca/document/ontario-works-policy-directives/310-temporary-care-assistance"
+    ],
+    [
+     "Ontario Works child-related benefits (City of Toronto)",
+     "https://www.toronto.ca/community-people/employment-social-support/child-family-support/ontario-works-child-related-benefits/"
+    ],
+    [
+     "Housing Stabilization Fund policy (City of Toronto)",
+     "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/housing-stabilization-fund"
+    ],
+    [
+     "Apply for social assistance (Ontario)",
+     "https://www.ontario.ca/page/social-assistance"
+    ],
+    [
+     "Ontario Works child-related benefits (toronto.ca)",
+     "https://www.toronto.ca/community-people/employment-social-support/child-family-support/ontario-works-child-related-benefits/"
+    ]
+   ]
+  },
+  {
+   "name": "Welcome Policy recreation fee subsidy",
+   "short": "Welcome Policy (recreation fee subsidy)",
+   "level": "city",
+   "type": "D",
+   "sit": [
+    "children",
+    "lowpay"
+   ],
+   "guide": "school-costs",
+   "guides": [
+    "school-costs"
+   ],
+   "lead": "A yearly credit from the City of Toronto for City recreation programs, camps and after-school care, for families with low income.",
+   "max": "$683.04 per child or youth (up to age 24) and $314.60 per adult (25 and over), each year",
+   "period": "Income limits updated October 2026; page updated November 26, 2026",
+   "apply": "Apply online (recommended), by paper form, or by appointment",
+   "verified": "2026-11-30",
+   "link": [
+    "Welcome Policy (toronto.ca)",
+    "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"
+   ],
+   "q": [
+    {
+     "q": "What is it?",
+     "a": "A credit you can use for registered City of Toronto recreation programs, including swimming and sports lessons, camps, after-school care, memberships and passes.",
+     "l": "c",
+     "s": [
+      [
+       "Welcome Policy recreation fee subsidy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"
+      ]
+     ]
+    },
+    {
+     "q": "Who qualifies?",
+     "a": "The main applicant is 18 or older and lives in Toronto, and total after-tax family income is below the City's low income limit. Being on Ontario Works, ODSP or a child care fee subsidy doesn't qualify you automatically, but you can use your program ID number as proof of income.",
+     "l": "c",
+     "s": [
+      [
+       "Welcome Policy recreation fee subsidy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"
+      ]
+     ]
+    },
+    {
+     "q": "Income and asset limits",
+     "a": "After-tax family income below: $31,317 (1 person), $44,289 (2), $54,243 (3), $62,634 (4), $70,027 (5), $76,711 (6), $82,857 (7), $88,578 (8). Larger families: see the City's page. Updated October 2026.",
+     "l": "c",
+     "s": [
+      [
+       "Welcome Policy recreation fee subsidy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"
+      ]
+     ]
+    },
+    {
+     "q": "Age or residency",
+     "a": "Toronto residents; the main applicant must be 18 or older.",
+     "l": "c",
+     "s": [
+      [
+       "Welcome Policy recreation fee subsidy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"
+      ]
+     ]
+    },
+    {
+     "q": "How much?",
+     "a": "$683.04 a year for each child or youth up to age 24, and $314.60 a year for each adult 25 and over. Credits can't be moved between family members.",
+     "l": "c",
+     "s": [
+      [
+       "Welcome Policy recreation fee subsidy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"
+      ]
+     ]
+    },
+    {
+     "q": "Recurring or one-time?",
+     "a": "Yearly: the credit lasts 12 months from approval and unused credit doesn't carry over. Reapply each year; renew within six weeks of the expiry date.",
+     "l": "c",
+     "s": [
+      [
+       "Welcome Policy recreation fee subsidy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"
+      ]
+     ]
+    },
+    {
+     "q": "Back pay?",
+     "a": "No: credit is added from the approval date.",
+     "l": "c",
+     "s": [
+      [
+       "Welcome Policy recreation fee subsidy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"
+      ]
+     ]
+    },
+    {
+     "q": "Combining with other benefits",
+     "a": "Can be used for City after-school recreation care. Being on Ontario Works, ODSP or the child care fee subsidy makes proof of income easier but doesn't qualify you automatically.",
+     "l": "c",
+     "s": [
+      [
+       "Welcome Policy recreation fee subsidy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"
+      ]
+     ]
+    },
+    {
+     "q": "Documents",
+     "a": "Proof of income for everyone 18 or older (Notice of Assessment, Service Canada account pages, recent pay stubs, or a support letter if you have no income documents). ID or proof of address only if your income documents don't match.",
+     "l": "c",
+     "s": [
+      [
+       "Welcome Policy recreation fee subsidy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"
+      ]
+     ]
+    },
+    {
+     "q": "How to apply",
+     "a": "Online (you'll get a confirmation number and an outcome email within 5 business days), by paper form (up to 8 weeks), or in person by appointment. Phone applications (416-338-8888) are only for people on social assistance.",
+     "l": "c",
+     "s": [
+      [
+       "Welcome Policy recreation fee subsidy (City of Toronto)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"
+      ]
+     ]
+    },
+    {
+     "q": "Official link",
+     "a": "Welcome Policy (toronto.ca)",
+     "l": "c",
+     "s": [
+      [
+       "Welcome Policy (toronto.ca)",
+       "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"
+      ]
+     ]
+    }
+   ],
+   "works": [
+    {
+     "id": "child-care-costs",
+     "note": "For licensed child care, see reduced fees, the fee subsidy and the Ontario Child Care Tax Credit.",
+     "need": "a licensed program or eligible child care costs"
+    }
+   ],
+   "id": "welcome-policy",
+   "sources": [
+    [
+     "Welcome Policy recreation fee subsidy (City of Toronto)",
+     "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"
+    ],
+    [
+     "Welcome Policy (toronto.ca)",
+     "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"
+    ]
+   ]
   }
  ],
  "BEN_TYPES": [
@@ -7785,6 +9658,11 @@ Object.assign(window.BETWEEN_CONTENT, {
    "title": "I need money right now"
   },
   {
+   "id": "pregnant",
+   "icon": "family",
+   "title": "I'm pregnant or have a new baby"
+  },
+  {
    "id": "behind",
    "icon": "home",
    "title": "I'm behind on rent or bills"
@@ -7798,6 +9676,11 @@ Object.assign(window.BETWEEN_CONTENT, {
    "id": "medical",
    "icon": "plus",
    "title": "I have medical or equipment costs"
+  },
+  {
+   "id": "caregiver",
+   "icon": "lifebuoy",
+   "title": "I'm caring for a family member"
   },
   {
    "id": "children",
@@ -9481,7 +11364,7 @@ for (const [k, m] of Object.entries(LANG_META)) if (I18N[k]) I18N[k]._name = m.l
           ${g.mapLayers ? `<div class="card"><h2>${esc(t("near"))}</h2><div class="row">${g.mapLayers.map((l) => `<a class="chip" href="#/maps?view=map&layers=${l}"><span class="dot" style="--c:${C.LAYERS[l].color}"></span>${esc(C.LAYERS[l].title)}</a>`).join("")}</div></div>` : ""}
         </div>
         <aside class="guide-side">
-          ${(C.BENEFITS || []).filter((b) => b.guide === id).map((b) => `<div class="card ben-link"><h2>Amounts and rules</h2><p><a href="#/resources/benefits/p/${b.id}">${esc(b.short)}</a>: who qualifies, how much, and official sources, last verified ${esc(benDate(b.verified))}.</p></div>`).join("")}
+          ${(C.BENEFITS || []).filter((b) => b.guide === id || (b.guides || []).includes(id)).map((b) => `<div class="card ben-link"><h2>Amounts and rules</h2><p><a href="#/resources/benefits/p/${b.id}">${esc(b.short)}</a>: who qualifies, how much, and official sources, last verified ${esc(benDate(b.verified))}.</p></div>`).join("")}
           ${g.contacts?.length ? `<div class="card"><h2>${esc(t("contacts"))}</h2>${g.contacts.map((c) => `<div class="contact-line"><span>${esc(c.label)}</span>${tel(c.phone)}</div>`).join("")}</div>` : ""}
           ${g.links?.length ? `<div class="card"><h2>${esc(t("official"))}</h2><ul class="plain">${g.links.map((l) => `<li>${ext(l.url, l.label)}</li>`).join("")}</ul></div>` : ""}
           ${rel.length ? `<div class="card"><h2>Related</h2><ul class="plain">${rel.map((r) => `<li><a href="${r.href}">${esc(r.title)}</a> ${badge(r.level)}</li>`).join("")}</ul></div>` : ""}
@@ -9663,7 +11546,7 @@ for (const [k, m] of Object.entries(LANG_META)) if (I18N[k]) I18N[k]._name = m.l
         ${b.sections ? b.sections.map((sc, i) => `<h3 class="ben-part" id="part${i}" tabindex="-1">${esc(sc.h)}</h3><div class="ben-qa">${sc.q.map((q) => qCard(q, "h4")).join("")}</div>`).join("") : `<div class="ben-qa">${b.q.map((q) => qCard(q, "h3")).join("")}</div>`}
         <div class="ben-qa" style="margin-top:12px"><div class="ben-q"><${b.sections ? "h4" : "h3"} class="ben-qh">Last verified</${b.sections ? "h4" : "h3"}><p>${esc(benDate(b.verified))}, against the official sources listed on this page.</p></div></div></section>
       ${b.compare ? `<section class="section" aria-labelledby="cmpH"><h2 id="cmpH" class="res-h2">${esc(b.compare.title)}</h2><div class="ben-table-wrap" tabindex="0" role="region" aria-labelledby="cmpH"><table class="ben-table"><thead><tr>${b.compare.head.map((h, i) => `<th scope="col">${i ? esc(h) : '<span class="sr">Question</span>'}</th>`).join("")}</tr></thead><tbody>${b.compare.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c, j) => `<td data-label="${esc(b.compare.head[j + 1])}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="row" style="margin-top:8px">${benLabel("c")}</div>${srcLinks(b.compare.src)}</section>` : ""}
-      ${b.health ? `<div class="card ben-health"><h2>Health benefits</h2><dl class="kv">${b.health.items.map((h) => `<dt>${esc(h[0])}</dt><dd>${esc(h[1])}</dd>`).join("")}</dl><div class="row" style="margin-top:8px">${benLabel("c")}</div>${srcLinks(b.health.src)}</div>` : ""}
+      ${(b.lists || []).map((L) => `<div class="card ben-list ben-${L.key}"><h2>${esc(L.title)}</h2><dl class="kv">${L.items.map((h) => `<dt>${esc(h[0])}</dt><dd>${esc(h[1])}</dd>`).join("")}</dl><div class="row" style="margin-top:8px">${benLabel("c")}</div>${srcLinks(L.src)}</div>`).join("")}
       ${(b.notes || []).length ? `<div class="card"><h2>Good to know</h2><ul class="plain">${b.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>${b.noteSrc ? srcLinks(b.noteSrc) : ""}</div>` : ""}
       ${works ? `<section class="section also" aria-labelledby="wwH"><h2 id="wwH" class="res-h2">Works with</h2><p class="small muted" style="margin:-6px 0 12px">You might also be able to get these. Each has its own rules: qualifying for one doesn't mean you qualify for another.</p><ul class="also-list">${works}</ul></section>` : ""}
       ${(b.related || []).length ? `<div class="card" style="margin-top:20px"><h2>Also in Between</h2><ul class="plain">${b.related.map((r) => `<li><a href="${esc(r.href)}">${esc(r.label)}</a>: ${esc(r.note)}</li>`).join("")}</ul></div>` : ""}
