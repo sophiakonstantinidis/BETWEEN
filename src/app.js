@@ -168,7 +168,7 @@
     "prescription": "prescriptions", "medication": "prescriptions", "pharmacy": "prescriptions", "ohip+": "prescriptions",
     "baby": "newborn", "newborn": "newborn", "register a birth": "newborn", "pension": "oas-gis", "old age security": "oas-gis", "oas": "oas-gis", "gis": "oas-gis", "seniors dental": "seniors-dental",
     "psychotherapy": "svc-osp", "cbt": "svc-osp", "therapy": "svc-osp", "counselling": "svc-osp", "counseling": "svc-osp", "anxiety": "svc-osp", "depression": "svc-osp",
-    "homeless doctor": "svc-icha", "shelter doctor": "svc-icha", "home care": "svc-ohah", "health card": "ohip", "no health card": "health-no-ohip", "no id": "health-no-ohip",
+    "veteran": "svc-vac", "veterans": "svc-vac", "victim of crime": "svc-victim-support", "domestic violence": "svc-awhl", "abuse": "svc-awhl", "homeless doctor": "svc-icha", "shelter doctor": "svc-icha", "home care": "svc-ohah", "health card": "ohip", "no health card": "health-no-ohip", "no id": "health-no-ohip",
   });
   const LAYER_WORDS = {
     washrooms: ["washroom", "toilet", "bathroom", "restroom", "wc", "toilettes", "baño", "banheiro", "洗手间", "厕所"],
@@ -767,7 +767,7 @@
     el.innerHTML = `${backLink("Benefits & Grants", "#/resources/benefits")}
       <div class="guide-head">${benLevel(b)}<h1>${esc(b.name)}</h1>${(() => { const a = (b.short.match(/\(([^)]+)\)$/) || [])[1]; return a ? `<p class="muted ben-aka">${/^formerly/i.test(a) ? esc(a[0].toUpperCase() + a.slice(1)) : "Also called " + esc(a)}</p>` : ""; })()}<p style="font-size:1.0625rem">${esc(b.lead)}</p></div>
       ${langNote()}
-      ${(b.callouts || []).map((c) => `<div class="notice alert ben-callout" role="note"><p><strong>${esc(c[0])}</strong> ${esc(c[1]).replace(/(\d{3}-\d{3}-\d{4})/g, '<span class="nowrap">$1</span>')}</p></div>`).join("")}
+      ${(b.callouts || []).map((c) => `<div class="notice alert ben-callout" role="note"><p><strong>${esc(c[0])}</strong> ${esc(c[1]).replace(/((?:1-)?\d{3}-\d{3}-\d{4})/g, '<span class="nowrap">$1</span>')}</p></div>`).join("")}
       ${(b.unconfirmed || []).map((u) => `<div class="notice warn" role="note"><p>${benLabel("u")} ${esc(u)}</p></div>`).join("")}
       <div class="card ben-glance"><h2>At a glance</h2><dl class="kv">
         <dt>Most you can get</dt><dd>${esc(b.max)}</dd>

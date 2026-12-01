@@ -179,13 +179,13 @@ async def main():
         reach = await page.evaluate("""(() => { const C = window.BETWEEN_CONTENT; const ids = [...C.SERVICES, ...C.TOOLS].map(x => x.id);
             const placed = new Set(C.RES_HOME.flatMap(c => [...(c.subs || []), ...(c.groups || [])].flatMap(g => g.items)));
             return [ids.length, ids.filter(i => !placed.has(i))]; })()""")
-        ok("all 77 resources (75 before Batch 4, plus 2 new) are placed in a category", reach[0] == 77 and reach[1] == [], str(reach))
+        ok("all 79 resources (75 before Batch 4, 2 in Batch 4, 2 in Batch 8) are placed in a category", reach[0] == 79 and reach[1] == [], str(reach))
         hrefs = set()
         for c in await page.evaluate("window.BETWEEN_CONTENT.RES_HOME.map(c => [c.id, (c.subs || []).map(s => s.id)])"):
             for path in ([f"#/resources/{c[0]}/{sid}" for sid in c[1]] or [f"#/resources/{c[0]}"]):
                 await page.goto(BASE + path); await page.wait_for_selector("main h1")
                 hrefs.update(await page.eval_on_selector_all("main a.rcard", "els => els.map(e => e.getAttribute('href'))"))
-        ok("every resource card opens from its category or topic page", len(hrefs) == 77, f"{len(hrefs)} unique cards")
+        ok("every resource card opens from its category or topic page", len(hrefs) == 79, f"{len(hrefs)} unique cards")
         # Back arrows return to the previous page at the same place, with the search kept
         await page.goto(BASE + "#/resources"); await page.wait_for_selector(".cat-card")
         await page.evaluate("window.scrollTo(0, 700)"); await page.wait_for_timeout(150); y0 = await page.evaluate("scrollY")
@@ -302,6 +302,9 @@ async def main():
         ok("no API key: 'Hi' gets a greeting with examples, no consent question, no error", await p1.locator("#urgentDlg[open]").count() == 0 and "couldn't answer" not in t1 and "basic helper" in t1 and "health card (OHIP)" not in t1, t1[:120])
         t2, cards2 = await say(p1, "I need to find a job")
         ok("no API key: 'I need to find a job' returns job guides", "couldn't answer" not in t2 and any(("job" in x.lower() or "employ" in x.lower() or "work" in x.lower()) for x in cards2), str(cards2))
+        for q, want in [("I'm a veteran and need emergency money", "veterans affairs"), ("old age security pension", "old age security"), ("I need a dentist but can't afford one", "dental"), ("domestic violence help", "assaulted women"), ("home care for my mother", "ontario health athome")]:
+            tq, cq = await say(p1, q)
+            ok(f"basic helper: '{q}' suggests {want}", "couldn't answer" not in tq and any(want in x.lower() for x in cq), str(cq))
         await c1.close()
         async def upstream_fault(r):  # AI set up, but Anthropic has a passing fault
             if r.request.method == "GET": await r.fulfill(status=200, content_type="application/json", body='{"ai":true}')
@@ -623,8 +626,8 @@ async def main():
         ok("Benefits & Grants is the first quick link", (await page.eval_on_selector_all(".quick a, .res-quick a", "els=>els.map(e=>e.getAttribute('href'))"))[:1] == ["#/resources/benefits"])
         await page.goto(BASE + "#/resources/benefits"); await page.wait_for_selector("#sitH")
         ok("benefits hub shows the file-your-taxes callout", "File your taxes every year" in await page.inner_text("main"))
-        ok("hub lists 13 situations", await page.locator("#sitH ~ ul .topic").count() == 13)
-        ok("hub lists only types with programs (5)", await page.locator("#typH ~ ul .topic").count() == 5)
+        ok("hub lists all situations (13 through Batch 4, more after)", await page.locator("#sitH ~ ul .topic").count() == await page.evaluate("BETWEEN_CONTENT.BEN_SITUATIONS.length") >= 13)
+        ok("hub lists only types with programs", await page.locator("#typH ~ ul .topic").count() == await page.evaluate("BETWEEN_CONTENT.BEN_TYPES.filter(t=>t.has).length"))
         ok("hub highlights the Resources tab", await page.evaluate("document.querySelector('.rail a[aria-current]')?.dataset.nav") == "resources")
         await page.click("text=I have a disability"); await page.wait_for_selector(".ben-card")
         names = await page.eval_on_selector_all(".ben-card h3", "els=>els.map(e=>e.textContent)")
@@ -645,7 +648,7 @@ async def main():
         ok("EEF phone shown as unconfirmed with both numbers and 211", "Unconfirmed" in txt and "647-727-8988" in txt and "416-397-7368" in txt and "211" in txt)
         ok("LEAP shows $650/$780 (not $500/$600)", "$650" in txt and "$780" in txt and "$500" not in txt and "$600" not in txt)
         allids = await page.evaluate("BETWEEN_CONTENT.BENEFITS.map(b=>b.id)")
-        ok("41 benefit pages exist", len(allids) == 41, str(len(allids)))
+        ok("benefit pages exist (41 through Batch 4, more after)", len(allids) >= 41, str(len(allids)))
         for bid in allids:
             await page.goto(BASE + "#/resources/benefits/p/" + bid); await page.wait_for_selector(".ben-glance")
             t2 = await page.inner_text(".ben-glance")
@@ -774,7 +777,7 @@ async def main():
 
         # ---------------- Benefits & Grants (Batch 4: Health & Dental)
         B4 = ["cdcp", "healthy-smiles", "osdcp", "toronto-dental", "drug-costs", "ohip-coverage", "eye-care", "physio", "home-care"]
-        ok("Batch 4: 41 benefit pages, all 9 new ones present, Batch 1-3 pages kept", await page.evaluate("BETWEEN_CONTENT.BENEFITS.length") == 41 and all([await page.evaluate(f"!!BETWEEN_CONTENT.BENEFITS.find(b=>b.id==='{x}')") for x in B4 + ["ontario-works", "trillium-drug", "child-care-costs", "welcome-policy"]]))
+        ok("Batch 4: all 9 new pages present, Batch 1-3 pages kept", await page.evaluate("BETWEEN_CONTENT.BENEFITS.length") >= 41 and all([await page.evaluate(f"!!BETWEEN_CONTENT.BENEFITS.find(b=>b.id==='{x}')") for x in B4 + ["ontario-works", "trillium-drug", "child-care-costs", "welcome-policy"]]))
         await page.goto(BASE + "#/resources/benefits"); await page.wait_for_selector("#sitH")
         sits = await page.eval_on_selector_all("#sitH ~ ul .topic strong", "els=>els.map(e=>e.textContent)")
         ok("hub has the two Batch 4 situations, and the Batch 3 ones", all(x in sits for x in ["I need dental care", "I don't have health coverage", "I'm pregnant or have a new baby", "I'm caring for a family member", "I have medical or equipment costs"]), str(sits))
@@ -845,6 +848,104 @@ async def main():
         await page.goto(BASE + "#/resources/health/mental"); await page.wait_for_selector("h1")
         ok("Health category lists ICHA (Health care) and Structured Psychotherapy (Mental health)", icha >= 1 and await page.locator("a[href='#/service/svc-osp']").count() >= 1)
 
+        # ---------------- Benefits & Grants (Batch 5: Seniors & Retirement)
+        async def ben_pages(ids, label):
+            for bid in ids:
+                await page.goto(BASE + "#/resources/benefits/p/" + bid); await page.wait_for_selector(".ben-glance")
+                tt = await page.inner_text("main")
+                nq = await page.locator(".ben-q").count(); nl = await page.locator(".ben-q .ben-lbl").count()
+                ok(f"{label} {bid}: every answer labelled, sources listed, no broken text", nq >= 6 and nl == nq - 1 and await page.locator(".src-list a").count() >= 1 and "undefined" not in tt and "NaN" not in tt and "[object" not in tt, f"{nq} cards, {nl} labels")
+        async def ben_text(bid):
+            await page.goto(BASE + "#/resources/benefits/p/" + bid); await page.wait_for_selector(".ben-glance"); return await page.inner_text("main")
+        B5 = ["oas", "gis-allowance", "cpp-retirement", "cpp-survivor", "gains", "seniors-tax-credits", "toronto-tax-water-relief"]
+        await ben_pages(B5, "B5")
+        t = await ben_text("oas")
+        ok("OAS: Oct-Dec 2026 amounts, recovery threshold, 11-month back pay, automatic letter", "$762.50" in t and "$838.75" in t and "$93,454" in t and "11 months" in t and "64th birthday" in t)
+        t = await ben_text("gis-allowance")
+        ok("GIS: 4 income limits, Allowances, sponsorship rule; GIS back pay Not stated", all(x in t for x in ["$23,112", "$30,528", "$42,768", "$55,392", "$1,448.06", "$1,726.18", "sponsorship"]) and "Back-payment rules for the GIS aren't stated" in t and await page.locator(".ben-part").count() == 3)
+        t = await ben_text("cpp-retirement")
+        ok("CPP: must apply, 2026 maximum, 0.6%/0.7% rules", "You must apply" in t and "$1,507.65" in t and "0.7%" in t and "42%" in t)
+        t = await ben_text("cpp-survivor")
+        ok("CPP death benefit: $2,500 + $2,500 top-up rules; survivor and children amounts", "$2,500" in t and "top-up" in t and "$5,000" in t and "$307.81" in t and "$904.59" in t)
+        t = await ben_text("gains")
+        ok("GAINS: $92, automatic with OAS+GIS, tax return needed", "$92" in t and "don't need to apply" in t and "April 30" in t)
+        t = await ben_text("seniors-tax-credits")
+        ok("seniors credits: grant vs refundable vs non-refundable distinguished; amounts", "$500" in t and "$1,500" in t and "$450" in t and "refundable" in t and "isn't paid as cash" in t and "$9,028" in t)
+        t = await ben_text("toronto-tax-water-relief")
+        ok("Toronto relief: $62,000, October 31, reapply yearly, deferral repayment flagged", "$62,000" in t and "October 31" in t and "reapply every year" in t and "deferred taxes are repaid" in t)
+        await page.goto(BASE + "#/resources/benefits"); await page.wait_for_selector("#sitH")
+        ok("hub: 'Someone close to me has died' situation, and Seniors type now active", await page.locator("a[href='#/resources/benefits/s/death']").count() == 1 and await page.locator("a[href='#/resources/benefits/t/E']").count() == 1)
+        await page.goto(BASE + "#/guide/oas-gis"); await page.wait_for_selector("h1")
+        ok("OAS guide links to OAS and GIS pages", await page.locator("a[href='#/resources/benefits/p/oas']").count() >= 1 and await page.locator("a[href='#/resources/benefits/p/gis-allowance']").count() >= 1)
+        await page.goto(BASE + "#/resources"); await page.wait_for_selector("#tqi")
+        for qy, bid in [("old age security", "oas"), ("CPP survivor", "cpp-survivor"), ("GAINS", "gains"), ("water rebate", "toronto-tax-water-relief")]:
+            await page.fill("#tqi", qy); await page.wait_for_timeout(400)
+            ok(f"Resources search '{qy}' finds {bid}", await page.locator(f"#tlist a[href='#/resources/benefits/p/{bid}']").count() >= 1)
+        await page.fill("#tqi", "")
+
+        # ---------------- Benefits & Grants (Batch 6: Employment & Education)
+        B6 = ["ei-regular", "better-jobs-ontario", "osap", "apprentice-supports", "education-savings-grants"]
+        await ben_pages(B6, "B6")
+        t = await ben_text("ei-regular")
+        ok("EI: $729, 420-700 hours, 14-45 weeks, waiting week, sickness 26 weeks, 4-week warning", all(x in t for x in ["$729", "420 and 700", "14 to 45", "1-week waiting period", "26 weeks", "4 weeks"]))
+        t = await ben_text("better-jobs-ontario")
+        ok("Better Jobs Ontario: $28,000/$35,000, $500 a week, grant not loan", "$28,000" in t and "$35,000" in t and "$500 a week" in t and "not a loan" in t)
+        t = await ben_text("osap")
+        ok("OSAP: grants vs loans, $4,200 CSG, private-institution pause, more loans from Aug 2026", "$4,200" in t and "don't pay back" in t and "paused" in t and "August 1, 2026" in t)
+        t = await ben_text("apprentice-supports")
+        ok("apprentice: $4,000/$20,000 interest-free loan; closed grants flagged", "$4,000" in t and "$20,000" in t and "March 31, 2025" in t and "have ended" in t)
+        t = await ben_text("education-savings-grants")
+        ok("RESP grants: CLB $2,000 no contribution, CESG $7,200, 2026 income limits", "$2,000" in t and "$7,200" in t and "$58,523" in t and "$117,045" in t and "No contributions needed" in t)
+        await page.goto(BASE + "#/guide/osap"); await page.wait_for_selector("h1")
+        ok("OSAP guide: private-institution pause added, links to OSAP page", "paused" in await page.inner_text("main") and await page.locator("a[href='#/resources/benefits/p/osap']").count() >= 1)
+        await page.goto(BASE + "#/resources/benefits"); await page.wait_for_selector("#sitH")
+        ok("hub: Education and employment type now active", await page.locator("a[href='#/resources/benefits/t/F']").count() == 1)
+
+        # ---------------- Benefits & Grants (Batch 7: Housing & Cost of Living)
+        B7 = ["rgi-housing", "cohb", "fair-pass", "connecting-families"]
+        await ben_pages(B7, "B7")
+        t = await ben_text("rgi-housing")
+        ok("RGI: income limits, $150,000 assets, 24-month review, Single-Offer Rule, Central Intake", all(x in t for x in ["$60,000", "$84,000", "$150,000", "24-month review", "Single-Offer Rule", "416-338-4766"]))
+        t = await ben_text("cohb")
+        ok("COHB: referral only, amount Not stated, leaves waiting list", "Referral only" in t and "doesn't state the amount" in t and "removed from the Centralized Waiting List" in t)
+        t = await ben_text("fair-pass")
+        ok("Fair Pass: $2.10, $98.70 cap, 2026 income table, 20 to 64", "$2.10" in t and "$98.70" in t and "$23,488" in t and "20 to 64" in t)
+        t = await ben_text("connecting-families")
+        ok("Connecting Families: $10/$20, invitation letter only, max CCB / 80% GIS", "$10" in t and "$20" in t and "invitation letter" in t and "80%" in t)
+        await page.goto(BASE + "#/guide/rgi"); await page.wait_for_selector("h1")
+        ok("RGI guide corrected to the 24-month review, links to RGI page", "24-month review" in await page.inner_text("main") and await page.locator("a[href='#/resources/benefits/p/rgi-housing']").count() >= 1)
+        await page.goto(BASE + "#/resources"); await page.wait_for_selector("#tqi")
+        for qy, bid in [("subsidized housing", "rgi-housing"), ("internet", "connecting-families"), ("transit discount", "fair-pass")]:
+            await page.fill("#tqi", qy); await page.wait_for_timeout(400)
+            ok(f"Resources search '{qy}' finds {bid}", await page.locator(f"#tlist a[href='#/resources/benefits/p/{bid}']").count() >= 1)
+        await page.fill("#tqi", "")
+
+        # ---------------- Benefits & Grants (Batch 8: Additional & Overlooked)
+        B8 = ["lift-credit", "unclaimed-money", "veterans", "violence-support", "indigenous-health", "rap"]
+        await ben_pages(B8, "B8")
+        t = await ben_text("lift-credit")
+        ok("LIFT: non-refundable, $875, $50,000/$82,500, not cash", "non-refundable" in t and "$875" in t and "$50,000" in t and "$82,500" in t and "isn't paid as cash" in t)
+        t = await ben_text("unclaimed-money")
+        ok("unclaimed: CRA cheques never expire, Bank of Canada search, fee Not stated", "never expire" in t and "Bank of Canada" in t and "doesn't state a fee" in t)
+        t = await ben_text("veterans")
+        ok("veterans: $2,500/household, 2-day decisions, 1-866-522-2122", "$2,500" in t and "2 business days" in t and "1-866-522-2122" in t)
+        await page.goto(BASE + "#/resources/benefits/p/violence-support"); await page.wait_for_selector(".ben-callout")
+        t = await page.inner_text("main")
+        ok("violence: 911 callout, helplines, VQRP+ last resort, Special Priority, 5 paid days", "911" in await page.inner_text(".ben-callout") and "1-866-863-0511" in t and "last resort" in t and "Special Priority" in t and "first 5 days are paid" in t)
+        t = await ben_text("indigenous-health")
+        ok("NIHB/Jordan's Principle: eligibility, Ontario contact, urgent line; 'who is covered' Not stated", "registered under the Indian Act" in t and "1-800-640-0642" in t and "1-855-572-4453" in t and "hasn't summarized them" in t)
+        t = await ben_text("rap")
+        ok("RAP: start-up + monthly support up to a year; amounts Not stated", "start-up allowance" in t and "one year" in t and "aren't published" in t)
+        await page.goto(BASE + "#/resources/benefits"); await page.wait_for_selector("#sitH")
+        ok("hub: violence and no-stable-home situations, Special circumstances type active", await page.locator("a[href='#/resources/benefits/s/violence']").count() == 1 and await page.locator("a[href='#/resources/benefits/s/nohome']").count() == 1 and await page.locator("a[href='#/resources/benefits/t/H']").count() == 1)
+        await page.goto(BASE + "#/resources/benefits/s/nohome"); await page.wait_for_selector(".ben-sit-intro")
+        ok("no-home situation: Central Intake, shelter guide, ID clinic, and housing/benefit pages", "416-338-4766" in await page.inner_text("main") and await page.locator("a[href='#/guide/shelter']").count() >= 1 and await page.locator("a[href='#/resources/benefits/p/cohb']").count() >= 1 and await page.locator("a[href='#/resources/benefits/p/unclaimed-money']").count() >= 1)
+        await page.goto(BASE + "#/resources"); await page.wait_for_selector("#tqi")
+        for qy, bid in [("veteran", "veterans"), ("uncashed cheque", "unclaimed-money"), ("Jordan's Principle", "indigenous-health"), ("abuse", "violence-support")]:
+            await page.fill("#tqi", qy); await page.wait_for_timeout(400)
+            ok(f"Resources search '{qy}' finds {bid}", await page.locator(f"#tlist a[href='#/resources/benefits/p/{bid}']").count() >= 1)
+        await page.fill("#tqi", "")
+
         # ---------------- Offline (service worker)
         oc = await b.new_context(viewport={"width": 1280, "height": 900})
         await oc.route("https://**/*", lambda r: r.abort())
@@ -868,7 +969,7 @@ async def main():
         await m.route("https://**/*", lambda r: r.abort())
         mp = await m.new_page()
         mp.on("pageerror", lambda e: errors.append("mobile: " + str(e)))
-        for name, url in [("home", ""), ("maps", "#/maps?view=map&layers=libraries"), ("resources", "#/resources"), ("res-category", "#/resources/learning"), ("res-topic", "#/resources/learning/tutoring"), ("res-small", "#/resources/food"), ("journey", "#/journey"), ("profile", "#/profile"), ("tool", "#/tool/tool-ubereats"), ("notice-tool", "#/navigator/notice"), ("guide-n12", "#/guide/landlord-use"), ("work-school", "#/journey/work"), ("kumon", "#/tool/tool-kumon"), ("resume-start", "#/resume"), ("resume-skills", "#/resume?step=skills"), ("resume-preview", "#/resume?step=preview"), ("benefits-hub", "#/resources/benefits"), ("benefits-sit", "#/resources/benefits/s/behind"), ("benefits-odsp", "#/resources/benefits/p/odsp"), ("benefits-eef", "#/resources/benefits/p/eef-leap"), ("benefits-ccb", "#/resources/benefits/p/ccb-ocb"), ("b2-medtravel", "#/resources/benefits/p/medical-travel"), ("b2-taxcredits", "#/resources/benefits/p/medical-tax-credits"), ("b2-parking", "#/resources/benefits/p/parking-permit"), ("b2-acsd", "#/resources/benefits/p/acsd"), ("b2-odsp-health", "#/resources/benefits/p/odsp"), ("b2-sit-medical", "#/resources/benefits/s/medical"), ("b3-hub", "#/resources/benefits"), ("b3-childcare", "#/resources/benefits/p/child-care-costs"), ("b3-caregiver", "#/resources/benefits/p/caregiver-credits"), ("b3-ow-family", "#/resources/benefits/p/ontario-works"), ("b3-autism", "#/resources/benefits/p/autism-program"), ("b3-sit-caregiver", "#/resources/benefits/s/caregiver"), ("b4-cdcp", "#/resources/benefits/p/cdcp"), ("b4-drugs", "#/resources/benefits/p/drug-costs"), ("b4-toronto-dental", "#/resources/benefits/p/toronto-dental"), ("b4-ohip", "#/resources/benefits/p/ohip-coverage"), ("b4-eye", "#/resources/benefits/p/eye-care"), ("b4-sit-dental", "#/resources/benefits/s/dental"), ("b4-sit-nocov", "#/resources/benefits/s/nocoverage")]:
+        for name, url in [("home", ""), ("maps", "#/maps?view=map&layers=libraries"), ("resources", "#/resources"), ("res-category", "#/resources/learning"), ("res-topic", "#/resources/learning/tutoring"), ("res-small", "#/resources/food"), ("journey", "#/journey"), ("profile", "#/profile"), ("tool", "#/tool/tool-ubereats"), ("notice-tool", "#/navigator/notice"), ("guide-n12", "#/guide/landlord-use"), ("work-school", "#/journey/work"), ("kumon", "#/tool/tool-kumon"), ("resume-start", "#/resume"), ("resume-skills", "#/resume?step=skills"), ("resume-preview", "#/resume?step=preview"), ("benefits-hub", "#/resources/benefits"), ("benefits-sit", "#/resources/benefits/s/behind"), ("benefits-odsp", "#/resources/benefits/p/odsp"), ("benefits-eef", "#/resources/benefits/p/eef-leap"), ("benefits-ccb", "#/resources/benefits/p/ccb-ocb"), ("b2-medtravel", "#/resources/benefits/p/medical-travel"), ("b2-taxcredits", "#/resources/benefits/p/medical-tax-credits"), ("b2-parking", "#/resources/benefits/p/parking-permit"), ("b2-acsd", "#/resources/benefits/p/acsd"), ("b2-odsp-health", "#/resources/benefits/p/odsp"), ("b2-sit-medical", "#/resources/benefits/s/medical"), ("b3-hub", "#/resources/benefits"), ("b3-childcare", "#/resources/benefits/p/child-care-costs"), ("b3-caregiver", "#/resources/benefits/p/caregiver-credits"), ("b3-ow-family", "#/resources/benefits/p/ontario-works"), ("b3-autism", "#/resources/benefits/p/autism-program"), ("b3-sit-caregiver", "#/resources/benefits/s/caregiver"), ("b4-cdcp", "#/resources/benefits/p/cdcp"), ("b4-drugs", "#/resources/benefits/p/drug-costs"), ("b4-toronto-dental", "#/resources/benefits/p/toronto-dental"), ("b4-ohip", "#/resources/benefits/p/ohip-coverage"), ("b4-eye", "#/resources/benefits/p/eye-care"), ("b4-sit-dental", "#/resources/benefits/s/dental"), ("b4-sit-nocov", "#/resources/benefits/s/nocoverage"), ("b5-gis", "#/resources/benefits/p/gis-allowance"), ("b5-credits", "#/resources/benefits/p/seniors-tax-credits"), ("b5-sit-death", "#/resources/benefits/s/death"), ("b6-ei", "#/resources/benefits/p/ei-regular"), ("b6-osap", "#/resources/benefits/p/osap"), ("b7-rgi", "#/resources/benefits/p/rgi-housing"), ("b7-fairpass", "#/resources/benefits/p/fair-pass"), ("b8-violence", "#/resources/benefits/p/violence-support"), ("b8-nihb", "#/resources/benefits/p/indigenous-health"), ("b8-sit-nohome", "#/resources/benefits/s/nohome")]:
             await mp.goto(BASE + url); await mp.wait_for_selector("h1")
             await mp.wait_for_timeout(300)
             sw = await mp.evaluate("document.documentElement.scrollWidth")

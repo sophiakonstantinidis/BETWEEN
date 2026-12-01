@@ -374,6 +374,10 @@ def qx(*rows):
 exec(compile((pathlib.Path(__file__).parent / "benefits_batch2.py").read_text(encoding="utf8"), "benefits_batch2.py", "exec"))
 exec(compile((pathlib.Path(__file__).parent / "benefits_batch3.py").read_text(encoding="utf8"), "benefits_batch3.py", "exec"))
 exec(compile((pathlib.Path(__file__).parent / "benefits_batch4.py").read_text(encoding="utf8"), "benefits_batch4.py", "exec"))
+exec(compile((pathlib.Path(__file__).parent / "benefits_batch5.py").read_text(encoding="utf8"), "benefits_batch5.py", "exec"))
+exec(compile((pathlib.Path(__file__).parent / "benefits_batch6.py").read_text(encoding="utf8"), "benefits_batch6.py", "exec"))
+exec(compile((pathlib.Path(__file__).parent / "benefits_batch7.py").read_text(encoding="utf8"), "benefits_batch7.py", "exec"))
+exec(compile((pathlib.Path(__file__).parent / "benefits_batch8.py").read_text(encoding="utf8"), "benefits_batch8.py", "exec"))
 
 def build():
     ids = {x["id"] for x in BENEFITS}
