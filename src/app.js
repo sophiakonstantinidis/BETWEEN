@@ -81,6 +81,7 @@
     cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
+    tooth: '<path d="M7.5 3.5c-2.4 0-4 1.9-4 4.4 0 2.2 1 3.6 1.6 5.6.7 2.4.9 7 2.6 7 1.6 0 1.7-4.6 2.6-6 .6-.9 2.8-.9 3.4 0 .9 1.4 1 6 2.6 6 1.7 0 1.9-4.6 2.6-7 .6-2 1.6-3.4 1.6-5.6 0-2.5-1.6-4.4-4-4.4-1.8 0-2.7 1-4.5 1s-2.7-1-4.5-1z"/>',
     back: '<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>',
     chev: '<path d="M9 6l6 6-6 6"/>',
     lifebuoy: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/>',
@@ -166,6 +167,8 @@
     "doctor": "family-doctor", "family doctor": "family-doctor", "nurse practitioner": "family-doctor", "dentist": "dental", "dental": "dental", "teeth": "dental",
     "prescription": "prescriptions", "medication": "prescriptions", "pharmacy": "prescriptions", "ohip+": "prescriptions",
     "baby": "newborn", "newborn": "newborn", "register a birth": "newborn", "pension": "oas-gis", "old age security": "oas-gis", "oas": "oas-gis", "gis": "oas-gis", "seniors dental": "seniors-dental",
+    "psychotherapy": "svc-osp", "cbt": "svc-osp", "therapy": "svc-osp", "counselling": "svc-osp", "counseling": "svc-osp", "anxiety": "svc-osp", "depression": "svc-osp",
+    "homeless doctor": "svc-icha", "shelter doctor": "svc-icha", "home care": "svc-ohah", "health card": "ohip", "no health card": "health-no-ohip", "no id": "health-no-ohip",
   });
   const LAYER_WORDS = {
     washrooms: ["washroom", "toilet", "bathroom", "restroom", "wc", "toilettes", "baño", "banheiro", "洗手间", "厕所"],
@@ -748,7 +751,9 @@
     el.innerHTML = `${backLink("Benefits & Grants", "#/resources/benefits")}
       <header class="sub-hero tone-teal"><h1>${esc(meta.title)}</h1><p>${isSit ? "Programs that might help. Each page explains who qualifies; getting one doesn't mean you'll get another." : esc(meta.sub)}</p></header>
       ${langNote()}
+      ${isSit && meta.intro ? `<div class="notice ben-sit-intro" role="note"><p>${esc(meta.intro)}</p></div>` : ""}
       <div class="res-grid sub-grid">${list.map(benCard).join("")}</div>
+      ${isSit && (meta.links || []).length ? `<div class="card" style="margin-top:20px"><h2>Also in Between</h2><ul class="plain">${meta.links.map((r) => `<li><a href="${esc(r[1])}">${esc(r[0])}</a>: ${esc(r[2])}</li>`).join("")}</ul></div>` : ""}
       ${benFoot()}`;
   });
 
@@ -762,6 +767,7 @@
     el.innerHTML = `${backLink("Benefits & Grants", "#/resources/benefits")}
       <div class="guide-head">${benLevel(b)}<h1>${esc(b.name)}</h1>${(() => { const a = (b.short.match(/\(([^)]+)\)$/) || [])[1]; return a ? `<p class="muted ben-aka">${/^formerly/i.test(a) ? esc(a[0].toUpperCase() + a.slice(1)) : "Also called " + esc(a)}</p>` : ""; })()}<p style="font-size:1.0625rem">${esc(b.lead)}</p></div>
       ${langNote()}
+      ${(b.callouts || []).map((c) => `<div class="notice alert ben-callout" role="note"><p><strong>${esc(c[0])}</strong> ${esc(c[1]).replace(/(\d{3}-\d{3}-\d{4})/g, '<span class="nowrap">$1</span>')}</p></div>`).join("")}
       ${(b.unconfirmed || []).map((u) => `<div class="notice warn" role="note"><p>${benLabel("u")} ${esc(u)}</p></div>`).join("")}
       <div class="card ben-glance"><h2>At a glance</h2><dl class="kv">
         <dt>Most you can get</dt><dd>${esc(b.max)}</dd>

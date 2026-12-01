@@ -660,3 +660,7 @@ ul.plain.rb-issues { list-style: none; padding-left: 0; }
   .ben-table td { border: 0; padding: 6px 16px; }
   .ben-table td::before { content: attr(data-label); display: block; font-weight: 700; font-size: .875rem; color: var(--ink-2); }
 }
+/* Batch 4: urgent-care callouts and situation intros */
+.ben-callout, .ben-sit-intro { margin-top: 16px; }
+.ben-callout + .ben-callout, .ben-callout + .notice { margin-top: 10px; }
+.nowrap { white-space: nowrap; }
