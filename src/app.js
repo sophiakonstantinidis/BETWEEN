@@ -756,8 +756,9 @@
     const b = benById(m[1]);
     if (!b) { location.replace("#/resources/benefits"); return; }
     const srcLinks = (s) => s.length ? `<p class="ben-src small">${s.map((x) => ext(x[1], x[0])).join(" · ")}</p>` : "";
-    const works = (b.works || []).map((w) => { const o = benById(w.id); return o ? `<li><a class="also-link" href="#/resources/benefits/p/${o.id}"><span class="also-ico">${icon("chev", 20)}</span><span><strong>${esc(o.short)}</strong><span class="small">${esc(w.note)}</span><span class="small ben-need">Still needs: ${esc(w.need)}.</span></span>${icon("chev", 18)}</a></li>` : ""; }).join("");
+    const works = (b.works || []).map((w) => { const o = benById(w.id); return o ? `<li><a class="also-link" href="#/resources/benefits/p/${o.id}"><span class="also-ico">${icon("chev", 20)}</span><span><strong>${esc(o.short)}</strong><span class="small">${esc(w.note)}</span>${w.need ? `<span class="small ben-need">Still needs: ${esc(w.need)}.</span>` : ""}</span>${icon("chev", 18)}</a></li>` : ""; }).join("");
     const guide = b.guide && C.GUIDES[b.guide];
+    const qCard = (q, hl) => `<div class="ben-q"><${hl} class="ben-qh">${esc(q.q)}</${hl}><p>${esc(q.a)}</p><div class="row">${benLabel(q.l)}</div>${srcLinks(q.s)}</div>`;
     el.innerHTML = `${backLink("Benefits & Grants", "#/resources/benefits")}
       <div class="guide-head">${benLevel(b)}<h1>${esc(b.name)}</h1>${(() => { const a = (b.short.match(/\(([^)]+)\)$/) || [])[1]; return a ? `<p class="muted ben-aka">${/^formerly/i.test(a) ? esc(a[0].toUpperCase() + a.slice(1)) : "Also called " + esc(a)}</p>` : ""; })()}<p style="font-size:1.0625rem">${esc(b.lead)}</p></div>
       ${langNote()}
@@ -768,15 +769,19 @@
         <dt>How to apply</dt><dd>${esc(b.apply)}</dd>
         <dt>Last verified</dt><dd>${esc(benDate(b.verified))}</dd></dl>
         <p style="margin-top:12px">${ext(b.link[1], b.link[0])}</p></div>
-      <section class="section" aria-labelledby="qaH"><h2 id="qaH" class="res-h2">Your questions, answered</h2>
+      <section class="section" aria-labelledby="qaH"><h2 id="qaH" class="res-h2">${b.brief ? "Key facts" : "Your questions, answered"}</h2>${b.sections ? `<nav class="layer-row ben-parts" aria-label="Parts of this page" style="flex-wrap:wrap;margin:-4px 0 16px">${b.sections.map((sc, i) => `<a class="chip" href="#part${i}" data-jump="part${i}">${esc(sc.h)}</a>`).join("")}</nav>` : ""}
         <ul class="ben-legend small">${Object.keys(BEN_LBL).filter((k) => b.q.some((q) => q.l === k) || (k === "u" && (b.unconfirmed || []).length)).map((k) => `<li>${benLabel(k)}<span>${esc(BEN_LBL[k][1])}</span></li>`).join("")}</ul>
-        <div class="ben-qa">${b.q.map((q) => `<div class="ben-q"><h3>${esc(q.q)}</h3><p>${esc(q.a)}</p><div class="row">${benLabel(q.l)}</div>${srcLinks(q.s)}</div>`).join("")}
-          <div class="ben-q"><h3>Last verified</h3><p>${esc(benDate(b.verified))}, against the official sources listed on this page.</p></div></div></section>
+        ${b.sections ? b.sections.map((sc, i) => `<h3 class="ben-part" id="part${i}" tabindex="-1">${esc(sc.h)}</h3><div class="ben-qa">${sc.q.map((q) => qCard(q, "h4")).join("")}</div>`).join("") : `<div class="ben-qa">${b.q.map((q) => qCard(q, "h3")).join("")}</div>`}
+        <div class="ben-qa" style="margin-top:12px"><div class="ben-q"><${b.sections ? "h4" : "h3"} class="ben-qh">Last verified</${b.sections ? "h4" : "h3"}><p>${esc(benDate(b.verified))}, against the official sources listed on this page.</p></div></div></section>
+      ${b.compare ? `<section class="section" aria-labelledby="cmpH"><h2 id="cmpH" class="res-h2">${esc(b.compare.title)}</h2><div class="ben-table-wrap" tabindex="0" role="region" aria-labelledby="cmpH"><table class="ben-table"><thead><tr>${b.compare.head.map((h, i) => `<th scope="col">${i ? esc(h) : '<span class="sr">Question</span>'}</th>`).join("")}</tr></thead><tbody>${b.compare.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c, j) => `<td data-label="${esc(b.compare.head[j + 1])}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="row" style="margin-top:8px">${benLabel("c")}</div>${srcLinks(b.compare.src)}</section>` : ""}
+      ${b.health ? `<div class="card ben-health"><h2>Health benefits</h2><dl class="kv">${b.health.items.map((h) => `<dt>${esc(h[0])}</dt><dd>${esc(h[1])}</dd>`).join("")}</dl><div class="row" style="margin-top:8px">${benLabel("c")}</div>${srcLinks(b.health.src)}</div>` : ""}
       ${(b.notes || []).length ? `<div class="card"><h2>Good to know</h2><ul class="plain">${b.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>${b.noteSrc ? srcLinks(b.noteSrc) : ""}</div>` : ""}
       ${works ? `<section class="section also" aria-labelledby="wwH"><h2 id="wwH" class="res-h2">Works with</h2><p class="small muted" style="margin:-6px 0 12px">You might also be able to get these. Each has its own rules: qualifying for one doesn't mean you qualify for another.</p><ul class="also-list">${works}</ul></section>` : ""}
+      ${(b.related || []).length ? `<div class="card" style="margin-top:20px"><h2>Also in Between</h2><ul class="plain">${b.related.map((r) => `<li><a href="${esc(r.href)}">${esc(r.label)}</a>: ${esc(r.note)}</li>`).join("")}</ul></div>` : ""}
       ${guide ? `<div class="card" style="margin-top:20px"><h2>Step-by-step guide</h2><p><a href="#/guide/${b.guide}">${esc(guide.title)}</a>: what to bring, where to go and what happens next.</p></div>` : ""}
       <div class="card src-list" style="margin-top:20px"><strong>${esc(t("sources"))}</strong> · Last verified ${esc(benDate(b.verified))}<ul class="plain">${b.sources.map((x) => `<li>${ext(x[1], x[0])}</li>`).join("")}</ul>
         <p style="margin-top:8px">Only the program can decide if you qualify. Amounts change, often each July or January; always confirm on the official page.</p></div>`;
+    $$("[data-jump]", el).forEach((a) => (a.onclick = (e) => { e.preventDefault(); const tgt = document.getElementById(a.dataset.jump); if (tgt) { tgt.scrollIntoView({ behavior: S.settings.motion ? "auto" : "smooth", block: "start" }); tgt.focus({ preventScroll: true }); } }));
   });
 
   route(/^\/resources\/([\w-]+)$/, (el, m) => {

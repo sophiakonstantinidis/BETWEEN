@@ -367,28 +367,52 @@ SITUATIONS = [
   {"id": "newcomer", "icon": "globe", "title": "I'm new to Canada"},
 ]
 
+def qx(*rows):
+    """rows: (question, answer, label, [source keys]) for short cards with their own questions."""
+    return [{"q": q, "a": a, "l": l, "s": src} for q, a, l, src in rows]
+
+exec(compile((pathlib.Path(__file__).parent / "benefits_batch2.py").read_text(encoding="utf8"), "benefits_batch2.py", "exec"))
+
 def build():
     ids = {x["id"] for x in BENEFITS}
     out = []
     for x in BENEFITS:
-        for k in ("lead", "max", "period", "apply", "verified", "link", "q", "level", "type", "sit"):
+        for k in ("lead", "max", "period", "apply", "verified", "link", "level", "type", "sit"):
             assert x.get(k), (x["id"], k)
+        assert x.get("q") or x.get("sections"), (x["id"], "q")
         for w in x.get("works", []):
             assert w[0] in ids, (x["id"], w[0])
-        q = []
-        for i, row in enumerate(x["q"]):
-            for k in row["s"]:
+        def row(r, qtext):
+            for k in r["s"]:
                 assert k in S, (x["id"], k)
-            q.append({"q": Q[i], "a": row["a"], "l": row["l"], "s": [list(S[k]) for k in row["s"]]})
-        q.append({"q": Q[10], "a": x["link"][0], "l": "c", "s": [list(x["link"])]})
-        y = dict(x); y["q"] = q
+            assert r["l"] in "cgnmu", (x["id"], r["l"])
+            return {"q": r.get("q", qtext), "a": r["a"], "l": r["l"], "s": [list(S[k]) for k in r["s"]]}
+        linkrow = {"q": Q[10], "a": x["link"][0], "l": "c", "s": [list(x["link"])]}
+        y = dict(x)
+        if x.get("sections"):
+            secs = []
+            for h, rows in x["sections"]:
+                secs.append({"h": h, "q": [row({"q": qq, "a": a, "l": l, "s": src}, qq) for qq, a, l, src in rows]})
+            secs[-1]["q"].append(linkrow)
+            y["sections"] = secs
+            q = [r for sct in secs for r in sct["q"]]
+        else:
+            q = [row(r, Q[i] if i < len(Q) else "") for i, r in enumerate(x["q"])]
+            q.append(linkrow)
+        y["q"] = q
+        if "compare" in x:
+            y["compare"] = dict(x["compare"], src=[list(S[k]) for k in x["compare"]["src"]])
+        if "health" in x:
+            y["health"] = {"items": [list(i) for i in x["health"]["items"]], "src": [list(S[k]) for k in x["health"]["src"]]}
+        if "related" in x:
+            y["related"] = [{"label": a, "href": h, "note": n} for a, h, n in x["related"]]
         y["link"] = list(x["link"])
         y["works"] = [{"id": w[0], "note": w[1], "need": w[2]} for w in x.get("works", [])]
         if "noteSrc" in x: y["noteSrc"] = [list(S[k]) for k in x["noteSrc"]]
         allsrc = []
-        for r in q:
-            for s in r["s"]:
-                if s not in allsrc: allsrc.append(s)
+        extra = (y.get("compare", {}).get("src", []) + y.get("health", {}).get("src", []) + y.get("noteSrc", []))
+        for s in [s for r in q for s in r["s"]] + extra:
+            if s not in allsrc: allsrc.append(s)
         y["sources"] = allsrc
         out.append(y)
     used_types = {x["type"] for x in BENEFITS}

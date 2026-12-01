@@ -635,3 +635,28 @@ ul.plain.rb-issues { list-style: none; padding-left: 0; }
 .lbl-u { background: #F5E8E6; color: #7A3F39; border-color: #DDB6B0; }
 @media (min-width: 900px) { .ben-qa { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ben-need { color: var(--ink-2); font-style: italic; }
+
+/* ================= Benefits & Grants (Batch 2) ================= */
+.ben-q .ben-qh { font-size: 1.0625rem; margin-bottom: 6px; }
+.ben-part { font-size: 1.25rem; margin: 24px 0 12px; scroll-margin-top: 80px; }
+.ben-part:focus { outline: none; }
+.ben-part:focus-visible { outline: 3px solid var(--focus, #1d6b6b); outline-offset: 4px; }
+.ben-table-wrap { overflow-x: auto; background: var(--surface); border-radius: var(--r-lg); box-shadow: 0 1px 2px rgba(26, 43, 51, .06); }
+.ben-table-wrap:focus-visible { outline: 3px solid var(--focus, #1d6b6b); outline-offset: 2px; }
+.ben-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .9375rem; line-height: 1.5; }
+.ben-table th, .ben-table td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid #D5DEDB; }
+.ben-table thead th { font-size: .9375rem; background: var(--mist-2, #eef2f3); }
+.ben-table tbody th { font-weight: 700; width: 22%; }
+.ben-table tr:last-child th, .ben-table tr:last-child td { border-bottom: 0; }
+.ben-health { margin-top: 20px; }
+.ben-q .ben-qh { margin-top: 0; }
+@media (max-width: 659px) {
+  .ben-table { min-width: 0; }
+  .ben-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ben-table, .ben-table tbody, .ben-table tr, .ben-table th, .ben-table td { display: block; width: auto; }
+  .ben-table tbody tr { border-bottom: 1px solid #D5DEDB; padding: 4px 0 8px; }
+  .ben-table tbody tr:last-child { border-bottom: 0; }
+  .ben-table tbody th { width: auto; padding: 12px 16px 4px; font-size: 1.0625rem; border: 0; }
+  .ben-table td { border: 0; padding: 6px 16px; }
+  .ben-table td::before { content: attr(data-label); display: block; font-weight: 700; font-size: .875rem; color: var(--ink-2); }
+}

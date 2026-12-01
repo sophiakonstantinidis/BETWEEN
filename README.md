@@ -65,7 +65,7 @@ Every input record is either written to a layer or counted as an exclusion with 
 
 ## Testing
 
-The test suite, `tools/e2e.py`, runs in headless Chrome with Playwright and covers 226 checks. They include:
+The test suite, `tools/e2e.py`, runs in headless Chrome with Playwright and covers 286 checks. They include:
 - Between AI consent on the public website (asked once before the first message, declining sends nothing, remembered on the device);
 - Places of worship: section order on Home, faith filter, Show more, postal-code sorting, directions, opening the exact place on Maps, the Maps faith filter, the privacy limits, and the layer's record count (1,368, all with coordinates, no phones or emails);
 - the resume builder: Featured tools placement, privacy notice, time away from work, on-device bullet writing, AI consent (declining sends nothing), job tailoring, all 4 templates producing valid text PDFs, the download, saving on the device, exclusion from Progress Codes, and Delete my resume;
