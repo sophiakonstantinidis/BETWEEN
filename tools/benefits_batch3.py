@@ -234,5 +234,5 @@ for _id in ("passport", "ssah", "acsd"):
     _edit(_id, lambda x: x["sit"].append("caregiver"))
 _edit("ssah", lambda x: x["works"].append(("enhanced-respite", "For a medically fragile child needing 24-hour care, look at Enhanced Respite.", "a request through your regional office")))
 
-SITUATIONS.insert(1, {"id": "pregnant", "icon": "family", "title": "I'm pregnant or have a new baby"})
-SITUATIONS.insert(5, {"id": "caregiver", "icon": "lifebuoy", "title": "I'm caring for a family member"})
+SITUATIONS.insert(1, {"id": "pregnant", "icon": "bottle", "title": "I'm pregnant or have a new baby"})
+SITUATIONS.insert(5, {"id": "caregiver", "icon": "hand", "title": "I'm caring for a family member"})

@@ -16543,7 +16543,7 @@ Object.assign(window.BETWEEN_CONTENT, {
   },
   {
    "id": "pregnant",
-   "icon": "family",
+   "icon": "bottle",
    "title": "I'm pregnant or have a new baby"
   },
   {
@@ -16624,7 +16624,7 @@ Object.assign(window.BETWEEN_CONTENT, {
   },
   {
    "id": "caregiver",
-   "icon": "lifebuoy",
+   "icon": "hand",
    "title": "I'm caring for a family member"
   },
   {
@@ -16654,13 +16654,13 @@ Object.assign(window.BETWEEN_CONTENT, {
   },
   {
    "id": "death",
-   "icon": "lifebuoy",
+   "icon": "leaf",
    "title": "Someone close to me has died",
    "intro": "Benefits don't start on their own after a death: each one needs an application, and some can only be paid back 12 months. Service Canada (1-800-277-9914) can tell you which ones apply."
   },
   {
    "id": "violence",
-   "icon": "lifebuoy",
+   "icon": "shield",
    "title": "I'm leaving or have experienced violence",
    "intro": "In danger right now? Call 911. The Assaulted Women's Helpline is free, confidential and open 24/7: 416-863-0511 or 1-866-863-0511.",
    "links": [

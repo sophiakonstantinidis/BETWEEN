@@ -166,7 +166,7 @@ for _id in ("cohb", "rgi-housing", "ohip-coverage", "toronto-dental"):
     _edit(_id, lambda x: x["sit"].append("nohome"))
 _edit("cwb", lambda x: x["works"].append(("lift-credit", "Ontario's Low-Income Workers Tax Credit can also lower the Ontario tax you owe.", "employment income and Ontario tax owing")))
 
-SITUATIONS.append({"id": "violence", "icon": "lifebuoy", "title": "I'm leaving or have experienced violence",
+SITUATIONS.append({"id": "violence", "icon": "shield", "title": "I'm leaving or have experienced violence",
   "intro": "In danger right now? Call 911. The Assaulted Women's Helpline is free, confidential and open 24/7: 416-863-0511 or 1-866-863-0511.",
   "links": [("Mental health and crisis support", "#/guide/mental-health", "Which line to call, any time."),
             ("Emergency shelter", "#/guide/shelter", "How to find a safe place to stay tonight.")]})

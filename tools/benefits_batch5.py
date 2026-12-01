@@ -214,5 +214,5 @@ BENEFITS += [
 _edit("cpp-disability", lambda x: x["works"].append(("cpp-retirement", "At 65, CPP Disability changes to a CPP retirement pension automatically.", "")))
 _edit("trillium", lambda x: x["works"].append(("seniors-tax-credits", "Seniors who own their home: the Senior Homeowners' Property Tax Grant is applied for on the same form.", "age 64+ and property tax paid")))
 
-SITUATIONS.append({"id": "death", "icon": "lifebuoy", "title": "Someone close to me has died",
+SITUATIONS.append({"id": "death", "icon": "leaf", "title": "Someone close to me has died",
   "intro": "Benefits don't start on their own after a death: each one needs an application, and some can only be paid back 12 months. Service Canada (1-800-277-9914) can tell you which ones apply."})

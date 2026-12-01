@@ -81,6 +81,10 @@
     cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
+    bottle: '<path d="M10 2.5h4M10.5 2.5v3L9 8v12.5a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V8l-1.5-2.5v-3"/><path d="M9 12h6M9 16h6"/>',
+    hand: '<path d="M7 12V7a1.5 1.5 0 0 1 3 0v4.5"/><path d="M10 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M13 11V7a1.5 1.5 0 0 1 3 0v7.5a6 6 0 0 1-6 6h-.6A5.4 5.4 0 0 1 4 15.1V13a1.5 1.5 0 0 1 3 0v1"/>',
+    leaf: '<path d="M5 20c0-8.5 6.2-15 15-15 0 9-6.4 15-14.5 15"/><path d="M5 20l8.5-8.5"/>',
+    shield: '<path d="M12 3l7.5 3v5.8c0 4.4-3.2 8.1-7.5 9.2-4.3-1.1-7.5-4.8-7.5-9.2V6z"/>',
     tooth: '<path d="M7.5 3.5c-2.4 0-4 1.9-4 4.4 0 2.2 1 3.6 1.6 5.6.7 2.4.9 7 2.6 7 1.6 0 1.7-4.6 2.6-6 .6-.9 2.8-.9 3.4 0 .9 1.4 1 6 2.6 6 1.7 0 1.9-4.6 2.6-7 .6-2 1.6-3.4 1.6-5.6 0-2.5-1.6-4.4-4-4.4-1.8 0-2.7 1-4.5 1s-2.7-1-4.5-1z"/>',
     back: '<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>',
     chev: '<path d="M9 6l6 6-6 6"/>',
@@ -728,6 +732,64 @@
       <p class="ben-max"><strong>${esc(b.max)}</strong><span class="small muted">${esc(b.period)}</span></p></a>`;
   const benFoot = () => `<p class="small muted res-foot">Benefits & Grants summarizes official government information in plain language. It isn't official advice, and only each program can decide if you qualify. Every page shows when it was last checked and links to its official sources.</p>`;
 
+  /* "Start with your situation": a two-row sideways carousel that can expand into a full grid.
+     The same list element is restyled in both modes, so no card is ever duplicated. State (open
+     or closed, and how far the user scrolled sideways) is kept for this browser tab only. */
+  function sitCarousel(root, total) {
+    const sc = root.querySelector("#sitScroll"), list = root.querySelector("#sitList"), more = root.querySelector("#sitMore");
+    const prev = root.querySelector("#sitPrev"), next = root.querySelector("#sitNext"), sec = root.querySelector(".sit-sec");
+    if (!sc || !list || !more) return;
+    const KEY = "between.sitView";
+    const read = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
+    const write = (o) => { try { sessionStorage.setItem(KEY, JSON.stringify(Object.assign(read(), o))); } catch (e) { /* storage off */ } };
+    const rtl = () => getComputedStyle(sc).direction === "rtl";
+    const calm = () => document.documentElement.dataset.motion === "reduce" || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const pos = () => Math.abs(sc.scrollLeft);
+    const maxPos = () => Math.max(0, sc.scrollWidth - sc.clientWidth);
+    const syncArrows = () => {
+      const p = pos(), m = maxPos();
+      prev.disabled = p <= 2; next.disabled = p >= m - 2;
+    };
+    const setOpen = (open, restore) => {
+      sec.classList.toggle("is-open", open);
+      more.setAttribute("aria-expanded", String(open));
+      more.textContent = open ? "Show less" : `View all ${total} situations`;
+      if (open) { sc.removeAttribute("tabindex"); sc.removeAttribute("role"); sc.removeAttribute("aria-label"); }
+      else { sc.setAttribute("tabindex", "0"); sc.setAttribute("role", "region"); sc.setAttribute("aria-label", "Situations, scroll sideways for more"); }
+      if (!open && restore != null) sc.scrollLeft = rtl() ? -restore : restore;
+      syncArrows();
+    };
+    const st = read();
+    setOpen(!!st.open, st.x || 0);
+    let raf = 0;
+    sc.addEventListener("scroll", () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => { raf = 0; syncArrows(); if (!sec.classList.contains("is-open")) write({ x: pos() }); });
+    }, { passive: true });
+    window.addEventListener("resize", syncArrows, { passive: true });
+    const step = (dir) => {
+      const amount = Math.max(160, sc.clientWidth * 0.8) * dir * (rtl() ? -1 : 1);
+      sc.scrollBy({ left: amount, behavior: calm() ? "auto" : "smooth" });
+    };
+    prev.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
+    more.addEventListener("click", () => {
+      const open = !sec.classList.contains("is-open");
+      if (open) {
+        write({ open: true, x: pos() });
+        setOpen(true);
+      } else {
+        const x = read().x || 0;
+        write({ open: false });
+        setOpen(false, x);
+        // Collapsing shortens the page: bring the section back into view if its heading scrolled away.
+        const h = root.querySelector("#sitH");
+        if (h && h.getBoundingClientRect().top < 0) h.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
+      }
+      more.focus();
+    });
+  }
+
   route(/^\/resources\/benefits$/, (el) => {
     const count = (f) => C.BENEFITS.filter(f).length;
     el.innerHTML = `${backLink(t("resources_title"), "#/resources")}
@@ -735,12 +797,18 @@
         <p>Government benefits, credits and grants you might qualify for, checked against official sources. Start with your situation, or browse by type.</p></div></header>
       ${langNote()}
       <div class="notice ben-tax"><p><strong>File your taxes every year, even with no income.</strong> Many of these benefits only reach you through your tax return. <a href="#/guide/benefits-taxes">How to file for benefits</a></p></div>
-      <section class="section" aria-labelledby="sitH"><h2 id="sitH" class="res-h2">Start with your situation</h2>
-        <ul class="topic-list">${C.BEN_SITUATIONS.map((x) => { const n = count((b) => b.sit.includes(x.id)); return `<li><a class="topic tone-teal" href="#/resources/benefits/s/${x.id}"><span class="topic-txt"><strong>${esc(x.title)}</strong></span><span class="topic-n">${n} ${n === 1 ? "program" : "programs"}</span><span class="cat-chev">${icon("chev", 20)}</span></a></li>`; }).join("")}</ul></section>
+      <section class="section sit-sec" aria-labelledby="sitH">
+        <div class="sit-head"><h2 id="sitH" class="res-h2">Start with your situation</h2>
+          <div class="sit-nav" id="sitNav"><button type="button" class="sit-arrow" id="sitPrev" aria-controls="sitList" aria-label="Show previous situations">${icon("chev", 22)}</button><button type="button" class="sit-arrow" id="sitNext" aria-controls="sitList" aria-label="Show more situations">${icon("chev", 22)}</button></div></div>
+        <p class="sit-hint small muted" id="sitHint"><span class="sit-hint-touch">Swipe to see more</span><span class="sit-hint-fine">Scroll sideways or use the arrows to see more</span></p>
+        <div class="sit-scroll" id="sitScroll" role="region" aria-label="Situations, scroll sideways for more" tabindex="0">
+          <ul class="sit-list" id="sitList">${C.BEN_SITUATIONS.map((x, i) => { const n = count((b) => b.sit.includes(x.id)); return `<li><a class="sit-card sit-t${i % 5}" href="#/resources/benefits/s/${x.id}"><span class="sit-ico" aria-hidden="true">${icon(x.icon || "money", 22)}</span><span class="sit-txt"><strong>${esc(x.title)}</strong><span class="sit-n">${n} ${n === 1 ? "program" : "programs"}</span></span><span class="sit-chev" aria-hidden="true">${icon("chev", 18)}</span></a></li>`; }).join("")}</ul></div>
+        <button type="button" class="btn ghost sit-more" id="sitMore" aria-expanded="false" aria-controls="sitList">View all ${C.BEN_SITUATIONS.length} situations</button></section>
       <section class="section" aria-labelledby="typH"><h2 id="typH" class="res-h2">Browse by type</h2>
         <ul class="topic-list">${C.BEN_TYPES.filter((x) => x.has).map((x) => { const n = count((b) => b.type === x.id); return `<li><a class="topic tone-blue" href="#/resources/benefits/t/${x.id}"><span class="topic-txt"><strong>${esc(x.title)}</strong><span>${esc(x.sub)}</span></span><span class="topic-n">${n} ${n === 1 ? "program" : "programs"}</span><span class="cat-chev">${icon("chev", 20)}</span></a></li>`; }).join("")}</ul>
         <p class="small muted" style="margin-top:10px">More programs, including seniors' benefits, education funding and help in special circumstances, will be added as they're checked.</p></section>
       ${benFoot()}`;
+    sitCarousel(el, C.BEN_SITUATIONS.length);
   });
 
   route(/^\/resources\/benefits\/(s|t)\/([\w-]+)$/, (el, m) => {
