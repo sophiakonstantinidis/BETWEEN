@@ -76,6 +76,8 @@ def url(u):
     if not u:
         return None
     if not u.startswith("http"):
+        if "@" in u.split("/")[0]:
+            return None  # an email address in a website field is not a web address (and Between does not publish contact emails)
         u = "https://" + u
     return u
 
@@ -179,7 +181,7 @@ for f in feats:
     recs.append(r); collect_postal(postal, *pt)
 write_layer("wifi", recs); all_records += recs
 add_source({"id": "wifi", "title": "City of Toronto Free Public WiFi", "publisher": "City of Toronto – Technology Services (ConnectTO)",
-            "url": "https://open.toronto.ca/catalogue/?search=Free%20Public%20WiFi", "urlVerified": False,
+            "url": "https://open.toronto.ca/dataset/city-of-toronto-free-public-wifi/", "urlVerified": True,
             "format": "GeoJSON (WGS84 / EPSG:4326)", "file": F, "downloaded": mtime_date(F),
             "use": "Map layer of City buildings and public squares offering free public Wi-Fi.",
             "limitations": ["Wi-Fi availability depends on the building being open; hours are not included in this dataset.",
@@ -210,7 +212,7 @@ write_layer("libraries", recs); all_records += recs
 with open(os.path.join(OUT, "layers", "library-services.json"), "w", encoding="utf-8") as fh:
     json.dump(services, fh, ensure_ascii=False)
 add_source({"id": "libraries", "title": "Library Branch General Information", "publisher": "Toronto Public Library",
-            "url": "https://open.toronto.ca/catalogue/?search=Library%20Branch%20General%20Information", "urlVerified": False,
+            "url": "https://open.toronto.ca/dataset/library-branch-general-information/", "urlVerified": True,
             "format": "GeoJSON (WGS84 / EPSG:4326)", "file": F, "downloaded": mtime_date(F),
             "use": "Map layer of library branches with hours, phone and on-site features (public washroom, Digital Innovation Hub, Youth Hub, adult literacy).",
             "limitations": ["Hours are regular hours and do not reflect holiday or temporary closures.",
@@ -287,11 +289,12 @@ for f in feats:
     recs.append(r); collect_postal(postal, *pt)
 write_layer("earlyon", recs); all_records += recs
 add_source({"id": "earlyon", "title": "EarlyON Child and Family Centres", "publisher": "City of Toronto – Children's Services",
-            "url": "https://open.toronto.ca/catalogue/?search=EarlyON", "urlVerified": False,
+            "url": "https://open.toronto.ca/dataset/earlyon-child-and-family-centres/", "urlVerified": True,
             "format": "GeoJSON (WGS84 / EPSG:4326)", "file": F, "downloaded": mtime_date(F),
             "use": "Map layer of free EarlyON programs for children 0–6 and their caregivers, with drop-in hours and languages.",
             "limitations": ["Program hours change by season; confirm with the centre before visiting.",
-                            "Staff names and email addresses in the source are not shown in BETWEEN; the centre phone number and agency website are."]},
+                            "Staff names and email addresses in the source are not shown in BETWEEN; the centre phone number and agency website are.",
+                            "A few websites in the City's file did not work when checked on 2026-12-01 (typos, a parked domain, pages that moved, and two addresses that now lead to an unrelated gambling site). BETWEEN shows the agency's verified official page instead, or no website button; every change is listed in data/link-corrections.json."]},
            len(feats), len(recs), dict(excl))
 
 # ---------------------------------------------------------------- Child care
@@ -365,7 +368,7 @@ for f in feats:
     recs.append(r); collect_postal(postal, *pt)
 write_layer("retirement", recs); all_records += recs
 add_source({"id": "retirement", "title": "Retirement Homes", "publisher": "City of Toronto",
-            "url": "https://open.toronto.ca/catalogue/?search=Retirement%20Homes", "urlVerified": False,
+            "url": "https://open.toronto.ca/dataset/retirement-homes/", "urlVerified": True,
             "format": "GeoJSON (WGS84 / EPSG:4326)", "file": F, "downloaded": mtime_date(F),
             "use": "Map layer of retirement residences, labelled as private (not government) services.",
             "limitations": ["Retirement homes are privately operated and charge rent; they are different from publicly funded long-term care.",
@@ -396,7 +399,7 @@ for f in feats:
     recs.append(r)
 write_layer("presto", recs); all_records += recs
 add_source({"id": "presto", "title": "PRESTO Card Access", "publisher": "City of Toronto",
-            "url": "https://open.toronto.ca/catalogue/?search=Presto", "urlVerified": False,
+            "url": "https://open.toronto.ca/dataset/presto-card-access/", "urlVerified": True,
             "format": "GeoJSON (WGS84 / EPSG:4326)", "file": F, "downloaded": mtime_date(F),
             "use": "Map layer of PRESTO access points, labelled exactly by the source's location type and cost fields.",
             "limitations": ["The dataset does not say which services (buying a card, loading funds, help) each point of sale provides. BETWEEN shows the source's own location type and cost labels rather than guessing.",
@@ -421,7 +424,7 @@ for f in feats:
     recs.append(r)
 write_layer("pops", recs); all_records += recs
 add_source({"id": "pops", "title": "Privately Owned Publicly-Accessible Spaces (POPS)", "publisher": "City of Toronto – City Planning",
-            "url": "https://open.toronto.ca/catalogue/?search=POPS", "urlVerified": False,
+            "url": "https://open.toronto.ca/dataset/privately-owned-publicly-available-spaces/", "urlVerified": True,
             "format": "GeoJSON (WGS84 / EPSG:4326)", "file": F, "downloaded": mtime_date(F),
             "use": "Map layer of existing privately owned spaces the public may use, such as plazas, courtyards and walkways.",
             "limitations": ["These are private property with public access, subject to each site's conditions. BETWEEN does not assume seating, washrooms, shelter or hours unless the description says so.",
@@ -431,19 +434,19 @@ add_source({"id": "pops", "title": "Privately Owned Publicly-Accessible Spaces (
 # ---------------------------------------------------------------- Not integrated (documented)
 for meta in [
     {"id": "shelters-2012", "title": "Hostel Services (Homeless Shelter Locations)", "publisher": "City of Toronto – Shelter, Support & Housing Administration",
-     "url": "https://open.toronto.ca/catalogue/?search=shelter", "urlVerified": False, "format": "ESRI Shapefile (WGS84), 2012",
+     "url": "https://open.toronto.ca/dataset/hostel-services-homeless-shelter-locations/", "urlVerified": True, "format": "ESRI Shapefile (WGS84), 2012",
      "file": "shelter-locations-wgs84.zip", "downloaded": mtime_date("shelter-locations-wgs84.zip"),
      "status": "not-integrated",
      "use": "Not shown on the map. The files are dated February 2012 and no longer reflect the shelter system.",
      "limitations": ["59 records from 2012. Showing them as current shelters could direct people to locations that have closed or changed."]},
     {"id": "supportive-2012", "title": "Supportive Housing Locations – City Operated", "publisher": "City of Toronto",
-     "url": "https://open.toronto.ca/catalogue/?search=supportive%20housing", "urlVerified": False, "format": "ESRI Shapefile (WGS84), 2012",
+     "url": "https://open.toronto.ca/dataset/supportive-housing-locations-city-operated/", "urlVerified": True, "format": "ESRI Shapefile (WGS84), 2012",
      "file": "supportive-housing-locations-wgs84 (1).zip", "downloaded": mtime_date("supportive-housing-locations-wgs84 (1).zip"),
      "status": "not-integrated",
      "use": "Not shown on the map. The files are dated March 2012.",
      "limitations": ["9 records from 2012; current operation not confirmed."]},
     {"id": "apartments", "title": "Apartment Building Registration", "publisher": "City of Toronto – RentSafeTO",
-     "url": "https://open.toronto.ca/catalogue/?search=Apartment%20Building%20Registration", "urlVerified": False, "format": "JSON",
+     "url": "https://open.toronto.ca/dataset/apartment-building-registration/", "urlVerified": True, "format": "JSON",
      "file": "Apartment Building Registration Data.json", "downloaded": mtime_date("Apartment Building Registration Data.json"),
      "status": "planned",
      "use": "Planned: tenant building lookup. Not a map layer: records have only a 3-character postal prefix and no coordinates.",
@@ -505,13 +508,13 @@ for r in worship:
     for k in [k for k, v in r.items() if v is None]: del r[k]
 write_layer("worship", worship); all_records += worship
 add_source({"id": "worship", "title": "Places of Worship", "publisher": "City of Toronto",
-    "url": "https://open.toronto.ca/catalogue/?search=Places%20of%20Worship", "urlVerified": False,
+    "url": "https://open.toronto.ca/dataset/places-of-worship/", "urlVerified": True,
     "format": "GeoJSON (WGS84 / EPSG:4326)", "file": W, "downloaded": mtime_date(W),
     "use": "Map layer and home-page section of places of worship, with name, faith tradition, address and website where listed. The coordinates, postal codes and neighbourhood names also help BETWEEN find the area you search for.",
     "limitations": ["The source includes names, email addresses and phone numbers of individual contacts. BETWEEN does not use or publish any contact names, emails or phone numbers.",
                     "Faith tradition is shown as the City recorded it (for example, Catholic and Orthodox are listed separately from Christian).",
                     "Some organization names in the City file are cut off at 28 characters; BETWEEN shows the place name instead when one is listed.",
-                    "The City compiled this dataset in 2008 and says it needs to be reviewed, validated and updated (City of Toronto community asset collection page). Records are not dated individually. Call or visit a place's website before you go; some may have moved or closed.",
+                    "The City compiled this dataset in 2008 and says it needs to be reviewed, validated and updated (City of Toronto community asset collection page). Records are not dated individually. Call or visit a place's website before you go; some may have moved or closed. The Open Data portal describes the file as a one-off capture of places of worship as of 2006 with no plans to refresh it (checked 2026-12-01). Websites that no longer work are not shown; see data/link-corrections.json.",
                     "Postal-code and neighbourhood search is approximate: it centres the map on the area, not an exact address."]},
     len(wf), len(worship), dict(wexcl), wnopin)
 nbhd = {k: [round(statistics.median(a for a, _ in v), 5), round(statistics.median(b for _, b in v), 5)] for k, v in nb.items()}
@@ -524,6 +527,14 @@ with open(os.path.join(OUT, "postal.json"), "w") as f:
 
 with open(os.path.join(OUT, "sources.json"), "w", encoding="utf-8") as f:
     json.dump({"generated": datetime.date.today().isoformat(), "sources": manifest}, f, ensure_ascii=False, indent=1)
+
+# Verified website corrections (tools/apply_link_corrections.py, data/link-corrections.json). Source files stay unchanged.
+_ns = {"__name__": "apply_link_corrections", "__file__": os.path.join(os.path.dirname(os.path.abspath(__file__)), "apply_link_corrections.py")}
+exec(open(_ns["__file__"], encoding="utf-8").read(), _ns)
+_changed, _already, _problems = _ns["apply"](os.path.join(OUT, "layers"))
+print(f"link corrections: {_changed} applied, {_already} already in place, {len(_problems)} need review")
+for _p in _problems:
+    print("  -", _p)
 
 print(f"records written: {len(all_records)}; FSAs: {len(fsa)}; full postal codes: {len(postal_points)}; neighbourhoods: {len(nbhd)}")
 for m in manifest:

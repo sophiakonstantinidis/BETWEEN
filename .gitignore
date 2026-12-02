@@ -10,6 +10,7 @@ __pycache__/
 shots/
 dist/
 link-report.md
+link-report.json
 *.zip
 .DS_Store
 # Raw City Open Data downloads are kept out of the repository on purpose:

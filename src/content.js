@@ -46,14 +46,14 @@ const SERVICES = [
   { id: "svc-daily-bread", cats: ["food"], level: "community", name: "Daily Bread Food Bank – find a food bank", desc: "Daily Bread supports over 100 member food banks in Toronto. No ID is required for a single person, but each program is different: some need an appointment or serve a specific area.", phone: "416-203-0050", next: "Find your closest food bank, check its hours and whether you need an appointment.", url: "https://www.dailybread.ca/", sources: ["https://www.dailybread.ca/?p=30135"] },
   { id: "svc-employment-ontario", cats: ["work"], level: "provincial", name: "Employment Ontario", desc: "Free one-on-one support from an employment counsellor: resume writing, interview training, skills training and job search help.", phone: "1-800-387-5656", altPhone: "416-326-5656 · TTY 1-866-533-6339", hours: "Mon–Fri, 8:30 a.m.–5 p.m.", url: "https://www.ontario.ca/page/employment-ontario", sources: ["https://www.ontario.ca/page/ministry-run-employment-ontario-offices", "https://www.ontario.ca/page/employment-ontario"] },
   { id: "svc-fee-subsidy", cats: ["family"], level: "city", name: "Child Care Fee Subsidy", desc: "Helps families with the cost of licensed child care. There is a waitlist, so the City advises applying as soon as possible, even while expecting a child.", phone: "416-338-8888", next: "Apply online or by phone. If you receive Ontario Works, ask your caseworker. Contact the child care programs you like and tell them you are on the subsidy waitlist.", url: "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program", sources: ["https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program"] },
-  { id: "svc-ohah", cats: ["seniors", "health"], level: "provincial", name: "Ontario Health atHome", desc: "Arranges government-funded home care and coordinates all applications and admissions to long-term care homes in Ontario.", phone: "1-833-515-1234", next: "Call to start a home care or long-term care assessment. You'll be connected to the office closest to you.", url: "https://ontariohealthathome.ca/", sources: ["https://www.ontario.ca/page/home-community-care", "https://ontariohealthathome.ca/", "https://www.ontario.ca/page/apply-long-term-care", "https://www.ontariohealthathome.ca/wp-content/uploads/2025/12/OHaH-LTC-Fact-Sheet-EN.pdf"] },
+  { id: "svc-ohah", cats: ["seniors", "health"], level: "provincial", name: "Ontario Health atHome", desc: "Arranges government-funded home care and coordinates all applications and admissions to long-term care homes in Ontario.", phone: "1-833-515-1234", next: "Call to start a home care or long-term care assessment. You'll be connected to the office closest to you.", url: "https://ontariohealthathome.ca/", sources: ["https://www.ontario.ca/page/home-community-care", "https://ontariohealthathome.ca/", "https://www.ontario.ca/page/apply-long-term-care", "https://ontariohealthathome.ca/document/long-term-care-in-ontario/"] },
   { id: "svc-seniors-helpline", cats: ["seniors"], level: "community", name: "Toronto Seniors Helpline (WoodGreen)", desc: "Information, supportive phone counselling, crisis assessment and system navigation for seniors and caregivers.", phone: "416-595-9618", hours: "Mon–Fri, 9 a.m.–6 p.m. (as listed by the City)", url: "https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/mental-health-resources/", sources: ["https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/mental-health-resources/"] },
   { id: "svc-awhl", cats: ["legal", "family"], level: "community", name: "Assaulted Women's Helpline", desc: "24/7 crisis counselling, safety planning, emotional support and referrals, in many languages.", phone: "416-863-0511", altPhone: "1-866-863-0511 · TTY 1-866-863-7868", hours: "24 hours", url: "https://www.awhl.org", sources: ["https://www.canada.ca/en/women-gender-equality/gender-based-violence/crisis-lines.html"] },
   { id: "svc-khp", cats: ["youth"], level: "community", name: "Kids Help Phone", desc: "24/7 confidential support for anyone in Canada aged 5 to 29.", phone: "1-800-668-6868", altPhone: "Text CONNECT to 686868", hours: "24 hours", url: "https://kidshelpphone.ca/", sources: ["https://www.canada.ca/en/women-gender-equality/gender-based-violence/get-help-now.html"] },
   { id: "svc-serviceontario", cats: ["id"], level: "provincial", name: "ServiceOntario centres", desc: "Where you apply in person for an Ontario health card or Ontario Photo Card. Use the locator to find a centre and check whether you can book an appointment.", phone: "1-800-268-1154", altPhone: "416-314-5518 (Toronto) · TTY 1-800-387-5559", url: "https://www.ontario.ca/locations/serviceontario", sources: ["https://www.ontario.ca/page/documents-needed-get-health-card"] },
   { id: "svc-clasp-id", cats: ["id"], level: "community", name: "CLASP ID Clinic (Osgoode Hall Law School)", desc: "A community ID clinic that helps people get identification documents.", phone: "416-736-5029", url: "https://yorku.ca/osgoode/clasp/", sources: ["https://yorku.ca/osgoode/clasp/?p=312"] },
-  { id: "svc-tpl-presto", cats: ["transit"], level: "city", name: "Complimentary PRESTO cards at Toronto Public Library", desc: "The TTC and Toronto Public Library provide free PRESTO cards to people who don't have one and may face challenges buying one, at participating branches.", phone: "416-397-5981", next: "Call Answerline to find a participating branch.", url: "https://torontopubliclibrary.ca/services/presto.jsp", sources: ["https://torontopubliclibrary.ca/services/presto.jsp"] },
-  { id: "svc-tpl-wifi", cats: ["tech"], level: "city", name: "Free Wi-Fi at every library branch", desc: "Toronto Public Library offers free wireless internet at all branches. City Wi-Fi sites use the TOPublic network: no password or sign-up needed.", url: "https://tpl.ca/using-the-library/computer-services/wireless/", sources: ["https://tpl.ca/using-the-library/computer-services/wireless/", "https://www.toronto.ca/ConnectTO"] },
+  { id: "svc-tpl-presto", cats: ["transit"], level: "city", name: "Complimentary PRESTO cards at Toronto Public Library", desc: "The TTC and Toronto Public Library provide free PRESTO cards to people who don't have one and may face challenges buying one, at participating branches.", phone: "416-397-5981", next: "Call Answerline to find a participating branch.", url: "https://tpl.ca/using-the-library/services/complimentary-presto-card-initiative/", sources: ["https://tpl.ca/using-the-library/services/complimentary-presto-card-initiative/"] },
+  { id: "svc-tpl-wifi", cats: ["tech"], level: "city", name: "Free Wi-Fi at every library branch", desc: "Toronto Public Library offers free wireless internet at all branches. City Wi-Fi sites use the TOPublic network: no password or sign-up needed.", url: "https://tpl.ca/using-the-library/computer-services/", sources: ["https://tpl.ca/using-the-library/computer-services/", "https://www.toronto.ca/ConnectTO"] },
 ];
 
 /* ------------------------------------------------------------------ Journey guides */
@@ -350,7 +350,7 @@ const GUIDES = {
     contacts: [{ label: "Ontario Health atHome", phone: "1-833-515-1234" }],
     links: [{ label: "Apply for long-term care (Ontario.ca)", url: "https://www.ontario.ca/page/apply-long-term-care" }],
     related: ["svc-ohah", "svc-seniors-helpline"], mapLayers: ["ltc", "retirement"],
-    sources: ["https://www.ontario.ca/page/apply-long-term-care", "https://ontariohealthathome.ca/?p=87", "https://ontariohealthathome.ca/wp-content/uploads/2025/08/OHaH-LTC-Fact-Sheet-EN.pdf"],
+    sources: ["https://www.ontario.ca/page/apply-long-term-care", "https://ontariohealthathome.ca/?p=87", "https://ontariohealthathome.ca/document/long-term-care-in-ontario/"],
   },
   "food": {
     title: "Get food today", level: "community", cat: "family",
@@ -559,7 +559,7 @@ const TOOLS = [
     who: "Anyone looking for cheaper prepared food or baked goods.",
     cost: "mixed", fees: "The app is free. You pay for each bag; many Toronto bags are listed for under $8. What's inside depends on what's left, and stores may cancel a bag if they sell out.",
     where: "Operates in Canada, including Toronto.", signup: "Download the app and pay by card in the app.",
-    sources: ["https://www.toogoodtogo.com/en-ca/find/toronto/collegestreetbagels/bakedgoods/surprisebag-78226398361117537", "https://torontotoday.ca/local/food-dining/too-good-to-go-9751742", "https://rcbc.ca/zero-waste/using-a-popular-app-to-reduce-food-waste-in-vancouver/"] },
+    sources: ["https://torontotoday.ca/local/food-dining/too-good-to-go-9751742", "https://rcbc.ca/zero-waste/using-a-popular-app-to-reduce-food-waste-in-vancouver/"] },
   { id: "tool-flashfood", cat: "food", name: "Flashfood", url: "https://www.flashfood.com/",
     what: "Browse groceries that are close to their best-before date at participating stores, buy them at a discount in the app, then collect them from the store's Flashfood zone.",
     who: "Anyone trying to lower their grocery bill.",
@@ -571,7 +571,7 @@ const TOOLS = [
     who: "Anyone asked to sign a lease, form or agreement who doesn't have a printer or scanner.",
     cost: "mixed", fees: "Signing is free. Sending your own documents for other people to sign needs a paid plan after the free trial.",
     where: "Available in Canada.", signup: "No account needed to sign a document sent to you. An email address is needed for a free account.",
-    sources: ["https://www.docusign.com/blog/docusign-plans-and-pricing", "https://www.docusign.com/en-ca/free-account", "https://www.docusign.com/esignature/sign-documents-free"] },
+    sources: ["https://www.docusign.com/blog/docusign-plans-and-pricing", "https://www.docusign.com/en-ca/free-account"] },
   { id: "tool-coursera", cat: "learning", name: "Coursera", url: "https://www.coursera.org/",
     what: "Online courses from universities and companies. Most individual courses can be \"audited\" for free, which gives you the videos and readings but not graded work or a certificate.",
     who: "People building job skills or exploring a new field.",
@@ -588,7 +588,7 @@ const TOOLS = [
     what: "Free, self-paced lessons on computer and internet basics: email, using the internet, online safety, Microsoft Office and more.",
     who: "People who are new to computers or want to build digital skills at their own pace.",
     cost: "free", fees: "Free.", where: "Online, anywhere.", signup: "Free. Some features use a free account.",
-    sources: ["https://www.learnfree.org/", "https://www.library.pima.gov/resource/online-tutorials-from-learnfree"] },
+    sources: ["https://www.learnfree.org/"] },
   { id: "tool-khan", cat: "learning", name: "Khan Academy", url: "https://www.khanacademy.org/",
     what: "A non-profit offering free lessons and practice in math, science, computing, economics and more, for children and adult learners.",
     who: "Adults refreshing math or other subjects, students, and parents supporting learning at home.",
@@ -643,7 +643,7 @@ const TOOLS = [
     what: "Official Metrolinx app to load funds and passes onto your PRESTO card instantly, check your balance and history, set reminders, and manage cards.",
     who: "Transit riders in Toronto and the GTA.",
     cost: "free", fees: "The app is free; you pay for fares and passes.", where: "Toronto and GTA transit systems that use PRESTO. Android and iPhone.", signup: "Log in with a My PRESTO account. Instant loading uses your phone's NFC.",
-    sources: ["https://apps.apple.com/ca/app/presto/id1437927882", "https://www.mississauga.ca/miway-transit/?p=11278", "https://www.metrolinx.com/en/discover/no-more-waiting-–-presto-launches-enhanced-app"] },
+    sources: ["https://apps.apple.com/ca/app/presto/id1437927882", "https://www.mississauga.ca/miway-transit/?p=11278", "https://www.metrolinx.com/en/discover/no-more-waiting-%E2%80%93-presto-launches-enhanced-app"] },
 ];
 
 /* Plain-language explainer for flexible work. */
@@ -710,7 +710,7 @@ C2.SERVICES.push(
   { id: "svc-tenant-hotline", cats: ["legal", "shelter"], level: "community", name: "Tenant Hotline – Federation of Metro Tenants' Associations", desc: "Free tenant rights counselling for Toronto renters by phone, email and social media. Counsellors explain your rights and options and refer you to legal clinics or City services. Part of the City-funded Toronto Tenant Support Program.", phone: "416-921-9494", altPhone: "hotline@torontotenants.org", hours: "Mon–Fri 8:30 a.m.–6 p.m., Sat 10 a.m.–5 p.m. (as listed in the Toronto health services directory)", eligibility: "Tenants living in Toronto.", url: "https://www.torontotenants.org/", sources: ["https://www.toronto.ca/community-people/housing-shelter/housing-at-risk", "https://torontocentralhealthline.ca/printService.aspx?id=132505"] },
   { id: "svc-cics-housing", cats: ["legal", "shelter", "newcomer"], level: "community", name: "CICS Housing Support (Toronto Tenant Support Program)", desc: "Housing information and referrals for tenants, from the Centre for Immigrant and Community Services. Text, WhatsApp and WeChat available.", phone: "416-292-7510 ext. 1222", altPhone: "Text/WhatsApp/WeChat 647-473-2065", url: "https://ttsp.cicscanada.com/", sources: ["https://www.toronto.ca/community-people/housing-shelter/housing-at-risk"] },
   { id: "svc-ltb", cats: ["legal", "shelter"], level: "provincial", name: "Landlord and Tenant Board (LTB)", desc: "The provincial tribunal that decides disputes between landlords and tenants, including eviction applications. It does not enforce eviction orders; only the Court Enforcement Office (Sheriff) can.", phone: "416-645-8080", altPhone: "1-888-332-3234 (toll-free)", url: "https://tribunalsontario.ca/ltb/", sources: ["https://tribunalsontario.ca/documents/ltb/Brochures/How%20a%20Landlord%20Can%20End%20a%20Tenancy%20(EN).html"] },
-  { id: "svc-connex", cats: ["health"], level: "provincial", name: "ConnexOntario", desc: "Free, confidential information and referral to mental health, addiction and problem gambling services in Ontario, 24/7, by phone, text or chat. Interpretation available. Not a crisis line: in a crisis call 988 or 911.", phone: "1-866-531-2600", altPhone: "Text CONNEX to 247247", hours: "24 hours", url: "https://www.connexontario.ca/", sources: ["https://www.ontario.ca/page/mental-health-services", "https://www.connexontario.ca/learnmoremhm"] },
+  { id: "svc-connex", cats: ["health"], level: "provincial", name: "ConnexOntario", desc: "Free, confidential information and referral to mental health, addiction and problem gambling services in Ontario, 24/7, by phone, text or chat. Interpretation available. Not a crisis line: in a crisis call 988 or 911.", phone: "1-866-531-2600", altPhone: "Text CONNEX to 247247", hours: "24 hours", url: "https://www.connexontario.ca/", sources: ["https://www.ontario.ca/page/mental-health-services", "https://connexontario.ca/contact-us/"] },
   { id: "svc-esa-info", cats: ["work", "legal"], level: "provincial", name: "Employment Standards Information Centre", desc: "Information about your rights under Ontario's Employment Standards Act: pay, hours, termination and more. You can also file a claim online if your employer broke the rules.", phone: "1-800-531-5551", url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim", sources: ["https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment", "https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim"] },
 );
 
@@ -1334,7 +1334,7 @@ Object.assign(C3.GUIDES, {
     contacts: [{ label: "Conseil scolaire Viamonde", phone: "1-877-342-3683" }],
     links: [{ label: "Viamonde: school registration (English)", url: "https://csviamonde.ca/english/school-registration" }, { label: "TDSB Early French Immersion", url: "https://www.tdsb.on.ca/EFI" }, { label: "Ontario: French-language education and admission", url: "https://www.ontario.ca/page/french-language-education" }],
     related: ["kindergarten"],
-    sources: ["https://www.tdsb.on.ca/Elementary-School/School-Choices/French-Programs/Application-Early-French-Immersion", "https://www.tdsb.on.ca/EarlyYears/KindergartenMonth", "https://csviamonde.ca/fileadmin/viamonde/Politiques_du_conseil/Education_et_ecoles/EetE_D_administratives/3_08_Admission_des_Eleves_dir_adm.pdf", "https://www.ontario.ca/fr/document/les-ecoles-de-lontario-de-la-maternelle-et-du-jardin-denfants-la-12e-annee/admission-dans-conseils-scolaires-et-renseignements", "https://csviamonde.ca/english/school-registration"],
+    sources: ["https://www.tdsb.on.ca/Elementary-School/School-Choices/French-Programs/Application-Early-French-Immersion", "https://www.tdsb.on.ca/EarlyYears/KindergartenMonth", "https://www.ontario.ca/fr/document/les-ecoles-de-lontario-de-la-maternelle-et-du-jardin-denfants-la-12e-annee/admission-dans-conseils-scolaires-et-renseignements", "https://csviamonde.ca/english/school-registration"],
   },
   "kindergarten": {
     title: "Register for Junior or Senior Kindergarten", level: "city", cat: "school",
@@ -1474,7 +1474,7 @@ Object.assign(C3.GUIDES, {
     contacts: [CHILDREN],
     links: [{ label: "Child Care Locator (toronto.ca)", url: "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/child-care-locator/" }, { label: "Licensed child care in Toronto", url: "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/" }],
     related: ["childcare-subsidy", "child-care"],
-    sources: ["https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/", "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/child-care-locator/", "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/toronto-early-learning-and-child-care-services/", "https://www.surreyplace.ca/media/Finding-Childcare.pdf"],
+    sources: ["https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/", "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/child-care-locator/", "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/toronto-early-learning-and-child-care-services/"],
   },
   "before-after-school": {
     title: "Before- and after-school programs", level: "city", cat: "family",
@@ -1532,9 +1532,9 @@ Object.assign(C3.GUIDES, {
     expect: "Once your child is placed in a special education program, the school must complete an Individual Education Plan (IEP) within 30 school days and give you a copy.",
     next: "See 'Understand your child's IEP'. The Learning Disabilities Association of Toronto District gives free guidance to parents.",
     contacts: [{ label: "Learning Disabilities Association of Toronto District", phone: "416-229-1680" }],
-    links: [{ label: "Identifying students with special education needs (Ontario.ca)", url: "https://www.ontario.ca/page/identifying-students-special-education-needs" }, { label: "Tribunals Ontario: appeal a special education decision", url: "https://tribunalsontario.ca/?p=607" }],
+    links: [{ label: "Identifying students with special education needs (Ontario.ca)", url: "https://www.ontario.ca/page/identifying-students-special-education-needs" }, { label: "Tribunals Ontario: appeal a special education decision", url: "https://tribunalsontario.ca/oset/application-and-hearing-process/" }],
     related: ["iep", "learning-support"],
-    sources: ["https://www.ontario.ca/document/special-education-ontario-policy-and-resource-guide-kindergarten-grade-12/identification", "https://www.ontario.ca/page/identifying-students-special-education-needs", "https://tribunalsontario.ca/?p=607", "https://ldao.ca/?p=478", "https://jfcy.org/en/rights/special-education-iprc/"],
+    sources: ["https://www.ontario.ca/document/special-education-ontario-policy-and-resource-guide-kindergarten-grade-12/identification", "https://www.ontario.ca/page/identifying-students-special-education-needs", "https://tribunalsontario.ca/oset/application-and-hearing-process/", "https://www.ldao.ca/", "https://jfcy.org/en/rights/special-education-iprc/"],
   },
   "iep": {
     title: "Understand your child's IEP", level: "provincial", cat: "school",
@@ -1551,9 +1551,9 @@ Object.assign(C3.GUIDES, {
     expect: "The IEP is kept in your child's Ontario Student Record.",
     next: "Need help preparing? The Learning Disabilities Association of Toronto District offers guidance on children's rights at school.",
     contacts: [{ label: "Learning Disabilities Association of Toronto District", phone: "416-229-1680" }],
-    links: [{ label: "LDAO: Parent's guide to the IPRC and IEP", url: "https://ldao.ca/?p=478" }, { label: "Ontario's IPRC guide for parents", url: "https://www.ontario.ca/document/special-education-ontario-policy-and-resource-guide-kindergarten-grade-12/appendix-d-1" }],
+    links: [{ label: "Learning Disabilities Association of Ontario (LDAO)", url: "https://www.ldao.ca/" }, { label: "Ontario's IPRC guide for parents", url: "https://www.ontario.ca/document/special-education-ontario-policy-and-resource-guide-kindergarten-grade-12/appendix-d-1" }],
     related: ["special-education"],
-    sources: ["https://ldao.ca/?p=478", "https://www.ontario.ca/document/special-education-ontario-policy-and-resource-guide-kindergarten-grade-12/appendix-d-1", "https://jfcy.org/en/?p=11428"],
+    sources: ["https://www.ldao.ca/", "https://www.ontario.ca/document/special-education-ontario-policy-and-resource-guide-kindergarten-grade-12/appendix-d-1", "https://jfcy.org/en/?p=11428"],
   },
   "learning-support": {
     title: "Find extra learning support for your child", level: "community", cat: "school",
@@ -1594,7 +1594,7 @@ Object.assign(C3.GUIDES, {
     contacts: [{ label: "Pathways to Education (Toronto)", phone: "416-646-0123" }],
     links: [{ label: "TVO Learn Mathify", url: "https://mathify.tvolearn.com/" }, { label: "Pathways to Education", url: "https://www.pathwaystoeducation.ca/" }],
     related: ["learning-support", "homework-reading"],
-    sources: ["https://mathify.tvolearn.com/", "https://torontopubliclibrary.ca/teens/learning.jsp", "https://tpl.ca/wp-content/uploads/sites/164/2025/09/accessible-volunteer-profile-leading-to-reading-may-2025.pdf", "https://torontocentralhealthline.ca/printService.aspx?id=132641", "https://helpwevegotkids.com/?p=10970", "https://www.oxfordlearning.com/?p=12129"],
+    sources: ["https://mathify.tvolearn.com/", "https://tpl.ca/elearning/", "https://tpl.ca/wp-content/uploads/sites/164/2025/09/accessible-volunteer-profile-leading-to-reading-may-2025.pdf", "https://torontocentralhealthline.ca/printService.aspx?id=132641"],
   },
   "homework-reading": {
     title: "Free homework help and reading programs", level: "city", cat: "school",
@@ -1614,7 +1614,7 @@ Object.assign(C3.GUIDES, {
     contacts: [{ label: "TPL Answerline", phone: "416-397-5981" }],
     links: [{ label: "Leading to Reading (TPL)", url: "https://tpl.ca/services/leading-to-reading.jsp" }, { label: "Homework help (TPL)", url: "https://tpl.ca/resources-for-teachers-parents/" }],
     related: ["learning-support"],
-    sources: ["https://tpl.ca/services/leading-to-reading.jsp", "https://kids.tpl.ca/posts/268", "https://torontopubliclibrary.ca/teens/learning.jsp", "https://tpl.ca/resources-for-teachers-parents/"],
+    sources: ["https://tpl.ca/services/leading-to-reading.jsp", "https://kids.tpl.ca/posts/268", "https://tpl.ca/elearning/", "https://tpl.ca/resources-for-teachers-parents/"],
   },
 
   /* ---------------- School transportation and costs */
@@ -1635,7 +1635,7 @@ Object.assign(C3.GUIDES, {
     contacts: [TDSB, TCDSB],
     links: [{ label: "TDSB transportation eligibility", url: "https://www.tdsb.on.ca/EarlyYears/Kindergarten/Transportation/Eligibility" }, { label: "TCDSB student transportation", url: "https://www.tcdsb.org/page/transportation/" }],
     related: ["school-costs"],
-    sources: ["https://www.tdsb.on.ca/EarlyYears/Kindergarten/Transportation/Eligibility", "https://www.tdsb.on.ca/EarlyYears/Kindergarten/Transportation/FAQs", "https://schoolweb.tdsb.on.ca/Portals/johnenglish/docs/tdsb%20Transportation%20handout.pdf", "https://www.tdsb.on.ca/High-School/Going-to-High-School/Transportation", "https://www.tcdsb.org/page/transportation/", "https://www.tdsb.on.ca/Portals/0/docs/Section%20O%20-%20Transportation(1).pdf"],
+    sources: ["https://www.tdsb.on.ca/EarlyYears/Kindergarten/Transportation/Eligibility", "https://www.tdsb.on.ca/EarlyYears/Kindergarten/Transportation/FAQs", "https://schoolweb.tdsb.on.ca/Portals/johnenglish/docs/tdsb%20Transportation%20handout.pdf", "https://www.tdsb.on.ca/High-School/Going-to-High-School/Transportation", "https://www.tcdsb.org/page/transportation/"],
   },
   "school-costs": {
     title: "Help with school costs and family benefits", level: "federal", cat: "school",
@@ -1655,7 +1655,7 @@ Object.assign(C3.GUIDES, {
     contacts: [{ label: "City of Toronto", phone: "311" }],
     links: [{ label: "Welcome Policy (toronto.ca)", url: "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/" }, { label: "Child and family benefits (CRA)", url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits.html" }],
     related: ["svc-ccb", "education-savings", "childcare-subsidy"],
-    sources: ["https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview/canada-child-benefit-apply", "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/", "https://www.toronto.ca/wp", "https://www.tdsb.on.ca/Portals/0/docs/Section%20O%20-%20Transportation(1).pdf"],
+    sources: ["https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview/canada-child-benefit-apply", "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/", "https://www.toronto.ca/wp"],
   },
   "education-savings": {
     title: "Free money for your child's education (RESP and Canada Learning Bond)", level: "federal", cat: "school",
@@ -1698,7 +1698,7 @@ Object.assign(C3.GUIDES, {
     contacts: [],
     links: [{ label: "ontariocolleges.ca: how to apply", url: "https://www.ontariocolleges.ca/en/apply" }, { label: "OUAC undergraduate fees", url: "https://ouac.on.ca/undergrad-fees" }],
     related: ["osap", "adult-education"],
-    sources: ["https://ontariocolleges.ca/apply/application-fees", "https://help.ocas.ca/docs/creating-an-application", "https://ouac.on.ca/guide/101-fees", "https://ouac.on.ca/undergrad-fees"],
+    sources: ["https://www.ontariocolleges.ca/en/fees-and-aid/application-fees", "https://help.ocas.ca/docs/creating-an-application", "https://ouac.on.ca/guide/101-fees", "https://ouac.on.ca/undergrad-fees"],
   },
   "adult-education": {
     title: "Finish high school or keep learning as an adult", level: "city", cat: "work",
@@ -1844,7 +1844,7 @@ T({ id: "tool-oxford-learning", sub: "tutoring", kind: "business", name: "Oxford
   cost: "paid", fees: "Hourly rates vary by location and program; ask the centre.", where: "Many centres in Toronto; also across Canada.",
   signup: "Contact a centre for an assessment.",
   locations: ["High Park: 2218A Bloor St W, 416-762-4447", "Willowdale: 121 Willowdale Ave, Unit 302, 416-222-9493", "Forest Hill: 481 Eglinton Ave W"],
-  sources: ["https://www.oxfordlearning.com/", "https://www.oxfordlearning.com/?p=12129"] });
+  sources: ["https://www.oxfordlearning.com/"] });
 T({ id: "tool-sylvan", sub: "tutoring", kind: "business", name: "Sylvan Learning", url: "https://www.sylvanlearning.com/",
   what: "Paid tutoring centres offering reading, math, writing, study skills and test prep.",
   who: "Students from kindergarten to Grade 12.", ages: "Kindergarten to Grade 12",
@@ -1938,12 +1938,12 @@ T({ id: "tool-ldatd", sub: "family", kind: "nonprofit", name: "Learning Disabili
   cost: "mixed", fees: "Some programs charge fees; advocacy guidance is free.", aid: "Subsidies and payment plans may be available.",
   where: "Toronto.", signup: "Call 416-229-1680.",
   locations: ["121 Willowdale Ave, Suite 103, North York"],
-  sources: ["https://www.ldatd.on.ca/", "https://helpwevegotkids.com/?p=10970"] });
+  sources: ["https://www.ldatd.on.ca/"] });
 T({ id: "tool-ldao", sub: "family", kind: "nonprofit", name: "Learning Disabilities Association of Ontario (LDAO)", url: "https://www.ldao.ca/",
   what: "Information for parents on learning disabilities, special education, IPRCs and IEPs.",
   who: "Parents, students and educators in Ontario.", ages: "All ages",
   cost: "free", fees: "Free online resources.", where: "Ontario.", signup: "None.",
-  sources: ["https://ldao.ca/?p=478"] });
+  sources: ["https://www.ldao.ca/"] });
 
 /* E. Adult education and professional development */
 T({ id: "tool-tdsb-adult", sub: "adult", kind: "public", name: "TDSB adult high schools", url: "https://www.tdsb.on.ca/Adult-Learners/Adult-Credit-Programs/Adult-High-Schools",
@@ -3380,7 +3380,7 @@ Object.assign(window.BETWEEN_CONTENT, {
      "s": [
       [
        "CRA guide RC4210, 2026-2027",
-       "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/canada-groceries-essentials-benefit.html"
+       "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210.html"
       ]
      ]
     },
@@ -3406,7 +3406,7 @@ Object.assign(window.BETWEEN_CONTENT, {
      "s": [
       [
        "CRA guide RC4210, 2026-2027",
-       "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/canada-groceries-essentials-benefit.html"
+       "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210.html"
       ]
      ]
     },
@@ -3445,7 +3445,7 @@ Object.assign(window.BETWEEN_CONTENT, {
      "s": [
       [
        "CRA guide RC4210, 2026-2027",
-       "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/canada-groceries-essentials-benefit.html"
+       "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210.html"
       ]
      ]
     },
@@ -3503,7 +3503,7 @@ Object.assign(window.BETWEEN_CONTENT, {
     ],
     [
      "CRA guide RC4210, 2026-2027",
-     "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/canada-groceries-essentials-benefit.html"
+     "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210.html"
     ],
     [
      "Canada Groceries and Essentials Benefit: how much (CRA)",
@@ -3917,7 +3917,7 @@ Object.assign(window.BETWEEN_CONTENT, {
       ],
       [
        "Neighbourhood Information Post (the City's Rent Bank partner)",
-       "https://nipost.org/toronto-rent-bank-1/"
+       "https://nipost.org/toronto-rent-bank/"
       ]
      ]
     },
@@ -3962,7 +3962,7 @@ Object.assign(window.BETWEEN_CONTENT, {
       ],
       [
        "Neighbourhood Information Post (the City's Rent Bank partner)",
-       "https://nipost.org/toronto-rent-bank-1/"
+       "https://nipost.org/toronto-rent-bank/"
       ]
      ]
     },
@@ -4030,7 +4030,7 @@ Object.assign(window.BETWEEN_CONTENT, {
       ],
       [
        "Neighbourhood Information Post (the City's Rent Bank partner)",
-       "https://nipost.org/toronto-rent-bank-1/"
+       "https://nipost.org/toronto-rent-bank/"
       ]
      ]
     },
@@ -4071,7 +4071,7 @@ Object.assign(window.BETWEEN_CONTENT, {
     ],
     [
      "Neighbourhood Information Post (the City's Rent Bank partner)",
-     "https://nipost.org/toronto-rent-bank-1/"
+     "https://nipost.org/toronto-rent-bank/"
     ],
     [
      "Toronto Rent Bank eligibility (City of Toronto)",
@@ -7910,8 +7910,8 @@ Object.assign(window.BETWEEN_CONTENT, {
        "l": "c",
        "s": [
         [
-         "Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA)",
-         "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-tca.html"
+         "Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA, PDF)",
+         "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25e.pdf"
         ]
        ]
       },
@@ -7953,8 +7953,8 @@ Object.assign(window.BETWEEN_CONTENT, {
          "https://www.ontario.ca/childcarecredit"
         ],
         [
-         "Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA)",
-         "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-tca.html"
+         "Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA, PDF)",
+         "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25e.pdf"
         ]
        ]
       },
@@ -8109,8 +8109,8 @@ Object.assign(window.BETWEEN_CONTENT, {
      "l": "c",
      "s": [
       [
-       "Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA)",
-       "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-tca.html"
+       "Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA, PDF)",
+       "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25e.pdf"
       ]
      ]
     },
@@ -8152,8 +8152,8 @@ Object.assign(window.BETWEEN_CONTENT, {
        "https://www.ontario.ca/childcarecredit"
       ],
       [
-       "Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA)",
-       "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-tca.html"
+       "Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA, PDF)",
+       "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25e.pdf"
       ]
      ]
     },
@@ -8191,8 +8191,8 @@ Object.assign(window.BETWEEN_CONTENT, {
      "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html"
     ],
     [
-     "Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA)",
-     "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-tca.html"
+     "Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA, PDF)",
+     "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25e.pdf"
     ],
     [
      "Ontario Child Care Tax Credit (ontario.ca)",

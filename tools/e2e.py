@@ -559,6 +559,29 @@ async def main():
         wl = await page.evaluate("fetch('data/layers/worship.json').then(r=>r.json()).then(d=>[d.length, d.some(r=>r.phone||r.email), d.every(r=>r.lat&&r.lng&&r.name&&r.address&&r.faith)])")
         ok("worship layer: 1,368 real records, all with coordinates, no phones or emails", wl == [1368, False, True], str(wl))
 
+        # ---------------- Link check fixes (Dec 1, 2026): City-data websites corrected or hidden, locations kept
+        lc = await page.evaluate("""(async()=>{const c=await (await fetch('data/link-corrections.json')).json();const L={};for(const n of ['earlyon','worship','libraries']){L[n]=await (await fetch('data/layers/'+n+'.json')).json()};const all=[].concat(L.earlyon,L.worship,L.libraries);const bad=all.filter(r=>r.url&&(/@/.test(new URL(r.url).host)||/esbgc|parentresourcesdropin|dpnchc\.com|tdsb\.org|tdsb\.ca\b|geocities|tpl\.ca\.ca/.test(r.url)));return [c.corrections.length,L.earlyon.length,L.worship.length,L.libraries.length,bad.length,all.filter(r=>r.urlSource).length]})()""")
+        ok("link corrections: 48 documented, every layer keeps all its records, no unsafe or invalid website left", lc == [48, 232, 1368, 101, 0, 48], str(lc))
+        lcx = await b.new_context(viewport={"width": 1280, "height": 860}); await lcx.route("https://**/*", lambda r: r.abort()); lpg = await lcx.new_page()
+        await lpg.goto(BASE + "#/maps?view=map&layers=earlyon&place=eon-12518"); await lpg.wait_for_selector("#panel:not([hidden])")
+        try: await lpg.wait_for_function("document.querySelector('#panel').innerText.includes('Galloway')", timeout=8000)
+        except Exception: pass
+        pt = await lpg.inner_text("#panel")
+        ok("hidden website: the EarlyON centre still shows its name, address and phone, with a short note and no website button", "Galloway EarlyON" in pt and "100 Galloway Rd" in pt and "416-281-0262" in pt and "Not shown: the website listed" in pt and await lpg.locator("#panel a[target=_blank]:has-text('Website')").count() == 0, pt[:160])
+        await lpg.screenshot(path=f"{OUT}/linkfix-hidden-website.png"); await lcx.close()
+        await page.goto(BASE + "#/maps?view=map&layers=earlyon&place=eon-13735"); await page.wait_for_selector("#panel:not([hidden])"); await page.wait_for_timeout(200)
+        hrefs = await page.eval_on_selector_all("#panel a[target=_blank]", "els=>els.map(e=>e.href)")
+        ok("replaced website: an email in the City's website field became the agency's verified site, and the email is not shown", "https://www.eyetfrp.ca/" in hrefs and "liviermiko" not in await page.inner_text("#panel"), str(hrefs))
+        await page.goto(BASE + "#/maps?view=map&layers=libraries&place=tpl-DGH"); await page.wait_for_selector("#panel:not([hidden])"); await page.wait_for_timeout(200)
+        hrefs = await page.eval_on_selector_all("#panel a[target=_blank]", "els=>els.map(e=>e.href)")
+        ok("library typo fixed: Daniel G. Hill links to tpl.ca/locations/dgh/", "https://tpl.ca/locations/dgh/" in hrefs, str(hrefs))
+        await page.goto(BASE + "#/sources"); await page.wait_for_selector("h1"); await page.wait_for_timeout(200)
+        mt = await page.inner_text("main")
+        ok("Data sources links straight to the City dataset pages (worship, EarlyON, PRESTO) and explains the 2006 worship data", "open.toronto.ca/dataset/places-of-worship" in mt and "open.toronto.ca/dataset/earlyon-child-and-family-centres" in mt and "open.toronto.ca/dataset/presto-card-access" in mt and "as of 2006" in mt and mt.count("dataset page link not yet confirmed") == 1, str(mt.count("dataset page link not yet confirmed")))
+        await page.goto(BASE + "#/resources/benefits/p/child-care-costs"); await page.wait_for_selector("h1")
+        bh = await page.eval_on_selector_all("main a[href]", "els=>els.map(e=>e.getAttribute('href'))")
+        ok("benefit sources use the fixed CRA links (CARE schedule PDF; no dead 5006-TCA page)", any("5006-tca-25e.pdf" in h for h in bh) and not any("forms/5006-tca.html" in h for h in bh), str([h for h in bh if "5006" in h][:3]))
+
         # ---------------- Resume builder
         await page.goto(BASE + "#/resources"); await page.wait_for_selector(".feat-card")
         pos = await page.evaluate("(()=>{const f=document.querySelector('.featured');const q=document.querySelector('.quick');return !!(q && (q.compareDocumentPosition(f) & 4) && f.parentElement.id==='resBrowse' && f===f.parentElement.firstElementChild && f.nextElementSibling.querySelector('.cat-list'))})()")

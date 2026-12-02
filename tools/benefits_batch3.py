@@ -19,7 +19,7 @@ S.update({
   "cwelcc": ("Canada-Ontario early learning and child care agreement (Ontario)", "https://www.ontario.ca/page/quality-child-care-more-families"),
   "to_cwelcc": ("Canada-wide Early Learning and Child Care (City of Toronto)", "https://www.toronto.ca/community-people/community-partners/early-learning-child-care-partners/canada-wide-early-learning-child-care-agreement-cwelcc"),
   "care_on": ("Ontario Child Care Tax Credit (Ontario)", "https://www.ontario.ca/childcarecredit"),
-  "care_form": ("Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA)", "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-tca.html"),
+  "care_form": ("Schedule ON479-A, 2025: Ontario CARE Tax Credit (CRA form 5006-TCA, PDF)", "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25e.pdf"),
   "to_subsidy": ("Child Care Fee Subsidy (City of Toronto)", "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program"),
   "oap": ("Ontario Autism Program (Ontario)", "https://www.ontario.ca/page/ontario-autism-program"),
   "oap_core": ("Ontario Autism Program: core clinical services (Ontario)", "https://www.ontario.ca/page/ontario-autism-program-core-clinical-services"),
