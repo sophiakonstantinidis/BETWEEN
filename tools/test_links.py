@@ -6,6 +6,7 @@ A small local web server imitates the problems GitHub's monthly check reported (
 406, 503, dropped connections, a dash in an address, an email in a website field) and the tests
 confirm each one lands in the right group of the report.
 """
+import collections
 import http.server
 import json
 import os
@@ -22,6 +23,7 @@ warnings.simplefilter("ignore", ResourceWarning)
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import check_links as cl  # noqa: E402
+from check_links import Run  # noqa: E402
 
 STATE = {"flaky": 0}
 
@@ -36,8 +38,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
         for k, v in (headers or {}).items():
             self.send_header(k, v)
         self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.end_headers()
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError):
+            pass  # the checker gave up waiting (that is what the timeout tests check)
 
     def do_GET(self):
         p = self.path
@@ -77,6 +82,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return
         if p == "/no-more-waiting-%E2%80%93-presto":
             return self.send(200, b"<title>dash ok</title>")
+        if p.startswith("/page"):
+            time.sleep(0.05)
+            return self.send(200, b"<title>page</title>")
+        if p.startswith("/hang"):
+            time.sleep(3)
+            return self.send(200, b"<title>late</title>")
         if p == "/slow":
             time.sleep(2)
             return self.send(200, b"<title>slow</title>")
@@ -246,6 +257,98 @@ class CorrectionsTests(unittest.TestCase):
             text = open(os.path.join(self.root, "data", "layers", f), encoding="utf-8").read()
             self.assertNotIn("liviermiko", text, f)
         self.assertNotIn("liviermiko", open(os.path.join(self.root, "data", "link-corrections.json"), encoding="utf-8").read())
+
+
+class RunTests(unittest.TestCase):
+    """The scheduler that keeps the monthly run inside GitHub's time limit."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        port = cls.srv.server_address[1]
+        cls.fast = f"http://127.0.0.1:{port}"   # one "website"
+        cls.slow = f"http://localhost:{port}"   # counted as a different website (different host name)
+        threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.srv.shutdown()
+
+    def test_slow_site_does_not_block_the_rest(self):
+        urls = {f"{self.fast}/page{i}": {"x"} for i in range(200)}
+        urls.update({f"{self.slow}/hang{i}": {"x"} for i in range(20)})
+        logs = []
+        t0 = time.time()
+        run = Run(urls, workers=8, per_site=4, timeout=0.5, retries=2, max_minutes=2, log=logs.append, pause=(0.1,), progress_every=1)
+        res = run.go()
+        took = time.time() - t0
+        self.assertTrue(all(res[u]["group"] == "ok" for u in urls if "/page" in u))
+        hang = [res[u] for u in urls if "/hang" in u]
+        self.assertTrue(all(r["group"] == "temporary" for r in hang))  # reported, not skipped
+        self.assertTrue(any("site was not responding" in r["note"] for r in hang))
+        self.assertIn("localhost", run.slow_hosts)
+        # 20 hanging links at 0.5 s with up to 2 tries would take ~10 s one by one; rotation + the slow-site rule keep it short
+        self.assertLess(took, 12, took)
+        self.assertTrue(any("checked" in l for l in logs))
+        self.assertTrue(any("stopped answering" in l for l in logs))
+
+    def test_retry_waits_in_line_and_recovers(self):
+        STATE["flaky"] = 0
+        run = Run({f"{self.fast}/flaky": {"x"}, f"{self.fast}/ok": {"x"}}, workers=2, per_site=2, timeout=2, retries=3, max_minutes=1, log=lambda m: None, pause=(0.05,))
+        res = run.go()
+        self.assertEqual(res[f"{self.fast}/flaky"]["group"], "ok")
+        self.assertEqual(res[f"{self.fast}/flaky"]["tries"], 3)
+
+    def test_every_group_still_reported(self):
+        urls = {self.fast + p: {"x"} for p in ["/ok", "/gone", "/soft404", "/moved", "/cookie-loop", "/loop", "/forbidden", "/down"]}
+        urls["https://someone@example.ca"] = {"x"}
+        res = Run(urls, workers=4, per_site=4, timeout=1, retries=2, max_minutes=1, log=lambda m: None, pause=(0.05,)).go()
+        got = {u.replace(self.fast, ""): r["group"] for u, r in res.items()}
+        self.assertEqual(got, {"/ok": "ok", "/gone": "broken", "/soft404": "broken", "/moved": "redirected", "/cookie-loop": "ok",
+                               "/loop": "manual", "/forbidden": "restricted", "/down": "temporary", "https://someone@example.ca": "invalid"})
+
+    def test_time_budget_saves_partial_report(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            urls = {f"{self.slow}/hang{i}": {"src/content.js"} for i in range(40)}
+            started = time.time()
+            saved = []
+
+            def report(res, final):
+                note = "Incomplete: time budget ran out." if run.timed_out else ""
+                saved.append(final)
+                return cl.write_report(res, urls, f"{tmp}/r.md", f"{tmp}/r.json", started, note)
+            run = Run(urls, workers=2, per_site=2, timeout=5, retries=1, max_minutes=1 / 60, report=report, log=lambda m: None, save_every=0.5)
+            res = run.go()
+            report(res, True)
+            took = time.time() - started
+            self.assertLess(took, 25, took)
+            groups = collections.Counter(r["group"] for r in res.values())
+            self.assertEqual(len(res), 40)
+            self.assertGreater(groups["unchecked"], 0)
+            self.assertTrue(run.timed_out)
+            self.assertIn(False, saved)  # a partial report was saved while running
+            md = open(f"{tmp}/r.md").read()
+            self.assertIn("Incomplete", md)
+            self.assertIn("## Not checked - the run ended before these links", md)
+            self.assertFalse(json.load(open(f"{tmp}/r.json"))["complete"])
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_stop_signal_path_marks_unfinished_links(self):
+        urls = {f"{self.slow}/hang{i}": {"x"} for i in range(6)}
+        run = Run(urls, workers=1, per_site=1, timeout=5, retries=1, max_minutes=1, log=lambda m: None)
+        threading.Timer(0.5, lambda: setattr(run, "stopped", True)).start()
+        res = run.go()
+        self.assertTrue(any(r["group"] == "unchecked" and "stopped" in r["note"] for r in res.values()))
+
+    def test_workflow_uses_node24_actions_and_saves_report_always(self):
+        wf = open(os.path.join(os.path.dirname(HERE), ".github", "workflows", "link-check.yml"), encoding="utf-8").read()
+        for old in ("actions/checkout@v4", "actions/setup-python@v5", "actions/upload-artifact@v4"):
+            self.assertNotIn(old, wf)
+        self.assertIn("if: always()", wf)
+        self.assertIn("--max-minutes", wf)
+        self.assertIn("timeout-minutes: 45", wf)
 
 
 if __name__ == "__main__":

@@ -2,6 +2,8 @@
 # The run fails (red X, and GitHub emails the repository owner) only when a link is confirmed BROKEN:
 # a missing page (404/410), a page that says "not found", or a domain that no longer exists.
 # Sites that block robots, slow sites and temporary outages are listed in the report but do not fail the run.
+# The checker has its own 30-minute budget inside the 45-minute job limit, prints progress every 20 seconds
+# and saves the report every minute, so a report is uploaded even if the run is stopped early.
 # Download the "link-report" artifact from the run page to read link-report.md.
 name: Monthly link check
 on:
@@ -13,21 +15,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      # Node.js 24 versions of the GitHub actions (the v4/v5 versions ran on the retired Node.js 20)
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Test the link checker (offline)
+        timeout-minutes: 5
         run: python3 -I tools/test_links.py
       - name: Confirm the City-data website corrections still match the data
         run: python3 -I tools/apply_link_corrections.py --check
       - name: Check links (app and City data websites)
-        run: python3 tools/check_links.py --data
+        timeout-minutes: 36
+        run: python3 -u tools/check_links.py --data --workers 16 --per-site 4 --timeout 12 --retries 2 --max-minutes 30
       - name: Save the report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: link-report
           path: |
             link-report.md
             link-report.json
+          if-no-files-found: warn
