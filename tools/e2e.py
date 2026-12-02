@@ -574,6 +574,8 @@ async def main():
         ok("replaced website: an email in the City's website field became the agency's verified site, and the email is not shown", "https://www.eyetfrp.ca/" in hrefs and "liviermiko" not in await page.inner_text("#panel"), str(hrefs))
         await page.goto(BASE + "#/maps?view=map&layers=libraries&place=tpl-DGH"); await page.wait_for_selector("#panel:not([hidden])"); await page.wait_for_timeout(200)
         hrefs = await page.eval_on_selector_all("#panel a[target=_blank]", "els=>els.map(e=>e.href)")
+        ih = await page.evaluate("fetch('index.html').then(r=>r.text())")
+        ok("link check #3 fix: adult education source uses TDSB's Continuing Education page, not the removed Google Sites page", "https://www.tdsb.on.ca/Adult-Learners/Continuing-Education" in ih and "sites.google.com/tdsb.on.ca" not in ih)
         ok("library typo fixed: Daniel G. Hill links to tpl.ca/locations/dgh/", "https://tpl.ca/locations/dgh/" in hrefs, str(hrefs))
         await page.goto(BASE + "#/sources"); await page.wait_for_selector("h1"); await page.wait_for_timeout(200)
         mt = await page.inner_text("main")
