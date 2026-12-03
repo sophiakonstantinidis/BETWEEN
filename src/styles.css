@@ -679,9 +679,9 @@ ul.plain.rb-issues { list-style: none; padding-left: 0; }
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
 .sit-arrow:hover:not(:disabled) { border-color: var(--route); background: var(--route-tint); }
 .sit-arrow:disabled { color: var(--ink-3); opacity: .45; cursor: default; }
-.sit-arrow#sitPrev svg { transform: scaleX(-1); }
-[dir="rtl"] .sit-arrow#sitPrev svg { transform: none; }
-[dir="rtl"] .sit-arrow#sitNext svg { transform: scaleX(-1); }
+.sit-arrow.prev svg { transform: scaleX(-1); }
+[dir="rtl"] .sit-arrow.prev svg { transform: none; }
+[dir="rtl"] .sit-arrow.next svg { transform: scaleX(-1); }
 .sit-hint { margin: 2px 0 10px; }
 .sit-hint-fine { display: none; }
 @media (hover: hover) and (pointer: fine) { .sit-hint-touch { display: none; } .sit-hint-fine { display: inline; } }
@@ -825,3 +825,22 @@ html[data-contrast="high"] .hu-btn { border-color: #000; }
 .chat.ab-chat { display: flex; flex-direction: column; gap: 12px; }
 .chat.ab-chat .msgs { flex: 1; }
 .chat.ab-chat .ab-secs { margin: 4px 0 0; }
+
+/* ---------- Journey: Guided Tools carousel (reuses the Benefits & Grants situation carousel) ---------- */
+.gt-sec { margin-top: 4px; }
+.gt-sec .sit-head h2 { margin-bottom: 4px; }
+.gt-desc { margin: 0 0 4px; }
+.gt-t0 { --s-bg: #E1F0EE; --s-ink: #0A5552; --s-line: #9CCBC5; }
+.gt-t1 { --s-bg: #F4EEE1; --s-ink: #6B5730; --s-line: #D3C29C; }
+.gt-t2 { --s-bg: #F5E8E6; --s-ink: #85504A; --s-line: #DDB6B0; }
+.gt-t3 { --s-bg: #E5ECF4; --s-ink: #3D5875; --s-line: #A7BCD3; }
+.gt-t4 { --s-bg: #ECE8F6; --s-ink: #4B3F8F; --s-line: #C9C0E6; }
+.gt-t5 { --s-bg: #E6EFE7; --s-ink: #3C5E45; --s-line: #A9C6AF; }
+.gt-t6 { --s-bg: #FBEBDD; --s-ink: #8A4B1E; --s-line: #E8C3A3; }
+.gt-t7 { --s-bg: #E3F0F8; --s-ink: #13557F; --s-line: #A6C9E0; }
+.gt-card { align-items: start; min-height: 132px; }
+.gt-card .sit-ico, .gt-card .sit-chev { margin-top: 2px; }
+.gt-blurb { font-size: .9375rem; line-height: 1.45; color: var(--ink-2); }
+.gt-list { grid-template-rows: repeat(2, auto); }
+html[data-contrast="high"] .gt-blurb { color: #000; }
+.gt-card .sit-txt strong { hyphens: manual; overflow-wrap: break-word; }

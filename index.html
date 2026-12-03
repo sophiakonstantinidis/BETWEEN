@@ -695,9 +695,9 @@ ul.plain.rb-issues { list-style: none; padding-left: 0; }
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
 .sit-arrow:hover:not(:disabled) { border-color: var(--route); background: var(--route-tint); }
 .sit-arrow:disabled { color: var(--ink-3); opacity: .45; cursor: default; }
-.sit-arrow#sitPrev svg { transform: scaleX(-1); }
-[dir="rtl"] .sit-arrow#sitPrev svg { transform: none; }
-[dir="rtl"] .sit-arrow#sitNext svg { transform: scaleX(-1); }
+.sit-arrow.prev svg { transform: scaleX(-1); }
+[dir="rtl"] .sit-arrow.prev svg { transform: none; }
+[dir="rtl"] .sit-arrow.next svg { transform: scaleX(-1); }
 .sit-hint { margin: 2px 0 10px; }
 .sit-hint-fine { display: none; }
 @media (hover: hover) and (pointer: fine) { .sit-hint-touch { display: none; } .sit-hint-fine { display: inline; } }
@@ -841,6 +841,25 @@ html[data-contrast="high"] .hu-btn { border-color: #000; }
 .chat.ab-chat { display: flex; flex-direction: column; gap: 12px; }
 .chat.ab-chat .msgs { flex: 1; }
 .chat.ab-chat .ab-secs { margin: 4px 0 0; }
+
+/* ---------- Journey: Guided Tools carousel (reuses the Benefits & Grants situation carousel) ---------- */
+.gt-sec { margin-top: 4px; }
+.gt-sec .sit-head h2 { margin-bottom: 4px; }
+.gt-desc { margin: 0 0 4px; }
+.gt-t0 { --s-bg: #E1F0EE; --s-ink: #0A5552; --s-line: #9CCBC5; }
+.gt-t1 { --s-bg: #F4EEE1; --s-ink: #6B5730; --s-line: #D3C29C; }
+.gt-t2 { --s-bg: #F5E8E6; --s-ink: #85504A; --s-line: #DDB6B0; }
+.gt-t3 { --s-bg: #E5ECF4; --s-ink: #3D5875; --s-line: #A7BCD3; }
+.gt-t4 { --s-bg: #ECE8F6; --s-ink: #4B3F8F; --s-line: #C9C0E6; }
+.gt-t5 { --s-bg: #E6EFE7; --s-ink: #3C5E45; --s-line: #A9C6AF; }
+.gt-t6 { --s-bg: #FBEBDD; --s-ink: #8A4B1E; --s-line: #E8C3A3; }
+.gt-t7 { --s-bg: #E3F0F8; --s-ink: #13557F; --s-line: #A6C9E0; }
+.gt-card { align-items: start; min-height: 132px; }
+.gt-card .sit-ico, .gt-card .sit-chev { margin-top: 2px; }
+.gt-blurb { font-size: .9375rem; line-height: 1.45; color: var(--ink-2); }
+.gt-list { grid-template-rows: repeat(2, auto); }
+html[data-contrast="high"] .gt-blurb { color: #000; }
+.gt-card .sit-txt strong { hyphens: manual; overflow-wrap: break-word; }
 
 </style>
 </head>
@@ -20023,6 +20042,32 @@ Object.assign(I18N.it, {
  ["it", "Scrivi il tuo messaggio", "Invia", "Verificato", "Strumenti guidati", "Cosa fare dopo"],
 ].forEach(([l, ai_ph, send, checked, guided_tools, after]) => { if (I18N[l]) Object.assign(I18N[l], { ai_ph, send, checked, guided_tools, after }); });
 
+/* Journey: Guided Tools carousel labels (added 2026-12-02). */
+const GT_TR = {
+  en: ["View all {n} guided tools", "Show less", "Swipe to see more", "Scroll sideways or use the arrows to see more", "Show previous guided tools", "Show more guided tools", "Guided tools, scroll sideways for more"],
+  fr: ["Voir les {n} outils guidés", "Afficher moins", "Balayez pour en voir plus", "Faites défiler sur le côté ou utilisez les flèches pour en voir plus", "Afficher les outils guidés précédents", "Afficher plus d'outils guidés", "Outils guidés, faites défiler sur le côté pour en voir plus"],
+  es: ["Ver las {n} herramientas guiadas", "Mostrar menos", "Desliza para ver más", "Desplázate hacia el lado o usa las flechas para ver más", "Mostrar herramientas guiadas anteriores", "Mostrar más herramientas guiadas", "Herramientas guiadas, desplázate hacia el lado para ver más"],
+  pt: ["Ver as {n} ferramentas guiadas", "Mostrar menos", "Deslize para ver mais", "Role para o lado ou use as setas para ver mais", "Mostrar ferramentas guiadas anteriores", "Mostrar mais ferramentas guiadas", "Ferramentas guiadas, role para o lado para ver mais"],
+  zh: ["查看全部 {n} 个引导工具", "收起", "滑动查看更多", "横向滚动或使用箭头查看更多", "显示上一组引导工具", "显示更多引导工具", "引导工具，横向滚动查看更多"],
+  yue: ["睇晒全部 {n} 個引導工具", "收埋", "掃一掃睇更多", "橫向捲動或者用箭咀睇更多", "顯示上一組引導工具", "顯示更多引導工具", "引導工具，橫向捲動睇更多"],
+  pa: ["ਸਾਰੇ {n} ਗਾਈਡ ਕੀਤੇ ਟੂਲ ਦੇਖੋ", "ਘੱਟ ਦਿਖਾਓ", "ਹੋਰ ਦੇਖਣ ਲਈ ਸਵਾਈਪ ਕਰੋ", "ਹੋਰ ਦੇਖਣ ਲਈ ਪਾਸੇ ਵੱਲ ਸਕ੍ਰੋਲ ਕਰੋ ਜਾਂ ਤੀਰ ਵਰਤੋ", "ਪਿਛਲੇ ਗਾਈਡ ਕੀਤੇ ਟੂਲ ਦਿਖਾਓ", "ਹੋਰ ਗਾਈਡ ਕੀਤੇ ਟੂਲ ਦਿਖਾਓ", "ਗਾਈਡ ਕੀਤੇ ਟੂਲ, ਹੋਰ ਲਈ ਪਾਸੇ ਵੱਲ ਸਕ੍ਰੋਲ ਕਰੋ"],
+  hi: ["सभी {n} गाइडेड टूल देखें", "कम दिखाएँ", "और देखने के लिए स्वाइप करें", "और देखने के लिए बगल में स्क्रॉल करें या तीर इस्तेमाल करें", "पिछले गाइडेड टूल दिखाएँ", "और गाइडेड टूल दिखाएँ", "गाइडेड टूल, और के लिए बगल में स्क्रॉल करें"],
+  ta: ["அனைத்து {n} வழிகாட்டும் கருவிகளையும் பார்", "குறைவாகக் காட்டு", "மேலும் பார்க்க ஸ்வைப் செய்யவும்", "மேலும் பார்க்க பக்கவாட்டில் உருட்டவும் அல்லது அம்புகளைப் பயன்படுத்தவும்", "முந்தைய வழிகாட்டும் கருவிகளைக் காட்டு", "மேலும் வழிகாட்டும் கருவிகளைக் காட்டு", "வழிகாட்டும் கருவிகள், மேலும் பார்க்க பக்கவாட்டில் உருட்டவும்"],
+  te: ["మొత్తం {n} గైడెడ్ టూల్స్ చూడండి", "తక్కువ చూపు", "మరిన్ని చూడటానికి స్వైప్ చేయండి", "మరిన్ని చూడటానికి పక్కకు స్క్రోల్ చేయండి లేదా బాణాలు ఉపయోగించండి", "మునుపటి గైడెడ్ టూల్స్ చూపు", "మరిన్ని గైడెడ్ టూల్స్ చూపు", "గైడెడ్ టూల్స్, మరిన్నింటికి పక్కకు స్క్రోల్ చేయండి"],
+  ml: ["എല്ലാ {n} ഗൈഡഡ് ടൂളുകളും കാണുക", "കുറച്ച് കാണിക്കുക", "കൂടുതൽ കാണാൻ സ്വൈപ്പ് ചെയ്യൂ", "കൂടുതൽ കാണാൻ വശത്തേക്ക് സ്ക്രോൾ ചെയ്യുകയോ അമ്പടയാളങ്ങൾ ഉപയോഗിക്കുകയോ ചെയ്യൂ", "മുമ്പത്തെ ഗൈഡഡ് ടൂളുകൾ കാണിക്കുക", "കൂടുതൽ ഗൈഡഡ് ടൂളുകൾ കാണിക്കുക", "ഗൈഡഡ് ടൂളുകൾ, കൂടുതലിനായി വശത്തേക്ക് സ്ക്രോൾ ചെയ്യൂ"],
+  ar: ["عرض كل الأدوات الإرشادية ({n})", "عرض أقل", "اسحب لرؤية المزيد", "مرّر جانبيًا أو استخدم الأسهم لرؤية المزيد", "عرض الأدوات الإرشادية السابقة", "عرض المزيد من الأدوات الإرشادية", "الأدوات الإرشادية، مرّر جانبيًا لرؤية المزيد"],
+  fa: ["دیدن همه {n} ابزار راهنما", "نمایش کمتر", "برای دیدن بیشتر بکشید", "برای دیدن بیشتر به پهلو پیمایش کنید یا از فلش‌ها استفاده کنید", "نمایش ابزارهای راهنمای قبلی", "نمایش ابزارهای راهنمای بیشتر", "ابزارهای راهنما، برای دیدن بیشتر به پهلو پیمایش کنید"],
+  tl: ["Tingnan ang lahat ng {n} guided tool", "Ipakita nang mas kaunti", "Mag-swipe para makita ang iba pa", "Mag-scroll patagilid o gamitin ang mga arrow para makita ang iba pa", "Ipakita ang naunang mga guided tool", "Ipakita ang iba pang guided tool", "Mga guided tool, mag-scroll patagilid para sa iba pa"],
+  ko: ["안내 도구 {n}개 모두 보기", "간단히 보기", "밀어서 더 보기", "옆으로 스크롤하거나 화살표를 사용해 더 보기", "이전 안내 도구 보기", "안내 도구 더 보기", "안내 도구, 옆으로 스크롤해 더 보기"],
+  vi: ["Xem tất cả {n} công cụ hướng dẫn", "Thu gọn", "Vuốt để xem thêm", "Cuộn ngang hoặc dùng mũi tên để xem thêm", "Hiện công cụ hướng dẫn trước", "Hiện thêm công cụ hướng dẫn", "Công cụ hướng dẫn, cuộn ngang để xem thêm"],
+  uk: ["Переглянути всі {n} інструментів", "Показати менше", "Гортайте, щоб побачити більше", "Прокрутіть убік або скористайтеся стрілками, щоб побачити більше", "Показати попередні інструменти", "Показати більше інструментів", "Покрокові інструменти, прокрутіть убік, щоб побачити більше"],
+  ru: ["Посмотреть все {n} инструментов", "Показать меньше", "Листайте, чтобы увидеть больше", "Прокрутите вбок или используйте стрелки, чтобы увидеть больше", "Показать предыдущие инструменты", "Показать больше инструментов", "Пошаговые инструменты, прокрутите вбок, чтобы увидеть больше"],
+  so: ["Arag dhammaan {n} qalab hage", "Muuji wax yar", "Dhinac u riix si aad u aragto wax badan", "Dhinac u rogrog ama isticmaal fallaadhaha si aad u aragto wax badan", "Muuji qalabkii hore", "Muuji qalab hage oo dheeraad ah", "Qalabka hagaha, dhinac u rogrog si aad u aragto wax badan"],
+  el: ["Δείτε και τα {n} καθοδηγούμενα εργαλεία", "Λιγότερα", "Σύρετε για περισσότερα", "Κάντε κύλιση στο πλάι ή χρησιμοποιήστε τα βέλη για περισσότερα", "Προηγούμενα καθοδηγούμενα εργαλεία", "Περισσότερα καθοδηγούμενα εργαλεία", "Καθοδηγούμενα εργαλεία, κάντε κύλιση στο πλάι για περισσότερα"],
+  it: ["Vedi tutti i {n} strumenti guidati", "Mostra meno", "Scorri per vederne altri", "Scorri di lato o usa le frecce per vederne altri", "Mostra gli strumenti guidati precedenti", "Mostra altri strumenti guidati", "Strumenti guidati, scorri di lato per vederne altri"],
+};
+for (const [l, v] of Object.entries(GT_TR)) if (I18N[l]) { const [gt_view_all, gt_less, gt_swipe, gt_scroll, gt_prev, gt_next, gt_region] = v; Object.assign(I18N[l], { gt_view_all, gt_less, gt_swipe, gt_scroll, gt_prev, gt_next, gt_region }); }
+
 </script>
 <script>
 /* BetweenMap: a small dependency-free slippy map.
@@ -20828,6 +20873,8 @@ Object.assign(I18N.it, {
   }
 
   /* ================================================================ Journey */
+  // Icons for the Guided Tools carousel (visual only; the tools themselves are unchanged).
+  const GT_ICONS = { "id-recovery": "id", "benefits-check": "money", notice: "home", appointment: "cal", "which-office": "pin", "job-loss": "work", "no-ohip": "health", "newcomer-start": "globe" };
   route(/^\/journey(?:#tools)?$/, (el, m) => {
     const open = S.tasks.filter((tk) => tk.steps.some((s) => !s.done)).sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999"));
     el.innerHTML = `<h1>${esc(t("journey_title"))}</h1><p class="muted">${esc(t("journey_desc"))}</p>${langNote()}
@@ -20839,11 +20886,19 @@ Object.assign(I18N.it, {
             <div class="progress" aria-label="${done} ${esc(t("of"))} ${tk.steps.length}"><span style="width:${Math.round((100 * done) / tk.steps.length)}%"></span></div></div>`;
         }).join("")}</div>
         <p style="margin-top:10px"><a href="#/profile#tasks">${esc(t("tasks"))}</a>${open.length > 4 ? ` · ${open.length - 4} more` : ""}</p></section>` : ""}
-      <section class="section" id="tools" aria-labelledby="gt"><h2 id="gt">${esc(t("guided_tools"))}</h2><p class="muted">${esc(t("guided_desc"))}</p>
-        <div class="grid tool-grid" style="margin-top:12px">${C.NAVIGATOR.map((n) => `<a class="tile" href="#/navigator/${n.id}"><span class="ico">${icon("navigator", 20)}</span><h3>${esc(n.title)}</h3><span class="small muted">${esc(n.blurb)}</span><span class="small">About ${n.minutes} min</span></a>`).join("")}</div>
+      <section class="section" id="tools" aria-labelledby="gt">
+        <div class="sit-sec gt-sec">
+          <div class="sit-head"><h2 id="gt">${esc(t("guided_tools"))}</h2><div class="sit-nav"><button type="button" class="sit-arrow prev" id="gtPrev" aria-controls="gtList" aria-label="${esc(t("gt_prev"))}">${icon("chev", 22)}</button><button type="button" class="sit-arrow next" id="gtNext" aria-controls="gtList" aria-label="${esc(t("gt_next"))}">${icon("chev", 22)}</button></div></div>
+          <p class="muted gt-desc">${esc(t("guided_desc"))}</p>
+          <p class="sit-hint small muted"><span class="sit-hint-touch">${esc(t("gt_swipe"))}</span><span class="sit-hint-fine">${esc(t("gt_scroll"))}</span></p>
+          <div class="sit-scroll" id="gtScroll" role="region" aria-label="${esc(t("gt_region"))}" tabindex="0">
+            <ul class="sit-list gt-list" id="gtList">${C.NAVIGATOR.map((n, i) => `<li><a class="sit-card gt-card gt-t${i % 8}" href="#/navigator/${n.id}"><span class="sit-ico" aria-hidden="true">${icon(GT_ICONS[n.id] || "navigator", 22)}</span><span class="sit-txt"><strong>${esc(n.title)}</strong><span class="gt-blurb">${esc(n.blurb)}</span><span class="sit-n">About ${n.minutes} min</span></span><span class="sit-chev" aria-hidden="true">${icon("chev", 18)}</span></a></li>`).join("")}</ul></div>
+          <button type="button" class="btn ghost sit-more" id="gtMore" aria-expanded="false" aria-controls="gtList">${esc(t("gt_view_all").replace("{n}", C.NAVIGATOR.length))}</button>
+        </div>
         <p class="small muted" style="margin-top:10px">Guided tools run on this device. Your answers aren't sent anywhere.</p></section>
       <section class="section" aria-labelledby="ja"><h2 id="ja">Categories</h2>
       <div class="grid" style="margin-top:12px">${C.JOURNEY.map((j) => `<a class="tile" href="#/journey/${j.id}"><span class="ico">${icon(j.icon, 20)}</span><h3>${esc(j.title)}</h3><span class="small muted">${esc(j.blurb)}</span><span class="small">${j.topics.filter((tp) => !tp.h).length} topics</span></a>`).join("")}</div></section>`;
+    sitCarousel(el, C.NAVIGATOR.length, { pre: "gt", key: "between.gtView", heading: "gt", moreLabel: t("gt_view_all").replace("{n}", C.NAVIGATOR.length), lessLabel: t("gt_less"), region: t("gt_region") });
     if (location.hash.includes("#tools")) setTimeout(() => $("#tools")?.scrollIntoView({ block: "start" }), 0);
   });
   route(/^\/journey\/([\w-]+)$/, (el, m) => {
@@ -21027,11 +21082,14 @@ Object.assign(I18N.it, {
   /* "Start with your situation": a two-row sideways carousel that can expand into a full grid.
      The same list element is restyled in both modes, so no card is ever duplicated. State (open
      or closed, and how far the user scrolled sideways) is kept for this browser tab only. */
-  function sitCarousel(root, total) {
-    const sc = root.querySelector("#sitScroll"), list = root.querySelector("#sitList"), more = root.querySelector("#sitMore");
-    const prev = root.querySelector("#sitPrev"), next = root.querySelector("#sitNext"), sec = root.querySelector(".sit-sec");
+  // Shared by Benefits & Grants ("sit") and Journey's Guided Tools ("gt"): same markup pattern, same behaviour.
+  function sitCarousel(root, total, o = {}) {
+    const pre = o.pre || "sit";
+    const sc = root.querySelector(`#${pre}Scroll`), list = root.querySelector(`#${pre}List`), more = root.querySelector(`#${pre}More`);
+    const prev = root.querySelector(`#${pre}Prev`), next = root.querySelector(`#${pre}Next`), sec = sc && sc.closest(".sit-sec");
     if (!sc || !list || !more) return;
-    const KEY = "between.sitView";
+    const KEY = o.key || "between.sitView";
+    const moreLabel = o.moreLabel || `View all ${total} situations`, lessLabel = o.lessLabel || "Show less", region = o.region || "Situations, scroll sideways for more";
     const read = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
     const write = (o) => { try { sessionStorage.setItem(KEY, JSON.stringify(Object.assign(read(), o))); } catch (e) { /* storage off */ } };
     const rtl = () => getComputedStyle(sc).direction === "rtl";
@@ -21045,9 +21103,9 @@ Object.assign(I18N.it, {
     const setOpen = (open, restore) => {
       sec.classList.toggle("is-open", open);
       more.setAttribute("aria-expanded", String(open));
-      more.textContent = open ? "Show less" : `View all ${total} situations`;
+      more.textContent = open ? lessLabel : moreLabel;
       if (open) { sc.removeAttribute("tabindex"); sc.removeAttribute("role"); sc.removeAttribute("aria-label"); }
-      else { sc.setAttribute("tabindex", "0"); sc.setAttribute("role", "region"); sc.setAttribute("aria-label", "Situations, scroll sideways for more"); }
+      else { sc.setAttribute("tabindex", "0"); sc.setAttribute("role", "region"); sc.setAttribute("aria-label", region); }
       if (!open && restore != null) sc.scrollLeft = rtl() ? -restore : restore;
       syncArrows();
     };
@@ -21075,7 +21133,7 @@ Object.assign(I18N.it, {
         write({ open: false });
         setOpen(false, x);
         // Collapsing shortens the page: bring the section back into view if its heading scrolled away.
-        const h = root.querySelector("#sitH");
+        const h = root.querySelector(`#${o.heading || "sitH"}`);
         if (h && h.getBoundingClientRect().top < 0) h.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
       }
       more.focus();
@@ -21091,7 +21149,7 @@ Object.assign(I18N.it, {
       <div class="notice ben-tax"><p><strong>File your taxes every year, even with no income.</strong> Many of these benefits only reach you through your tax return. <a href="#/guide/benefits-taxes">How to file for benefits</a></p></div>
       <section class="section sit-sec" aria-labelledby="sitH">
         <div class="sit-head"><h2 id="sitH" class="res-h2">Start with your situation</h2>
-          <div class="sit-nav" id="sitNav"><button type="button" class="sit-arrow" id="sitPrev" aria-controls="sitList" aria-label="Show previous situations">${icon("chev", 22)}</button><button type="button" class="sit-arrow" id="sitNext" aria-controls="sitList" aria-label="Show more situations">${icon("chev", 22)}</button></div></div>
+          <div class="sit-nav" id="sitNav"><button type="button" class="sit-arrow prev" id="sitPrev" aria-controls="sitList" aria-label="Show previous situations">${icon("chev", 22)}</button><button type="button" class="sit-arrow next" id="sitNext" aria-controls="sitList" aria-label="Show more situations">${icon("chev", 22)}</button></div></div>
         <p class="sit-hint small muted" id="sitHint"><span class="sit-hint-touch">Swipe to see more</span><span class="sit-hint-fine">Scroll sideways or use the arrows to see more</span></p>
         <div class="sit-scroll" id="sitScroll" role="region" aria-label="Situations, scroll sideways for more" tabindex="0">
           <ul class="sit-list" id="sitList">${C.BEN_SITUATIONS.map((x, i) => { const n = count((b) => b.sit.includes(x.id)); return `<li><a class="sit-card sit-t${i % 5}" href="#/resources/benefits/s/${x.id}"><span class="sit-ico" aria-hidden="true">${icon(x.icon || "money", 22)}</span><span class="sit-txt"><strong>${esc(x.title)}</strong><span class="sit-n">${n} ${n === 1 ? "program" : "programs"}</span></span><span class="sit-chev" aria-hidden="true">${icon("chev", 18)}</span></a></li>`; }).join("")}</ul></div>

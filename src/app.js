@@ -545,6 +545,8 @@
   }
 
   /* ================================================================ Journey */
+  // Icons for the Guided Tools carousel (visual only; the tools themselves are unchanged).
+  const GT_ICONS = { "id-recovery": "id", "benefits-check": "money", notice: "home", appointment: "cal", "which-office": "pin", "job-loss": "work", "no-ohip": "health", "newcomer-start": "globe" };
   route(/^\/journey(?:#tools)?$/, (el, m) => {
     const open = S.tasks.filter((tk) => tk.steps.some((s) => !s.done)).sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999"));
     el.innerHTML = `<h1>${esc(t("journey_title"))}</h1><p class="muted">${esc(t("journey_desc"))}</p>${langNote()}
@@ -556,11 +558,19 @@
             <div class="progress" aria-label="${done} ${esc(t("of"))} ${tk.steps.length}"><span style="width:${Math.round((100 * done) / tk.steps.length)}%"></span></div></div>`;
         }).join("")}</div>
         <p style="margin-top:10px"><a href="#/profile#tasks">${esc(t("tasks"))}</a>${open.length > 4 ? ` · ${open.length - 4} more` : ""}</p></section>` : ""}
-      <section class="section" id="tools" aria-labelledby="gt"><h2 id="gt">${esc(t("guided_tools"))}</h2><p class="muted">${esc(t("guided_desc"))}</p>
-        <div class="grid tool-grid" style="margin-top:12px">${C.NAVIGATOR.map((n) => `<a class="tile" href="#/navigator/${n.id}"><span class="ico">${icon("navigator", 20)}</span><h3>${esc(n.title)}</h3><span class="small muted">${esc(n.blurb)}</span><span class="small">About ${n.minutes} min</span></a>`).join("")}</div>
+      <section class="section" id="tools" aria-labelledby="gt">
+        <div class="sit-sec gt-sec">
+          <div class="sit-head"><h2 id="gt">${esc(t("guided_tools"))}</h2><div class="sit-nav"><button type="button" class="sit-arrow prev" id="gtPrev" aria-controls="gtList" aria-label="${esc(t("gt_prev"))}">${icon("chev", 22)}</button><button type="button" class="sit-arrow next" id="gtNext" aria-controls="gtList" aria-label="${esc(t("gt_next"))}">${icon("chev", 22)}</button></div></div>
+          <p class="muted gt-desc">${esc(t("guided_desc"))}</p>
+          <p class="sit-hint small muted"><span class="sit-hint-touch">${esc(t("gt_swipe"))}</span><span class="sit-hint-fine">${esc(t("gt_scroll"))}</span></p>
+          <div class="sit-scroll" id="gtScroll" role="region" aria-label="${esc(t("gt_region"))}" tabindex="0">
+            <ul class="sit-list gt-list" id="gtList">${C.NAVIGATOR.map((n, i) => `<li><a class="sit-card gt-card gt-t${i % 8}" href="#/navigator/${n.id}"><span class="sit-ico" aria-hidden="true">${icon(GT_ICONS[n.id] || "navigator", 22)}</span><span class="sit-txt"><strong>${esc(n.title)}</strong><span class="gt-blurb">${esc(n.blurb)}</span><span class="sit-n">About ${n.minutes} min</span></span><span class="sit-chev" aria-hidden="true">${icon("chev", 18)}</span></a></li>`).join("")}</ul></div>
+          <button type="button" class="btn ghost sit-more" id="gtMore" aria-expanded="false" aria-controls="gtList">${esc(t("gt_view_all").replace("{n}", C.NAVIGATOR.length))}</button>
+        </div>
         <p class="small muted" style="margin-top:10px">Guided tools run on this device. Your answers aren't sent anywhere.</p></section>
       <section class="section" aria-labelledby="ja"><h2 id="ja">Categories</h2>
       <div class="grid" style="margin-top:12px">${C.JOURNEY.map((j) => `<a class="tile" href="#/journey/${j.id}"><span class="ico">${icon(j.icon, 20)}</span><h3>${esc(j.title)}</h3><span class="small muted">${esc(j.blurb)}</span><span class="small">${j.topics.filter((tp) => !tp.h).length} topics</span></a>`).join("")}</div></section>`;
+    sitCarousel(el, C.NAVIGATOR.length, { pre: "gt", key: "between.gtView", heading: "gt", moreLabel: t("gt_view_all").replace("{n}", C.NAVIGATOR.length), lessLabel: t("gt_less"), region: t("gt_region") });
     if (location.hash.includes("#tools")) setTimeout(() => $("#tools")?.scrollIntoView({ block: "start" }), 0);
   });
   route(/^\/journey\/([\w-]+)$/, (el, m) => {
@@ -744,11 +754,14 @@
   /* "Start with your situation": a two-row sideways carousel that can expand into a full grid.
      The same list element is restyled in both modes, so no card is ever duplicated. State (open
      or closed, and how far the user scrolled sideways) is kept for this browser tab only. */
-  function sitCarousel(root, total) {
-    const sc = root.querySelector("#sitScroll"), list = root.querySelector("#sitList"), more = root.querySelector("#sitMore");
-    const prev = root.querySelector("#sitPrev"), next = root.querySelector("#sitNext"), sec = root.querySelector(".sit-sec");
+  // Shared by Benefits & Grants ("sit") and Journey's Guided Tools ("gt"): same markup pattern, same behaviour.
+  function sitCarousel(root, total, o = {}) {
+    const pre = o.pre || "sit";
+    const sc = root.querySelector(`#${pre}Scroll`), list = root.querySelector(`#${pre}List`), more = root.querySelector(`#${pre}More`);
+    const prev = root.querySelector(`#${pre}Prev`), next = root.querySelector(`#${pre}Next`), sec = sc && sc.closest(".sit-sec");
     if (!sc || !list || !more) return;
-    const KEY = "between.sitView";
+    const KEY = o.key || "between.sitView";
+    const moreLabel = o.moreLabel || `View all ${total} situations`, lessLabel = o.lessLabel || "Show less", region = o.region || "Situations, scroll sideways for more";
     const read = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
     const write = (o) => { try { sessionStorage.setItem(KEY, JSON.stringify(Object.assign(read(), o))); } catch (e) { /* storage off */ } };
     const rtl = () => getComputedStyle(sc).direction === "rtl";
@@ -762,9 +775,9 @@
     const setOpen = (open, restore) => {
       sec.classList.toggle("is-open", open);
       more.setAttribute("aria-expanded", String(open));
-      more.textContent = open ? "Show less" : `View all ${total} situations`;
+      more.textContent = open ? lessLabel : moreLabel;
       if (open) { sc.removeAttribute("tabindex"); sc.removeAttribute("role"); sc.removeAttribute("aria-label"); }
-      else { sc.setAttribute("tabindex", "0"); sc.setAttribute("role", "region"); sc.setAttribute("aria-label", "Situations, scroll sideways for more"); }
+      else { sc.setAttribute("tabindex", "0"); sc.setAttribute("role", "region"); sc.setAttribute("aria-label", region); }
       if (!open && restore != null) sc.scrollLeft = rtl() ? -restore : restore;
       syncArrows();
     };
@@ -792,7 +805,7 @@
         write({ open: false });
         setOpen(false, x);
         // Collapsing shortens the page: bring the section back into view if its heading scrolled away.
-        const h = root.querySelector("#sitH");
+        const h = root.querySelector(`#${o.heading || "sitH"}`);
         if (h && h.getBoundingClientRect().top < 0) h.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
       }
       more.focus();
@@ -808,7 +821,7 @@
       <div class="notice ben-tax"><p><strong>File your taxes every year, even with no income.</strong> Many of these benefits only reach you through your tax return. <a href="#/guide/benefits-taxes">How to file for benefits</a></p></div>
       <section class="section sit-sec" aria-labelledby="sitH">
         <div class="sit-head"><h2 id="sitH" class="res-h2">Start with your situation</h2>
-          <div class="sit-nav" id="sitNav"><button type="button" class="sit-arrow" id="sitPrev" aria-controls="sitList" aria-label="Show previous situations">${icon("chev", 22)}</button><button type="button" class="sit-arrow" id="sitNext" aria-controls="sitList" aria-label="Show more situations">${icon("chev", 22)}</button></div></div>
+          <div class="sit-nav" id="sitNav"><button type="button" class="sit-arrow prev" id="sitPrev" aria-controls="sitList" aria-label="Show previous situations">${icon("chev", 22)}</button><button type="button" class="sit-arrow next" id="sitNext" aria-controls="sitList" aria-label="Show more situations">${icon("chev", 22)}</button></div></div>
         <p class="sit-hint small muted" id="sitHint"><span class="sit-hint-touch">Swipe to see more</span><span class="sit-hint-fine">Scroll sideways or use the arrows to see more</span></p>
         <div class="sit-scroll" id="sitScroll" role="region" aria-label="Situations, scroll sideways for more" tabindex="0">
           <ul class="sit-list" id="sitList">${C.BEN_SITUATIONS.map((x, i) => { const n = count((b) => b.sit.includes(x.id)); return `<li><a class="sit-card sit-t${i % 5}" href="#/resources/benefits/s/${x.id}"><span class="sit-ico" aria-hidden="true">${icon(x.icon || "money", 22)}</span><span class="sit-txt"><strong>${esc(x.title)}</strong><span class="sit-n">${n} ${n === 1 ? "program" : "programs"}</span></span><span class="sit-chev" aria-hidden="true">${icon("chev", 18)}</span></a></li>`; }).join("")}</ul></div>
