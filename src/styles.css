@@ -929,3 +929,17 @@ html[data-text="xl"] .wts-list, html[data-text="lg"] .wts-list { grid-auto-colum
   .wts-sec .wts-list .wts-card .wts-glyph, .wts-sec.is-open .wts-list .wts-card .wts-glyph { grid-area: ico; }
   .wts-sec .wts-list .wts-card .sit-txt, .wts-sec.is-open .wts-list .wts-card .sit-txt { grid-area: txt; }
 }
+
+/* ---------------------------------------------------------------- Home: 4 quick links by default (2026-12-02) */
+.hero .quick .chip[hidden] { display: none; }
+.hero .quick { max-width: 900px; }
+.quick-toggle { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 6px; padding: 0 2px; border: 0; background: transparent; color: #fff; font: inherit; font-weight: 700; font-size: .9375rem; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #4E6673; }
+.quick-toggle:hover { color: var(--signal); text-decoration-color: var(--signal); }
+.quick-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.quick-toggle svg { transform: rotate(90deg); transition: transform .15s ease; }
+.quick-toggle[aria-expanded="true"] svg { transform: rotate(-90deg); }
+html[data-motion="reduce"] .quick-toggle svg { transition: none; }
+@media (prefers-reduced-motion: reduce) { .quick-toggle svg { transition: none; } }
+html[data-contrast="high"] .quick-toggle { color: #fff; text-decoration-color: #fff; }
+/* Touch screens: no "sticky" gold hover on a bubble that appears under the finger after View all. Mouse hover is unchanged. */
+@media (hover: none) { .hero .quick .chip:hover { border-color: #4E6673; color: #fff; } .quick-toggle:hover { color: #fff; text-decoration-color: #4E6673; } }

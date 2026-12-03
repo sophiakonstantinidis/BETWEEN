@@ -946,6 +946,20 @@ html[data-text="xl"] .wts-list, html[data-text="lg"] .wts-list { grid-auto-colum
   .wts-sec .wts-list .wts-card .sit-txt, .wts-sec.is-open .wts-list .wts-card .sit-txt { grid-area: txt; }
 }
 
+/* ---------------------------------------------------------------- Home: 4 quick links by default (2026-12-02) */
+.hero .quick .chip[hidden] { display: none; }
+.hero .quick { max-width: 900px; }
+.quick-toggle { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 6px; padding: 0 2px; border: 0; background: transparent; color: #fff; font: inherit; font-weight: 700; font-size: .9375rem; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #4E6673; }
+.quick-toggle:hover { color: var(--signal); text-decoration-color: var(--signal); }
+.quick-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.quick-toggle svg { transform: rotate(90deg); transition: transform .15s ease; }
+.quick-toggle[aria-expanded="true"] svg { transform: rotate(-90deg); }
+html[data-motion="reduce"] .quick-toggle svg { transition: none; }
+@media (prefers-reduced-motion: reduce) { .quick-toggle svg { transition: none; } }
+html[data-contrast="high"] .quick-toggle { color: #fff; text-decoration-color: #fff; }
+/* Touch screens: no "sticky" gold hover on a bubble that appears under the finger after View all. Mouse hover is unchanged. */
+@media (hover: none) { .hero .quick .chip:hover { border-color: #4E6673; color: #fff; } .quick-toggle:hover { color: #fff; text-decoration-color: #4E6673; } }
+
 </style>
 </head>
 <body>
@@ -20232,6 +20246,10 @@ for (const [l, v] of Object.entries(MAPS_TR)) if (I18N[l]) MAPS_KEYS.forEach((k,
 const MAPS_DESC = { en: "Find places near you, from official open data and checked government pages.", fr: "Trouvez des lieux près de vous, à partir de données ouvertes officielles et de pages gouvernementales vérifiées.", es: "Encuentra lugares cerca de ti, con datos abiertos oficiales y páginas del gobierno verificadas.", pt: "Encontre lugares perto de você, com dados abertos oficiais e páginas do governo verificadas.", zh: "查找你附近的地点，信息来自官方开放数据和核实过的政府网页。", yue: "搵你附近嘅地方，資料嚟自官方開放數據同核實過嘅政府網頁。", pa: "ਆਪਣੇ ਨੇੜੇ ਦੀਆਂ ਥਾਵਾਂ ਲੱਭੋ, ਅਧਿਕਾਰਤ ਖੁੱਲ੍ਹੇ ਡਾਟਾ ਅਤੇ ਜਾਂਚੇ ਗਏ ਸਰਕਾਰੀ ਪੰਨਿਆਂ ਤੋਂ।", hi: "अपने पास की जगहें ढूँढें, आधिकारिक ओपन डेटा और जाँचे गए सरकारी पेजों से।", ta: "அதிகாரப்பூர்வ திறந்த தரவு மற்றும் சரிபார்த்த அரசுப் பக்கங்களிலிருந்து உங்கள் அருகிலுள்ள இடங்களைக் கண்டறியுங்கள்.", te: "అధికారిక ఓపెన్ డేటా మరియు తనిఖీ చేసిన ప్రభుత్వ పేజీల నుండి మీ దగ్గరలోని స్థలాలను కనుగొనండి.", ml: "ഔദ്യോഗിക ഓപ്പൺ ഡാറ്റയിൽ നിന്നും പരിശോധിച്ച സർക്കാർ പേജുകളിൽ നിന്നും നിങ്ങളുടെ അടുത്തുള്ള സ്ഥലങ്ങൾ കണ്ടെത്തുക.", ar: "ابحث عن أماكن قريبة منك، من بيانات مفتوحة رسمية وصفحات حكومية تم التحقق منها.", fa: "مکان‌های نزدیک خود را پیدا کنید، از داده‌های باز رسمی و صفحه‌های دولتی بررسی‌شده.", tl: "Humanap ng mga lugar na malapit sa iyo, mula sa opisyal na open data at sinuring pahina ng gobyerno.", ko: "공식 공개 데이터와 확인된 정부 페이지를 바탕으로 가까운 장소를 찾아보세요.", vi: "Tìm địa điểm gần bạn, từ dữ liệu mở chính thức và các trang chính phủ đã kiểm tra.", uk: "Знайдіть місця поруч на основі офіційних відкритих даних і перевірених урядових сторінок.", ru: "Найдите места рядом на основе официальных открытых данных и проверенных правительственных страниц.", so: "Hel goobo kuu dhow, laga soo qaaday xog furan oo rasmi ah iyo bogag dowladeed oo la hubiyay.", el: "Βρείτε τοποθεσίες κοντά σας, από επίσημα ανοιχτά δεδομένα και ελεγμένες κυβερνητικές σελίδες.", it: "Trova luoghi vicino a te, da dati aperti ufficiali e pagine governative verificate." };
 for (const [l, v] of Object.entries(MAPS_DESC)) if (I18N[l]) I18N[l].maps_desc = v;
 
+/* Home quick links (2026-12-02): "View all {n} quick links" (Show less uses gt_less). */
+const QUICK_MORE = { en: "View all {n} quick links", fr: "Voir les {n} liens rapides", es: "Ver los {n} accesos rápidos", pt: "Ver os {n} atalhos", zh: "查看全部 {n} 个快捷入口", yue: "睇晒全部 {n} 個快捷連結", pa: "ਸਾਰੇ {n} ਤੇਜ਼ ਲਿੰਕ ਵੇਖੋ", hi: "सभी {n} त्वरित लिंक देखें", ta: "அனைத்து {n} விரைவு இணைப்புகளையும் பாருங்கள்", te: "మొత్తం {n} త్వరిత లింక్‌లను చూడండి", ml: "എല്ലാ {n} ദ്രുത ലിങ്കുകളും കാണുക", ar: "عرض كل الروابط السريعة ({n})", fa: "دیدن همهٔ {n} پیوند سریع", tl: "Tingnan ang lahat ng {n} mabilisang link", ko: "빠른 링크 {n}개 모두 보기", vi: "Xem tất cả {n} liên kết nhanh", uk: "Переглянути всі {n} швидких посилань", ru: "Показать все {n} быстрых ссылок", so: "Eeg dhammaan {n} xiriir degdeg ah", el: "Δείτε και τους {n} γρήγορους συνδέσμους", it: "Vedi tutti i {n} collegamenti rapidi" };
+for (const [l, v] of Object.entries(QUICK_MORE)) if (I18N[l]) I18N[l].q_more = v;
+
 </script>
 <script>
 /* BetweenMap: a small dependency-free slippy map.
@@ -20892,6 +20910,10 @@ for (const [l, v] of Object.entries(MAPS_DESC)) if (I18N[l]) I18N[l].maps_desc =
   route(/^\/$/, async (el) => {
     // Starting points open an Ask Between conversation with that message.
     const quick = ["q_housing2", "q_job", "q_bills", "q_food2", "q_id", "q_health", "q_new", "q_start"];
+    // The first four quick links show by default; "View all" reveals the other four (remembered for this browser tab).
+    const QUICK_SHOWN = 4;
+    let quickOpen = false;
+    try { quickOpen = sessionStorage.getItem("between.quickView") === "open"; } catch (e) { /* storage off */ }
     const open = S.tasks.filter((tk) => tk.steps.some((s) => !s.done));
     open.sort((a, b) => (a.due || "9999") .localeCompare(b.due || "9999"));
     const lastTask = open[0];
@@ -20916,7 +20938,8 @@ for (const [l, v] of Object.entries(MAPS_DESC)) if (I18N[l]) I18N[l].maps_desc =
           <button type="submit" class="icon-btn go" aria-label="${esc(t("talk_ai"))}">${icon("send", 22)}</button>
         </form>
         <p class="hero-sub">${esc(t("what_is"))}</p>
-        <div class="quick" role="list">${quick.map((k) => `<a role="listitem" class="chip" href="#/ai?ask=${encodeURIComponent(t(k))}">${esc(t(k))}</a>`).join("")}</div>
+        <div class="quick" role="list" id="heroQuick">${quick.map((k, i) => `<a role="listitem" class="chip${i >= QUICK_SHOWN ? " q-extra" : ""}" href="#/ai?ask=${encodeURIComponent(t(k))}"${i >= QUICK_SHOWN && !quickOpen ? " hidden" : ""}>${esc(t(k))}</a>`).join("")}</div>
+        <button type="button" class="quick-toggle" id="quickMore" aria-expanded="${quickOpen}" aria-controls="heroQuick">${esc(quickOpen ? t("gt_less") : t("q_more").replace("{n}", quick.length))}${icon("chev", 16)}</button>
         <div class="row" style="margin-top:14px;gap:18px"><a class="talk" style="margin:0" href="#/ai">${esc(t("talk_ai"))}</a><a class="talk" style="margin:0;font-weight:400" href="#/maps">${esc(t("search_maps"))}</a></div>
       </section>
       <p class="lead">${esc(t("free_note"))}</p>
@@ -20975,6 +20998,14 @@ for (const [l, v] of Object.entries(MAPS_DESC)) if (I18N[l]) I18N[l].maps_desc =
         ${S.recent.length ? `<div class="card"><h2>${esc(t("recent"))}</h2>${listLinks(S.recent.slice(0, 5))}</div>` : ""}
         ${S.notes.length ? `<div class="card"><h2>${esc(t("notes"))}</h2><ul class="plain">${S.notes.slice(0, 3).map((n) => `<li>${esc(n.title)}${noteWhen(n) ? ` <span class="muted small">${esc(noteWhen(n))}</span>` : ""}</li>`).join("")}</ul><a href="#/profile" class="small">${esc(t("notes"))}</a></div>` : ""}
       </div></section>` : ""}`;
+    $("#quickMore").onclick = () => {
+      quickOpen = !quickOpen;
+      $$("#heroQuick .q-extra").forEach((a) => (a.hidden = !quickOpen));
+      const b = $("#quickMore");
+      b.setAttribute("aria-expanded", String(quickOpen));
+      b.innerHTML = `${esc(quickOpen ? t("gt_less") : t("q_more").replace("{n}", quick.length))}${icon("chev", 16)}`;
+      try { sessionStorage.setItem("between.quickView", quickOpen ? "open" : "closed"); } catch (e) { /* storage off */ }
+    };
     $("#askForm").onsubmit = (e) => { e.preventDefault(); const q = $("#askInput").value.trim(); if (q) location.hash = `#/ai?ask=${encodeURIComponent(q)}`; };
     voiceButton($("#askMic"), (txt) => { $("#askInput").value = txt; $("#askForm").requestSubmit(); }, { onInterim: (x) => ($("#askInput").value = x) });
     homeWorship();

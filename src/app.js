@@ -400,6 +400,10 @@
   route(/^\/$/, async (el) => {
     // Starting points open an Ask Between conversation with that message.
     const quick = ["q_housing2", "q_job", "q_bills", "q_food2", "q_id", "q_health", "q_new", "q_start"];
+    // The first four quick links show by default; "View all" reveals the other four (remembered for this browser tab).
+    const QUICK_SHOWN = 4;
+    let quickOpen = false;
+    try { quickOpen = sessionStorage.getItem("between.quickView") === "open"; } catch (e) { /* storage off */ }
     const open = S.tasks.filter((tk) => tk.steps.some((s) => !s.done));
     open.sort((a, b) => (a.due || "9999") .localeCompare(b.due || "9999"));
     const lastTask = open[0];
@@ -424,7 +428,8 @@
           <button type="submit" class="icon-btn go" aria-label="${esc(t("talk_ai"))}">${icon("send", 22)}</button>
         </form>
         <p class="hero-sub">${esc(t("what_is"))}</p>
-        <div class="quick" role="list">${quick.map((k) => `<a role="listitem" class="chip" href="#/ai?ask=${encodeURIComponent(t(k))}">${esc(t(k))}</a>`).join("")}</div>
+        <div class="quick" role="list" id="heroQuick">${quick.map((k, i) => `<a role="listitem" class="chip${i >= QUICK_SHOWN ? " q-extra" : ""}" href="#/ai?ask=${encodeURIComponent(t(k))}"${i >= QUICK_SHOWN && !quickOpen ? " hidden" : ""}>${esc(t(k))}</a>`).join("")}</div>
+        <button type="button" class="quick-toggle" id="quickMore" aria-expanded="${quickOpen}" aria-controls="heroQuick">${esc(quickOpen ? t("gt_less") : t("q_more").replace("{n}", quick.length))}${icon("chev", 16)}</button>
         <div class="row" style="margin-top:14px;gap:18px"><a class="talk" style="margin:0" href="#/ai">${esc(t("talk_ai"))}</a><a class="talk" style="margin:0;font-weight:400" href="#/maps">${esc(t("search_maps"))}</a></div>
       </section>
       <p class="lead">${esc(t("free_note"))}</p>
@@ -483,6 +488,14 @@
         ${S.recent.length ? `<div class="card"><h2>${esc(t("recent"))}</h2>${listLinks(S.recent.slice(0, 5))}</div>` : ""}
         ${S.notes.length ? `<div class="card"><h2>${esc(t("notes"))}</h2><ul class="plain">${S.notes.slice(0, 3).map((n) => `<li>${esc(n.title)}${noteWhen(n) ? ` <span class="muted small">${esc(noteWhen(n))}</span>` : ""}</li>`).join("")}</ul><a href="#/profile" class="small">${esc(t("notes"))}</a></div>` : ""}
       </div></section>` : ""}`;
+    $("#quickMore").onclick = () => {
+      quickOpen = !quickOpen;
+      $$("#heroQuick .q-extra").forEach((a) => (a.hidden = !quickOpen));
+      const b = $("#quickMore");
+      b.setAttribute("aria-expanded", String(quickOpen));
+      b.innerHTML = `${esc(quickOpen ? t("gt_less") : t("q_more").replace("{n}", quick.length))}${icon("chev", 16)}`;
+      try { sessionStorage.setItem("between.quickView", quickOpen ? "open" : "closed"); } catch (e) { /* storage off */ }
+    };
     $("#askForm").onsubmit = (e) => { e.preventDefault(); const q = $("#askInput").value.trim(); if (q) location.hash = `#/ai?ask=${encodeURIComponent(q)}`; };
     voiceButton($("#askMic"), (txt) => { $("#askInput").value = txt; $("#askForm").requestSubmit(); }, { onInterim: (x) => ($("#askInput").value = x) });
     homeWorship();
