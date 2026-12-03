@@ -102,9 +102,12 @@
     upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>',
     paste: '<rect x="6" y="4.5" width="12" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5M9 11h6M9 15h4"/>',
     next: '<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     warm: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
   };
   const isInstalled = () => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch { return false; } };
+  // A soft tint of a layer colour (mixed with white), for the place-type cards.
+  const tint = (hex, a) => { const n = parseInt(hex.slice(1), 16), m = (c) => Math.round(255 - (255 - c) * a); return `rgb(${m(n >> 16)},${m((n >> 8) & 255)},${m(n & 255)})`; };
   const icon = (n, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${IC[n] || ""}</svg>`;
 
   /* ================================================================ Data */
@@ -191,7 +194,15 @@
     presto: ["presto", "transit card", "ttc"],
     worship: ["worship", "church", "mosque", "masjid", "synagogue", "temple", "gurdwara", "mandir", "chapel", "cathedral", "prayer", "faith", "église", "mezquita", "iglesia", "教堂", "寺"],
     pops: ["public space", "plaza", "courtyard", "pops", "sit"],
+    emergency: ["emergency room", "emergency department", " er ", "emerg", "urgences", "urgencias", "急诊"],
+    hospitals: ["hospital", "hôpital", "hospital", "医院"],
+    chc: ["community health centre", "community health center", "chc", "health centre", "centre de santé communautaire"],
+    pharmacies: ["pharmacy", "pharmacies", "drugstore", "drug store", "pharmacist", "pharmacie", "farmacia", "药房", "藥房"],
+    serviceontario: ["serviceontario", "service ontario", "health card", "photo card", "driver's licence", "drivers licence", "carte santé"],
+    servicecanada: ["service canada", "servicecanada", "social insurance", "sin number", "passport office", "passeport", "pasaporte"],
   };
+  // Layer names are translated (lyr_<id>); falls back to the English title.
+  const ltitle = (id) => { const k = "lyr_" + id, v = t(k); return v !== k ? v : (C.LAYERS[id] ? C.LAYERS[id].title : id); };
   function words(s) { return String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").split(/[^a-z0-9一-鿿\-]+/).filter((w) => w.length > 1); }
   const STOP = new Set(["i", "a", "the", "to", "my", "me", "for", "of", "and", "or", "need", "want", "how", "do", "can", "get", "help", "in", "on", "is", "it", "near", "find", "with", "what", "where", "am", "im", "an"]);
   const INDEX = [];
@@ -251,7 +262,7 @@
     return null;
   }
   const placeIndex = {};
-  const LAYER_PREFIX = { wash: "washrooms", wifi: "wifi", tpl: "libraries", cool: "cooling", eon: "earlyon", cc: "childcare", ltc: "ltc", rh: "retirement", presto: "presto", pops: "pops", pow: "worship" };
+  const LAYER_PREFIX = { wash: "washrooms", wifi: "wifi", tpl: "libraries", cool: "cooling", eon: "earlyon", cc: "childcare", ltc: "ltc", rh: "retirement", presto: "presto", pops: "pops", pow: "worship", hosp: "hospitals", ed: "emergency", chc: "chc", rx: "pharmacies", so: "serviceontario", sc: "servicecanada" };
   const layerOfId = (id) => LAYER_PREFIX[id.split("-")[0]];
   async function findPlace(id) {
     if (placeIndex[id]) return placeIndex[id];
@@ -961,6 +972,8 @@
     const content = q ? searchContent(q, 10) : [];
     const svcs = cat ? C.SERVICES.filter((s) => s.cats.includes(cat)) : [];
 
+    // Emergency departments and hospitals first, then the other place types in their usual order.
+    const LIDS = ["emergency", "hospitals", ...Object.keys(C.LAYERS).filter((l) => l !== "emergency" && l !== "hospitals")];
     el.innerHTML = `
       <h1>${esc(q ? `“${q}”` : catObj ? catObj.title : t("maps_title"))}</h1>
       <p class="muted">${esc(t("maps_desc"))}</p>
@@ -970,37 +983,56 @@
         <button type="button" class="icon-btn" id="rqMic" aria-label="${esc(t("mic"))}">${icon("mic", 22)}</button>
         <button class="icon-btn go" aria-label="${esc(t("search_btn"))}">${icon("search", 22)}</button>
       </form>
-      ${!q && !cat ? `<details class="card" open><summary><strong>${esc(t("category"))}</strong></summary><div class="row" style="margin-top:10px">${C.RESOURCE_CATS.map((c) => `<a class="chip" href="#/maps?cat=${c.id}">${esc(c.title)}</a>`).join("")}</div></details>` : ""}
-      ${catObj?.note ? `<div class="notice" style="margin-top:12px"><p>${esc(catObj.note)}</p></div>` : ""}
+      ${catObj?.note ? `<div class="notice" style="margin:0 0 12px"><p>${esc(catObj.note)}</p></div>` : ""}
+      <section class="card near-card" aria-labelledby="ph">
+        <h2 id="ph">${esc(t("near"))}</h2>
+        <form class="loc-form" id="locForm">
+          <label class="sr" for="locIn">${esc(t("postal_ph"))}</label>
+          <input id="locIn" type="text" placeholder="${esc(t("postal_ph"))}" value="${esc(ref?.label || "")}" autocomplete="postal-code">
+          <button class="btn quiet sm">${esc(t("go"))}</button>
+        </form>
+        <div class="loc-row">
+          <button type="button" class="btn ghost sm" id="geo">${icon("locate", 18)} ${esc(t("use_location"))}</button>
+          <div class="seg" role="group" aria-label="View"><button type="button" data-mode="list" aria-pressed="${mode === "list"}">${esc(t("list"))}</button><button type="button" data-mode="map" aria-pressed="${mode === "map"}">${esc(t("map"))}</button></div>
+        </div>
+        <div id="locStatus" class="small muted" aria-live="polite"></div>
+        <div class="sit-sec wts-sec">
+          <div class="sit-head"><h3 id="wtsH" class="wts-h">${esc(t("layers"))}</h3><div class="sit-nav"><button type="button" class="sit-arrow prev" id="wtsPrev" aria-controls="wtsList" aria-label="${esc(t("wts_prev"))}">${icon("chev", 22)}</button><button type="button" class="sit-arrow next" id="wtsNext" aria-controls="wtsList" aria-label="${esc(t("wts_next"))}">${icon("chev", 22)}</button></div></div>
+          <p class="sit-hint small muted"><span class="sit-hint-touch">${esc(t("gt_swipe"))}</span><span class="sit-hint-fine">${esc(t("gt_scroll"))}</span></p>
+          <div class="sit-scroll" id="wtsScroll">
+            <ul class="sit-list wts-list" id="wtsList" role="group" aria-labelledby="wtsH">${LIDS.map((id) => { const L = C.LAYERS[id]; return `<li><button type="button" class="sit-card wts-card" data-layer="${id}" aria-pressed="${active.has(id)}" style="--s-bg:${tint(L.color, 0.13)};--s-ink:${L.color};--s-line:${tint(L.color, 0.4)}"><span class="wts-glyph" aria-hidden="true" style="--c:${L.color}">${esc(L.glyph)}</span><span class="sit-txt"><strong>${esc(ltitle(id))}</strong></span><span class="wts-check" aria-hidden="true">${icon("check", 18)}</span></button></li>`; }).join("")}</ul>
+          </div>
+          <button type="button" class="btn ghost sit-more" id="wtsMore" aria-expanded="false" aria-controls="wtsList">${esc(t("wts_view_all").replace("{n}", LIDS.length))}</button>
+        </div>
+        <div id="filters" class="row"></div>
+      </section>
+      <div id="layerNotes"></div>
+      <div id="placeArea" style="margin-top:12px"></div>
       ${content.length ? `<section class="section" style="margin-top:20px"><h2>Guides and services</h2><div class="res-list">${content.map(contentRow).join("")}</div></section>` : ""}
       ${svcs.length ? `<section class="section" style="margin-top:20px"><h2>Services</h2><div class="res-list">${svcs.map((s) => contentRow({ type: "service", id: s.id })).join("")}</div></section>` : ""}
       ${q && !content.length && !layersFor(q).length ? `<p style="margin-top:16px">${esc(t("no_results"))}</p>` : ""}
-      <section class="section" aria-labelledby="ph">
-        <h2 id="ph">${esc(t("near"))} <span class="small muted" style="font-weight:400">· ${esc(t("from_open_data"))}</span></h2>
-        <div class="toolbar">
-          <div class="row" style="justify-content:space-between">
-            <div class="seg" role="group" aria-label="View"><button type="button" data-mode="list" aria-pressed="${mode === "list"}">${esc(t("list"))}</button><button type="button" data-mode="map" aria-pressed="${mode === "map"}">${esc(t("map"))}</button></div>
-            <form class="row" id="locForm" style="flex:1;min-width:260px;justify-content:flex-end">
-              <label class="sr" for="locIn">${esc(t("postal_ph"))}</label>
-              <input id="locIn" type="text" placeholder="${esc(t("postal_ph"))}" style="max-width:240px" value="${esc(ref?.label || "")}">
-              <button class="btn quiet sm">${esc(t("go"))}</button>
-              <button type="button" class="btn ghost sm" id="geo">${icon("locate", 18)} ${esc(t("use_location"))}</button>
-            </form>
-          </div>
-          <div><span class="small"><strong>${esc(t("layers"))}</strong></span>
-            <div class="layer-row" role="group" aria-label="${esc(t("layers"))}">${Object.entries(C.LAYERS).map(([id, L]) => `<button type="button" class="chip" data-layer="${id}" aria-pressed="${active.has(id)}"><span class="dot" style="--c:${L.color}"></span>${esc(L.title)}</button>`).join("")}</div>
-          </div>
-          <div id="filters" class="row"></div>
-          <div id="locStatus" class="small muted" aria-live="polite"></div>
-        </div>
-        <div id="layerNotes"></div>
-        <div id="placeArea" style="margin-top:12px"></div>
-      </section>`;
+      <details class="card sc-sec" id="mapShortcuts">
+        <summary><strong>${esc(t("sc_title"))}</strong></summary>
+        <p class="small muted" style="margin:8px 0 10px">${esc(t("sc_desc"))}</p>
+        <div class="sc-list">${C.MAP_SHORTCUTS.map((sc) => `<button type="button" class="sc-item" data-preset="${sc.id}"><span class="sc-dots" aria-hidden="true">${sc.layers.slice(0, 4).map((l) => `<span class="dot" style="--c:${C.LAYERS[l].color}"></span>`).join("")}</span><span class="sc-txt"><strong>${esc(t("scn_" + sc.id))}</strong><span class="small muted">${esc(sc.layers.map(ltitle).join(", "))}</span></span>${icon("chev", 18)}</button>`).join("")}</div>
+      </details>
+      <div class="notice nom-note" role="note"><p><strong>${esc(t("nom_title"))}</strong> ${esc(t("nom_text"))}</p>
+        <ul class="plain nom-links"><li><a href="#/guide/food">${esc(t("nom_food"))}</a></li><li><a href="#/guide/shelter">${esc(t("nom_shelter"))}</a></li><li><a href="#/service/svc-health811">${esc(t("nom_walkin"))}</a></li><li><a href="#/service/svc-employment-ontario">${esc(t("nom_jobs"))}</a></li></ul></div>
+      <p class="small muted maps-foot">${esc(t("svc_not_place"))} <a href="#/resources">${esc(t("go_resources"))}</a> · <a href="#/ai">${esc(t("go_ask"))}</a></p>`;
 
+    sitCarousel(el, LIDS.length, { pre: "wts", key: "between.wtsView", heading: "wtsH", moreLabel: t("wts_view_all").replace("{n}", LIDS.length), lessLabel: t("gt_less"), region: t("wts_region") });
     $("#rq").onsubmit = (e) => { e.preventDefault(); const v = $("#rqi").value.trim(); location.hash = v ? `#/maps?q=${encodeURIComponent(v)}` : "#/maps"; };
     voiceButton($("#rqMic"), (txt) => { $("#rqi").value = txt; $("#rq").requestSubmit(); });
     $$("[data-mode]").forEach((b) => (b.onclick = () => { mode = b.dataset.mode; $$("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
     $$("[data-layer]").forEach((b) => (b.onclick = () => { const id = b.dataset.layer; active.has(id) ? active.delete(id) : active.add(id); b.setAttribute("aria-pressed", active.has(id)); selected = null; syncUrl(); draw(); }));
+    const syncCards = () => $$("[data-layer]").forEach((x) => x.setAttribute("aria-pressed", active.has(x.dataset.layer)));
+    $$("[data-preset]").forEach((b) => (b.onclick = () => {
+      const sc = C.MAP_SHORTCUTS.find((x) => x.id === b.dataset.preset);
+      active = new Set(sc.layers); selected = null; syncCards(); syncUrl(); draw();
+      $("#locStatus").textContent = t("sc_on").replace("{x}", sc.layers.map(ltitle).join(", "));
+      const calm = document.documentElement.dataset.motion === "reduce" || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+      $("#ph").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+    }));
     $("#locForm").onsubmit = async (e) => {
       e.preventDefault();
       const v = $("#locIn").value.trim();
@@ -1030,7 +1062,7 @@
       p.set("view", mode);
       history.replaceState(null, "", `#/maps?${p}`);
     }
-    const filt = { open: false, accessible: false, subsidy: false, cwelcc: false, free: false, faith: params.get("faith") || "" };
+    const filt = { open: false, accessible: false, subsidy: false, cwelcc: false, free: false, hasEd: false, health: false, sat: false, passport: false, faith: params.get("faith") || "" };
     async function draw(recentre) {
       syncUrl();
       const area = $("#placeArea");
@@ -1039,12 +1071,19 @@
       if (active.has("washrooms")) notes.push(`<div class="notice" role="note"><p>Washroom open/closed status is a snapshot from the City file (dated up to ${esc(await washDate())}). It changes daily. Check ${ext("https://www.toronto.ca/ParkWashrooms", "toronto.ca/ParkWashrooms")} for live status.</p></div>`);
       if (active.has("childcare")) notes.push(`<div class="notice" role="note"><p>Licensed spaces are capacity, not vacancies. Call a centre to ask about openings.</p></div>`);
       if (active.has("pops")) notes.push(`<div class="notice" role="note"><p>POPS are private property open to the public under each site's conditions. Don't assume seating, washrooms or shelter unless the description says so.</p></div>`);
+      if (active.has("emergency") || active.has("hospitals")) notes.push(`<div class="notice warn ed-note" role="note"><p><strong>${esc(t("ed_911"))}</strong> ${esc(t("ed_notice"))}</p></div>`);
+      if (["hospitals", "chc", "pharmacies"].some((l) => active.has(l))) notes.push(`<div class="notice" role="note"><p>${esc(t("moh_notice"))} <a href="#/sources">${esc(t("sources"))}</a></p></div>`);
+      if (active.has("chc")) notes.push(`<div class="notice" role="note"><p>${esc(t("chc_notice"))}</p></div>`);
+      if (active.has("serviceontario") || active.has("servicecanada")) notes.push(`<div class="notice" role="note"><p>${esc(t("gov_notice").replace("{d}", C.LAYER_SOURCES.so.date))}</p></div>`);
       $("#layerNotes").innerHTML = notes.join("");
       // filters relevant to active layers
       const fs = [];
       if (active.has("washrooms")) fs.push(["open", "Open in latest data"], ["accessible", "Accessible"]);
       if (active.has("childcare")) fs.push(["subsidy", "Fee subsidy agreement"], ["cwelcc", "$10-a-day (CWELCC)"]);
       if (active.has("presto")) fs.push(["free", "No cost"]);
+      if (active.has("hospitals")) fs.push(["hasEd", "Has an emergency department"]);
+      if (active.has("serviceontario")) fs.push(["health", "Health card services"], ["sat", "Open Saturdays"]);
+      if (active.has("servicecanada")) fs.push(["passport", "Passport pick-up"]);
       $("#filters").innerHTML = fs.map(([k, l]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${filt[k]}">${esc(l)}</button>`).join("");
       if (active.has("worship")) {
         const faiths = faithCounts(await layer("worship"));
@@ -1055,7 +1094,7 @@
       $$("[data-f]").forEach((b) => (b.onclick = () => { filt[b.dataset.f] = !filt[b.dataset.f]; draw(); }));
 
       if (!active.size) {
-        area.innerHTML = `<div class="card"><h3>${esc(t("choose_layers"))}</h3><p class="muted small">Choose one or more types above. Places come from ${C.RESOURCE_CATS.length ? "City of Toronto open data files" : ""} downloaded ${esc(C.CHECKED)}.</p></div>`;
+        area.innerHTML = `<div class="card"><h3>${esc(t("choose_layers"))}</h3><p class="muted small">Choose one or more types above. Places come from City of Toronto open data (downloaded ${esc(C.CHECKED)}), Ontario Ministry of Health open data and official government pages. <a href="#/sources">${esc(t("data_sources"))}</a></p></div>`;
         if (mapObj) mapObj = null;
         return;
       }
@@ -1071,6 +1110,10 @@
         if (filt.cwelcc && r._layer === "childcare" && !r.cwelcc) return false;
         if (filt.free && r._layer === "presto" && !(r.features || []).includes("No cost")) return false;
         if (filt.faith && r._layer === "worship" && r.faith !== filt.faith) return false;
+        if (filt.hasEd && r._layer === "hospitals" && !r.edId) return false;
+        if (filt.health && r._layer === "serviceontario" && !r.health) return false;
+        if (filt.sat && r._layer === "serviceontario" && !(r.week || []).some(([d, h]) => d === "Sat" && h !== "Closed")) return false;
+        if (filt.passport && r._layer === "servicecanada" && !r.passport) return false;
         if (qw.length) { const hay = (r.name + " " + (r.address || "") + " " + (r.place || "")).toLowerCase(); if (!qw.some((w) => hay.includes(w))) return true; }
         return true;
       });
@@ -1086,7 +1129,7 @@
       } else {
         area.innerHTML = `<div class="map-wrap" id="mw"><div id="mapEl"></div><div id="panel" hidden></div></div><p class="small muted" id="mapCount"></p>`;
         mapObj = new window.BetweenMap($("#mapEl"), { lat: center.lat, lng: center.lng, zoom: ref ? 14 : 12, onSelect: (id) => select(id) });
-        mapObj.setPoints(rows.map((r) => ({ id: r.id, lat: r.lat, lng: r.lng, color: C.LAYERS[r._layer].color, glyph: C.LAYERS[r._layer].glyph, label: `${r.name}, ${C.LAYERS[r._layer].title}${r.statusLabel ? ", " + r.statusLabel : ""}`, dim: r._layer === "washrooms" && r.status === "closed" })));
+        mapObj.setPoints(rows.map((r) => ({ id: r.id, lat: r.lat, lng: r.lng, color: C.LAYERS[r._layer].color, glyph: C.LAYERS[r._layer].glyph, label: `${r.name}, ${ltitle(r._layer)}${r.statusLabel ? ", " + r.statusLabel : ""}`, dim: r._layer === "washrooms" && r.status === "closed" })));
         if (ref) mapObj.setUser(ref.lat, ref.lng);
         else if (focusId && placeIndex[focusId]) { mapObj.setView(placeIndex[focusId].lat, placeIndex[focusId].lng, 16); }
         else if (rows.length && recentre !== false) mapObj.fit(rows, 13);
@@ -1122,7 +1165,7 @@
     const L = C.LAYERS[r._layer || layerOfId(r.id)];
     const st = r.status ? `<span class="badge ${r.status === "open" ? "open" : r.status === "closed" ? "closed" : "warn"}">${esc(r.statusLabel)}</span>` : "";
     return `<button type="button" class="res-item" data-pid="${esc(r.id)}"><h3>${esc(r.name)}</h3><span class="small">${esc(r.address || "")}</span>
-      <span class="meta"><span class="legend-dot" style="--c:${L.color}"></span>${esc(L.title)} ${st} ${L.seasonal ? `<span class="badge seasonal">${esc(t("seasonal"))}</span>` : ""} ${r._d != null ? `· ${fmtKm(r._d)} ${esc(t("distance"))}` : ""}</span></button>`;
+      <span class="meta"><span class="legend-dot" style="--c:${L.color}"></span>${esc(ltitle(r._layer || layerOfId(r.id)))} ${st} ${L.seasonal ? `<span class="badge seasonal">${esc(t("seasonal"))}</span>` : ""} ${r._d != null ? `· ${fmtKm(r._d)} ${esc(t("distance"))}` : ""}</span></button>`;
   }
   function placeDetail(r, compact) {
     const lid = r._layer || layerOfId(r.id);
@@ -1131,11 +1174,14 @@
     const seasonal = lid === "cooling" ? `<div class="notice warn" style="margin:10px 0"><p class="small">Summer heat-relief location. ${inCoolSeason() ? "Hours may change during Heat Warnings." : "Inactive until May 15 according to the City."}</p></div>` : "";
     const dir = `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}`;
     const H = compact ? "h2" : "h1";
-    return `<div class="row small"><span class="legend-dot" style="--c:${L.color}"></span>${esc(L.title)} ${badge("city")}</div>
+    const SRC = L.src ? C.LAYER_SOURCES[L.src] : null;
+    const urgent = lid === "emergency" || lid === "hospitals" ? `<div class="notice warn ed-note" style="margin:10px 0"><p><strong>${esc(t("ed_911"))}</strong> ${lid === "hospitals" && !r.edId ? esc(t("hosp_no_ed")) : ""}</p></div>` : "";
+    const det = lid === "pharmacies" ? [["Ministry listing", "Retail pharmacy"]] : (r.details || []);
+    return `<div class="row small"><span class="legend-dot" style="--c:${L.color}"></span>${esc(ltitle(lid))} ${badge(L.level || "city")}</div>
       <${H} tabindex="-1" style="margin-top:6px">${esc(r.name)}</${H}>
       ${r.place && r.place !== r.name ? `<p class="small muted">${esc(r.place)}</p>` : ""}
       <p>${esc(r.address || t("not_listed"))}</p>
-      ${st}${seasonal}
+      ${st}${seasonal}${urgent}
       <div class="row" style="margin:10px 0">
         <a class="btn sm" href="${esc(dir)}" target="_blank" rel="noopener">${esc(t("directions"))}<span class="sr"> (opens in a new tab)</span></a>
         ${r.phone ? `<a class="btn quiet sm" href="tel:${esc(dialable(r.phone))}">${esc(t("call"))} ${esc(r.phone)}</a>` : ""}
@@ -1145,18 +1191,20 @@
       <dl class="kv">
         ${r.hours ? `<dt>${esc(t("hours"))}</dt><dd>${esc(r.hours).replace(/; /g, "<br>")}</dd>` : ""}
         ${r.week?.length ? `<dt>${esc(t("hours"))}</dt><dd>${r.week.map(([d, h]) => `${esc(d)}: ${esc(h).replace(/ \| /g, "<br>")}`).join("<br>")}</dd>` : ""}
-        ${(r.details || []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}
-        ${r.features?.length ? `<dt>Listed features</dt><dd>${r.features.map(esc).join(", ")}</dd>` : ""}
-        ${!r.phone && lid !== "worship" ? `<dt>Phone</dt><dd class="muted">${esc(t("not_listed"))}</dd>` : ""}
+        ${det.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}
+        ${r.features?.length ? `<dt>${L.src ? "Services" : "Listed features"}</dt><dd>${r.features.map(esc).join(", ")}</dd>` : ""}
+        ${!r.phone && lid !== "worship" && lid !== "emergency" ? `<dt>Phone</dt><dd class="muted">${L.src === "moh" ? "Not in the Ministry data. Look up the organization's own website, or call Health811 at 811 for help finding care." : esc(t("not_listed"))}</dd>` : ""}
+        ${L.src === "moh" ? `<dt>${esc(t("hours"))}</dt><dd class="muted">Not in the Ministry data. Call or check before you go.</dd>` : ""}
       </dl>
       ${lid === "worship" ? `<p class="small muted">${esc(t("pow_privacy"))}</p>` : ""}
-      <p class="small muted">${esc(t("source"))}: <a href="#/sources">${esc(t("from_open_data"))}</a> – ${esc(L.title)}. Downloaded ${esc(C.CHECKED)}.</p>`;
+      ${SRC ? `<p class="small muted">${esc(t("source"))}: <a href="#/sources">${esc(SRC.label)}</a>. ${L.src === "moh" ? "Downloaded" : "Checked"} ${esc(SRC.date)}. ${esc(SRC.note)}</p>`
+        : `<p class="small muted">${esc(t("source"))}: <a href="#/sources">${esc(t("from_open_data"))}</a> – ${esc(L.title)}. Downloaded ${esc(C.CHECKED)}.</p>`}`;
   }
   route(/^\/place\/([\w.-]+)$/, async (el, m) => {
     const r = await findPlace(m[1]);
     if (!r) { el.innerHTML = `<h1>Place not found</h1><p>This record isn't in the current data. It may have been removed in a data refresh.</p>`; return; }
     trackRecent(r.id);
-    el.innerHTML = `<nav class="crumbs"><a href="#/maps?view=list&layers=${layerOfId(r.id)}">${esc(C.LAYERS[layerOfId(r.id)].title)}</a></nav><div class="card">${placeDetail(r, false)}</div>
+    el.innerHTML = `<nav class="crumbs"><a href="#/maps?view=list&layers=${layerOfId(r.id)}">${esc(ltitle(layerOfId(r.id)))}</a></nav><div class="card">${placeDetail(r, false)}</div>
       <div id="miniMap" style="margin-top:12px"></div>`;
     const mm = new window.BetweenMap($("#miniMap"), { lat: r.lat, lng: r.lng, zoom: 16 });
     mm.setPoints([{ id: r.id, lat: r.lat, lng: r.lng, color: C.LAYERS[layerOfId(r.id)].color, glyph: C.LAYERS[layerOfId(r.id)].glyph, label: r.name }]);
@@ -1491,7 +1539,7 @@
     const rows = (await layer(layerId)).map((r) => ({ ...r, _layer: layerId, _d: km(ref, r) })).sort((a, b) => a._d - b._d).slice(0, limit);
     rows.forEach((r) => (placeIndex[r.id] = r));
     return {
-      source: `City of Toronto open data: ${C.LAYERS[layerId].title} (snapshot downloaded ${C.CHECKED}, not live)`,
+      source: C.LAYERS[layerId].src ? `${C.LAYER_SOURCES[C.LAYERS[layerId].src].label}: ${C.LAYERS[layerId].title} (${C.LAYER_SOURCES[C.LAYERS[layerId].src].date}, not live). ${C.LAYER_SOURCES[C.LAYERS[layerId].src].note}` : `City of Toronto open data: ${C.LAYERS[layerId].title} (snapshot downloaded ${C.CHECKED}, not live)`,
       searched_near: ref.label + (ref.approx ? " (approximate area)" : ""),
       seasonal_note: layerId === "cooling" && !inCoolSeason() ? "Cool spaces are inactive until May 15 according to the City." : undefined,
       places: rows.map((r) => ({ id: r.id, name: r.name, address: r.address, phone: r.phone, distance: fmtKm(r._d), hours: r.hours, status: r.statusLabel ? `${r.statusLabel} as of ${r.statusDate} (snapshot)` : undefined, features: r.features })),
@@ -1933,7 +1981,7 @@ You have two tools: search_between (Between's verified guides, services and apps
     const shown = d.sources.filter((s) => s.recordsShown != null);
     const other = d.sources.filter((s) => s.recordsShown == null);
     el.innerHTML = `<h1>${esc(t("data_sources"))}</h1>
-      <p>Between uses files downloaded from the <a href="https://open.toronto.ca/" target="_blank" rel="noopener">City of Toronto Open Data Portal</a>, under the Open Government Licence – Toronto. Map places come from these files. Guides and phone lines were written by Between from official government pages, which are listed on each guide, and are <strong>not</strong> open data.</p>
+      <p>Between uses files downloaded from the <a href="https://open.toronto.ca/" target="_blank" rel="noopener">City of Toronto Open Data Portal</a>, under the Open Government Licence – Toronto. Most map places come from these files. Hospitals, community health centres and pharmacies come from Ontario Ministry of Health open data (Open Government Licence – Ontario). Emergency departments, ServiceOntario and Service Canada offices were checked by Between on official websites. Guides and phone lines were written by Between from official government pages, which are listed on each guide, and are <strong>not</strong> open data.</p>
       <div class="notice" style="margin:12px 0"><p>These are snapshots, not live feeds. Files were downloaded on the dates shown. Information may have changed since then.</p></div>
       <h2 class="section">On the map</h2>
       ${shown.map((s) => dsCard(s)).join("")}
@@ -1949,6 +1997,7 @@ You have two tools: search_between (Between's verified guides, services and apps
       <table class="ds" style="margin-top:8px"><tbody>
         <tr><th scope="row">Publisher</th><td>${esc(s.publisher)}</td></tr>
         <tr><th scope="row">Source</th><td>${ext(s.url, s.urlVerified ? s.url.replace(/^https?:\/\//, "") : "Search the Open Data catalogue")}${s.urlVerified ? "" : ' <span class="small muted">(dataset page link not yet confirmed)</span>'}</td></tr>
+        ${s.licence ? `<tr><th scope="row">Licence</th><td>${esc(s.licence)}</td></tr>` : ""}
         <tr><th scope="row">Format</th><td>${esc(s.format)}</td></tr>
         <tr><th scope="row">Downloaded</th><td>${esc(s.downloaded)}</td></tr>
         ${s.recordsInFile != null ? `<tr><th scope="row">Records</th><td>${s.recordsInFile} in file${s.recordsShown != null ? ` · ${s.recordsShown} shown on map` : ""}${s.recordsWithoutMapPin ? ` · ${s.recordsWithoutMapPin} services without a location` : ""}${s.recordsUsedForLookup != null ? ` · ${s.recordsUsedForLookup} used for location search` : ""}</td></tr>` : ""}

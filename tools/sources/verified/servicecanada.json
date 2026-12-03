@@ -1,0 +1,113 @@
+{
+ "title": "Service Canada Centres in Toronto (from Service Canada's office finder)",
+ "checked": "2026-12-02",
+ "method": "Checked one by one on 2026-12-02 on each office's page in Service Canada's official office finder (offices.service.canada.ca), opened in a normal browser: name, address, hours, holiday notices and passport services all match. The finder's Ontario list has no other Toronto offices except the Scarborough passport office in the same building as the Scarborough centre (Suite 210). Service Canada's pages don't publish map coordinates, so pin positions were placed from each official street address using OpenStreetMap's address search and checked against the postal area: this is the one detail that can't be confirmed from Service Canada's own data. Recheck every 3 months.",
+ "listSource": "https://offices.service.canada.ca/en/OfficesInProvince/ON",
+ "phone": "1-800-622-6232",
+ "phoneSource": "https://offices.service.canada.ca/en/Office/3589",
+ "sites": [
+  {
+   "posui": 3245,
+   "name": "Toronto – North York Service Canada Centre and Passport Services",
+   "street": "4900 Yonge Street, 1st floor (Joseph Shepard Building)",
+   "postal": "M2N 6A8",
+   "lat": 43.763375,
+   "lng": -79.412819,
+   "hours": "Monday to Friday, 8:30 a.m. to 4:00 p.m.",
+   "url": "https://offices.service.canada.ca/en/Office?posui=3245",
+   "passportPickup": true
+  },
+  {
+   "posui": 3583,
+   "name": "Toronto – Scarborough Service Canada Centre",
+   "street": "200 Town Centre Court, 1st floor (Canada Centre)",
+   "postal": "M1P 4X8",
+   "lat": 43.774303,
+   "lng": -79.256535,
+   "hours": "Monday to Friday, 8:30 a.m. to 4:00 p.m.",
+   "note": "Passport pick-up (10 business days, express or urgent) is at the Scarborough Service Canada Centre – Passport Services in the same building, Suite 210 (https://offices.service.canada.ca/en/Office/3005).",
+   "url": "https://offices.service.canada.ca/en/Office/3583",
+   "passportPickup": true
+  },
+  {
+   "posui": 3258,
+   "name": "Toronto – Gerrard Square Service Canada Centre",
+   "street": "1000 Gerrard Street East, 2nd floor, Unit DD10/11 (Gerrard Square)",
+   "postal": "M4M 3G6",
+   "lat": 43.669524,
+   "lng": -79.338981,
+   "hours": "Monday to Friday, 8:30 a.m. to 4:00 p.m.",
+   "url": "https://offices.service.canada.ca/en/Office/3258",
+   "passportPickup": false
+  },
+  {
+   "posui": 3538,
+   "name": "Toronto – Lawrence Square Service Canada Centre",
+   "street": "700 Lawrence Avenue West, Suite 142–146",
+   "postal": "M6A 3B4",
+   "lat": 43.716762,
+   "lng": -79.44719,
+   "hours": "Monday to Friday, 8:30 a.m. to 4:00 p.m.",
+   "url": "https://offices.service.canada.ca/en/Office/3538",
+   "passportPickup": false
+  },
+  {
+   "posui": 3589,
+   "name": "Toronto – Etobicoke Service Canada Centre",
+   "street": "5353 Dundas Street West, Suite 101",
+   "postal": "M9B 6H8",
+   "lat": 43.636768,
+   "lng": -79.539037,
+   "hours": "Monday to Friday, 8:30 a.m. to 4:00 p.m.",
+   "url": "https://offices.service.canada.ca/en/Office/3589",
+   "passportPickup": false
+  },
+  {
+   "posui": 3591,
+   "name": "Toronto – College Street Service Canada Centre",
+   "street": "559 College Street, Suite 100",
+   "postal": "M6G 1A9",
+   "lat": 43.655233,
+   "lng": -79.412216,
+   "hours": "Monday to Friday, 8:30 a.m. to 4:00 p.m.",
+   "url": "https://offices.service.canada.ca/en/Office/3591",
+   "passportPickup": false
+  },
+  {
+   "posui": 3246,
+   "name": "Toronto – Malvern Service Canada Centre",
+   "street": "31 Tapscott Road, Unit 31 (Malvern Town Centre)",
+   "postal": "M1B 4Y7",
+   "lat": 43.806777,
+   "lng": -79.222026,
+   "hours": "Monday to Friday, 8:30 a.m. to 4:00 p.m.",
+   "url": "https://offices.service.canada.ca/en/Office/3246",
+   "passportPickup": false
+  },
+  {
+   "posui": 3588,
+   "name": "Toronto – West Humber Service Canada Centre",
+   "street": "2291 Kipling Avenue, Unit 114",
+   "postal": "M9W 4L6",
+   "lat": 43.729297,
+   "lng": -79.573906,
+   "hours": "Monday to Friday, 8:30 a.m. to 4:00 p.m.",
+   "url": "https://offices.service.canada.ca/en/Office?posui=3588",
+   "passportPickup": false
+  },
+  {
+   "posui": 3002,
+   "name": "Toronto Service Canada Centre – Passport Services",
+   "street": "74 Victoria Street, Suite 300",
+   "postal": "M5C 2A5",
+   "lat": 43.651291,
+   "lng": -79.377782,
+   "hours": "Monday to Friday, 8:30 a.m. to 4:00 p.m.",
+   "passportOnly": true,
+   "phone": "1-800-567-6868",
+   "url": "https://offices.service.canada.ca/en/Office/3002",
+   "passportPickup": true
+  }
+ ],
+ "phoneNote": "1 800 O-Canada (1-800-622-6232), Service Canada's general line, listed with the offices' direct phone services"
+}

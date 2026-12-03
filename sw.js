@@ -1,6 +1,6 @@
 /* BETWEEN service worker: keeps the app and data usable on weak connections.
  * App shell and data: network first, cached copy as fallback. Map tiles: not cached here. */
-const CACHE = "between-v13";
+const CACHE = "between-v14";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon.svg", "data/sources.json", "data/postal.json"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

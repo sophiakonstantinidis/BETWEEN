@@ -270,6 +270,149 @@
    "exclusions": {
     "Duplicate record (same name and address)": 39
    }
+  },
+  {
+   "id": "hospitals",
+   "title": "Ministry of Health Service Provider Locations – Hospitals",
+   "publisher": "Ontario Ministry of Health (Ontario GeoHub / Land Information Ontario)",
+   "url": "https://data.ontario.ca/dataset/ministry-of-health-service-provider-locations-mohserlo",
+   "urlVerified": true,
+   "licence": "Open Government Licence – Ontario",
+   "format": "ArcGIS map service query (JSON), WGS84",
+   "file": "LIO_Open09/MapServer/26 – Toronto records",
+   "downloaded": "2026-12-02",
+   "use": "Map layer of hospital sites in Toronto. Hospitals with a checked emergency department are marked.",
+   "limitations": [
+    "Ontario says these locations are for planning purposes and should not be used for operational or navigation purposes. BETWEEN shows them with a note to confirm before you go.",
+    "The Ministry file has no phone numbers, websites or opening hours. BETWEEN doesn't add any it hasn't checked.",
+    "The Ministry updates the dataset about once a year, so recent openings, moves and closures may be missing.",
+    "Postal codes with obvious errors (for example a Waterloo-area code on a Toronto address) are not shown.",
+    "Some records had spelling mistakes in street names (for example 'Bathrust', 'Stelles', 'Eglington'); BETWEEN corrects these. Postal codes that don't match the pin location are not shown.",
+    "The Ministry lists every kind of hospital, including rehabilitation, mental health, complex care, hospice, private surgical and specialty hospitals. Not every hospital has an emergency department.",
+    "Scarborough General Hospital's address is listed as 3030 Lawrence Avenue East in the Ministry file; BETWEEN uses 3050 Lawrence Avenue East, as shown on Scarborough Health Network's website (checked 2026-12-02)."
+   ],
+   "recordsInFile": 39,
+   "recordsShown": 39,
+   "recordsWithoutMapPin": 0,
+   "exclusions": {},
+   "postalCodesHidden": 0
+  },
+  {
+   "id": "chc",
+   "title": "Ministry of Health Service Provider Locations – Community Health Centres",
+   "publisher": "Ontario Ministry of Health (Ontario GeoHub / Land Information Ontario)",
+   "url": "https://data.ontario.ca/dataset/ministry-of-health-service-provider-locations-mohserlo",
+   "urlVerified": true,
+   "licence": "Open Government Licence – Ontario",
+   "format": "ArcGIS map service query (JSON), WGS84",
+   "file": "LIO_Open09/MapServer/26 – Toronto records",
+   "downloaded": "2026-12-02",
+   "use": "Map layer of community health centre main sites and satellite sites in Toronto.",
+   "limitations": [
+    "Ontario says these locations are for planning purposes and should not be used for operational or navigation purposes. BETWEEN shows them with a note to confirm before you go.",
+    "The Ministry file has no phone numbers, websites or opening hours. BETWEEN doesn't add any it hasn't checked.",
+    "The Ministry updates the dataset about once a year, so recent openings, moves and closures may be missing.",
+    "Postal codes with obvious errors (for example a Waterloo-area code on a Toronto address) are not shown.",
+    "Some records had spelling mistakes in street names (for example 'Bathrust', 'Stelles', 'Eglington'); BETWEEN corrects these. Postal codes that don't match the pin location are not shown.",
+    "Many community health centres serve people who are registered with them or who live in a certain area. Call before you go."
+   ],
+   "recordsInFile": 53,
+   "recordsShown": 53,
+   "recordsWithoutMapPin": 0,
+   "exclusions": {},
+   "postalCodesHidden": 2
+  },
+  {
+   "id": "pharmacies",
+   "title": "Ministry of Health Service Provider Locations – Retail pharmacies",
+   "publisher": "Ontario Ministry of Health (Ontario GeoHub / Land Information Ontario)",
+   "url": "https://data.ontario.ca/dataset/ministry-of-health-service-provider-locations-mohserlo",
+   "urlVerified": true,
+   "licence": "Open Government Licence – Ontario",
+   "format": "ArcGIS map service query (JSON), WGS84",
+   "file": "LIO_Open09/MapServer/26 – Toronto records",
+   "downloaded": "2026-12-02",
+   "use": "Map layer of retail pharmacies in Toronto. Loaded only when you turn on Pharmacies.",
+   "limitations": [
+    "Ontario says these locations are for planning purposes and should not be used for operational or navigation purposes. BETWEEN shows them with a note to confirm before you go.",
+    "The Ministry file has no phone numbers, websites or opening hours. BETWEEN doesn't add any it hasn't checked.",
+    "The Ministry updates the dataset about once a year, so recent openings, moves and closures may be missing.",
+    "Postal codes with obvious errors (for example a Waterloo-area code on a Toronto address) are not shown.",
+    "Some records had spelling mistakes in street names (for example 'Bathrust', 'Stelles', 'Eglington'); BETWEEN corrects these. Postal codes that don't match the pin location are not shown.",
+    "Hospital outpatient dispensaries are not included."
+   ],
+   "recordsInFile": 1036,
+   "recordsShown": 1033,
+   "recordsWithoutMapPin": 0,
+   "exclusions": {
+    "Outside the City of Toronto": 2,
+    "Location doesn't match the address": 1
+   },
+   "postalCodesHidden": 15
+  },
+  {
+   "id": "emergency",
+   "title": "Toronto emergency departments – checked by BETWEEN",
+   "publisher": "Each hospital's own website (and Ontario Health atHome's health services directory where noted)",
+   "url": "https://www.ontario.ca/page/time-spent-emergency-department",
+   "urlVerified": true,
+   "format": "Hand-checked list",
+   "file": "tools/sources/verified/emergency.json",
+   "downloaded": "2026-12-02",
+   "use": "Map layer of the 15 hospital emergency departments in Toronto, including SickKids (children) and CAMH (mental health).",
+   "limitations": [
+    "No open dataset says which hospitals have an emergency department, so BETWEEN checked each one by hand on the hospital's website.",
+    "BETWEEN never shows wait times or whether a department is busy or open right now. Hours are shown only when the hospital or Ontario Health atHome states them.",
+    "Coverage: these 15 are every emergency department with a Toronto address in Ontario Health atHome's Toronto Central, Central and Central West directories (checked 2026-12-02).",
+    "Not included because they have no emergency department: Women's College Hospital, the Queensway Health Centre (urgent care only), CAMH's College Street site (its emergency department is on Queen Street), Humber River's Finch and Church sites, North York General's Branson site, and rehabilitation, complex care, hospice, surgical and specialty hospitals.",
+    "Recheck every 3 months."
+   ],
+   "recordsInFile": 15,
+   "recordsShown": 15,
+   "recordsWithoutMapPin": 0,
+   "exclusions": {}
+  },
+  {
+   "id": "serviceontario",
+   "title": "ServiceOntario locations – Toronto",
+   "publisher": "Government of Ontario (ontario.ca)",
+   "url": "https://www.ontario.ca/locations/serviceontario/all-locations",
+   "urlVerified": true,
+   "format": "Copied from official location pages",
+   "file": "tools/sources/verified/serviceontario.json",
+   "downloaded": "2026-12-02",
+   "use": "Map layer of the 20 ServiceOntario offices in Toronto with hours, phone numbers and the main services offered.",
+   "limitations": [
+    "Not an open dataset: BETWEEN copied the details from ontario.ca's location pages and the hours those pages use.",
+    "Hours are the regular weekly hours on the day they were checked. They can change on holidays or at short notice. Check the office page before you go.",
+    "Not every office offers every service. Use the office page to confirm a service before you visit.",
+    "Recheck every 3 months."
+   ],
+   "recordsInFile": 20,
+   "recordsShown": 20,
+   "recordsWithoutMapPin": 0,
+   "exclusions": {}
+  },
+  {
+   "id": "servicecanada",
+   "title": "Service Canada Centres – Toronto",
+   "publisher": "Government of Canada – Service Canada",
+   "url": "https://offices.service.canada.ca/en/OfficesInProvince/ON",
+   "urlVerified": true,
+   "format": "Copied from official office pages",
+   "file": "tools/sources/verified/servicecanada.json",
+   "downloaded": "2026-12-02",
+   "use": "Map layer of the 8 Service Canada Centres in Toronto and the downtown passport office, with hours and passport services.",
+   "limitations": [
+    "Not an open dataset: BETWEEN checked each office's page in Service Canada's office finder on 2026-12-02 (addresses, hours, holiday notices, passport services).",
+    "The phone number shown is Service Canada's general line (1 800 O-Canada). Passport services have their own number.",
+    "Pin positions were placed once from each official street address using OpenStreetMap's address search, then checked against the postal area.",
+    "Hours can change on holidays. Check the office page before you go. Recheck every 3 months."
+   ],
+   "recordsInFile": 9,
+   "recordsShown": 9,
+   "recordsWithoutMapPin": 0,
+   "exclusions": {}
   }
  ]
 }

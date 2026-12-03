@@ -414,7 +414,7 @@ const LAYERS = {
   washrooms: { title: "Washrooms", color: "#0E6E6B", glyph: "WC" },
   libraries: { title: "Libraries", color: "#3B4FA0", glyph: "L" },
   wifi: { title: "Free Wi-Fi", color: "#6A3FA0", glyph: "W" },
-  cooling: { title: "Cool spaces (summer)", color: "#1F7FB8", glyph: "C", seasonal: true },
+  cooling: { title: "Cool spaces (summer)", color: "#1A6FA3", glyph: "C", seasonal: true },
   earlyon: { title: "EarlyON centres", color: "#B8541F", glyph: "E" },
   childcare: { title: "Licensed child care", color: "#A0336A", glyph: "K" },
   ltc: { title: "Long-term care", color: "#5B6B1E", glyph: "LT" },
@@ -422,7 +422,33 @@ const LAYERS = {
   presto: { title: "PRESTO access", color: "#2C6E2F", glyph: "P" },
   pops: { title: "Public spaces (POPS)", color: "#566370", glyph: "S" },
   worship: { title: "Places of worship", color: "#8C5A12", glyph: "PW" },
+  // Added 2026-12-02. src: where the records come from (shown on each place and on the Sources page).
+  hospitals: { title: "Hospitals", color: "#B3261E", glyph: "H", src: "moh", level: "provincial" },
+  emergency: { title: "Emergency departments", color: "#7A1712", glyph: "ER", src: "ed", level: "provincial" },
+  chc: { title: "Community health centres", color: "#0B6E8A", glyph: "CH", src: "moh", level: "provincial" },
+  pharmacies: { title: "Pharmacies", color: "#335C67", glyph: "Rx", src: "moh", level: "provincial" },
+  serviceontario: { title: "ServiceOntario", color: "#4B3A8C", glyph: "SO", src: "so", level: "provincial" },
+  servicecanada: { title: "Service Canada", color: "#9E2A4F", glyph: "SC", src: "sc", level: "federal" },
 };
+// Map sources other than City of Toronto open data, checked 2026-12-02 (see tools/build_health.py).
+const LAYER_SOURCES = {
+  moh: { label: "Ontario Ministry of Health open data (Service Provider Locations)", date: "2026-12-02", note: "Updated yearly. Ontario says these locations are for planning, not navigation. Confirm before you go." },
+  ed: { label: "Checked by BETWEEN on each hospital's website", date: "2026-12-02", note: "Recheck every 3 months." },
+  so: { label: "ontario.ca ServiceOntario location pages", date: "2026-12-02", note: "Hours can change on holidays." },
+  sc: { label: "Service Canada office finder (canada.ca)", date: "2026-12-02", note: "Hours can change on holidays." },
+};
+// Maps shortcuts: place types for a need. `cat` keeps the old #/maps?cat= link for that category.
+const MAP_SHORTCUTS = [
+  { id: "hygiene", cat: "hygiene", layers: ["washrooms"] },
+  { id: "safe", cat: "safe", layers: ["libraries", "pops", "cooling"] },
+  { id: "tech", cat: "tech", layers: ["wifi", "libraries"] },
+  { id: "family", cat: "family", layers: ["earlyon", "childcare"] },
+  { id: "seniors", cat: "seniors", layers: ["ltc", "retirement"] },
+  { id: "transit", cat: "transit", layers: ["presto"] },
+  { id: "faith", cat: "faith", layers: ["worship"] },
+  { id: "health", layers: ["emergency", "hospitals", "chc", "pharmacies"] },
+  { id: "gov", layers: ["serviceontario", "servicecanada"] },
+];
 
 /* ------------------------------------------------------------------ Navigator workflows */
 const NAVIGATOR = [
@@ -537,7 +563,7 @@ const NAVIGATOR = [
   },
 ];
 
-window.BETWEEN_CONTENT = { CHECKED, LEVELS, URGENT, SERVICES, GUIDES, JOURNEY, RESOURCE_CATS, LAYERS, NAVIGATOR };
+window.BETWEEN_CONTENT = { CHECKED, LEVELS, URGENT, SERVICES, GUIDES, JOURNEY, RESOURCE_CATS, LAYERS, LAYER_SOURCES, MAP_SHORTCUTS, NAVIGATOR };
 
 /* ------------------------------------------------------------------ Resources directory: apps & platforms
  * Each entry checked on TOOLS_CHECKED against the sources listed. cost: "free" | "paid" | "mixed".

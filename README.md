@@ -67,6 +67,30 @@ Inside the Claude preview the app uses the viewer's own Claude connection instea
 
 Every input record is either written to a layer or counted as an exclusion with a reason. The script stops if any record goes missing.
 
+### Health and government-office layers (added 2026-12-02)
+
+These come from `tools/build_health.py`. Its inputs live in `tools/sources/` and are never published:
+
+| Layer | Source | Records | Refresh |
+|---|---|---|---|
+| Hospitals, Community health centres, Pharmacies | Ontario Ministry of Health Service Provider Locations (Open Government Licence – Ontario) | 39, 53, 1,033 | **Once a year**, after the Ministry's yearly update (the record was last changed Oct 16, 2026) |
+| Emergency departments | Checked by hand on each hospital's website (`tools/sources/verified/emergency.json`); coverage checked against Ontario Health atHome's Toronto Central, Central and Central West emergency department directories | 15 | **Every 3 months** |
+| ServiceOntario | ontario.ca location pages (`tools/sources/verified/serviceontario.json`) | 20 | **Every 3 months** |
+| Service Canada | Service Canada office finder (`tools/sources/verified/servicecanada.json`) | 9 | **Every 3 months** |
+
+To refresh:
+1. **Ministry data:** in a normal browser, open the Ministry map service query for Toronto (Hospital, Community Health Centre, Retail Pharmacy), save the JSON, and replace `tools/sources/moh/mohserlo-toronto.json` (same field order). The build computer has no internet, which is why this is a browser step.
+2. **Checked lists:** open each official page listed in the JSON file. Update anything that changed (address, phone, hours, emergency department status, offices opened or closed), then change `checked` to today's date. Never add hours a page doesn't state.
+3. Run `python3 -I tools/build_health.py .`, then the usual `build_app.py`, `build_site.sh` and the tests. Read the printed counts. Any record left out is listed with its reason on the Sources page.
+4. Change the dates in `LAYER_SOURCES` in `src/content.js` to match.
+5. The Service Canada office finder may block automated browsers, so check it by hand.
+
+### Future maintenance task: native-speaker translation review
+
+The 2026-12-02 Maps labels and notices (49 strings) were translated into 20 languages without a native speaker's review. The 911 and 9-8-8 numbers are checked automatically in every language. Before the next major release, ask a community reviewer for each language to read the Maps page (and Ask Between and Help Me Understand), starting with the less common ones: Punjabi, Tamil, Telugu, Malayalam, Somali, Tagalog, Farsi and Arabic. Record who reviewed which language and when, and fix any wording in `src/i18n.js` (the `MAPS_TR` and `MAPS_DESC` blocks).
+
+Known data issues the script fixes: street spelling mistakes (Bathrust, Stelles, Eglington and others), wrong postal codes (hidden when they don't match the pin), Scarborough General's address (3050 Lawrence Ave E, per Scarborough Health Network), and 3 pharmacies left out (2 outside Toronto, 1 pin about 6 km from its address).
+
 ## Testing
 
 The test suite, `tools/e2e.py`, runs in headless Chrome with Playwright and covers 330 checks. They include:
@@ -92,7 +116,8 @@ The test suite, `tools/e2e.py`, runs in headless Chrome with Playwright and cove
 ## Known limitations and next steps
 
 - **Shelters:** the shelter files provided are from 2012, so they aren't mapped. Adding *Daily Shelter & Overnight Service Occupancy & Capacity* would allow a current layer. It would show last-reported dates and never claim a bed is available.
-- **Food programs, warming centres, showers:** there's no official dataset for these among the files used, so BETWEEN points to 211 and Daily Bread instead.
+- **Food programs, warming centres, showers:** there's no official dataset for these among the files used, so BETWEEN points to 211 and Daily Bread instead. A permission request to Daily Bread Food Bank for its agency locations is drafted, not sent.
+- **Walk-in clinics and Employment Ontario offices:** no reliable, freely usable location data, so Maps links to Health811 and the Employment Ontario finder instead.
 - **Translations:** the interface is in English, French, Spanish, Chinese and Portuguese. Guides are English only, and the app says so.
 - **Dataset links:** some source links point to the Open Data catalogue search, because their exact dataset page addresses haven't been confirmed. The Data Sources page marks which ones.
 - **Typeface:** loaded from Google Fonts, with a system-font fallback. Self-host it for extra privacy.
