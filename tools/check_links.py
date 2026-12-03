@@ -50,7 +50,7 @@ import urllib.parse
 import urllib.request
 
 ROOT = __file__.rsplit("/tools/", 1)[0]
-SOURCE_FILES = ["src/content.js", "src/app.js", "src/i18n.js", "src/resume.js", "src/map.js", "data/sources.json"]
+SOURCE_FILES = ["src/content.js", "src/app.js", "src/understand.js", "src/i18n.js", "src/resume.js", "src/map.js", "data/sources.json"]
 SKIP = ("http://www.w3.org/2000/svg", "tile.openstreetmap.org/{", "fonts.googleapis.com", "fonts.gstatic.com", "${")
 URL_RE = re.compile(r"https?://[^\s\"'`<>\\]+")
 HEADERS = {

@@ -10,4 +10,6 @@ mkdir -p dist
 cp index.html sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png dist/
 mkdir -p dist/screenshots && cp screenshots/*.png dist/screenshots/
 cp -R data dist/data
+# PDF.js for Help Me Understand (reads PDFs inside the visitor's browser; loaded only when a PDF is chosen).
+mkdir -p dist/vendor && cp -R vendor/pdfjs dist/vendor/pdfjs
 echo "Built dist/ with $(find dist -type f | wc -l | tr -d ' ') public files."

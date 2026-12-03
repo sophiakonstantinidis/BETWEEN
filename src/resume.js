@@ -1,6 +1,6 @@
   /* ================================================================ Resume builder (added 2026-11-26)
    * Everything stays in this browser (S.resume, saved with the rest of Between's on-device data).
-   * Nothing is sent anywhere unless the person presses an "Improve with Between AI" button and agrees,
+   * Nothing is sent anywhere unless the person presses an "Improve with Ask Between" button and agrees,
    * and then only the text shown in that confirmation is sent. One layout engine draws both the
    * on-screen preview (SVG) and the downloaded PDF, so they always match. */
   Object.assign(IC, {
@@ -189,11 +189,11 @@
 
   /* ---------------- Optional AI help, only with consent */
   async function rbAI(what, prompt, shownText) {
-    const ok = await confirmIt("Send this to Between AI?", `<p>To ${esc(what)}, Between will send <strong>only the text below</strong> to Between AI (powered by Claude, made by Anthropic). Between doesn't save it. Nothing else from your resume is sent.</p>
+    const ok = await confirmIt("Send this to Ask Between?", `<p>To ${esc(what)}, Between will send <strong>only the text below</strong> to Ask Between (powered by Claude, made by Anthropic). Between doesn't save it. Nothing else from your resume is sent.</p>
       <div class="code-box" style="max-height:180px;overflow:auto;white-space:pre-wrap;margin-top:8px">${esc(shownText)}</div>
-      <p class="small muted" style="margin-top:8px">Remove anything you don't want to share before sending, such as names, phone numbers or addresses. Always check the result: AI can make mistakes.</p>`, "Send to Between AI");
+      <p class="small muted" style="margin-top:8px">Remove anything you don't want to share before sending, such as names, phone numbers or addresses. Always check the result: AI can make mistakes.</p>`, "Send to Ask Between");
     if (!ok) return null;
-    toast("Asking Between AI…");
+    toast("Asking Ask Between…");
     const ask = `${prompt}\n\nRules: Write for a Canadian resume in plain, professional English. Use only facts in the text. Never invent employers, dates, numbers, credentials or results; where a number would help, write [add number]. Reply with the result only, no introduction.\n\nTEXT:\n${shownText}`;
     try {
       if (window.claude) {
@@ -202,8 +202,8 @@
       }
       const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task: "resume", messages: [{ role: "user", content: ask }] }) });
       if (r.ok) { const j = await r.json(); if (j.reply) return j.reply.trim(); }
-      toast(r.status === 429 ? "Between AI is busy. Try again in a minute, or use the built-in helper." : "Between AI isn't connected here. The built-in helper works without it.");
-    } catch (e) { toast(e && e.code === "not_granted" ? "Between AI wasn't allowed. The built-in helper still works." : "Between AI isn't available right now. The built-in helper still works."); }
+      toast(r.status === 429 ? "Ask Between is busy. Try again in a minute, or use the built-in helper." : "Ask Between isn't connected here. The built-in helper works without it.");
+    } catch (e) { toast(e && e.code === "not_granted" ? "Ask Between wasn't allowed. The built-in helper still works." : "Ask Between isn't available right now. The built-in helper still works."); }
     return null;
   }
 
@@ -213,7 +213,7 @@
   const RB_PRIVACY = () => `<details class="card rb-privacy" ${rbHas() ? "" : "open"}><summary><strong>How your resume information is stored</strong></summary>
     <ul class="plain small" style="margin-top:8px">
       <li><strong>Where it's kept:</strong> only in this browser on this device${isShared() ? ". Shared Computer Mode is on, so it's cleared when you end the session or close the browser" : ", so you can come back and keep editing"}.</li>
-      <li><strong>Does it leave your device?</strong> No. Between doesn't send your resume anywhere or keep a copy. The only exception is an "Improve with Between AI" button: if you press one and agree, only the text shown to you is sent, so the AI can rewrite it.</li>
+      <li><strong>Does it leave your device?</strong> No. Between doesn't send your resume anywhere or keep a copy. The only exception is an "Improve with Ask Between" button: if you press one and agree, only the text shown to you is sent, so the AI can rewrite it.</li>
       <li><strong>Progress Codes</strong> don't include your resume.</li>
       <li><strong>To delete it:</strong> use "Delete my resume" below, or Profile › Delete everything.</li>
       <li><strong>On a shared or public computer:</strong> turn on Shared Computer Mode in Profile first, and delete your resume after you download it.</li>
@@ -276,7 +276,7 @@
           <div class="row" style="margin-top:10px"><button type="button" class="btn sm" id="hsGo">${icon("wand", 16)} Write a draft</button></div>
           <div id="hsOut"></div>
         </details>
-        <div class="row" style="margin-top:12px"><button type="button" class="btn ghost sm" id="sumAI">${icon("wand", 16)} Improve with Between AI</button><span class="small muted">Optional. Asks before sending anything.</span></div>
+        <div class="row rb-ai" style="margin-top:12px"><button type="button" class="btn ghost sm" id="sumAI">${icon("wand", 16)} Improve with Ask Between</button><span class="small muted">Optional. Asks before sending anything.</span></div>
       </section>`;
       bindSimple(body);
       $$(".hsS", body).forEach((c) => (c.onchange = () => { const on = $$(".hsS:checked", body); if (on.length > 3) { c.checked = false; toast("Pick up to 3"); } }));
@@ -289,7 +289,7 @@
         const txt = $("#sum").value.trim();
         if (!txt) { toast("Write a few words first, or use the built-in helper."); return; }
         const r = await rbAI("improve your summary", "Rewrite this resume summary to be clear and professional, in 2 to 3 sentences.", txt);
-        if (r) { $("#hsOut").innerHTML = `<div class="rb-suggest"><p class="small"><strong>Between AI suggestion</strong> (check it before using):</p><p>${esc(r)}</p><div class="row"><button type="button" class="btn sm" id="aiUse">Use this</button></div></div>`; $("details.rb-helper", body).open = true; $("#aiUse").onclick = () => { $("#sum").value = r; d.summary = r; rbSave(true); }; }
+        if (r) { $("#hsOut").innerHTML = `<div class="rb-suggest"><p class="small"><strong>Ask Between suggestion</strong> (check it before using):</p><p>${esc(r)}</p><div class="row"><button type="button" class="btn sm" id="aiUse">Use this</button></div></div>`; $("details.rb-helper", body).open = true; $("#aiUse").onclick = () => { $("#sum").value = r; d.summary = r; rbSave(true); }; }
       };
     }
 
@@ -312,7 +312,7 @@
           <details class="rb-helper"><summary><strong>${icon("wand", 16)} Not sure what to write? Describe it in your own words</strong></summary>
             <p class="small muted" style="margin-top:6px">Think about: What did you do on a normal day? Who did you help? What tools or equipment did you use? Did you train anyone, save time or money, or get good feedback? Numbers help, like how many customers a day.</p>
             <div class="field"><label for="${listKey}-no-${e.id}">Your notes</label><textarea id="${listKey}-no-${e.id}" rows="3" placeholder="e.g., ${esc(RB_EXP_EX[e.kind || "job"] || RB_EXP_EX.job)}"></textarea></div>
-            <div class="row"><button type="button" class="btn sm" data-bul>${icon("wand", 16)} Turn into bullet points</button><button type="button" class="btn ghost sm" data-ai>Improve with Between AI</button></div>
+            <div class="row"><button type="button" class="btn sm" data-bul>${icon("wand", 16)} Turn into bullet points</button><button type="button" class="btn ghost sm rb-ai" data-ai>Improve with Ask Between</button></div>
             <div class="rb-out"></div>
           </details>
         </article>`).join("")}</div>
@@ -345,7 +345,7 @@
           const notes = $(`#${listKey}-no-${e.id}`, art).value.trim() || e.bullets || "";
           if (!notes.trim()) { toast("Write a few words about what you did first."); return; }
           const r = await rbAI("write bullet points", `Turn these notes about a ${RB_KINDS[e.kind || "job"] ? RB_KINDS[e.kind || "job"].toLowerCase() : "role"}${e.title ? ` (${e.title})` : ""} into 3 to 5 resume bullet points that start with action verbs, in ${e.current ? "present" : "past"} tense. One per line, no bullet symbols.`, notes);
-          if (r) offer(r.split(/\n+/).map((l) => l.replace(/^\s*[-*•\d.)]+\s*/, "").trim()).filter(Boolean), "Between AI suggestions");
+          if (r) offer(r.split(/\n+/).map((l) => l.replace(/^\s*[-*•\d.)]+\s*/, "").trim()).filter(Boolean), "Ask Between suggestions");
         };
       });
       $(`[data-add=${listKey}]`, root).onclick = () => { list.push({ id: rid(), kind: opts.kinds ? "job" : undefined, title: "", org: "", location: "", start: "", end: "", current: false, bullets: "" }); rbSave(true); rbRefresh(); setTimeout(() => { const all = $$(`[data-list=${listKey}] .rb-entry`); const last = all[all.length - 1]; last && $("input", last)?.focus(); }, 50); };
@@ -448,12 +448,12 @@
             ${strong.length ? `<li>Your most relevant entries: ${strong.slice(0, 3).map((e) => `<strong>${esc(e.title || "untitled")}</strong>`).join(", ")}. Move them higher with the arrows in <a href="#/resume?step=experience">Work experience</a>.</li>` : `<li>Add bullet points that show the skills this job asks for in <a href="#/resume?step=experience">Work experience</a> or <a href="#/resume?step=volunteer">Volunteer and projects</a>.</li>`}
             <li>Use the same words as the posting where they're true for you. Many employers use software that scans for them.</li>
           </ul>
-          <div class="row" style="margin-top:12px"><button type="button" class="btn ghost sm" id="tgAI">${icon("wand", 16)} Ask Between AI for a tailored summary</button></div><div id="tgAIOut"></div>`;
+          <div class="row rb-ai" style="margin-top:12px"><button type="button" class="btn ghost sm" id="tgAI">${icon("wand", 16)} Ask Ask Between for a tailored summary</button></div><div id="tgAIOut"></div>`;
         $$("[data-addk]", body).forEach((b) => (b.onclick = () => { if (!d.skills.includes(b.dataset.addk)) d.skills.push(b.dataset.addk); rbSave(true); toast(`Added ${b.dataset.addk} to your skills`); run(); }));
         $("#tgAI").onclick = async () => {
           const shown = `JOB POSTING:\n${job.slice(0, 2400)}\n\nMY CURRENT SUMMARY:\n${d.summary || "(none)"}\n\nMY SKILLS:\n${d.skills.join(", ") || "(none)"}`;
           const res = await rbAI("suggest a summary for this job", "Write a 2 to 3 sentence resume summary tailored to this job posting, using only the person's current summary and skills.", shown);
-          if (res) { $("#tgAIOut").innerHTML = `<div class="rb-suggest"><p class="small"><strong>Between AI suggestion</strong> (check it before using):</p><p>${esc(res)}</p><div class="row"><button type="button" class="btn sm" id="tgUse">Replace my summary with this</button></div></div>`; $("#tgUse").onclick = () => { d.summary = res; rbSave(true); toast("Summary updated"); }; }
+          if (res) { $("#tgAIOut").innerHTML = `<div class="rb-suggest"><p class="small"><strong>Ask Between suggestion</strong> (check it before using):</p><p>${esc(res)}</p><div class="row"><button type="button" class="btn sm" id="tgUse">Replace my summary with this</button></div></div>`; $("#tgUse").onclick = () => { d.summary = res; rbSave(true); toast("Summary updated"); }; }
         };
       };
       $("#tgGo").onclick = run;

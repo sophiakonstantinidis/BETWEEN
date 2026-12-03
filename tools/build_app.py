@@ -10,6 +10,8 @@ for token, name in [("/*__CSS__*/", "styles.css"), ("/*__CONTENT__*/", "content.
         rb = src("resume.js").replace("/*__PDF_WIDTHS__*/", src("pdf-widths.js"))
         assert "/*__RESUME__*/" in body, "app.js needs the /*__RESUME__*/ marker"
         body = body.replace("/*__RESUME__*/", rb)
+        assert "/*__UNDERSTAND__*/" in body, "app.js needs the /*__UNDERSTAND__*/ marker"
+        body = body.replace("/*__UNDERSTAND__*/", src("understand.js"))
     html = html.replace(token, body)
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(html)
 # Share the AI instructions with the serverless function so both providers behave the same.

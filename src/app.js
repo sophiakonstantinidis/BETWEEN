@@ -97,6 +97,11 @@
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
     sms: '<path d="M4 5h16v11H9l-5 4z"/>',
     ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+    camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>',
+    paste: '<rect x="6" y="4.5" width="12" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5M9 11h6M9 15h4"/>',
+    next: '<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6"/>',
     warm: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
   };
   const isInstalled = () => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch { return false; } };
@@ -194,6 +199,8 @@
   for (const s of C.SERVICES) INDEX.push({ type: "service", id: s.id, title: s.name, level: s.level, text: [s.name, s.desc, s.eligibility, s.next, ...(s.cats || [])].join(" ").toLowerCase() });
   for (const x of C.TOOLS || []) INDEX.push({ type: "tool", id: x.id, title: x.name, level: null, text: [x.name, x.what, x.who, x.fees, x.where, x.cat].join(" ").toLowerCase() });
   for (const n of C.NAVIGATOR) INDEX.push({ type: "nav", id: n.id, title: n.title, level: null, text: [n.title, n.blurb].join(" ").toLowerCase() });
+  // Benefits & Grants pages (Ask Between's basic helper and Help Me Understand can suggest them).
+  for (const b of C.BENEFITS || []) INDEX.push({ type: "benefit", id: "b:" + b.id, title: b.name, level: b.level, text: [b.name, b.short, b.lead].join(" ").toLowerCase() });
   function searchContent(q, limit = 8) {
     const ql = q.toLowerCase();
     const boost = {};
@@ -298,6 +305,8 @@
         if (seq !== renderSeq) return; // a newer page was opened while this one was loading
         markNav(path);
         if (!/^\/(ended)?$/.test(path)) { S.lastRoute = hash; save(); }
+        // Optional AI buttons (resume builder) are hidden when no AI service is set up, so nothing shown is non-working.
+        if (path.startsWith("/resume")) checkAI().then(() => document.documentElement.classList.toggle("no-ai", aiMode === "basic"));
         const h = main.querySelector("h1");
         if (h && booted) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
         booted = true;
@@ -378,7 +387,7 @@
     { n: "988", key: "n988", sms: true, url: "https://988.ca/", host: "988.ca" },
   ];
   route(/^\/$/, async (el) => {
-    // Starting points open a real Between AI conversation with that message.
+    // Starting points open an Ask Between conversation with that message.
     const quick = ["q_housing2", "q_job", "q_bills", "q_food2", "q_id", "q_health", "q_new", "q_start"];
     const open = S.tasks.filter((tk) => tk.steps.some((s) => !s.done));
     open.sort((a, b) => (a.due || "9999") .localeCompare(b.due || "9999"));
@@ -1296,7 +1305,9 @@
   }
   const canSpeak = () => !!(capReady.tts || window.speechSynthesis);
 
-  /* ================================================================ Between AI */
+  /* ================================================================ Ask Between (free basic helper; an AI provider is used only if the site owner sets one up) */
+  // Words that suggest the person has a letter, notice or form (English, French, Spanish, Portuguese, Chinese).
+  const DOC_WORDS = /\b(letters?|notices?|forms?|documents?|mail|envelope|paperwork|bill|invoice|lettre|avis|formulaire|courrier|carta|aviso|formulario|correspondencia|notifica[cç][aã]o)\b|信|通知|表格|文件/;
   const CRISIS = /\b(suicid\w*|kill (myself|me)|end (my|it all)|want to die|hurt(ing)? myself|self[- ]harm|overdos\w*|not safe at home|he hits me|she hits me|being abused|emergency)\b/i;
   let chat = []; // the active conversation: kept in memory only, never saved to storage
   let aiMode = null; // "claude" (preview) | "server" (public site) | "basic" (nothing connected)
@@ -1318,10 +1329,22 @@
     const topic = params.get("topic");
     const ask = params.get("ask");
     if (ask) history.replaceState(null, "", "#/ai");
-    el.innerHTML = `<h1>${esc(t("ai_title"))}</h1><p class="muted">${esc(t("ai_desc"))}</p>
+    el.innerHTML = `<h1>${esc(t("ab_title"))}</h1><p class="muted">${esc(t("ab_desc"))}</p>
+      <div class="chat ab-chat">
+      <div class="ab-secs" id="abSecs">
+        <button type="button" class="ab-sec sage" id="abTalk">${icon("sms", 22)}<span class="ab-txt"><strong>${esc(t("ab_talk"))}</strong><span>${esc(t("ab_talk_d"))}</span></span></button>
+        <a class="ab-sec lav" href="#/ai/understand">${icon("doc", 22)}<span class="ab-txt"><strong>${esc(t("hu_title"))}</strong><span>${esc(t("ab_hu_d"))}</span></span></a>
+        <details class="ab-sec beige" id="abNext"><summary>${icon("next", 22)}<span class="ab-txt"><strong>${esc(t("ab_next"))}</strong><span>${esc(t("ab_next_d"))}</span></span></summary>
+          <ul class="ab-next-links">
+            <li><a href="#/navigator/benefits-check">${esc(t("ab_next_check"))}</a></li>
+            <li><a href="#/resources/benefits">${esc(t("ab_next_benefits"))}</a></li>
+            <li><a href="#/journey">${esc(t("ab_next_journey"))}</a></li>
+            <li><a href="#/journey#tools">${esc(t("guided_tools"))}</a></li>
+          </ul>
+        </details>
+      </div>
       <div id="aiBanner"></div>
-      <div class="chat">
-        <p class="small muted">${esc(t("ai_note"))} The conversation is kept only while this page is open. It isn't saved to your profile.</p>
+        <p class="small muted" id="aiNote">${esc(t("ab_private"))}</p>
         <div class="msgs" id="msgs" aria-live="polite" aria-relevant="additions"></div>
         <form class="composer" id="cf">
           <label class="sr" for="ci">${esc(t("ai_ph"))}</label>
@@ -1330,15 +1353,18 @@
           <button class="icon-btn send" aria-label="${esc(t("send"))}">${icon("send", 22)}</button>
         </form>
         <div class="row small">
-          <button type="button" class="btn quiet sm" id="newChat">Start a new conversation</button>
-          <button type="button" class="btn quiet sm" id="readToggle" aria-pressed="${S.settings.readAloud}">${esc(t("read_aloud"))}: ${S.settings.readAloud ? "On" : "Off"}</button>
-          <button type="button" class="btn quiet sm" id="hush">${icon("stop", 16)} Stop reading</button>
+          <button type="button" class="btn quiet sm" id="newChat">${esc(t("ab_new"))}</button>
+          <button type="button" class="btn quiet sm" id="readToggle" aria-pressed="${S.settings.readAloud}">${esc(t("read_aloud"))}: ${S.settings.readAloud ? esc(t("ab_on")) : esc(t("ab_off"))}</button>
+          <button type="button" class="btn quiet sm" id="hush">${icon("stop", 16)} ${esc(t("ab_stop"))}</button>
         </div>
       </div>`;
     const msgs = $("#msgs"), ci = $("#ci");
     let busy = false;
     function paint() {
-      msgs.innerHTML = chat.length ? chat.map(bubble).join("") : `<div class="msg bot"><p>Hi${S.name ? " " + esc(S.name) : ""}. What's going on? You can explain it in your own words, ask a question, or just talk. For example: “I lost my job and I don't know how I'm going to pay rent” or “I don't even know where to start.”</p></div>`;
+      msgs.innerHTML = chat.length ? chat.map(bubble).join("") : `<div class="msg bot"><p>${esc(t("ab_hello").replace("{name}", S.name ? " " + S.name : ""))}</p></div>
+        <div class="ab-starters" role="list">${["q_job", "q_bills", "ab_q_letter", "q_new"].map((k) => k === "ab_q_letter" ? `<a role="listitem" class="chip" href="#/ai/understand">${esc(t(k))}</a>` : `<button type="button" role="listitem" class="chip" data-starter="${esc(t(k))}">${esc(t(k))}</button>`).join("")}</div>`;
+      $("#abSecs")?.classList.toggle("is-compact", chat.length > 0);
+      msgs.querySelectorAll("[data-starter]").forEach((b) => (b.onclick = () => send(b.dataset.starter)));
       msgs.lastElementChild?.scrollIntoView({ block: "nearest" });
     }
     let raf = 0;
@@ -1353,7 +1379,7 @@
     }
     function bubble(mm) {
       if (mm.role === "user") return `<div class="msg user">${esc(mm.content).replace(/\n/g, "<br>")}</div>`;
-      if (mm.pending && !mm.content) return `<div class="msg bot" aria-label="Between AI is replying"><span class="typing"><i></i><i></i><i></i></span></div>`;
+      if (mm.pending && !mm.content) return `<div class="msg bot" aria-label="${esc(t("ab_replying"))}"><span class="typing"><i></i><i></i><i></i></span></div>`;
       const refs = [];
       const body = esc(mm.content).replace(/\[\[([\w.-]+)\]\]/g, (_, id) => { refs.push(id); return ""; })
         .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/^\s*[-•]\s+/gm, "• ")
@@ -1388,18 +1414,19 @@
     ci.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#cf").requestSubmit(); } });
     voiceButton($("#cmic"), (txt) => { ci.value = ""; send(txt); }, { onInterim: (x) => (ci.value = x) });
     $("#newChat").onclick = () => { aiAbort && aiAbort.abort(); chat = []; paint(); ci.focus(); };
+    $("#abTalk").onclick = () => { ci.focus(); ci.scrollIntoView({ block: "center" }); };
     $("#readToggle").onclick = (e) => {
       if (!canSpeak()) { toast("Reading aloud isn't available in this browser."); return; }
       S.settings.readAloud = !S.settings.readAloud; save();
       e.currentTarget.setAttribute("aria-pressed", S.settings.readAloud);
-      e.currentTarget.textContent = `${t("read_aloud")}: ${S.settings.readAloud ? "On" : "Off"}`;
+      e.currentTarget.textContent = `${t("read_aloud")}: ${S.settings.readAloud ? t("ab_on") : t("ab_off")}`;
       if (!S.settings.readAloud) stopSpeech();
     };
     $("#hush").onclick = stopSpeech;
     paint();
     banner();
     checkAI().then(banner);
-    if (topic && C.GUIDES[topic] && !chat.length) ci.value = `I need help with: ${C.GUIDES[topic].title}`;
+    if (topic && C.GUIDES[topic] && !chat.length) ci.value = `${t("ab_help_with")} ${C.GUIDES[topic].title}`;
     if (ask) send(ask.slice(0, 500));
     cleanup = () => { aiAbort && aiAbort.abort(); };
   });
@@ -1409,11 +1436,19 @@
   function banner() {
     const b = $("#aiBanner");
     if (!b) return;
-    if (aiMode === "basic") b.innerHTML = `<div class="notice warn" style="margin:10px 0"><p><strong>${esc(t("ai_off"))}</strong> ${esc(t("ai_off_desc"))}<br><span class="small"><strong>What's missing:</strong> on the public website, the site owner needs to add an Anthropic API key in the hosting settings (Netlify). In the Claude preview, the viewer may have declined the AI permission.</span></p></div>`;
+    document.documentElement.classList.toggle("no-ai", aiMode === "basic");
+    const note = $("#aiNote");
+    if (note) note.textContent = aiMode === "basic" || !aiMode ? t("ab_private") : `${t("ai_note")} ${t("ab_private")}`;
+    if (aiMode === "basic") b.innerHTML = `<div class="ab-basic" role="note">${icon("shield", 18)}<p><strong>${esc(t("ab_basic_h"))}</strong> ${esc(t("ab_basic"))}</p></div>`;
     else if (aiMode === "claude") b.innerHTML = `<p class="small muted" style="margin:6px 0">Connected to Claude through this preview. Messages are processed by Anthropic under your Claude account's privacy settings.</p>`;
     else b.innerHTML = `<p class="small muted" style="margin:6px 0">${esc(t("ai_server_note"))}</p>`;
   }
   function miniCard(id) {
+    if (id === "x:understand") return `<a class="mini mini-hu" href="#/ai/understand">${icon("doc", 20)}<span><strong>${esc(t("ab_card_hu"))}</strong> ${esc(t("ab_card_hu_d"))}</span></a>`;
+    if (id.startsWith("b:")) {
+      const b = (C.BENEFITS || []).find((x) => x.id === id.slice(2));
+      return b ? `<div class="mini">${badge(b.level)}<a href="#/resources/benefits/p/${esc(b.id)}">${esc(b.name)}</a><span class="small">${esc(b.lead)}</span><span class="small muted">${esc(t("checked"))} ${esc(b.verified)}</span></div>` : "";
+    }
     const g = C.GUIDES[id];
     if (g) return `<div class="mini">${badge(g.level)}<a href="#/guide/${id}">${esc(g.title)}</a><span class="small">${esc(g.summary)}</span>${g.contacts?.[0] ? `<span class="small">${esc(g.contacts[0].label)}: ${tel(g.contacts[0].phone)}</span>` : ""}</div>`;
     const s = C.SERVICES.find((x) => x.id === id);
@@ -1426,8 +1461,10 @@
     if (p) return `<div class="mini">${badge("city")}<a href="#/place/${id}">${esc(p.name)}</a><span class="small">${esc(p.address || "")}${p._d != null ? ` · ${fmtKm(p._d)}` : ""}${p.statusLabel ? ` · ${esc(p.statusLabel)} (as of ${esc(p.statusDate)})` : ""}</span></div>`;
     return "";
   }
+  /*__UNDERSTAND__*/
   /* ---- Records the AI is allowed to use ---- */
   function compactRecord(e) {
+    if (e.type === "benefit") { const b = C.BENEFITS.find((x) => "b:" + x.id === e.id); return { id: e.id, kind: "Between benefit page", name: b.name, level: C.LEVELS[b.level]?.label, summary: b.lead, amount: b.max, how_to_apply: b.apply, checked: b.verified }; }
     if (e.type === "guide") { const g = C.GUIDES[e.id]; return { id: e.id, kind: "Between guide", name: g.title, level: C.LEVELS[g.level].label, summary: g.summary, who: g.who, documents: g.docs, where: g.where, steps: g.steps, expect: g.expect, contacts: g.contacts, official_links: g.links, checked: C.CHECKED }; }
     if (e.type === "service") { const s = C.SERVICES.find((x) => x.id === e.id); return { id: s.id, kind: "service", name: s.name, level: C.LEVELS[s.level].label, summary: s.desc, eligibility: s.eligibility, phone: s.phone, other_contact: s.altPhone, hours: s.hours, next_step: s.next, url: s.url, checked: C.CHECKED }; }
     if (e.type === "tool") { const x = C.TOOLS.find((y) => y.id === e.id); return { id: x.id, kind: "resource listing (app, platform, business or program)", name: x.name, what: x.what, who: x.who, cost: x.cost, fees: x.fees, where: x.where, signup: x.signup, ages: x.ages, financial_help: x.aid, toronto_locations: x.locations, provider_type: x.kind || "business", url: x.url, checked: C.TOOLS_CHECKED }; }
@@ -1484,9 +1521,9 @@ You have two tools: search_between (Between's verified guides, services and apps
           aiMode = "claude";
           return { text: r.text || "Sorry, I couldn't put together an answer. Could you say that another way?", cards: [] };
         } catch (e) {
-          if (e && e.code === "rate_limited") return { text: "Between AI is getting a lot of messages right now. Please wait a minute and try again. Your conversation is still here.", cards: [] };
+          if (e && e.code === "rate_limited") return { text: "Ask Between is getting a lot of messages right now. Please wait a minute and try again. Your conversation is still here.", cards: [] };
           if (e && e.name === "AbortError") return { text: "", cards: [] };
-          if (!(e && e.code === "not_granted")) return { text: `Between AI couldn't answer just now (${(e && (e.code || e.message)) || "unknown error"}). Your message is still here, so you can try again.`, cards: [] };
+          if (!(e && e.code === "not_granted")) return { text: `Ask Between couldn't answer just now (${(e && (e.code || e.message)) || "unknown error"}). Your message is still here, so you can try again.`, cards: [] };
           // not granted: fall through to the server, then basic mode
         }
       }
@@ -1502,7 +1539,7 @@ You have two tools: search_between (Between's verified guides, services and apps
         clearTimeout(timer);
         if (r.ok) { const d = await r.json(); if (d.reply) { aiMode = "server"; return { text: d.reply, cards: [] }; } }
         if ([404, 405, 501, 503].includes(r.status)) { aiMode = "basic"; banner(); }
-        else if (r.status === 429) return { text: "Between AI is getting a lot of messages right now. Please wait a minute and try again. You can still use Journey, Maps and Resources.", cards: [] };
+        else if (r.status === 429) return { text: "Ask Between is getting a lot of messages right now. Please wait a minute and try again. You can still use Journey, Maps and Resources.", cards: [] };
         else fellBack = true; // passing fault: answer with basic mode this time
       } catch (e) { if (e && e.name === "AbortError" && aiMode) return { text: "", cards: [] }; aiMode = "basic"; banner(); }
     }
@@ -1512,13 +1549,16 @@ You have two tools: search_between (Between's verified guides, services and apps
     const GREETING = /^\s*(hi|hii+|hello|hey|hiya|yo|good (morning|afternoon|evening|day)|bonjour|salut|hola|buenos d[ií]as|ol[aá]|oi|bom dia|你好|您好|thanks?|thank you|thx|merci|gracias|obrigad[oa]|ok|okay)( there| everyone| between)?[\s!.,?:)]*$/i;
     if (GREETING.test(lastUser)) {
       const thanks = /thank|thx|merci|gracias|obrigad/i.test(lastUser);
-      return { text: `${fellBack ? "Between AI isn't available right now, so I'm using basic mode. " : ""}${thanks ? "You're welcome." : `Hi${S.name ? " " + S.name : ""}.`} I'm Between's basic helper: I match a few words to Between's verified guides, but I can't hold a conversation. Tell me what you need in a few words, for example "find a job", "help with rent", "replace my health card" or "food near me". You can also browse Journey or Resources, or call 211 to talk to someone about community services.`, cards: [] };
+      return { text: `${fellBack ? t("ab_r_fallback") + " " : ""}${thanks ? t("ab_r_thanks") : t("ab_r_hi").replace("{name}", S.name ? " " + S.name : "")} ${t("ab_r_intro")}`, cards: [] };
     }
     const userText = conv.filter((mm) => mm.role === "user").slice(-3).map((mm) => mm.content).join(" ");
-    const top = searchContent(userText, 4).map((e) => e.id);
-    const pre = fellBack ? "Between AI isn't available right now, so here are matches from Between's verified guides instead. " : "";
-    if (!top.length) return { text: pre + "I couldn't match that to a guide. Try different words, open a guided tool in Your Journey, or call 211 to talk to someone about community services.", cards: ["svc-211"] };
-    return { text: pre + "Here's what matches what you wrote. Open one to see the steps, what to bring and who to contact.", cards: top };
+    const lastWords = lastUser.toLowerCase();
+    const aboutLetter = DOC_WORDS.test(lastWords);
+    const top = searchContent(userText, aboutLetter ? 3 : 4).map((e) => e.id);
+    if (aboutLetter) top.unshift("x:understand");
+    const pre = fellBack ? t("ab_r_fallback") + " " : "";
+    if (!top.length) return { text: pre + t("ab_r_none"), cards: ["svc-211"] };
+    return { text: pre + (aboutLetter ? t("ab_r_letter") : t("ab_r_match")), cards: top };
   }
 
   /* ================================================================ Profile */
@@ -1585,7 +1625,7 @@ You have two tools: search_between (Between's verified guides, services and apps
 
         <section class="section" aria-labelledby="lg-h"><h2 id="lg-h">${esc(t("language"))}</h2><div class="card">
           <div class="field"><label for="lg">${esc(t("language"))}</label><select id="lg">${langOptions()}</select></div>
-          <p class="small" style="margin-top:8px"><strong>What's translated:</strong> menus, buttons and labels. Between AI replies in the language you choose. <strong>Not yet translated:</strong> guides, service descriptions and City data, which are in English.</p>
+          <p class="small" style="margin-top:8px"><strong>What's translated:</strong> menus, buttons and labels, including Ask Between and Help Me Understand. <strong>Not yet translated:</strong> guides, service descriptions and City data, which are in English.</p>
         </div></section>
 
         <section class="section" aria-labelledby="pv-h"><h2 id="pv-h">${esc(t("privacy"))}</h2>
@@ -1596,13 +1636,13 @@ You have two tools: search_between (Between's verified guides, services and apps
               <li><strong>Other devices:</strong> nothing syncs automatically. To move your information, use a Progress Code.</li>
               <li><strong>Other people:</strong> anyone who uses this browser on this device could see it, unless you use Shared Computer Mode.</li>
               <li><strong>Clearing browser data</strong> (cookies and site data) deletes it, and it can't be recovered.</li>
-              <li><strong>Not stored:</strong> your Between AI conversation (kept only while the page is open) and the location you search near (kept only in memory).</li>
+              <li><strong>Not stored:</strong> your Ask Between conversation (kept only while the page is open), anything you add to Help Me Understand (kept only while that page is open, then cleared) and the location you search near (kept only in memory).</li>
             </ul>
           </div>
           <div class="card">
             <h3>What leaves this device</h3>
             <ul class="plain">
-              <li><strong>Between AI:</strong> your messages are sent to Anthropic, the company that makes the Claude AI model, so it can reply. On the public Between website, Anthropic says it deletes these within 30 days (with limited exceptions, such as legal requirements) and doesn't use them to train its models. In the Claude preview, your own Claude account's privacy settings apply. ${ext("https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-data", "Anthropic's data policy")}</li>
+              <li><strong>Ask Between and Help Me Understand:</strong> on this website both work inside your browser, for free. Your messages, photos, PDFs and text are not sent anywhere and are not saved. The PDF reader (PDF.js) is part of Between's own website files. Ask Between could only send messages to an AI service if the site owner turned one on, and it would ask you first. ${ext("https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-data", "Anthropic's data policy")} would then apply.</li>
               <li><strong>Maps:</strong> the map background is loaded from OpenStreetMap's servers, which see which map area you view (not your notes or name).</li>
               <li><strong>Voice:</strong> voice input in some browsers, such as Chrome, is processed by the browser maker's servers. In the Claude preview, voice is processed by Anthropic.</li>
               <li><strong>Links:</strong> official sites, directions (Google Maps) and apps you open have their own privacy policies.</li>
@@ -1756,7 +1796,7 @@ You have two tools: search_between (Between's verified guides, services and apps
       };
       bindRestore();
       $("#wipe").onclick = async () => {
-        const ok = await confirmIt("Delete all Between information from this browser?", `<p class="small"><strong>Will be deleted:</strong> preferred name, notes, tasks and progress, saved items, your resume, recently viewed, settings, the current Between AI conversation, the location you searched near, and Shared Computer Mode data.</p>
+        const ok = await confirmIt("Delete all Between information from this browser?", `<p class="small"><strong>Will be deleted:</strong> preferred name, notes, tasks and progress, saved items, your resume, recently viewed, settings, the current Ask Between conversation, the location you searched near, and Shared Computer Mode data.</p>
           <p class="small"><strong>Can't be deleted by Between:</strong> messages already sent to the AI provider, Progress Codes you copied, your browser history, downloaded files (like calendar files), or other browser records.</p>`, t("delete"));
         if (!ok) return;
         try { localStorage.removeItem(KEY); localStorage.removeItem(SHARED_FLAG); sessionStorage.removeItem(KEY); } catch {}
@@ -1869,7 +1909,7 @@ You have two tools: search_between (Between's verified guides, services and apps
   ["pointerdown", "keydown", "scroll", "touchstart"].forEach((ev) => window.addEventListener(ev, () => { if (isShared() && !$("#urgentDlg")?.open) armIdle(); }, { passive: true }));
   route(/^\/ended$/, (el) => {
     el.innerHTML = `<h1>${esc(t("session_ended"))}</h1>
-      <div class="card"><p>What you added in this session was cleared from this browser: preferred name, notes, tasks, saved items, your resume, recently viewed, settings, your Between AI conversation and the location you searched near.</p>
+      <div class="card"><p>What you added in this session was cleared from this browser: preferred name, notes, tasks, saved items, your resume, recently viewed, settings, your Ask Between conversation and the location you searched near.</p>
       <p><strong>Between can't clear everything.</strong> Your browser history, downloaded files and anything you opened on other websites may still be on this computer. To remove those, clear the browser's history or close all private browsing windows. Shared Computer Mode doesn't make you anonymous.</p>
       <p class="small muted">Shared Computer Mode is still on for the next person.</p>
       <div class="row"><a class="btn" href="#/">Start again</a></div></div>`;
@@ -1889,7 +1929,7 @@ You have two tools: search_between (Between's verified guides, services and apps
       <h2 class="section">Other content</h2>
       <div class="card"><p><strong>Guides, services and phone lines</strong>: written in plain language by Between from official City, Ontario and Government of Canada pages, plus some community organizations. Checked ${esc(C.CHECKED)}. Each guide lists its sources.</p>
       <p><strong>Map background</strong>: © OpenStreetMap contributors. <strong>Typeface</strong>: Atkinson Hyperlegible (Braille Institute).</p>
-      <p><strong>Between AI</strong>: answers are generated by an AI model from the conversation and the Between records shown to it. They are not open data and not official advice.</p></div>`;
+      <p><strong>Ask Between</strong>: the free basic helper matches your words to Between's verified guides and benefit pages. <strong>Help Me Understand</strong> finds dates, amounts, requests and contact details in a document using fixed patterns, on your device. Its term explanations are written from the official pages listed with each term (checked ${esc(HU_CHECKED)}). Neither is official advice.</p></div>`;
   });
   function dsCard(s) {
     return `<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s.title)}</h3>${s.status ? `<span class="badge warn">${esc(s.status.replace(/-/g, " "))}</span>` : ""}</div>
