@@ -115,16 +115,26 @@
   function luhn(num) { const d = num.replace(/\D/g, ""); let s = 0, alt = false; for (let i = d.length - 1; i >= 0; i--) { let n = +d[i]; if (alt) { n *= 2; if (n > 9) n -= 9; } s += n; alt = !alt; } return s % 10 === 0; }
   const RE_SIN = /(?<![\d$-])\d{3}[ -]?\d{3}[ -]?\d{3}(?![\d-])/g;
   const RE_CARD = /(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)/g;
-  const RE_BANK = /\b(?:account|transit|institution|compte|succursale)\s*(?:no\.?|number|num[ée]ro|#)?\s*:?\s*\d[\d -]{4,}\d/gi;
+  // Account numbers (5 or more digits) and transit or institution numbers (3 or more digits, for example a 5-digit transit number).
+  const RE_BANK = /\b(?:(?:account|compte)\s*(?:no\.?|number|num[ée]ro|#)?\s*:?\s*\d[\d -]{3,}\d|(?:transit|institution|succursale)\s*(?:no\.?|number|num[ée]ro|#)?\s*:?\s*\d[\d -]{1,}\d)/gi;
+  // Passwords and security codes typed after a label ("password: …", "PIN 1234", "verification code is 482 913").
+  const RE_PASS = /\b(?:password|passcode|pass word|pwd|mot de passe|contrase[ñn]a|senha)\s*(:|=|is|was|est|es|é)\s*["“'«]?([^\s"”'»\[][^\s"”'»]{2,63})/gi;
+  const RE_CODE = /\b(?:PIN|NIP|OTP|one[- ]time (?:pass)?code|verification code|security code|access code|code de v[ée]rification|code de s[ée]curit[ée]|c[óo]digo de (?:verificaci[óo]n|seguridad))\s*(?:number|no\.?|#|is|:|=|est|es)?\s*:?\s*(\d{3}[ -]?\d{3,7}|\d{3,10})(?!\d)/gi;
+  // After "is" a password must look like one (contain a digit or symbol), so "your password is expiring" isn't flagged.
+  const passOk = (sep, v) => /[:=]/.test(sep) || /[^A-Za-zÀ-ÿ]/.test(v.replace(/[.,;!?]+$/, ""));
   function huSensitive(text) {
     const found = [];
     for (const m of text.matchAll(RE_SIN)) found.push({ kind: "sin", raw: m[0], i: m.index });
     for (const m of text.matchAll(RE_CARD)) if (m[0].replace(/\D/g, "").length >= 13 && luhn(m[0])) found.push({ kind: "card", raw: m[0], i: m.index });
     for (const m of text.matchAll(RE_BANK)) found.push({ kind: "bank", raw: m[0], i: m.index });
+    for (const m of text.matchAll(RE_PASS)) if (passOk(m[1], m[2])) found.push({ kind: "pass", raw: m[0], i: m.index });
+    for (const m of text.matchAll(RE_CODE)) found.push({ kind: "pass", raw: m[0], i: m.index });
     return found;
   }
   function huRedact(text) {
-    return text.replace(RE_BANK, (m) => m.replace(/\d[\d -]{4,}\d/, "[removed]"))
+    return text.replace(RE_BANK, (m) => m.replace(/\d[\d -]*\d/, "[removed]"))
+      .replace(RE_PASS, (m, sep, v) => (passOk(sep, v) ? m.slice(0, m.length - v.length) + "[removed]" : m))
+      .replace(RE_CODE, (m, v) => m.slice(0, m.length - v.length) + "[removed]")
       .replace(RE_CARD, (m) => (m.replace(/\D/g, "").length >= 13 && luhn(m) ? "[removed]" : m))
       .replace(RE_SIN, "[removed]");
   }
@@ -359,6 +369,7 @@
     function paintSensitive() {
       const f = huSensitive(ta.value);
       const box = $("#huSens");
+      if (!box) return; // the person has already left the page
       if (!f.length) { box.innerHTML = ""; return; }
       const kinds = [...new Set(f.map((x) => t("hu_sens_" + x.kind)))];
       box.innerHTML = `<div class="notice warn" role="alert" style="margin-top:10px"><div><p><strong>${esc(t("hu_sens_h"))}</strong> ${esc(kinds.join(", "))}.</p><p class="small">${esc(t("hu_sens_body"))}</p>
@@ -433,6 +444,9 @@
         catch { const o = $("#huReplyOut"); o.focus(); o.select(); toast(t("hu_copy_manual")); }
       };
       $("#huRemove2").onclick = () => { wipe(); setStatus(t("hu_removed")); window.scrollTo(0, 0); ta.focus(); };
+      // Hand the text to Verify Before You Trust in memory only (never storage), then open it.
+      const toVf = $("#huToVf");
+      if (toVf) toVf.onclick = () => { vfHandoff = { text: huRedact(ta.value) }; location.hash = "#/ai/verify"; };
     }
     function quoteList(items, cls = "") { return `<ul class="hu-quotes ${cls}">${items.map((q) => `<li><q>${esc(q)}</q></li>`).join("")}</ul>`; }
     function huResultHtml(r) {
@@ -471,6 +485,7 @@
         <p class="small">${esc(t("hu_result_intro"))}</p>
         <div class="hu-legend"><span class="hu-tag doc">${esc(t("hu_tag_doc"))}</span><span class="hu-tag gen">${esc(t("hu_tag_gen"))}</span></div>
         ${scam}
+        ${r.scam || r.phones.length || r.emails.length || r.webs.length ? `<div class="hu-vf"><button type="button" class="btn ghost" id="huToVf">${icon("shield", 18)} ${esc(t("vf_hu_btn"))}</button></div>` : ""}
         <div class="hu-panel doc"><p class="hu-panel-h"><span class="hu-tag doc">${esc(t("hu_tag_doc"))}</span> ${esc(t("hu_doc_note"))}</p>
           ${found ? fromDoc.join("") : `<p>${esc(t("hu_found_none"))}</p>`}</div>
         <div class="hu-panel gen"><p class="hu-panel-h"><span class="hu-tag gen">${esc(t("hu_tag_gen"))}</span> ${esc(t("hu_gen_note"))}</p>
@@ -503,5 +518,5 @@
         <div class="row" style="margin-top:16px"><button type="button" class="btn danger" id="huRemove2">${icon("close", 18)} ${esc(t("hu_remove"))}</button></div>
       </section>`;
     }
-    cleanup = () => { images = []; result = null; try { ta.value = ""; } catch {} };
+    cleanup = () => { clearTimeout(sensTimer); images = []; result = null; try { ta.value = ""; } catch {} };
   });

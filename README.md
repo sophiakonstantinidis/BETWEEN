@@ -85,9 +85,29 @@ To refresh:
 4. Change the dates in `LAYER_SOURCES` in `src/content.js` to match.
 5. The Service Canada office finder may block automated browsers, so check it by hand.
 
+### Verify Before You Trust (Scam & Fraud Check) — maintenance
+
+The scam check (Ask Between → Verify Before You Trust, `#/ai/verify`) runs entirely on the visitor's device. It never opens links, never looks anything up online and never stores what people type. Its official contacts live in `tools/sources/verified/contacts.json` (checked 2026-12-03); `tools/build_app.py` copies them into the app.
+
+**Quarterly (every 3 months): re-verify the directory.**
+1. Open every `src` link in `contacts.json` (each phone, email, reporting channel and "will never" statement has one).
+2. Update anything that changed. Remove anything the official page no longer states. Never add a number, email or domain that an official page doesn't publish.
+3. Change `checked` at the top of the file to today's date.
+4. Run `python3 -I tools/build_app.py .`, `sh tools/build_site.sh` and the tests.
+
+**Monthly: review fraud alerts.** Read the Canadian Anti-Fraud Centre's recent scams and fraud alerts, CRA's "Recent scams" page, and the Competition Bureau's Little Black Book of Scams updates. If a new scam pattern is officially documented, add it to `VF_PAT` in `src/verify.js` with its official source, and add the wording to `tools/i18n/verify_en.json` (then every language file).
+
+**Stale-entry rules (built into the app).** The app compares today's date with `checked`:
+- after 6 months it shows a notice asking people to confirm on the official website;
+- after 12 months it stops showing "matches an official contact" or "doesn't match" results and shows "unable to verify" instead, until the directory is re-checked.
+
+**Translations.** The scam-check wording (165 strings) lives in `tools/i18n/verify_<lang>.json`. After editing, run `python3 -I tools/build_verify_i18n.py .` (it checks that every language has every string and the same `{placeholders}`), then rebuild. These translations were written without a native speaker's review and are included in the review task below.
+
+**Automated link check.** `contacts.json` and `src/verify.js` are in the monthly link check (`tools/check_links.py`), so a moved or removed official page shows up in the report.
+
 ### Future maintenance task: native-speaker translation review
 
-The 2026-12-02 Maps labels and notices (49 strings) were translated into 20 languages without a native speaker's review. The 911 and 9-8-8 numbers are checked automatically in every language. Before the next major release, ask a community reviewer for each language to read the Maps page (and Ask Between and Help Me Understand), starting with the less common ones: Punjabi, Tamil, Telugu, Malayalam, Somali, Tagalog, Farsi and Arabic. Record who reviewed which language and when, and fix any wording in `src/i18n.js` (the `MAPS_TR` and `MAPS_DESC` blocks).
+The 2026-12-02 Maps labels and notices (49 strings) were translated into 20 languages without a native speaker's review. The 911 and 9-8-8 numbers are checked automatically in every language. Before the next major release, ask a community reviewer for each language to read the Maps page (and Ask Between, Help Me Understand and Verify Before You Trust), starting with the less common ones: Punjabi, Tamil, Telugu, Malayalam, Somali, Tagalog, Farsi and Arabic. Record who reviewed which language and when, and fix any wording in `src/i18n.js` (the `MAPS_TR` and `MAPS_DESC` blocks).
 
 Known data issues the script fixes: street spelling mistakes (Bathrust, Stelles, Eglington and others), wrong postal codes (hidden when they don't match the pin), Scarborough General's address (3050 Lawrence Ave E, per Scarborough Health Network), and 3 pharmacies left out (2 outside Toronto, 1 pin about 6 km from its address).
 

@@ -1,5 +1,5 @@
 """Assemble src/* into a single self-contained index.html (data files stay in /data)."""
-import sys, os
+import sys, os, json
 ROOT = sys.argv[1]
 src = lambda n: open(os.path.join(ROOT, "src", n), encoding="utf-8").read()
 html = src("index.template.html")
@@ -12,6 +12,14 @@ for token, name in [("/*__CSS__*/", "styles.css"), ("/*__CONTENT__*/", "content.
         body = body.replace("/*__RESUME__*/", rb)
         assert "/*__UNDERSTAND__*/" in body, "app.js needs the /*__UNDERSTAND__*/ marker"
         body = body.replace("/*__UNDERSTAND__*/", src("understand.js"))
+        # Verify Before You Trust: the checker plus the hand-verified contacts directory (no network at run time).
+        assert "/*__VERIFY__*/" in body, "app.js needs the /*__VERIFY__*/ marker"
+        vdata = json.load(open(os.path.join(ROOT, "tools", "sources", "verified", "contacts.json"), encoding="utf-8"))
+        vjs = json.dumps({k: vdata[k] for k in ("checked", "families", "orgs")}, ensure_ascii=False, separators=(",", ":"))
+        assert "</script" not in vjs.lower()
+        vsrc = src("verify.js")
+        assert "/*__VERIFY_DATA__*/" in vsrc
+        body = body.replace("/*__VERIFY__*/", vsrc.replace("/*__VERIFY_DATA__*/", vjs))
     html = html.replace(token, body)
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(html)
 # Share the AI instructions with the serverless function so both providers behave the same.

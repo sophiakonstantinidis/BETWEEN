@@ -58,6 +58,34 @@ const SERVICES = [
 
 /* ------------------------------------------------------------------ Journey guides */
 const GUIDES = {
+  "scammed": {
+    title: "If you think you've been scammed", level: "federal", cat: "money", checked: "2026-12-03",
+    summary: "Act quickly, write things down, and contact your bank, the police and the Canadian Anti-Fraud Centre. It isn't your fault, and reporting helps even if you didn't lose money.",
+    who: "Anyone in Canada who sent money, shared personal or banking information, clicked a suspicious link, gave out ID, shared a password or code, or let someone into their device.",
+    docs: ["Messages, emails, letters, receipts and screenshots", "Phone numbers, websites and payment details the scammer used", "Dates, times and amounts"],
+    where: "Your bank, your local police (Toronto Police: 416-808-2222, or online for fraud under $5,000) and the Canadian Anti-Fraud Centre (1-888-495-8501 or online).",
+    steps: [
+      "If you're in danger right now, call 911.",
+      "Stay calm and gather everything: documents, receipts, and copies of emails and text messages.",
+      "If you sent money: report it right away to the bank or service that transferred it. Use the number on your card or on its official website.",
+      "If you sent money: report it to your local police and get a file number, then report it to the Canadian Anti-Fraud Centre online or at 1-888-495-8501.",
+      "If you shared personal or banking information: tell your bank, change your passwords, and ask Equifax (1-800-465-7166) and TransUnion (1-800-663-9980) to add a fraud alert to your credit report.",
+      "If you shared your SIN or think someone is using it: call Service Canada at 1-866-274-6627.",
+      "If you clicked a suspicious link: if you typed nothing, close the page. If you entered a password, change it on the real website, which you open yourself. If you entered card or bank details, call your bank.",
+      "Forward scam texts to 7726 (SPAM) for free, and forward fake emails to the official reporting address of the organization they pretended to be. Between's Verify Before You Trust lists these addresses.",
+      "If you gave out ID: report it to the police and the Canadian Anti-Fraud Centre. For a passport, call the Passport Program at 1-800-567-6868. For Ontario ID such as a health card or driver's licence, contact ServiceOntario (1-800-267-8097).",
+      "If you shared a password or one-time code: change that password everywhere you use it, and call your bank right away if it was for banking.",
+      "If you gave someone remote access to your device: call your bank, have the device professionally checked and cleaned for malware, then change your banking, email and social media passwords.",
+      "Over the next weeks, check your mail, bank statements and credit report for anything you don't recognize, and tell your phone company about unusual charges.",
+      "Be careful of anyone who offers to get your money back for a fee, including people claiming to be from the Anti-Fraud Centre or the police. Never send recovery money."
+    ],
+    expect: "Reporting may not get your money back. Interac e-Transfers can't be reversed once they're accepted, and cryptocurrency usually can't be either. Reporting still helps the police and protects other people: the Canadian Anti-Fraud Centre estimates that fewer than 5% of fraud victims report it.",
+    next: "Before you reply to a call, text, email or link in future, check it with Between's Verify Before You Trust (in Ask Between). It compares numbers, email addresses and websites with official contacts, on your device only.",
+    contacts: [{ label: "Canadian Anti-Fraud Centre", phone: "1-888-495-8501" }, { label: "Toronto Police (non-emergency)", phone: "416-808-2222" }, { label: "Equifax Canada (fraud alert)", phone: "1-800-465-7166" }, { label: "TransUnion Canada (fraud alert)", phone: "1-800-663-9980" }, { label: "Service Canada (someone is using your SIN)", phone: "1-866-274-6627" }, { label: "Passport Program (lost or stolen passport)", phone: "1-800-567-6868" }],
+    links: [{ label: "Report Cybercrime and Fraud (RCMP and Canadian Anti-Fraud Centre)", url: "https://reportcyberandfraud.canada.ca/" }, { label: "What to do if you're a victim of fraud (Canadian Anti-Fraud Centre)", url: "https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm" }, { label: "How to report fraud (Toronto Police)", url: "https://www.tps.ca/fraud/" }, { label: "Report spam texts to 7726 (Get Cyber Safe)", url: "https://www.getcybersafe.gc.ca/en/blogs/reporting-spam-text-messages-7726" }],
+    related: ["sin", "passport", "ohip-replace"],
+    sources: ["https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm", "https://antifraudcentre-centreantifraude.ca/report-signalez-eng.htm", "https://www.tps.ca/fraud/", "https://competition-bureau.canada.ca/en/node/369", "https://www.canada.ca/en/revenue-agency/corporate/scams-fraud/report-scam.html", "https://www.bmo.com/en-ca/main/personal/security-centre/security-checklist/", "https://www.equifax.ca/personal/education/identity/articles/-/learn/how-can-i-place-a-fraud-alert-on-my-equifax-credit-report/", "https://transunion.ca/assistance/fraud-victims-resources", "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/lost-stolen-inaccessible-damaged-found.html", "https://www.ontario.ca/document/guide-programs-and-services-seniors/ontario-government-id", "https://www.interac.ca/en/?p=1152", "https://antifraudcentre-centreantifraude.ca/scams-fraudes/job-emploi-eng.htm", "https://www.getcybersafe.gc.ca/en/blogs/reporting-spam-text-messages-7726", "https://rogers.com/support/cyber-security/fraud-scams/report"],
+  },
   "ohip": {
     title: "Get an Ontario health card (OHIP)", level: "provincial", cat: "id",
     summary: "OHIP pays for many health services. You apply once, in person, and get a health card when approved.",
@@ -377,7 +405,7 @@ const JOURNEY = [
   { id: "work", icon: "work", title: "Work and school", blurb: "Job search help, training and getting online.",
     topics: [{ g: "find-work" }, { g: "ei" }, { s: "svc-tpl-wifi" }] },
   { id: "money", icon: "money", title: "Financial support", blurb: "Income support, benefits and help with bills.",
-    topics: [{ g: "ontario-works" }, { g: "odsp" }, { g: "ei" }, { g: "benefits-taxes" }, { g: "rent-help" }, { s: "svc-eef" }, { nav: "benefits-check" }] },
+    topics: [{ g: "ontario-works" }, { g: "odsp" }, { g: "ei" }, { g: "benefits-taxes" }, { g: "rent-help" }, { s: "svc-eef" }, { nav: "benefits-check" }, { g: "scammed" }] },
   { id: "newcomer", icon: "globe", title: "Newcomer and settlement", blurb: "Documents, health care and benefits when you're new to Canada.",
     topics: [{ g: "pr-card" }, { g: "health-no-ohip" }, { g: "ohip" }, { g: "sin" }, { g: "benefits-taxes" }] },
   { id: "health", icon: "health", title: "Health and well-being", blurb: "Nurse advice, crisis lines and care without OHIP.",

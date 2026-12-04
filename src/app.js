@@ -103,6 +103,9 @@
     paste: '<rect x="6" y="4.5" width="12" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5M9 11h6M9 15h4"/>',
     next: '<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 16.8h.01"/>',
+    flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
     warm: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
   };
   const isInstalled = () => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch { return false; } };
@@ -646,7 +649,7 @@
           ${g.contacts?.length ? `<div class="card"><h2>${esc(t("contacts"))}</h2>${g.contacts.map((c) => `<div class="contact-line"><span>${esc(c.label)}</span>${tel(c.phone)}</div>`).join("")}</div>` : ""}
           ${g.links?.length ? `<div class="card"><h2>${esc(t("official"))}</h2><ul class="plain">${g.links.map((l) => `<li>${ext(l.url, l.label)}</li>`).join("")}</ul></div>` : ""}
           ${rel.length ? `<div class="card"><h2>Related</h2><ul class="plain">${rel.map((r) => `<li><a href="${r.href}">${esc(r.title)}</a> ${badge(r.level)}</li>`).join("")}</ul></div>` : ""}
-          <div class="card src-list"><strong>${esc(t("sources"))}</strong> · ${esc(t("checked"))} ${esc(C.CHECKED)}<ul class="plain">${g.sources.map((s) => `<li>${ext(s, s.replace(/^https?:\/\/(www\.)?/, "").slice(0, 70))}</li>`).join("")}</ul>
+          <div class="card src-list"><strong>${esc(t("sources"))}</strong> · ${esc(t("checked"))} ${esc(g.checked || C.CHECKED)}<ul class="plain">${g.sources.map((s) => `<li>${ext(s, s.replace(/^https?:\/\/(www\.)?/, "").slice(0, 70))}</li>`).join("")}</ul>
             <p style="margin-top:8px">This guide summarizes official information in plain language. It isn't official advice. Always confirm on the official page.</p></div>
         </aside>
       </div>`;
@@ -1416,6 +1419,7 @@
             <li><a href="#/journey#tools">${esc(t("guided_tools"))}</a></li>
           </ul>
         </details>
+        <a class="ab-sec blue" href="#/ai/verify">${icon("shield", 22)}<span class="ab-txt"><strong>${esc(t("vf_title"))}</strong><span class="ab-kicker">${esc(t("vf_sub"))}</span><span>${esc(t("ab_vf_d"))}</span></span></a>
       </div>
       <div id="aiBanner"></div>
         <p class="small muted" id="aiNote">${esc(t("ab_private"))}</p>
@@ -1536,6 +1540,7 @@
     return "";
   }
   /*__UNDERSTAND__*/
+  /*__VERIFY__*/
   /* ---- Records the AI is allowed to use ---- */
   function compactRecord(e) {
     if (e.type === "benefit") { const b = C.BENEFITS.find((x) => "b:" + x.id === e.id); return { id: e.id, kind: "Between benefit page", name: b.name, level: C.LEVELS[b.level]?.label, summary: b.lead, amount: b.max, how_to_apply: b.apply, checked: b.verified }; }
