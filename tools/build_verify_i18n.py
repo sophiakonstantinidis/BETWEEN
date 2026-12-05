@@ -44,7 +44,7 @@ if "/* VERIFY:BEGIN" in s:
     s = re.sub(r"/\* VERIFY:BEGIN.*?/\* VERIFY:END \*/\n", lambda m: block, s, flags=re.S)
 else:
     s = s.rstrip("\n") + "\n\n" + block
-open(p, "w", encoding="utf-8").write(s)
+open(p, "w", encoding="utf-8", newline="\n").write(s)  # LF on every OS
 print(f"verify i18n: {len(en)} keys, {len(tr)} languages")
 for x in problems:
     print("  -", x)

@@ -437,7 +437,8 @@ def build():
         s = re.sub(r"/\* BENEFITS:BEGIN[\s\S]*?/\* BENEFITS:END \*/", lambda m: js, s)
     else:
         s = s.rstrip() + "\n\n" + js + "\n"
-    p.write_text(s, encoding="utf8")
+    with open(p, "w", encoding="utf8", newline="\n") as f:  # LF on every OS
+        f.write(s)
     print(f"{len(out)} benefits, {sum(len(x['q']) for x in out)} answers, {len({tuple(s) for x in out for s in x['sources']})} distinct sources written to {p}")
 
 if __name__ == "__main__":

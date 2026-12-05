@@ -1,2 +1,32 @@
 # Auto detect text files and perform LF normalization
-* text=auto
+#
+# Line-ending rules for Between.
+#
+# Every text file in this project uses LF ("\n") line endings. The original
+# rule "* text=auto" already stored files with LF on GitHub, but still let
+# Windows switch them to CRLF ("\r\n") on your computer. Adding "eol=lf"
+# keeps LF on every computer too, so rebuilding on Windows doesn't rewrite
+# every line of index.html, and GitHub only shows the lines that really
+# changed.
+
+# Default: let Git detect text files, and always use LF for them.
+# (This keeps the original "* text=auto" rule and adds eol=lf.)
+* text=auto eol=lf
+
+# Binary files: never convert line endings. Some of these (a few PDF.js
+# font maps and the test PDFs) would otherwise be mistaken for text and
+# could be corrupted.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webp  binary
+*.pdf   binary
+*.bcmap binary
+*.pfb   binary
+*.ttf   binary
+*.otf   binary
+*.woff  binary
+*.woff2 binary
+*.zip   binary

@@ -1,0 +1,29 @@
+# Editor settings for Between. They match the style the code already uses.
+# VS Code reads this file once the free "EditorConfig for VS Code"
+# extension is installed; without it, this file has no effect.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.py]
+indent_size = 4
+
+# Markdown can use two trailing spaces for a line break: keep them.
+[*.md]
+trim_trailing_whitespace = false
+
+# Data files are written by the tools/ scripts; leave their endings as the
+# scripts write them.
+[*.json]
+insert_final_newline = unset
+
+# Generated or third-party files: edit their sources, not these files.
+[{index.html,dist/**,vendor/**,netlify/functions/instructions.mjs}]
+insert_final_newline = unset
+trim_trailing_whitespace = unset
