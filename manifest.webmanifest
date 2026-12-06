@@ -16,8 +16,26 @@
     { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "screenshots": [
-    { "src": "screenshots/phone-home.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Between home screen: ask what you're trying to do" },
-    { "src": "screenshots/phone-maps.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Find places near you on the Between map" },
-    { "src": "screenshots/wide-home.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Between on a computer" }
+    {
+      "src": "screenshots/phone-home.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Between home screen: ask what you're trying to do"
+    },
+    {
+      "src": "screenshots/phone-maps.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Find places near you on the Between map"
+    },
+    {
+      "src": "screenshots/wide-home.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Between on a computer"
+    }
   ]
 }
