@@ -1,0 +1,12 @@
+{
+  "name": "between",
+  "private": true,
+  "description": "Development tools for Between. Not part of the published site.",
+  "scripts": {
+    "format:check": "prettier --check src sw.js netlify/functions/chat.mjs",
+    "build": "python -I tools/build_app.py ."
+  },
+  "devDependencies": {
+    "prettier": "3.10.2"
+  }
+}
