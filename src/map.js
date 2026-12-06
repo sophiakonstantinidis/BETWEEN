@@ -200,7 +200,7 @@
           const { p } = gr.items[0];
           const sel = p.id === this.selected ? " is-sel" : "";
           html.push(
-            `<button type="button" class="bm-pin${sel}${p.dim ? " is-dim" : ""}" data-id="${p.id}" style="--c:${p.color};transform:translate(${gr.x.toFixed(1)}px,${gr.y.toFixed(1)}px)" aria-label="${escAttr(p.label)}"><span aria-hidden="true">${p.glyph || ""}</span></button>`
+            `<button type="button" class="bm-pin${sel}${p.dim ? " is-dim" : ""}" data-id="${p.id}" style="--c:${p.color};translate:${gr.x.toFixed(1)}px ${gr.y.toFixed(1)}px" aria-label="${escAttr(p.label)}"><span aria-hidden="true">${p.glyph || ""}</span></button>`
           );
         } else {
           const colors = [...new Set(gr.items.map((i) => i.p.color))].slice(0, 3);
