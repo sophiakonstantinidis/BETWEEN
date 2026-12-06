@@ -1,4 +1,5 @@
 """Minimal pure-Python reader for point shapefiles (.shp + .dbf). No dependencies."""
+
 import struct
 
 
@@ -10,7 +11,7 @@ def read_dbf(path, encoding="latin-1"):
     fields = []
     pos = 32
     while data[pos] != 0x0D:
-        name = data[pos:pos + 11].split(b"\x00")[0].decode("ascii")
+        name = data[pos : pos + 11].split(b"\x00")[0].decode("ascii")
         ftype = chr(data[pos + 11])
         flen = data[pos + 16]
         fields.append((name, ftype, flen))
@@ -18,13 +19,13 @@ def read_dbf(path, encoding="latin-1"):
     recs = []
     off = hlen
     for _ in range(nrec):
-        rec = data[off:off + rlen]
+        rec = data[off : off + rlen]
         off += rlen
         deleted = rec[0:1] == b"*"
         p = 1
         row = {}
         for name, ftype, flen in fields:
-            raw = rec[p:p + flen].decode(encoding).strip()
+            raw = rec[p : p + flen].decode(encoding).strip()
             p += flen
             if ftype in "NF" and raw:
                 try:
@@ -46,13 +47,13 @@ def read_shp_points(path):
     pts = []
     off = 100
     while off < len(data):
-        _num, clen = struct.unpack(">ii", data[off:off + 8])
+        _num, clen = struct.unpack(">ii", data[off : off + 8])
         off += 8
-        st = struct.unpack("<i", data[off:off + 4])[0]
+        st = struct.unpack("<i", data[off : off + 4])[0]
         if st == 0:
             pts.append(None)
         elif st in (1, 11, 21):
-            x, y = struct.unpack("<dd", data[off + 4:off + 20])
+            x, y = struct.unpack("<dd", data[off + 4 : off + 20])
             pts.append((x, y))
         else:
             raise ValueError(f"Unsupported shape type {st}")
@@ -67,7 +68,11 @@ def read_point_shapefile(base):
         raise ValueError(f"shp/dbf count mismatch {len(pts)} vs {len(recs)}")
     feats = []
     for p, r in zip(pts, recs):
-        feats.append({"type": "Feature",
-                      "geometry": None if p is None else {"type": "Point", "coordinates": list(p)},
-                      "properties": r})
+        feats.append(
+            {
+                "type": "Feature",
+                "geometry": None if p is None else {"type": "Point", "coordinates": list(p)},
+                "properties": r,
+            }
+        )
     return {"type": "FeatureCollection", "features": feats, "_fields": fields, "_shape_type": st}

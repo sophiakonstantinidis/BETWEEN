@@ -32,6 +32,7 @@ Groups in the report:
   Not a web address - something in the data that is not a link (for example an email address).
   Not checked - the time budget ran out before this link was reached (run again to check it).
 """
+
 import collections
 import glob
 import http.client
@@ -50,7 +51,20 @@ import urllib.parse
 import urllib.request
 
 ROOT = __file__.rsplit("/tools/", 1)[0]
-SOURCE_FILES = ["src/content.js", "src/app.js", "src/understand.js", "src/i18n.js", "src/resume.js", "src/map.js", "data/sources.json", "tools/sources/verified/emergency.json", "tools/sources/verified/serviceontario.json", "tools/sources/verified/servicecanada.json", "tools/sources/verified/contacts.json", "src/verify.js"]
+SOURCE_FILES = [
+    "src/content.js",
+    "src/app.js",
+    "src/understand.js",
+    "src/i18n.js",
+    "src/resume.js",
+    "src/map.js",
+    "data/sources.json",
+    "tools/sources/verified/emergency.json",
+    "tools/sources/verified/serviceontario.json",
+    "tools/sources/verified/servicecanada.json",
+    "tools/sources/verified/contacts.json",
+    "src/verify.js",
+]
 SKIP = ("http://www.w3.org/2000/svg", "tile.openstreetmap.org/{", "fonts.googleapis.com", "fonts.gstatic.com", "${")
 URL_RE = re.compile(r"https?://[^\s\"'`<>\\]+")
 HEADERS = {
@@ -59,7 +73,10 @@ HEADERS = {
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/pdf;q=0.8,*/*;q=0.7",
     "Accept-Language": "en-CA,en;q=0.9,fr-CA;q=0.6",
 }
-SOFT_404 = re.compile(r"(page (was )?not found|404 not found|^404\b|error 404|page you requested (no longer exists|could not be found)|page (does not|doesn.t) exist|no longer exists)", re.I)
+SOFT_404 = re.compile(
+    r"(page (was )?not found|404 not found|^404\b|error 404|page you requested (no longer exists|could not be found)|page (does not|doesn.t) exist|no longer exists)",
+    re.I,
+)
 BROKEN_CODES = {404, 410}
 RESTRICTED_CODES = {401, 403, 406, 429, 451, 999}
 GROUPS = ["broken", "manual", "temporary", "restricted", "redirected", "invalid", "unchecked", "ok"]
@@ -134,11 +151,13 @@ def encode(u):
 
 def same_place(a, b):
     """True when two URLs are the same page apart from http->https, a 'www.', a trailing slash or a #fragment."""
+
     def key(x):
         p = urllib.parse.urlsplit(x)
         host = (p.hostname or "").lower()
         host = host[4:] if host.startswith("www.") else host
         return (host, urllib.parse.unquote(p.path).rstrip("/").lower(), p.query)
+
     return key(a) == key(b)
 
 
@@ -187,7 +206,12 @@ def attempt(u, timeout):
         return ("temporary", 0, "", f"{type(reason).__name__}: {str(reason)[:120]}")
     except (socket.timeout, TimeoutError):
         return ("temporary", 0, "", "timed out")
-    except (http.client.RemoteDisconnected, ConnectionResetError, http.client.IncompleteRead, http.client.BadStatusLine) as e:
+    except (
+        http.client.RemoteDisconnected,
+        ConnectionResetError,
+        http.client.IncompleteRead,
+        http.client.BadStatusLine,
+    ) as e:
         return ("temporary", 0, "", f"{type(e).__name__}: the site dropped the connection")
     except (UnicodeError, ValueError) as e:
         return ("manual", 0, "", f"checker could not send this address ({type(e).__name__})")
@@ -199,7 +223,6 @@ def attempt(u, timeout):
     if not same_place(u, final):
         return ("redirected", code, final, "")
     return ("ok", code, final, "")
-
 
 
 def check(u, timeout=12, retries=2, pause=(2, 5, 10)):
@@ -228,8 +251,13 @@ def _settle(group, code, final, note, tries, retries, dns_fails):
     if not retryable:
         return {"group": group, "code": code, "final": final, "note": note, "tries": tries}
     if tries >= max(1, retries):
-        return {"group": group, "code": code, "final": final,
-                "note": f"{note} (on all {tries} tries)" if tries > 1 else note, "tries": tries}
+        return {
+            "group": group,
+            "code": code,
+            "final": final,
+            "note": f"{note} (on all {tries} tries)" if tries > 1 else note,
+            "tries": tries,
+        }
     return None
 
 
@@ -246,8 +274,20 @@ class Run:
 
     SLOW_AFTER = 4
 
-    def __init__(self, urls, workers=16, per_site=4, timeout=12, retries=2, max_minutes=30,
-                 report=None, log=print, pause=(2, 5), progress_every=20, save_every=60):
+    def __init__(
+        self,
+        urls,
+        workers=16,
+        per_site=4,
+        timeout=12,
+        retries=2,
+        max_minutes=30,
+        report=None,
+        log=print,
+        pause=(2, 5),
+        progress_every=20,
+        save_every=60,
+    ):
         self.urls, self.workers, self.per_site = urls, workers, per_site
         self.timeout, self.retries, self.pause = timeout, retries, pause
         self.deadline = time.time() + max_minutes * 60
@@ -318,7 +358,9 @@ class Run:
                     self.streak[host] += 1
                     if self.streak[host] >= self.SLOW_AFTER and host not in self.slow_hosts:
                         self.slow_hosts.add(host)
-                        self.log(f"  note: {host} stopped answering ({self.streak[host]} links in a row); its other links are tested once each with a shorter wait")
+                        self.log(
+                            f"  note: {host} stopped answering ({self.streak[host]} links in a row); its other links are tested once each with a shorter wait"
+                        )
                 elif group not in ("dns",):
                     self.streak[host] = 0
                     self.slow_hosts.discard(host)
@@ -341,7 +383,11 @@ class Run:
             left = [x[0] for q in self.queues.values() for x in q]
         for u in self.urls:
             if u not in out:
-                note = "time budget ran out before this link" if self.timed_out else "run stopped before this link was finished"
+                note = (
+                    "time budget ran out before this link"
+                    if self.timed_out
+                    else "run stopped before this link was finished"
+                )
                 out[u] = {"group": "unchecked", "code": 0, "final": "", "note": note, "tries": 0}
         return out, left
 
@@ -358,9 +404,12 @@ class Run:
         total = len(self.urls)
         el = time.time() - self.started
         eta = (el / done * (total - done)) if done else 0
-        self.log(f"[{int(el // 60):02d}:{int(el % 60):02d}] {done}/{total} checked"
-                 f" | broken {c['broken']}, manual {c['manual']}, temporary {c['temporary']}, restricted {c['restricted']}, redirected {c['redirected']}"
-                 f" | {busy} in progress | about {int(eta // 60)} min left" + (f" | slow sites: {', '.join(sorted(self.slow_hosts))}" if self.slow_hosts else ""))
+        self.log(
+            f"[{int(el // 60):02d}:{int(el % 60):02d}] {done}/{total} checked"
+            f" | broken {c['broken']}, manual {c['manual']}, temporary {c['temporary']}, restricted {c['restricted']}, redirected {c['redirected']}"
+            f" | {busy} in progress | about {int(eta // 60)} min left"
+            + (f" | slow sites: {', '.join(sorted(self.slow_hosts))}" if self.slow_hosts else "")
+        )
 
     def go(self):
         threads = [threading.Thread(target=self._worker, daemon=True) for _ in range(self.workers)]
@@ -393,11 +442,21 @@ def write_report(res, urls, path_md, path_json, started, note=""):
     lines = [f"# Between link report ({when})", ""]
     if note:
         lines += [f"**{note}**", ""]
-    lines += [f"{len(res)} links, {len(res) - counts['unchecked']} checked in {int(time.time() - started)} seconds.", "",
-              "| Result | Links |", "|---|---|"]
+    lines += [
+        f"{len(res)} links, {len(res) - counts['unchecked']} checked in {int(time.time() - started)} seconds.",
+        "",
+        "| Result | Links |",
+        "|---|---|",
+    ]
     for g in GROUPS:
         lines.append(f"| {TITLES.get(g, 'Working')} | {counts[g]} |")
-    lines += ["", "The check fails (red X) only when there is at least one link under Broken." if counts["broken"] else "No broken links found: the check passes.", ""]
+    lines += [
+        "",
+        "The check fails (red X) only when there is at least one link under Broken."
+        if counts["broken"]
+        else "No broken links found: the check passes.",
+        "",
+    ]
     for g in GROUPS[:-1]:
         items = sorted((u, r) for u, r in res.items() if r["group"] == g)
         if g == "unchecked" and not items:
@@ -411,9 +470,18 @@ def write_report(res, urls, path_md, path_json, started, note=""):
         lines.append("")
     tmp_md, tmp_json = path_md + ".tmp", path_json + ".tmp"
     open(tmp_md, "w", encoding="utf-8").write("\n".join(lines))
-    json.dump({"checked": when, "complete": counts["unchecked"] == 0, "note": note, "counts": counts,
-               "results": {u: dict(r, usedIn=sorted(urls[u])) for u, r in sorted(res.items())}},
-              open(tmp_json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(
+        {
+            "checked": when,
+            "complete": counts["unchecked"] == 0,
+            "note": note,
+            "counts": counts,
+            "results": {u: dict(r, usedIn=sorted(urls[u])) for u, r in sorted(res.items())},
+        },
+        open(tmp_json, "w", encoding="utf-8"),
+        ensure_ascii=False,
+        indent=1,
+    )
     os.replace(tmp_md, path_md)  # never leave a half-written report behind
     os.replace(tmp_json, path_json)
     return counts, lines
@@ -445,15 +513,24 @@ def main():
         if r.timed_out:
             note = f"Incomplete: the {r_minutes:g}-minute time budget ran out. Links not reached are listed under 'Not checked'."
         elif r.stopped:
-            note = "Incomplete: the run was stopped before it finished. Links not reached are listed under 'Not checked'."
+            note = (
+                "Incomplete: the run was stopped before it finished. Links not reached are listed under 'Not checked'."
+            )
         elif not final:
             note = "In progress: this is a partial report saved while the check was still running."
         return write_report(res, urls, md, js, started, note)
 
     r_minutes = _arg("--max-minutes", 30, float)
-    run = Run(urls, workers=_arg("--workers", 16, int), per_site=_arg("--per-site", 4, int),
-              timeout=_arg("--timeout", 12, float), retries=_arg("--retries", 2, int),
-              max_minutes=r_minutes, report=report, log=say)
+    run = Run(
+        urls,
+        workers=_arg("--workers", 16, int),
+        per_site=_arg("--per-site", 4, int),
+        timeout=_arg("--timeout", 12, float),
+        retries=_arg("--retries", 2, int),
+        max_minutes=r_minutes,
+        report=report,
+        log=say,
+    )
     holder["run"] = run
 
     def on_stop(sig, frame):  # GitHub sends this when a run is cancelled or hits its job time limit
@@ -461,19 +538,28 @@ def main():
         run.stopped = True
         run.save(final=True)
         sys.exit(1)
+
     for s in (signal.SIGTERM, signal.SIGINT):
         signal.signal(s, on_stop)
 
     hosts = len({(urllib.parse.urlsplit(u).hostname or "") for u in urls})
-    say(f"Checking {len(urls)} links on {hosts} websites ({run.workers} at a time, at most {run.per_site} per website, "
-        f"{run.timeout:g}s wait, {run.retries} tries, {r_minutes:g}-minute budget)")
+    say(
+        f"Checking {len(urls)} links on {hosts} websites ({run.workers} at a time, at most {run.per_site} per website, "
+        f"{run.timeout:g}s wait, {run.retries} tries, {r_minutes:g}-minute budget)"
+    )
     res = run.go()
     counts, lines = report(res, True)
     print("\n".join(lines[:40]), flush=True)
     if counts["unchecked"]:
-        print(f"::warning title=Link check incomplete::{counts['unchecked']} links were not checked because the time budget ran out. See link-report.md.", flush=True)
+        print(
+            f"::warning title=Link check incomplete::{counts['unchecked']} links were not checked because the time budget ran out. See link-report.md.",
+            flush=True,
+        )
     if counts["broken"]:
-        print(f"::error title=Broken links::{counts['broken']} broken link(s). See link-report.md in the link-report artifact.", flush=True)
+        print(
+            f"::error title=Broken links::{counts['broken']} broken link(s). See link-report.md in the link-report artifact.",
+            flush=True,
+        )
     return 1 if counts["broken"] else 0
 
 

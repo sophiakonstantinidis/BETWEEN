@@ -13,6 +13,7 @@ Run:  python3 -I tools/apply_link_corrections.py            (uses data/layers)
       python3 -I tools/apply_link_corrections.py OUT_DIR    (uses OUT_DIR/layers)
       python3 -I tools/apply_link_corrections.py --check    (reports, changes nothing; exit 1 if a correction no longer matches)
 """
+
 import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -50,11 +51,17 @@ def apply(layers_dir, corrections_file=None, check_only=False):
             else:
                 matches = norm(original) == norm(c["sourceValue"])
             if not matches:
-                problems.append(f"{layer}/{c['id']}: City value is now {original!r}, expected {c['sourceValue']!r} - review this correction")
+                problems.append(
+                    f"{layer}/{c['id']}: City value is now {original!r}, expected {c['sourceValue']!r} - review this correction"
+                )
                 continue
             want = c.get("newValue") if c["action"] == "replace" else None
             note = HIDE_NOTE.format(date=c["checked"])
-            done = r.get("url") == want and "urlSource" in r and (c["action"] != "hide" or ["Website", note] in r.get("details", []))
+            done = (
+                r.get("url") == want
+                and "urlSource" in r
+                and (c["action"] != "hide" or ["Website", note] in r.get("details", []))
+            )
             if done:
                 already += 1
                 continue
