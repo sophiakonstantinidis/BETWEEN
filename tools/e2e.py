@@ -1247,7 +1247,7 @@ async def main():
 
         # ---------------- Link check fixes (Dec 1, 2026): City-data websites corrected or hidden, locations kept
         lc = await page.evaluate(
-            """(async()=>{const c=await (await fetch('data/link-corrections.json')).json();const L={};for(const n of ['earlyon','worship','libraries']){L[n]=await (await fetch('data/layers/'+n+'.json')).json()};const all=[].concat(L.earlyon,L.worship,L.libraries);const bad=all.filter(r=>r.url&&(/@/.test(new URL(r.url).host)||/esbgc|parentresourcesdropin|dpnchc\\.com|tdsb\\.org|tdsb\\.ca\b|geocities|tpl\\.ca\\.ca/.test(r.url)));return [c.corrections.length,L.earlyon.length,L.worship.length,L.libraries.length,bad.length,all.filter(r=>r.urlSource).length]})()"""
+            """(async()=>{const c=await (await fetch('data/link-corrections.json')).json();const L={};for(const n of ['earlyon','worship','libraries']){L[n]=await (await fetch('data/layers/'+n+'.json')).json()};const all=[].concat(L.earlyon,L.worship,L.libraries);const bad=all.filter(r=>r.url&&(/@/.test(new URL(r.url).host)||/esbgc|parentresourcesdropin|dpnchc\\.com|tdsb\\.org|tdsb\\.ca\\b|geocities|tpl\\.ca\\.ca/.test(r.url)));return [c.corrections.length,L.earlyon.length,L.worship.length,L.libraries.length,bad.length,all.filter(r=>r.urlSource).length]})()"""
         )
         ok(
             "link corrections: 48 documented, every layer keeps all its records, no unsafe or invalid website left",
