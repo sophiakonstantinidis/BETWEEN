@@ -3448,6 +3448,9 @@ html[data-contrast="high"] {
   display: grid;
   gap: 12px;
   margin: 16px 0 12px;
+  /* Dividing line between the four tool sections and the chat below (2026-12-06). */
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--ink-3);
 }
 /* Four sections (2026-12-03): two per row from tablet width up. */
 @media (min-width: 700px) {
@@ -3553,6 +3556,7 @@ html[data-contrast="high"] .ab-sec {
   flex-wrap: wrap;
   gap: 8px;
   margin: 8px 0;
+  padding-bottom: 12px;
 }
 .ab-secs.is-compact .ab-sec {
   width: auto;
