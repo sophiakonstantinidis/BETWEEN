@@ -1687,7 +1687,11 @@ async def main():
             await page.locator("a[href='#/guide/fair-pass']").count() == 1,
         )
         await page.click("a[href='#/guide/fair-pass']")
-        await page.wait_for_selector("h1")
+        # Wait for the new heading: the previous page's <h1> is still there for a moment after the click.
+        try:
+            await page.locator("h1", has_text="Fair Pass").wait_for(timeout=5000)
+        except Exception:
+            pass
         ok("Fair Pass link opens the Fair Pass guide", "Fair Pass" in await page.inner_text("h1"))
         await page.goto(BASE + "#/resources/benefits/p/medical-tax-credits")
         await page.wait_for_selector(".ben-table")
