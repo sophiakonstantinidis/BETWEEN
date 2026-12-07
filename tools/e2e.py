@@ -3961,3 +3961,5 @@ async def main():
 
 
 asyncio.run(main())
+# Exit code 1 when any check failed, so GitHub Actions shows a red X instead of a green tick.
+sys.exit(0 if results and all(r[1] for r in results) else 1)

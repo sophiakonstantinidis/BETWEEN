@@ -1,3 +1,4 @@
 # Development tools for Between (not needed to run or publish the site).
 # Install with:  python -m pip install -r requirements-dev.txt
 ruff==0.17.6
+playwright==1.65.3
