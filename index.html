@@ -34554,7 +34554,7 @@ You have two tools: search_between (Between's verified guides, services and apps
     return new TextDecoder().decode(pt);
   }
   /* ================================================================ Save across devices (optional)
- * Optional sign-in (Google, Microsoft or an email link) that keeps saved items, tasks, notes and
+ * Optional sign-in (Google or an email link, which works with any address) that keeps saved items, tasks, notes and
  * settings in step across devices. Off unless SYNC.enabled: everything works without an account.
  * Privacy: the data is encrypted on this device with the person's sync passphrase (encryptText:
  * PBKDF2-SHA256 + AES-GCM, the same as locked Progress Codes) before it is saved online, so the
@@ -34845,9 +34845,17 @@ function syncBarInner() {
     return `<div class="row" style="flex-wrap:wrap;gap:8px;align-items:center">
         <span class="small"><strong>Save across devices</strong> <span class="muted">(optional)</span></span>
         <button type="button" class="btn quiet sm" data-sync-in="google">Sign in with Google</button>
-        <button type="button" class="btn quiet sm" data-sync-in="microsoft">Sign in with Microsoft (Outlook, Hotmail)</button>
-        <a class="small" href="#syncCard" data-sync-more>Email link and privacy details</a>
-      </div>`;
+        ${sync.barEmail ? "" : `<button type="button" class="btn quiet sm" data-sync-bar-email aria-expanded="false">Sign in with email (Outlook, Hotmail, any address)</button>`}
+        <a class="small" href="#syncCard" data-sync-more>Privacy details</a>
+      </div>
+      ${
+        sync.barEmail
+          ? `<div class="field" style="margin-top:8px"><label for="syncBarEmail">Your email address. We'll send you a sign-in link (no password).</label>
+        <input id="syncBarEmail" type="email" autocomplete="email" inputmode="email"></div>
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" data-sync-in="email">Email me a sign-in link</button><button type="button" class="btn quiet sm" data-sync-bar-email-close>Cancel</button></div>`
+          : ""
+      }
+      ${sync.msg && sync.msgAt === "bar" ? `<div class="notice" role="status" style="margin-top:8px"><p>${esc(sync.msg)}</p></div>` : ""}`;
   if (!sync.pass)
     return `<div class="row" style="flex-wrap:wrap;gap:8px;align-items:center">
         <span class="small">Signed in as <strong>${esc(sync.user.email || "your account")}</strong>. One more step: your sync passphrase.</span>
@@ -34863,7 +34871,11 @@ function syncCard() {
 }
 function syncInner() {
   const h = `<h3 id="sync-h">Save across devices <span class="small muted">(optional)</span></h3>`;
-  const msg = sync.msg ? `<div class="notice" role="status"><p>${esc(sync.msg)}</p></div>` : "";
+  // A sign-in message started from the bar is shown in the bar instead (until signed in).
+  const msg =
+    sync.msg && !(sync.msgAt === "bar" && !sync.user)
+      ? `<div class="notice" role="status"><p>${esc(sync.msg)}</p></div>`
+      : "";
   if (isShared())
     return `${h}<p class="small">Not available in Shared Computer Mode. Turn it off on your own device to save your information across devices.</p>`;
   if (!sync.user)
@@ -34871,9 +34883,8 @@ function syncInner() {
         ${msg}
         <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">
           <button type="button" class="btn quiet sm" data-sync-in="google">Continue with Google</button>
-          <button type="button" class="btn quiet sm" data-sync-in="microsoft">Continue with Microsoft (Outlook, Hotmail)</button>
         </div>
-        <div class="field" style="margin-top:10px"><label for="syncEmail">Or get a sign-in link by email (no password)</label>
+        <div class="field" style="margin-top:10px"><label for="syncEmail">Or get a sign-in link by email: Outlook, Hotmail or any address (no password)</label>
           <input id="syncEmail" type="email" autocomplete="email" inputmode="email"></div>
         <div class="row" style="margin-top:8px"><button type="button" class="btn quiet sm" data-sync-in="email">Email me a sign-in link</button></div>
         <ul class="plain small" style="margin-top:10px">
@@ -34902,7 +34913,15 @@ function syncInner() {
 }
 function paintSync() {
   const bar = document.getElementById("syncBar");
-  if (bar) bar.innerHTML = syncBarInner();
+  if (bar) {
+    // Keep what was typed in the bar's email box and where the focus was.
+    const typed = $("#syncBarEmail")?.value || "",
+      barFocus = bar.contains(document.activeElement) ? document.activeElement.id : "";
+    bar.innerHTML = syncBarInner();
+    const box = $("#syncBarEmail");
+    if (box) box.value = typed;
+    if (barFocus) document.getElementById(barFocus)?.focus();
+  }
   const c = document.getElementById("syncCard");
   if (!c) return;
   const focusId = document.activeElement && c.contains(document.activeElement) ? document.activeElement.id : "";
@@ -34928,12 +34947,22 @@ function bindSync() {
         toCard();
       })
   );
+  document.querySelectorAll("[data-sync-bar-email], [data-sync-bar-email-close]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        sync.barEmail = b.hasAttribute("data-sync-bar-email");
+        if (sync.msgAt === "bar") sync.msg = "";
+        paintSync();
+        (sync.barEmail ? $("#syncBarEmail") : $("#syncBar [data-sync-bar-email]"))?.focus();
+      })
+  );
   document.querySelectorAll("#syncCard [data-sync-in], #syncBar [data-sync-in]").forEach(
     (b) =>
       (b.onclick = async () => {
         const fromBar = !!b.closest("#syncBar");
+        sync.msgAt = fromBar ? "bar" : "card";
         const method = b.dataset.syncIn,
-          email = ($("#syncEmail") || {}).value?.trim() || "";
+          email = ($(fromBar ? "#syncBarEmail" : "#syncEmail") || {}).value?.trim() || "";
         if (method === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           sync.msg = "Enter your email address first.";
           return paintSync();
@@ -34942,6 +34971,7 @@ function bindSync() {
           sync.link = email;
           const r = await syncBackend().signIn(method, email);
           if (r.linkSent) {
+            sync.barEmail = false;
             sync.msg = `We sent a sign-in link to ${email}. Open it on this device to finish signing in. Check your junk folder if it doesn't arrive.`;
             return paintSync();
           }
@@ -34957,7 +34987,7 @@ function bindSync() {
               : "Signing in didn't work. Check your connection and try again.";
         }
         paintSync();
-        if (fromBar) toCard();
+        if (fromBar && sync.user) toCard();
       })
   );
   const unlock = $("#syncUnlock");

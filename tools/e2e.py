@@ -3987,12 +3987,16 @@ async def main():
         await pa.wait_for_selector("#syncCard")
         card = await pa.inner_text("#syncCard")
         ok(
-            "Save across devices: card offers Google, Microsoft and an email link, and says what is never synced",
-            await pa.locator("#syncCard [data-sync-in]").count() == 3 and "Never synced" in card and "resume" in card,
+            "Save across devices: card offers Google and an email link, and says what is never synced",
+            await pa.locator("#syncCard [data-sync-in]").count() == 2
+            and await pa.locator("[data-sync-in=microsoft]").count() == 0
+            and "Never synced" in card
+            and "resume" in card,
         )
         ok(
-            "Save across devices: slim bar at the top of Profile offers Google and Microsoft",
-            await pa.locator("#syncBar [data-sync-in]").count() == 2
+            "Save across devices: slim bar at the top of Profile offers Google and email",
+            await pa.locator("#syncBar [data-sync-in=google]").count() == 1
+            and await pa.locator("#syncBar [data-sync-bar-email]").count() == 1
             and await pa.evaluate("document.querySelector('#syncBar').previousElementSibling.tagName") == "H1",
         )
         await pa.click("[data-sync-in=email]")
@@ -4035,9 +4039,20 @@ async def main():
         await pb.evaluate("(c) => localStorage.setItem('between.fakecloud', c)", cloud)
         await pb.reload()
         await pb.wait_for_selector("#syncCard")
-        await pb.fill("#syncEmail", "sam@example.com")
-        await pb.click("[data-sync-in=email]")
+        # Device B signs in from the bar's email box.
+        await pb.click("#syncBar [data-sync-bar-email]")
+        await pb.click("#syncBar [data-sync-in=email]")
+        ok(
+            "Save across devices: the bar's email box asks for an address (and keeps the box open)",
+            "Enter your email" in await pb.inner_text("#syncBar") and await pb.locator("#syncBarEmail").count() == 1,
+        )
+        await pb.fill("#syncBarEmail", "sam@example.com")
+        await pb.click("#syncBar [data-sync-in=email]")
         await pb.wait_for_selector("#syncPass")
+        ok(
+            "Save across devices: signing in from the bar moves to the passphrase step",
+            await pb.evaluate("document.activeElement.id") == "syncPass",
+        )
         ok(
             "Save across devices: second device asks for the existing passphrase (not a new one)",
             await pb.locator("#syncPass2").count() == 0 and "Unlock" in await pb.inner_text("#syncCard"),

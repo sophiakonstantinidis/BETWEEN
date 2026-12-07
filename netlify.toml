@@ -18,7 +18,7 @@
     # "allow-popups" lets the Google and Microsoft sign-in windows report back to Between.
     Cross-Origin-Opener-Policy = "same-origin-allow-popups"
     X-Frame-Options = "DENY"
-    # apis.google.com: Google's sign-in helper, loaded only when someone clicks Google or Microsoft sign-in.
+    # apis.google.com: Google's sign-in helper, loaded only when someone clicks Google sign-in.
     # connect-src/frame-src: Firebase sign-in and storage for the optional "Save across devices".
     # object-src 'none' blocks browser plugins. Images: only Between itself, data: images and map tiles
     # (the City photo links in data/layers/pops.json are not displayed, so www.toronto.ca isn't allowed).

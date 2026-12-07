@@ -31,11 +31,14 @@ Provider: Firebase (see `DECISIONS.md`, 2026-12-06). Code: `src/sync.js`, off by
       `tools/build_site.sh`); update `netlify.toml`: `connect-src` and `frame-src` for Firebase, and
       `Cross-Origin-Opener-Policy: same-origin-allow-popups` (sign-in popups need it); `script-src`
       `https://apis.google.com` (approved; Google's sign-in helper)
-- [x] Slim sign-in bar at the top of Profile (Google and Microsoft buttons); try it locally at
+- [x] Slim sign-in bar at the top of Profile (Google, and email with a box in the bar); try it at
       http://localhost:8080/?synctest#/profile
 - [ ] Check the security headers on a deploy preview (local test server sends none)
-- [ ] Stage 3: Microsoft sign-in (owner registers a free app in Microsoft Entra)
+- [ ] Later, only if people ask: Microsoft sign-in (free app in Microsoft Entra; secret expires)
 - [ ] Translate the card's text (English only for now, like the resume builder)
+- [ ] Google brand verification (free, a few days): Google Auth Platform > Branding (name "Between",
+      logo, home page, privacy link, authorized domain `betweenapp.netlify.app`; prove ownership in
+      Search Console), so the sign-in window says "Between" instead of `between-app-51779.firebaseapp.com`
 - [ ] Deploy preview review with real accounts, then set `enabled: true`
 
 ## Backlog

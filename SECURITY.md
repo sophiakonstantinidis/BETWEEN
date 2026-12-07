@@ -22,7 +22,7 @@ through GitHub (github.com/sophiakonstantinidis). Don't post details publicly.
 
 **Save across devices (optional sign-in, `src/sync.js`; off until switched on)**
 - No account is needed for anything. Not offered in Shared Computer Mode.
-- Sign-in with Google, Microsoft or an email link (Firebase). Between never stores passwords and never
+- Sign-in with Google or an email link (Firebase). Between never stores passwords and never
   asks for access to people's mailboxes.
 - Saved items, tasks, notes and settings are encrypted on the device with the person's sync passphrase
   (the same PBKDF2-SHA256 + AES-GCM as locked Progress Codes) before upload. Firebase stores only that
@@ -33,7 +33,7 @@ through GitHub (github.com/sophiakonstantinidis). Don't post details publicly.
 - People can download their synced information and delete their account at any time.
 - The Firebase web settings in `src/sync.js` are public by design (they name the project); the rules
   above decide access. Firebase's own files are self-hosted in `vendor/firebase/` (version 13.4.0).
-- Allowed in `netlify.toml` for sign-in: `apis.google.com` (script, only after a Google or Microsoft
+- Allowed in `netlify.toml` for sign-in: `apis.google.com` (script, only after a Google sign-in
   click), Firebase's three `googleapis.com` addresses, the project's `firebaseapp.com` sign-in frame,
   and `Cross-Origin-Opener-Policy: same-origin-allow-popups` so sign-in windows can report back.
 - Email/Password is switched on in Firebase only because the email link needs it; Between never asks
