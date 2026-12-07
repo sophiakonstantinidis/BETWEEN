@@ -3104,6 +3104,7 @@ You have two tools: search_between (Between's verified guides, services and apps
           (a.due || "9999").localeCompare(b.due || "9999")
       );
       el.innerHTML = `<h1>${esc(t("profile_title"))}</h1>
+        ${syncBar()}
         <div class="card"><div class="field"><label for="nm">${esc(t("display_name"))}</label><input id="nm" type="text" value="${esc(S.name)}" autocomplete="nickname" placeholder="Optional" maxlength="40"></div>
           <p class="small muted" style="margin-top:8px">Optional. Only used to greet you. Stored in this browser. No account or registration.</p></div>
 

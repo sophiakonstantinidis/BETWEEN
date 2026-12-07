@@ -3988,7 +3988,12 @@ async def main():
         card = await pa.inner_text("#syncCard")
         ok(
             "Save across devices: card offers Google, Microsoft and an email link, and says what is never synced",
-            await pa.locator("[data-sync-in]").count() == 3 and "Never synced" in card and "resume" in card,
+            await pa.locator("#syncCard [data-sync-in]").count() == 3 and "Never synced" in card and "resume" in card,
+        )
+        ok(
+            "Save across devices: slim bar at the top of Profile offers Google and Microsoft",
+            await pa.locator("#syncBar [data-sync-in]").count() == 2
+            and await pa.evaluate("document.querySelector('#syncBar').previousElementSibling.tagName") == "H1",
         )
         await pa.click("[data-sync-in=email]")
         ok("Save across devices: email link needs an address", "Enter your email" in await pa.inner_text("#syncCard"))
@@ -4006,6 +4011,10 @@ async def main():
         await pa.fill("#syncPass2", "river lamp orange")
         await pa.click("#syncUnlock")
         await pa.wait_for_selector("text=Synced at")
+        ok(
+            "Save across devices: the bar shows who is signed in",
+            "Saving across devices as sam@example.com" in await pa.inner_text("#syncBar"),
+        )
         cloud = await pa.evaluate("localStorage.getItem('between.fakecloud')")
         ok(
             "Save across devices: the online copy is encrypted (no readable task, name or settings)",

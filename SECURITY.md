@@ -31,6 +31,13 @@ through GitHub (github.com/sophiakonstantinidis). Don't post details publicly.
 - Never synced: the resume, documents, Ask Between conversations, the name and location.
 - Firestore rules (`tools/firebase/firestore.rules`) let each person read and write only their own copy.
 - People can download their synced information and delete their account at any time.
+- The Firebase web settings in `src/sync.js` are public by design (they name the project); the rules
+  above decide access. Firebase's own files are self-hosted in `vendor/firebase/` (version 13.4.0).
+- Allowed in `netlify.toml` for sign-in: `apis.google.com` (script, only after a Google or Microsoft
+  click), Firebase's three `googleapis.com` addresses, the project's `firebaseapp.com` sign-in frame,
+  and `Cross-Origin-Opener-Policy: same-origin-allow-popups` so sign-in windows can report back.
+- Email/Password is switched on in Firebase only because the email link needs it; Between never asks
+  for a password. Phone sign-in stays off (charged per text message and needs the paid plan).
 
 **The optional AI (`netlify/functions/chat.mjs`)**
 - The API key is a Netlify environment variable and never reaches the browser.

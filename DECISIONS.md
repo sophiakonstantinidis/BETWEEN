@@ -13,11 +13,14 @@ are stored. Firebase sends the sign-in emails, has a free plan with no credit ca
 unused and doesn't use Netlify credits (the browser talks to Firebase directly). Saved items, tasks,
 notes and settings are encrypted on the device with the person's sync passphrase before upload, so
 Firebase stores only unreadable data plus the email address (sign-in records may be kept outside
-Canada; synced data in the Montreal region). Never synced: resume, documents, chat, name, location.
+Canada; synced data in the Toronto region). Never synced: resume, documents, chat, name, location.
 Off by default (`SYNC.enabled` in `src/sync.js`); the Firebase files are self-hosted and load only for
 people who use sign-in. *Alternatives: Supabase (free projects pause after a week unused; email needs
 another service); building on Netlify alone (more security-sensitive code; uses Netlify credits).*
 Signing in with a mailbox-reading permission was rejected: Between never reads people's email.
+Approved with it: Google's sign-in script from `apis.google.com` (loaded only when someone clicks
+Google or Microsoft sign-in; Firebase's popup sign-in can't work without it). Phone sign-in was
+declined: it needs the paid plan, charges per text and would collect phone numbers.
 
 **2026-12-06 — Security phase order: tests, headers, font; AI protections when the AI is switched on.**
 While no API key is set, the AI function stops before anything that costs money, so a shared rate
