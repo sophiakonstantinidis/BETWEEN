@@ -37,9 +37,11 @@ through GitHub (github.com/sophiakonstantinidis). Don't post details publicly.
   `.env.example` are never served. Like every website, the built `index.html` can be viewed by visitors.
 - Never use Netlify's drag-and-drop deploy: it skips the build and would publish the whole folder.
 
-**Security headers** (`netlify.toml`): `Content-Security-Policy`, `Strict-Transport-Security`,
-`X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` (camera off; location and
-microphone only for Between itself) and `frame-ancestors 'none'` (the site can't be embedded).
+**Security headers** (`netlify.toml`): `Content-Security-Policy` (only Between's own files, map
+tiles and Google Fonts; no plugins: `object-src 'none'`; can't be embedded: `frame-ancestors 'none'`),
+`Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`,
+`Permissions-Policy` (location and microphone only for Between itself; camera, payments and USB off),
+`Cross-Origin-Opener-Policy: same-origin` and `X-Frame-Options: DENY`.
 
 ## Known weaknesses
 
