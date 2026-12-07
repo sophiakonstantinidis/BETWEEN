@@ -9,61 +9,488 @@ const LEVELS = {
   city: { label: "City of Toronto", short: "City" },
   provincial: { label: "Government of Ontario", short: "Ontario" },
   federal: { label: "Government of Canada", short: "Canada" },
-  community: { label: "Community organization", short: "Community" },
+  community: { label: "Community organization", short: "Community" }
 };
 
 /* ------------------------------------------------------------------ Urgent help */
 const URGENT = [
-  { id: "911", name: "Emergency: police, fire, ambulance", phone: "911", level: "city", note: "If someone is in immediate danger or needs urgent medical help." },
-  { id: "988", name: "9-8-8 Suicide Crisis Helpline", phone: "988", text: "988", level: "federal", note: "Call or text, 24/7, free and confidential.", url: "https://988.ca/" },
-  { id: "tccs", name: "Toronto Community Crisis Service", phone: "211", level: "city", note: "Mental health crisis support from trained crisis workers who come to you. 24/7, ages 16+. For emergencies, call 911.", url: "https://www.toronto.ca/CrisisService" },
-  { id: "central-intake", name: "Central Intake for emergency shelter", phone: "416-338-4766", altPhone: "1-877-338-3398", level: "city", note: "24/7 phone line that refers you to available shelter and overnight spaces.", url: "https://www.toronto.ca/community-people/housing-shelter/homeless-help/central-intake/" },
-  { id: "awhl", name: "Assaulted Women's Helpline", phone: "416-863-0511", altPhone: "1-866-863-0511", level: "community", note: "24/7, multilingual crisis line for women who have experienced abuse. TTY 1-866-863-7868.", url: "https://www.awhl.org" },
-  { id: "khp", name: "Kids Help Phone", phone: "1-800-668-6868", text: "CONNECT to 686868", level: "community", note: "24/7 support for young people aged 5 to 29.", url: "https://kidshelpphone.ca/" },
+  {
+    id: "911",
+    name: "Emergency: police, fire, ambulance",
+    phone: "911",
+    level: "city",
+    note: "If someone is in immediate danger or needs urgent medical help."
+  },
+  {
+    id: "988",
+    name: "9-8-8 Suicide Crisis Helpline",
+    phone: "988",
+    text: "988",
+    level: "federal",
+    note: "Call or text, 24/7, free and confidential.",
+    url: "https://988.ca/"
+  },
+  {
+    id: "tccs",
+    name: "Toronto Community Crisis Service",
+    phone: "211",
+    level: "city",
+    note: "Mental health crisis support from trained crisis workers who come to you. 24/7, ages 16+. For emergencies, call 911.",
+    url: "https://www.toronto.ca/CrisisService"
+  },
+  {
+    id: "central-intake",
+    name: "Central Intake for emergency shelter",
+    phone: "416-338-4766",
+    altPhone: "1-877-338-3398",
+    level: "city",
+    note: "24/7 phone line that refers you to available shelter and overnight spaces.",
+    url: "https://www.toronto.ca/community-people/housing-shelter/homeless-help/central-intake/"
+  },
+  {
+    id: "awhl",
+    name: "Assaulted Women's Helpline",
+    phone: "416-863-0511",
+    altPhone: "1-866-863-0511",
+    level: "community",
+    note: "24/7, multilingual crisis line for women who have experienced abuse. TTY 1-866-863-7868.",
+    url: "https://www.awhl.org"
+  },
+  {
+    id: "khp",
+    name: "Kids Help Phone",
+    phone: "1-800-668-6868",
+    text: "CONNECT to 686868",
+    level: "community",
+    note: "24/7 support for young people aged 5 to 29.",
+    url: "https://kidshelpphone.ca/"
+  }
 ];
 
 /* ------------------------------------------------------------------ Curated services (non-map) */
 const SERVICES = [
-  { id: "svc-central-intake", cats: ["shelter"], level: "city", name: "Central Intake (emergency shelter referrals)", desc: "A City-run, 24/7 telephone service that refers callers to emergency shelter and other overnight accommodation, and gives information about other homelessness services.", phone: "416-338-4766", altPhone: "1-877-338-3398 (toll-free) or 311", hours: "24 hours, 7 days", eligibility: "Anyone in need of emergency shelter.", next: "Call and a caseworker will ask about your needs. If no space fits your needs at that moment, you may be asked to call back.", url: "https://www.toronto.ca/community-people/housing-shelter/homeless-help/central-intake/", sources: ["https://www.toronto.ca/community-people/housing-shelter/homeless-help/central-intake/", "https://www.toronto.ca/city-government/data-research-maps/research-reports/housing-and-homelessness-research-and-reports/shelter-support-and-housing-administration-glossary-of-terms/central-intake/"] },
-  { id: "svc-rent-bank", cats: ["shelter", "financial"], level: "city", name: "Toronto Rent Bank", desc: "Grants for Toronto renters who are behind on rent or need help with a rental deposit. Delivered by Neighbourhood Information Post for the City.", phone: "416-397-7368", hours: "Mon–Fri, 9 a.m.–4:30 p.m.", eligibility: "Toronto renters behind on rent, or moving into a Toronto rental and needing a deposit. Other criteria apply. You can apply even without ID; an intake worker will help you get documents.", next: "Check the screening questions on the application site, then apply online or by phone.", url: "https://www.toronto.ca/rentbank", sources: ["https://www.toronto.ca/rentbank", "https://applicant.torontorentbank.ca/"] },
-  { id: "svc-rgi", cats: ["shelter"], level: "city", name: "Rent-Geared-to-Income (subsidized) housing", desc: "Subsidized housing where rent is usually 30% of household income. Eligible applicants join the Centralized Waiting List. Wait times are long; the City describes it as a long-term plan, not an emergency solution.", phone: "416-338-8888", hours: "Application Support Centre", eligibility: "Set by the City; check eligibility before applying.", next: "Create a MyAccesstoHousingTO account and apply. Update your application every year to keep your place.", url: "https://www.toronto.ca/AccesstoHousing", sources: ["https://www.toronto.ca/community-people/employment-social-support/housing-support/rent-geared-to-income-subsidy/applying-for-rent-geared-to-income-housing", "https://www.toronto.ca/community-people/housing-shelter/rent-geared-to-income-subsidy/"] },
-  { id: "svc-legal-aid", cats: ["legal", "shelter"], level: "provincial", name: "Legal Aid Ontario – community legal clinics", desc: "Community legal clinics give free legal help to people with low incomes, including tenants, and people on Ontario Works or ODSP.", phone: "1-800-668-8258", altPhone: "416-979-1446 (Toronto)", eligibility: "Low income; clinics serve their local area.", next: "Call to find the clinic for your area.", url: "https://www.legalaid.on.ca/services/legal-clinics/", sources: ["https://www.cleo.on.ca/en/publications/fightev/where-get-help-and-information", "https://stepstojustice.ca/legal-topic/housing-law/getting-legal-help-housing-law/services/"] },
-  { id: "svc-ow", cats: ["financial"], level: "provincial", name: "Ontario Works", desc: "Financial assistance for food and housing for people in financial need, plus employment supports. Delivered in Toronto by Toronto Employment & Social Services.", phone: "1-888-999-1142", altPhone: "TTY 1-800-387-5559", eligibility: "Based on financial need, income, assets and household. Only Ontario Works can decide eligibility.", next: "Apply online (about 20–30 minutes; an email address is needed) or by phone.", url: "https://www.ontario.ca/page/ontario-works", sources: ["https://www.ontario.ca/page/ontario-works", "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works"] },
-  { id: "svc-odsp", cats: ["financial", "health"], level: "provincial", name: "Ontario Disability Support Program (ODSP)", desc: "Income support, health benefits and employment supports for people with disabilities in financial need.", phone: "1-888-999-1142", eligibility: "18 or older, Ontario resident, assets within program limits, and usually a disability determination.", next: "Apply online or by phone. If you need money now while ODSP reviews your application, you can apply for Ontario Works and ODSP at the same time.", url: "https://www.ontario.ca/page/ontario-disability-support-program", sources: ["https://www.ontario.ca/page/ontario-disability-support-program", "https://www.ontario.ca/page/ontario-disability-support-program-eligibility-income-support"] },
-  { id: "svc-ei", cats: ["financial", "work"], level: "federal", name: "Employment Insurance (EI) regular benefits", desc: "Temporary income for people who lost their job through no fault of their own.", phone: "1-800-622-6232", eligibility: "Decided by Service Canada after you apply.", next: "Apply online right away. If you apply more than 4 weeks after your last day of work, you may lose benefits. You can apply before you have your Record of Employment.", url: "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html", sources: ["https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html"] },
-  { id: "svc-ccb", cats: ["financial", "family"], level: "federal", name: "Canada child benefit (CCB)", desc: "A monthly tax-free payment for eligible families with children under 18.", eligibility: "Set by the Canada Revenue Agency. You must file taxes every year to keep receiving it.", next: "Apply once (usually when your child is born or when you become a resident), then file your taxes every year.", url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits.html", sources: ["https://www.canada.ca/en/revenue-agency/services/child-family-benefits.html", "https://www.canada.ca/en/services/taxes/child-and-family-benefits.html"] },
-  { id: "svc-gst", cats: ["financial"], level: "federal", name: "Canada Groceries and Essentials Benefit (formerly the GST/HST credit)", desc: "A tax-free quarterly payment for individuals and families with low or modest income.", eligibility: "The CRA decides when you file your taxes.", next: "Most people don't need to apply: file your tax return every year, even with no income. New residents apply with Form RC151 (or RC66 if you have children).", url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html", sources: ["https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html", "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html", "https://www.canada.ca/en/services/taxes/child-and-family-benefits.html"] },
-  { id: "svc-eef", cats: ["financial", "shelter"], level: "city", name: "Emergency Energy Fund (utility arrears)", desc: "City help for low-income Toronto residents who are behind on hydro, gas or oil bills, or facing disconnection. Not for people on Ontario Works or ODSP (they ask their caseworker). The Rent Bank covers rent only.", phone: "647-727-8988", next: "Phone number being confirmed: the City's Emergency Energy Fund page lists 647-727-8988, and another City page lists 416-397-7368. If one doesn't work, try the other, or call 211. Neighbourhood Information Post answers Monday to Friday, 9 a.m. to 4:30 p.m.", url: "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/emergency-energy-fund-eef/", sources: ["https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/emergency-energy-fund-eef/", "https://www.toronto.ca/community-people/employment-social-support/housing-support/financial-housing-support/toronto-rent-bank/"] },
-  { id: "svc-health811", cats: ["health"], level: "provincial", name: "Health811", desc: "Free, confidential health advice from a registered nurse, by phone or online chat, 24/7. Can also help you look for a family doctor. Not for emergencies.", phone: "811", altPhone: "1-866-797-0000", hours: "24 hours", eligibility: "Ontario residents. An OHIP number is not required.", url: "https://www.ontario.ca/health811", sources: ["https://ontariohealth.ca/content/dam/ontariohealth/documents/health811-printerable-poster3-11x17.pdf", "https://www.ontario.ca/locations/health"] },
-  { id: "svc-tccs", cats: ["health"], level: "city", name: "Toronto Community Crisis Service", desc: "Free, confidential, in-person mental health crisis support from mobile crisis teams. Non-police-led. For non-emergency mental health crises.", phone: "211", hours: "24 hours", eligibility: "Toronto residents aged 16 or older.", next: "Call 211 and ask for crisis support. In an emergency, call 911.", url: "https://www.toronto.ca/CrisisService", sources: ["https://www.toronto.ca/CrisisService", "https://www.toronto.ca/tccs"] },
-  { id: "svc-988", cats: ["health"], level: "federal", name: "9-8-8 Suicide Crisis Helpline", desc: "Call or text 9-8-8 any time if you are thinking about suicide or worried about someone.", phone: "988", hours: "24 hours", url: "https://988.ca/", sources: ["https://988.ca/get-help/what-to-expect"] },
-  { id: "svc-icha", cats: ["health", "shelter"], level: "community", name: "Inner City Health Associates (ICHA)", desc: "Good to know: doctors and nurses who give primary care, psychiatric care and palliative care to people experiencing homelessness, in Toronto shelters, drop-ins, encampments and on the street. Funded by Ontario's Ministry of Health.", eligibility: "People who are homeless or precariously housed in Toronto.", next: "Ask staff at your shelter or drop-in about the ICHA clinic there, or see ICHA's website for locations.", url: "https://www.icha-toronto.ca/", sources: ["https://www.icha-toronto.ca/", "https://www.torontocentralhealthline.ca/displayservice.aspx?id=172484"] },
-  { id: "svc-osp", cats: ["health"], level: "provincial", name: "Ontario Structured Psychotherapy (free CBT)", desc: "Free, confidential cognitive behavioural therapy (CBT) for adults with anxiety or depression: guided self-help, group or one-on-one therapy, in person or online, after an assessment.", eligibility: "Ontario residents 18 or older.", next: "Ask a doctor, nurse practitioner or other health professional to refer you. In some areas you can refer yourself; in Toronto, the program is coordinated by CAMH.", url: "https://www.ontario.ca/page/mental-health-services", sources: ["https://www.ontario.ca/page/mental-health-services"] },
-  { id: "svc-vac", cats: ["financial", "health"], level: "federal", name: "Veterans Affairs Canada", desc: "Help for Canadian Armed Forces veterans and their families, including the Veterans Emergency Fund for urgent needs like food, clothing or keeping housing, and disability and rehabilitation benefits.", phone: "1-866-522-2122", hours: "Monday to Friday, 8:30 a.m. to 4:30 p.m.", eligibility: "Veterans, current spouses or partners, survivors and orphans of veterans or CAF members, depending on the program.", next: "Call for free help with an application, or apply in My VAC Account.", url: "https://www.veterans.gc.ca/en/financial-programs-and-services/emergency-funds/veterans-emergency-fund", sources: ["https://www.veterans.gc.ca/en/financial-programs-and-services/emergency-funds/veterans-emergency-fund"] },
-  { id: "svc-victim-support", cats: ["legal", "family"], level: "provincial", name: "Victim Support Directory (Ontario)", desc: "24/7 information and referrals for victims of crime and their families, including counselling and financial help, in most languages.", phone: "1-888-579-2888", altPhone: "416-314-2447 (Toronto area)", hours: "24 hours", eligibility: "Victims of crime and their families in Ontario.", next: "Call to be connected with a Victim Crisis Assistance Ontario agency, which can help you apply for emergency funding (VQRP+).", url: "https://www.ontario.ca/page/get-help-if-you-are-experiencing-violence", sources: ["https://www.ontario.ca/page/get-help-if-you-are-experiencing-violence", "https://www.ontario.ca/document/2025-2026-mccss-service-objectives-community-services/2025-2026-services-delivered-victim"] },
-  { id: "svc-uninsured", cats: ["health", "newcomer"], level: "community", name: "Care without OHIP: Non-Insured Clinic (Access Alliance)", desc: "Free, confidential primary care for immigrants and refugees in Toronto who do not have health insurance, by appointment. Other community health centres also serve people without OHIP.", eligibility: "Living in Toronto without health coverage. Check the clinic page for details.", url: "https://accessalliance.ca/programs-services/primary-health-care-services/non-insured-clinic/", sources: ["https://accessalliance.ca/programs-services/primary-health-care-services/non-insured-clinic/", "https://www.toronto.ca/community-people/health-wellness-care/health-services-for-newcomers/"] },
-  { id: "svc-211", cats: ["food", "shelter", "health", "newcomer", "legal", "seniors"], level: "community", name: "211 – community and social services helpline", desc: "A helpline and online directory of community and social services, including food banks and meal programs. Also the way to reach the Toronto Community Crisis Service.", phone: "211", altPhone: "TTY 1-888-340-1001 · Text 21166", hours: "24 hours", url: "https://211ontario.ca/", sources: ["https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/mental-health-resources/", "https://stepstojustice.ca/legal-topic/housing-law/eviction/services/"] },
-  { id: "svc-daily-bread", cats: ["food"], level: "community", name: "Daily Bread Food Bank – find a food bank", desc: "Daily Bread supports over 100 member food banks in Toronto. No ID is required for a single person, but each program is different: some need an appointment or serve a specific area.", phone: "416-203-0050", next: "Find your closest food bank, check its hours and whether you need an appointment.", url: "https://www.dailybread.ca/", sources: ["https://www.dailybread.ca/?p=30135"] },
-  { id: "svc-employment-ontario", cats: ["work"], level: "provincial", name: "Employment Ontario", desc: "Free one-on-one support from an employment counsellor: resume writing, interview training, skills training and job search help.", phone: "1-800-387-5656", altPhone: "416-326-5656 · TTY 1-866-533-6339", hours: "Mon–Fri, 8:30 a.m.–5 p.m.", url: "https://www.ontario.ca/page/employment-ontario", sources: ["https://www.ontario.ca/page/ministry-run-employment-ontario-offices", "https://www.ontario.ca/page/employment-ontario"] },
-  { id: "svc-fee-subsidy", cats: ["family"], level: "city", name: "Child Care Fee Subsidy", desc: "Helps families with the cost of licensed child care. There is a waitlist, so the City advises applying as soon as possible, even while expecting a child.", phone: "416-338-8888", next: "Apply online or by phone. If you receive Ontario Works, ask your caseworker. Contact the child care programs you like and tell them you are on the subsidy waitlist.", url: "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program", sources: ["https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program"] },
-  { id: "svc-ohah", cats: ["seniors", "health"], level: "provincial", name: "Ontario Health atHome", desc: "Arranges government-funded home care and coordinates all applications and admissions to long-term care homes in Ontario.", phone: "1-833-515-1234", next: "Call to start a home care or long-term care assessment. You'll be connected to the office closest to you.", url: "https://ontariohealthathome.ca/", sources: ["https://www.ontario.ca/page/home-community-care", "https://ontariohealthathome.ca/", "https://www.ontario.ca/page/apply-long-term-care", "https://ontariohealthathome.ca/document/long-term-care-in-ontario/"] },
-  { id: "svc-seniors-helpline", cats: ["seniors"], level: "community", name: "Toronto Seniors Helpline (WoodGreen)", desc: "Information, supportive phone counselling, crisis assessment and system navigation for seniors and caregivers.", phone: "416-595-9618", hours: "Mon–Fri, 9 a.m.–6 p.m. (as listed by the City)", url: "https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/mental-health-resources/", sources: ["https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/mental-health-resources/"] },
-  { id: "svc-awhl", cats: ["legal", "family"], level: "community", name: "Assaulted Women's Helpline", desc: "24/7 crisis counselling, safety planning, emotional support and referrals, in many languages.", phone: "416-863-0511", altPhone: "1-866-863-0511 · TTY 1-866-863-7868", hours: "24 hours", url: "https://www.awhl.org", sources: ["https://www.canada.ca/en/women-gender-equality/gender-based-violence/crisis-lines.html"] },
-  { id: "svc-khp", cats: ["youth"], level: "community", name: "Kids Help Phone", desc: "24/7 confidential support for anyone in Canada aged 5 to 29.", phone: "1-800-668-6868", altPhone: "Text CONNECT to 686868", hours: "24 hours", url: "https://kidshelpphone.ca/", sources: ["https://www.canada.ca/en/women-gender-equality/gender-based-violence/get-help-now.html"] },
-  { id: "svc-serviceontario", cats: ["id"], level: "provincial", name: "ServiceOntario centres", desc: "Where you apply in person for an Ontario health card or Ontario Photo Card. Use the locator to find a centre and check whether you can book an appointment.", phone: "1-800-268-1154", altPhone: "416-314-5518 (Toronto) · TTY 1-800-387-5559", url: "https://www.ontario.ca/locations/serviceontario", sources: ["https://www.ontario.ca/page/documents-needed-get-health-card"] },
-  { id: "svc-clasp-id", cats: ["id"], level: "community", name: "CLASP ID Clinic (Osgoode Hall Law School)", desc: "A community ID clinic that helps people get identification documents.", phone: "416-736-5029", url: "https://yorku.ca/osgoode/clasp/", sources: ["https://yorku.ca/osgoode/clasp/?p=312"] },
-  { id: "svc-tpl-presto", cats: ["transit"], level: "city", name: "Complimentary PRESTO cards at Toronto Public Library", desc: "The TTC and Toronto Public Library provide free PRESTO cards to people who don't have one and may face challenges buying one, at participating branches.", phone: "416-397-5981", next: "Call Answerline to find a participating branch.", url: "https://tpl.ca/using-the-library/services/complimentary-presto-card-initiative/", sources: ["https://tpl.ca/using-the-library/services/complimentary-presto-card-initiative/"] },
-  { id: "svc-tpl-wifi", cats: ["tech"], level: "city", name: "Free Wi-Fi at every library branch", desc: "Toronto Public Library offers free wireless internet at all branches. City Wi-Fi sites use the TOPublic network: no password or sign-up needed.", url: "https://tpl.ca/using-the-library/computer-services/", sources: ["https://tpl.ca/using-the-library/computer-services/", "https://www.toronto.ca/ConnectTO"] },
+  {
+    id: "svc-central-intake",
+    cats: ["shelter"],
+    level: "city",
+    name: "Central Intake (emergency shelter referrals)",
+    desc: "A City-run, 24/7 telephone service that refers callers to emergency shelter and other overnight accommodation, and gives information about other homelessness services.",
+    phone: "416-338-4766",
+    altPhone: "1-877-338-3398 (toll-free) or 311",
+    hours: "24 hours, 7 days",
+    eligibility: "Anyone in need of emergency shelter.",
+    next: "Call and a caseworker will ask about your needs. If no space fits your needs at that moment, you may be asked to call back.",
+    url: "https://www.toronto.ca/community-people/housing-shelter/homeless-help/central-intake/",
+    sources: [
+      "https://www.toronto.ca/community-people/housing-shelter/homeless-help/central-intake/",
+      "https://www.toronto.ca/city-government/data-research-maps/research-reports/housing-and-homelessness-research-and-reports/shelter-support-and-housing-administration-glossary-of-terms/central-intake/"
+    ]
+  },
+  {
+    id: "svc-rent-bank",
+    cats: ["shelter", "financial"],
+    level: "city",
+    name: "Toronto Rent Bank",
+    desc: "Grants for Toronto renters who are behind on rent or need help with a rental deposit. Delivered by Neighbourhood Information Post for the City.",
+    phone: "416-397-7368",
+    hours: "Mon–Fri, 9 a.m.–4:30 p.m.",
+    eligibility:
+      "Toronto renters behind on rent, or moving into a Toronto rental and needing a deposit. Other criteria apply. You can apply even without ID; an intake worker will help you get documents.",
+    next: "Check the screening questions on the application site, then apply online or by phone.",
+    url: "https://www.toronto.ca/rentbank",
+    sources: ["https://www.toronto.ca/rentbank", "https://applicant.torontorentbank.ca/"]
+  },
+  {
+    id: "svc-rgi",
+    cats: ["shelter"],
+    level: "city",
+    name: "Rent-Geared-to-Income (subsidized) housing",
+    desc: "Subsidized housing where rent is usually 30% of household income. Eligible applicants join the Centralized Waiting List. Wait times are long; the City describes it as a long-term plan, not an emergency solution.",
+    phone: "416-338-8888",
+    hours: "Application Support Centre",
+    eligibility: "Set by the City; check eligibility before applying.",
+    next: "Create a MyAccesstoHousingTO account and apply. Update your application every year to keep your place.",
+    url: "https://www.toronto.ca/AccesstoHousing",
+    sources: [
+      "https://www.toronto.ca/community-people/employment-social-support/housing-support/rent-geared-to-income-subsidy/applying-for-rent-geared-to-income-housing",
+      "https://www.toronto.ca/community-people/housing-shelter/rent-geared-to-income-subsidy/"
+    ]
+  },
+  {
+    id: "svc-legal-aid",
+    cats: ["legal", "shelter"],
+    level: "provincial",
+    name: "Legal Aid Ontario – community legal clinics",
+    desc: "Community legal clinics give free legal help to people with low incomes, including tenants, and people on Ontario Works or ODSP.",
+    phone: "1-800-668-8258",
+    altPhone: "416-979-1446 (Toronto)",
+    eligibility: "Low income; clinics serve their local area.",
+    next: "Call to find the clinic for your area.",
+    url: "https://www.legalaid.on.ca/services/legal-clinics/",
+    sources: [
+      "https://www.cleo.on.ca/en/publications/fightev/where-get-help-and-information",
+      "https://stepstojustice.ca/legal-topic/housing-law/getting-legal-help-housing-law/services/"
+    ]
+  },
+  {
+    id: "svc-ow",
+    cats: ["financial"],
+    level: "provincial",
+    name: "Ontario Works",
+    desc: "Financial assistance for food and housing for people in financial need, plus employment supports. Delivered in Toronto by Toronto Employment & Social Services.",
+    phone: "1-888-999-1142",
+    altPhone: "TTY 1-800-387-5559",
+    eligibility: "Based on financial need, income, assets and household. Only Ontario Works can decide eligibility.",
+    next: "Apply online (about 20–30 minutes; an email address is needed) or by phone.",
+    url: "https://www.ontario.ca/page/ontario-works",
+    sources: [
+      "https://www.ontario.ca/page/ontario-works",
+      "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works"
+    ]
+  },
+  {
+    id: "svc-odsp",
+    cats: ["financial", "health"],
+    level: "provincial",
+    name: "Ontario Disability Support Program (ODSP)",
+    desc: "Income support, health benefits and employment supports for people with disabilities in financial need.",
+    phone: "1-888-999-1142",
+    eligibility: "18 or older, Ontario resident, assets within program limits, and usually a disability determination.",
+    next: "Apply online or by phone. If you need money now while ODSP reviews your application, you can apply for Ontario Works and ODSP at the same time.",
+    url: "https://www.ontario.ca/page/ontario-disability-support-program",
+    sources: [
+      "https://www.ontario.ca/page/ontario-disability-support-program",
+      "https://www.ontario.ca/page/ontario-disability-support-program-eligibility-income-support"
+    ]
+  },
+  {
+    id: "svc-ei",
+    cats: ["financial", "work"],
+    level: "federal",
+    name: "Employment Insurance (EI) regular benefits",
+    desc: "Temporary income for people who lost their job through no fault of their own.",
+    phone: "1-800-622-6232",
+    eligibility: "Decided by Service Canada after you apply.",
+    next: "Apply online right away. If you apply more than 4 weeks after your last day of work, you may lose benefits. You can apply before you have your Record of Employment.",
+    url: "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html",
+    sources: ["https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html"]
+  },
+  {
+    id: "svc-ccb",
+    cats: ["financial", "family"],
+    level: "federal",
+    name: "Canada child benefit (CCB)",
+    desc: "A monthly tax-free payment for eligible families with children under 18.",
+    eligibility: "Set by the Canada Revenue Agency. You must file taxes every year to keep receiving it.",
+    next: "Apply once (usually when your child is born or when you become a resident), then file your taxes every year.",
+    url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits.html",
+    sources: [
+      "https://www.canada.ca/en/revenue-agency/services/child-family-benefits.html",
+      "https://www.canada.ca/en/services/taxes/child-and-family-benefits.html"
+    ]
+  },
+  {
+    id: "svc-gst",
+    cats: ["financial"],
+    level: "federal",
+    name: "Canada Groceries and Essentials Benefit (formerly the GST/HST credit)",
+    desc: "A tax-free quarterly payment for individuals and families with low or modest income.",
+    eligibility: "The CRA decides when you file your taxes.",
+    next: "Most people don't need to apply: file your tax return every year, even with no income. New residents apply with Form RC151 (or RC66 if you have children).",
+    url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html",
+    sources: [
+      "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html",
+      "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html",
+      "https://www.canada.ca/en/services/taxes/child-and-family-benefits.html"
+    ]
+  },
+  {
+    id: "svc-eef",
+    cats: ["financial", "shelter"],
+    level: "city",
+    name: "Emergency Energy Fund (utility arrears)",
+    desc: "City help for low-income Toronto residents who are behind on hydro, gas or oil bills, or facing disconnection. Not for people on Ontario Works or ODSP (they ask their caseworker). The Rent Bank covers rent only.",
+    phone: "647-727-8988",
+    next: "Phone number being confirmed: the City's Emergency Energy Fund page lists 647-727-8988, and another City page lists 416-397-7368. If one doesn't work, try the other, or call 211. Neighbourhood Information Post answers Monday to Friday, 9 a.m. to 4:30 p.m.",
+    url: "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/emergency-energy-fund-eef/",
+    sources: [
+      "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/policies-and-procedures/emergency-energy-fund-eef/",
+      "https://www.toronto.ca/community-people/employment-social-support/housing-support/financial-housing-support/toronto-rent-bank/"
+    ]
+  },
+  {
+    id: "svc-health811",
+    cats: ["health"],
+    level: "provincial",
+    name: "Health811",
+    desc: "Free, confidential health advice from a registered nurse, by phone or online chat, 24/7. Can also help you look for a family doctor. Not for emergencies.",
+    phone: "811",
+    altPhone: "1-866-797-0000",
+    hours: "24 hours",
+    eligibility: "Ontario residents. An OHIP number is not required.",
+    url: "https://www.ontario.ca/health811",
+    sources: [
+      "https://ontariohealth.ca/content/dam/ontariohealth/documents/health811-printerable-poster3-11x17.pdf",
+      "https://www.ontario.ca/locations/health"
+    ]
+  },
+  {
+    id: "svc-tccs",
+    cats: ["health"],
+    level: "city",
+    name: "Toronto Community Crisis Service",
+    desc: "Free, confidential, in-person mental health crisis support from mobile crisis teams. Non-police-led. For non-emergency mental health crises.",
+    phone: "211",
+    hours: "24 hours",
+    eligibility: "Toronto residents aged 16 or older.",
+    next: "Call 211 and ask for crisis support. In an emergency, call 911.",
+    url: "https://www.toronto.ca/CrisisService",
+    sources: ["https://www.toronto.ca/CrisisService", "https://www.toronto.ca/tccs"]
+  },
+  {
+    id: "svc-988",
+    cats: ["health"],
+    level: "federal",
+    name: "9-8-8 Suicide Crisis Helpline",
+    desc: "Call or text 9-8-8 any time if you are thinking about suicide or worried about someone.",
+    phone: "988",
+    hours: "24 hours",
+    url: "https://988.ca/",
+    sources: ["https://988.ca/get-help/what-to-expect"]
+  },
+  {
+    id: "svc-icha",
+    cats: ["health", "shelter"],
+    level: "community",
+    name: "Inner City Health Associates (ICHA)",
+    desc: "Good to know: doctors and nurses who give primary care, psychiatric care and palliative care to people experiencing homelessness, in Toronto shelters, drop-ins, encampments and on the street. Funded by Ontario's Ministry of Health.",
+    eligibility: "People who are homeless or precariously housed in Toronto.",
+    next: "Ask staff at your shelter or drop-in about the ICHA clinic there, or see ICHA's website for locations.",
+    url: "https://www.icha-toronto.ca/",
+    sources: ["https://www.icha-toronto.ca/", "https://www.torontocentralhealthline.ca/displayservice.aspx?id=172484"]
+  },
+  {
+    id: "svc-osp",
+    cats: ["health"],
+    level: "provincial",
+    name: "Ontario Structured Psychotherapy (free CBT)",
+    desc: "Free, confidential cognitive behavioural therapy (CBT) for adults with anxiety or depression: guided self-help, group or one-on-one therapy, in person or online, after an assessment.",
+    eligibility: "Ontario residents 18 or older.",
+    next: "Ask a doctor, nurse practitioner or other health professional to refer you. In some areas you can refer yourself; in Toronto, the program is coordinated by CAMH.",
+    url: "https://www.ontario.ca/page/mental-health-services",
+    sources: ["https://www.ontario.ca/page/mental-health-services"]
+  },
+  {
+    id: "svc-vac",
+    cats: ["financial", "health"],
+    level: "federal",
+    name: "Veterans Affairs Canada",
+    desc: "Help for Canadian Armed Forces veterans and their families, including the Veterans Emergency Fund for urgent needs like food, clothing or keeping housing, and disability and rehabilitation benefits.",
+    phone: "1-866-522-2122",
+    hours: "Monday to Friday, 8:30 a.m. to 4:30 p.m.",
+    eligibility:
+      "Veterans, current spouses or partners, survivors and orphans of veterans or CAF members, depending on the program.",
+    next: "Call for free help with an application, or apply in My VAC Account.",
+    url: "https://www.veterans.gc.ca/en/financial-programs-and-services/emergency-funds/veterans-emergency-fund",
+    sources: ["https://www.veterans.gc.ca/en/financial-programs-and-services/emergency-funds/veterans-emergency-fund"]
+  },
+  {
+    id: "svc-victim-support",
+    cats: ["legal", "family"],
+    level: "provincial",
+    name: "Victim Support Directory (Ontario)",
+    desc: "24/7 information and referrals for victims of crime and their families, including counselling and financial help, in most languages.",
+    phone: "1-888-579-2888",
+    altPhone: "416-314-2447 (Toronto area)",
+    hours: "24 hours",
+    eligibility: "Victims of crime and their families in Ontario.",
+    next: "Call to be connected with a Victim Crisis Assistance Ontario agency, which can help you apply for emergency funding (VQRP+).",
+    url: "https://www.ontario.ca/page/get-help-if-you-are-experiencing-violence",
+    sources: [
+      "https://www.ontario.ca/page/get-help-if-you-are-experiencing-violence",
+      "https://www.ontario.ca/document/2025-2026-mccss-service-objectives-community-services/2025-2026-services-delivered-victim"
+    ]
+  },
+  {
+    id: "svc-uninsured",
+    cats: ["health", "newcomer"],
+    level: "community",
+    name: "Care without OHIP: Non-Insured Clinic (Access Alliance)",
+    desc: "Free, confidential primary care for immigrants and refugees in Toronto who do not have health insurance, by appointment. Other community health centres also serve people without OHIP.",
+    eligibility: "Living in Toronto without health coverage. Check the clinic page for details.",
+    url: "https://accessalliance.ca/programs-services/primary-health-care-services/non-insured-clinic/",
+    sources: [
+      "https://accessalliance.ca/programs-services/primary-health-care-services/non-insured-clinic/",
+      "https://www.toronto.ca/community-people/health-wellness-care/health-services-for-newcomers/"
+    ]
+  },
+  {
+    id: "svc-211",
+    cats: ["food", "shelter", "health", "newcomer", "legal", "seniors"],
+    level: "community",
+    name: "211 – community and social services helpline",
+    desc: "A helpline and online directory of community and social services, including food banks and meal programs. Also the way to reach the Toronto Community Crisis Service.",
+    phone: "211",
+    altPhone: "TTY 1-888-340-1001 · Text 21166",
+    hours: "24 hours",
+    url: "https://211ontario.ca/",
+    sources: [
+      "https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/mental-health-resources/",
+      "https://stepstojustice.ca/legal-topic/housing-law/eviction/services/"
+    ]
+  },
+  {
+    id: "svc-daily-bread",
+    cats: ["food"],
+    level: "community",
+    name: "Daily Bread Food Bank – find a food bank",
+    desc: "Daily Bread supports over 100 member food banks in Toronto. No ID is required for a single person, but each program is different: some need an appointment or serve a specific area.",
+    phone: "416-203-0050",
+    next: "Find your closest food bank, check its hours and whether you need an appointment.",
+    url: "https://www.dailybread.ca/",
+    sources: ["https://www.dailybread.ca/?p=30135"]
+  },
+  {
+    id: "svc-employment-ontario",
+    cats: ["work"],
+    level: "provincial",
+    name: "Employment Ontario",
+    desc: "Free one-on-one support from an employment counsellor: resume writing, interview training, skills training and job search help.",
+    phone: "1-800-387-5656",
+    altPhone: "416-326-5656 · TTY 1-866-533-6339",
+    hours: "Mon–Fri, 8:30 a.m.–5 p.m.",
+    url: "https://www.ontario.ca/page/employment-ontario",
+    sources: [
+      "https://www.ontario.ca/page/ministry-run-employment-ontario-offices",
+      "https://www.ontario.ca/page/employment-ontario"
+    ]
+  },
+  {
+    id: "svc-fee-subsidy",
+    cats: ["family"],
+    level: "city",
+    name: "Child Care Fee Subsidy",
+    desc: "Helps families with the cost of licensed child care. There is a waitlist, so the City advises applying as soon as possible, even while expecting a child.",
+    phone: "416-338-8888",
+    next: "Apply online or by phone. If you receive Ontario Works, ask your caseworker. Contact the child care programs you like and tell them you are on the subsidy waitlist.",
+    url: "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program",
+    sources: [
+      "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program"
+    ]
+  },
+  {
+    id: "svc-ohah",
+    cats: ["seniors", "health"],
+    level: "provincial",
+    name: "Ontario Health atHome",
+    desc: "Arranges government-funded home care and coordinates all applications and admissions to long-term care homes in Ontario.",
+    phone: "1-833-515-1234",
+    next: "Call to start a home care or long-term care assessment. You'll be connected to the office closest to you.",
+    url: "https://ontariohealthathome.ca/",
+    sources: [
+      "https://www.ontario.ca/page/home-community-care",
+      "https://ontariohealthathome.ca/",
+      "https://www.ontario.ca/page/apply-long-term-care",
+      "https://ontariohealthathome.ca/document/long-term-care-in-ontario/"
+    ]
+  },
+  {
+    id: "svc-seniors-helpline",
+    cats: ["seniors"],
+    level: "community",
+    name: "Toronto Seniors Helpline (WoodGreen)",
+    desc: "Information, supportive phone counselling, crisis assessment and system navigation for seniors and caregivers.",
+    phone: "416-595-9618",
+    hours: "Mon–Fri, 9 a.m.–6 p.m. (as listed by the City)",
+    url: "https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/mental-health-resources/",
+    sources: [
+      "https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/mental-health-resources/"
+    ]
+  },
+  {
+    id: "svc-awhl",
+    cats: ["legal", "family"],
+    level: "community",
+    name: "Assaulted Women's Helpline",
+    desc: "24/7 crisis counselling, safety planning, emotional support and referrals, in many languages.",
+    phone: "416-863-0511",
+    altPhone: "1-866-863-0511 · TTY 1-866-863-7868",
+    hours: "24 hours",
+    url: "https://www.awhl.org",
+    sources: ["https://www.canada.ca/en/women-gender-equality/gender-based-violence/crisis-lines.html"]
+  },
+  {
+    id: "svc-khp",
+    cats: ["youth"],
+    level: "community",
+    name: "Kids Help Phone",
+    desc: "24/7 confidential support for anyone in Canada aged 5 to 29.",
+    phone: "1-800-668-6868",
+    altPhone: "Text CONNECT to 686868",
+    hours: "24 hours",
+    url: "https://kidshelpphone.ca/",
+    sources: ["https://www.canada.ca/en/women-gender-equality/gender-based-violence/get-help-now.html"]
+  },
+  {
+    id: "svc-serviceontario",
+    cats: ["id"],
+    level: "provincial",
+    name: "ServiceOntario centres",
+    desc: "Where you apply in person for an Ontario health card or Ontario Photo Card. Use the locator to find a centre and check whether you can book an appointment.",
+    phone: "1-800-268-1154",
+    altPhone: "416-314-5518 (Toronto) · TTY 1-800-387-5559",
+    url: "https://www.ontario.ca/locations/serviceontario",
+    sources: ["https://www.ontario.ca/page/documents-needed-get-health-card"]
+  },
+  {
+    id: "svc-clasp-id",
+    cats: ["id"],
+    level: "community",
+    name: "CLASP ID Clinic (Osgoode Hall Law School)",
+    desc: "A community ID clinic that helps people get identification documents.",
+    phone: "416-736-5029",
+    url: "https://yorku.ca/osgoode/clasp/",
+    sources: ["https://yorku.ca/osgoode/clasp/?p=312"]
+  },
+  {
+    id: "svc-tpl-presto",
+    cats: ["transit"],
+    level: "city",
+    name: "Complimentary PRESTO cards at Toronto Public Library",
+    desc: "The TTC and Toronto Public Library provide free PRESTO cards to people who don't have one and may face challenges buying one, at participating branches.",
+    phone: "416-397-5981",
+    next: "Call Answerline to find a participating branch.",
+    url: "https://tpl.ca/using-the-library/services/complimentary-presto-card-initiative/",
+    sources: ["https://tpl.ca/using-the-library/services/complimentary-presto-card-initiative/"]
+  },
+  {
+    id: "svc-tpl-wifi",
+    cats: ["tech"],
+    level: "city",
+    name: "Free Wi-Fi at every library branch",
+    desc: "Toronto Public Library offers free wireless internet at all branches. City Wi-Fi sites use the TOPublic network: no password or sign-up needed.",
+    url: "https://tpl.ca/using-the-library/computer-services/",
+    sources: ["https://tpl.ca/using-the-library/computer-services/", "https://www.toronto.ca/ConnectTO"]
+  }
 ];
 
 /* ------------------------------------------------------------------ Journey guides */
 const GUIDES = {
-  "scammed": {
-    title: "If you think you've been scammed", level: "federal", cat: "money", checked: "2026-12-03",
-    summary: "Act quickly, write things down, and contact your bank, the police and the Canadian Anti-Fraud Centre. It isn't your fault, and reporting helps even if you didn't lose money.",
+  scammed: {
+    title: "If you think you've been scammed",
+    level: "federal",
+    cat: "money",
+    checked: "2026-12-03",
+    summary:
+      "Act quickly, write things down, and contact your bank, the police and the Canadian Anti-Fraud Centre. It isn't your fault, and reporting helps even if you didn't lose money.",
     who: "Anyone in Canada who sent money, shared personal or banking information, clicked a suspicious link, gave out ID, shared a password or code, or let someone into their device.",
-    docs: ["Messages, emails, letters, receipts and screenshots", "Phone numbers, websites and payment details the scammer used", "Dates, times and amounts"],
-    where: "Your bank, your local police (Toronto Police: 416-808-2222, or online for fraud under $5,000) and the Canadian Anti-Fraud Centre (1-888-495-8501 or online).",
+    docs: [
+      "Messages, emails, letters, receipts and screenshots",
+      "Phone numbers, websites and payment details the scammer used",
+      "Dates, times and amounts"
+    ],
+    where:
+      "Your bank, your local police (Toronto Police: 416-808-2222, or online for fraud under $5,000) and the Canadian Anti-Fraud Centre (1-888-495-8501 or online).",
     steps: [
       "If you're in danger right now, call 911.",
       "Stay calm and gather everything: documents, receipts, and copies of emails and text messages.",
@@ -79,349 +506,871 @@ const GUIDES = {
       "Over the next weeks, check your mail, bank statements and credit report for anything you don't recognize, and tell your phone company about unusual charges.",
       "Be careful of anyone who offers to get your money back for a fee, including people claiming to be from the Anti-Fraud Centre or the police. Never send recovery money."
     ],
-    expect: "Reporting may not get your money back. Interac e-Transfers can't be reversed once they're accepted, and cryptocurrency usually can't be either. Reporting still helps the police and protects other people: the Canadian Anti-Fraud Centre estimates that fewer than 5% of fraud victims report it.",
+    expect:
+      "Reporting may not get your money back. Interac e-Transfers can't be reversed once they're accepted, and cryptocurrency usually can't be either. Reporting still helps the police and protects other people: the Canadian Anti-Fraud Centre estimates that fewer than 5% of fraud victims report it.",
     next: "Before you reply to a call, text, email or link in future, check it with Between's Verify Before You Trust (in Ask Between). It compares numbers, email addresses and websites with official contacts, on your device only.",
-    contacts: [{ label: "Canadian Anti-Fraud Centre", phone: "1-888-495-8501" }, { label: "Toronto Police (non-emergency)", phone: "416-808-2222" }, { label: "Equifax Canada (fraud alert)", phone: "1-800-465-7166" }, { label: "TransUnion Canada (fraud alert)", phone: "1-800-663-9980" }, { label: "Service Canada (someone is using your SIN)", phone: "1-866-274-6627" }, { label: "Passport Program (lost or stolen passport)", phone: "1-800-567-6868" }],
-    links: [{ label: "Report Cybercrime and Fraud (RCMP and Canadian Anti-Fraud Centre)", url: "https://reportcyberandfraud.canada.ca/" }, { label: "What to do if you're a victim of fraud (Canadian Anti-Fraud Centre)", url: "https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm" }, { label: "How to report fraud (Toronto Police)", url: "https://www.tps.ca/fraud/" }, { label: "Report spam texts to 7726 (Get Cyber Safe)", url: "https://www.getcybersafe.gc.ca/en/blogs/reporting-spam-text-messages-7726" }],
+    contacts: [
+      { label: "Canadian Anti-Fraud Centre", phone: "1-888-495-8501" },
+      { label: "Toronto Police (non-emergency)", phone: "416-808-2222" },
+      { label: "Equifax Canada (fraud alert)", phone: "1-800-465-7166" },
+      { label: "TransUnion Canada (fraud alert)", phone: "1-800-663-9980" },
+      { label: "Service Canada (someone is using your SIN)", phone: "1-866-274-6627" },
+      { label: "Passport Program (lost or stolen passport)", phone: "1-800-567-6868" }
+    ],
+    links: [
+      {
+        label: "Report Cybercrime and Fraud (RCMP and Canadian Anti-Fraud Centre)",
+        url: "https://reportcyberandfraud.canada.ca/"
+      },
+      {
+        label: "What to do if you're a victim of fraud (Canadian Anti-Fraud Centre)",
+        url: "https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm"
+      },
+      { label: "How to report fraud (Toronto Police)", url: "https://www.tps.ca/fraud/" },
+      {
+        label: "Report spam texts to 7726 (Get Cyber Safe)",
+        url: "https://www.getcybersafe.gc.ca/en/blogs/reporting-spam-text-messages-7726"
+      }
+    ],
     related: ["sin", "passport", "ohip-replace"],
-    sources: ["https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm", "https://antifraudcentre-centreantifraude.ca/report-signalez-eng.htm", "https://www.tps.ca/fraud/", "https://competition-bureau.canada.ca/en/node/369", "https://www.canada.ca/en/revenue-agency/corporate/scams-fraud/report-scam.html", "https://www.bmo.com/en-ca/main/personal/security-centre/security-checklist/", "https://www.equifax.ca/personal/education/identity/articles/-/learn/how-can-i-place-a-fraud-alert-on-my-equifax-credit-report/", "https://transunion.ca/assistance/fraud-victims-resources", "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/lost-stolen-inaccessible-damaged-found.html", "https://www.ontario.ca/document/guide-programs-and-services-seniors/ontario-government-id", "https://www.interac.ca/en/?p=1152", "https://antifraudcentre-centreantifraude.ca/scams-fraudes/job-emploi-eng.htm", "https://www.getcybersafe.gc.ca/en/blogs/reporting-spam-text-messages-7726", "https://rogers.com/support/cyber-security/fraud-scams/report"],
+    sources: [
+      "https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm",
+      "https://antifraudcentre-centreantifraude.ca/report-signalez-eng.htm",
+      "https://www.tps.ca/fraud/",
+      "https://competition-bureau.canada.ca/en/node/369",
+      "https://www.canada.ca/en/revenue-agency/corporate/scams-fraud/report-scam.html",
+      "https://www.bmo.com/en-ca/main/personal/security-centre/security-checklist/",
+      "https://www.equifax.ca/personal/education/identity/articles/-/learn/how-can-i-place-a-fraud-alert-on-my-equifax-credit-report/",
+      "https://transunion.ca/assistance/fraud-victims-resources",
+      "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/lost-stolen-inaccessible-damaged-found.html",
+      "https://www.ontario.ca/document/guide-programs-and-services-seniors/ontario-government-id",
+      "https://www.interac.ca/en/?p=1152",
+      "https://antifraudcentre-centreantifraude.ca/scams-fraudes/job-emploi-eng.htm",
+      "https://www.getcybersafe.gc.ca/en/blogs/reporting-spam-text-messages-7726",
+      "https://rogers.com/support/cyber-security/fraud-scams/report"
+    ]
   },
-  "ohip": {
-    title: "Get an Ontario health card (OHIP)", level: "provincial", cat: "id",
+  ohip: {
+    title: "Get an Ontario health card (OHIP)",
+    level: "provincial",
+    cat: "id",
     summary: "OHIP pays for many health services. You apply once, in person, and get a health card when approved.",
     who: "Ontario residents who meet OHIP eligibility rules, including your status in Canada and living in Ontario.",
-    docs: ["A completed Registration for Ontario Health Insurance Coverage form", "3 separate original documents from the official list: one proving OHIP-eligible status (for example citizenship, PR, or certain permits), one proving Ontario residency, and one proving identity", "Photocopies are not accepted"],
+    docs: [
+      "A completed Registration for Ontario Health Insurance Coverage form",
+      "3 separate original documents from the official list: one proving OHIP-eligible status (for example citizenship, PR, or certain permits), one proving Ontario residency, and one proving identity",
+      "Photocopies are not accepted"
+    ],
     where: "In person at a ServiceOntario centre. You can't apply for a first health card online.",
-    steps: ["Download and fill in the registration form.", "Check the official document list and gather 3 originals.", "Find a ServiceOntario centre and see if you can book an appointment.", "Bring the form and documents. Your photo is taken there.", "Keep the transaction record you're given."],
-    expect: "There's no waiting period: if you're eligible, your coverage starts once you're approved. Your card is mailed to you.",
+    steps: [
+      "Download and fill in the registration form.",
+      "Check the official document list and gather 3 originals.",
+      "Find a ServiceOntario centre and see if you can book an appointment.",
+      "Bring the form and documents. Your photo is taken there.",
+      "Keep the transaction record you're given."
+    ],
+    expect:
+      "There's no waiting period: if you're eligible, your coverage starts once you're approved. Your card is mailed to you.",
     next: "No health card yet? Health811 (call 811) gives free nurse advice without OHIP, and some community health centres serve people without coverage.",
-    contacts: [{ label: "ServiceOntario (Toronto)", phone: "416-314-5518" }, { label: "ServiceOntario toll-free", phone: "1-800-268-1154" }],
-    links: [{ label: "Apply for OHIP (Ontario.ca)", url: "https://www.ontario.ca/page/apply-ohip-and-get-health-card" }, { label: "Documents needed", url: "https://www.ontario.ca/page/documents-needed-get-health-card" }, { label: "Find a ServiceOntario centre", url: "https://www.ontario.ca/locations/serviceontario" }],
+    contacts: [
+      { label: "ServiceOntario (Toronto)", phone: "416-314-5518" },
+      { label: "ServiceOntario toll-free", phone: "1-800-268-1154" }
+    ],
+    links: [
+      { label: "Apply for OHIP (Ontario.ca)", url: "https://www.ontario.ca/page/apply-ohip-and-get-health-card" },
+      { label: "Documents needed", url: "https://www.ontario.ca/page/documents-needed-get-health-card" },
+      { label: "Find a ServiceOntario centre", url: "https://www.ontario.ca/locations/serviceontario" }
+    ],
     related: ["svc-health811", "svc-uninsured", "svc-clasp-id"],
-    sources: ["https://www.ontario.ca/page/apply-ohip-and-get-health-card", "https://www.ontario.ca/page/documents-needed-get-health-card", "https://www.ontario.ca/health-and-wellness/health-card-services"],
+    sources: [
+      "https://www.ontario.ca/page/apply-ohip-and-get-health-card",
+      "https://www.ontario.ca/page/documents-needed-get-health-card",
+      "https://www.ontario.ca/health-and-wellness/health-card-services"
+    ]
   },
   "ohip-replace": {
-    title: "Renew, replace or update a health card", level: "provincial", cat: "id",
-    summary: "Renewing, switching to a photo card, or replacing a lost, stolen or damaged card uses the same official document list as a first card.",
+    title: "Renew, replace or update a health card",
+    level: "provincial",
+    cat: "id",
+    summary:
+      "Renewing, switching to a photo card, or replacing a lost, stolen or damaged card uses the same official document list as a first card.",
     who: "Current OHIP members.",
-    docs: ["Original identification documents from the official list (no photocopies)", "If you have been outside Ontario for a long period, you may have to re-apply. Call ServiceOntario to check."],
+    docs: [
+      "Original identification documents from the official list (no photocopies)",
+      "If you have been outside Ontario for a long period, you may have to re-apply. Call ServiceOntario to check."
+    ],
     where: "ServiceOntario. Some renewals can be done online through a ServiceOntario account.",
-    steps: ["Check the documents list for your situation (renew, switch, replace or update).", "Gather original documents.", "Renew online if offered for you, or visit a ServiceOntario centre."],
+    steps: [
+      "Check the documents list for your situation (renew, switch, replace or update).",
+      "Gather original documents.",
+      "Renew online if offered for you, or visit a ServiceOntario centre."
+    ],
     expect: "Your new card is mailed to you.",
     next: "Lost your card? Ontario.ca has a page for reporting and replacing a lost or stolen card.",
     contacts: [{ label: "ServiceOntario (Toronto)", phone: "416-314-5518" }],
-    links: [{ label: "Health card services (Ontario.ca)", url: "https://www.ontario.ca/health-and-wellness/health-card-services" }, { label: "Documents needed", url: "https://www.ontario.ca/page/documents-needed-get-health-card" }],
+    links: [
+      {
+        label: "Health card services (Ontario.ca)",
+        url: "https://www.ontario.ca/health-and-wellness/health-card-services"
+      },
+      { label: "Documents needed", url: "https://www.ontario.ca/page/documents-needed-get-health-card" }
+    ],
     related: ["svc-serviceontario"],
-    sources: ["https://www.ontario.ca/health-and-wellness/health-card-services", "https://www.ontario.ca/page/documents-needed-get-health-card"],
+    sources: [
+      "https://www.ontario.ca/health-and-wellness/health-card-services",
+      "https://www.ontario.ca/page/documents-needed-get-health-card"
+    ]
   },
   "photo-card": {
-    title: "Get an Ontario Photo Card", level: "provincial", cat: "id",
+    title: "Get an Ontario Photo Card",
+    level: "provincial",
+    cat: "id",
     summary: "Official government photo ID for Ontario residents who don't drive.",
     who: "Ontario residents aged 16 or older who do not have a driver's licence. You don't need to be a PR or citizen.",
-    docs: ["Original identity documents proving your legal name, date of birth and signature (not expired)", "Any existing driver's licence or photo ID card you hold must be surrendered", "Tell ServiceOntario if you have ever held an Ontario driver's licence"],
+    docs: [
+      "Original identity documents proving your legal name, date of birth and signature (not expired)",
+      "Any existing driver's licence or photo ID card you hold must be surrendered",
+      "Tell ServiceOntario if you have ever held an Ontario driver's licence"
+    ],
     where: "In person at a ServiceOntario centre. Renewals without a new photo can be done online.",
-    steps: ["Check the accepted documents on Ontario.ca.", "Visit a ServiceOntario centre (book ahead if possible).", "Your photo is taken there; you can't bring your own.", "Pay the fee."],
+    steps: [
+      "Check the accepted documents on Ontario.ca.",
+      "Visit a ServiceOntario centre (book ahead if possible).",
+      "Your photo is taken there; you can't bring your own.",
+      "Pay the fee."
+    ],
     expect: "Cost: $35 to get or renew (may vary with your health card renewal date). Valid 5 years.",
     next: "If you later apply for a driver's licence, your Photo Card is cancelled.",
     contacts: [{ label: "ServiceOntario", phone: "1-866-532-3161" }],
     links: [{ label: "Ontario Photo Card (Ontario.ca)", url: "https://www.ontario.ca/page/ontario-photo-card" }],
     related: ["svc-serviceontario", "svc-clasp-id"],
-    sources: ["https://www.ontario.ca/page/ontario-photo-card", "https://www.ontario.ca/photocard"],
+    sources: ["https://www.ontario.ca/page/ontario-photo-card", "https://www.ontario.ca/photocard"]
   },
   "birth-cert": {
-    title: "Get or replace an Ontario birth certificate", level: "provincial", cat: "id",
-    summary: "A birth certificate proves identity and is often needed to get other ID. Only births registered in Ontario can get an Ontario certificate.",
+    title: "Get or replace an Ontario birth certificate",
+    level: "provincial",
+    cat: "id",
+    summary:
+      "A birth certificate proves identity and is often needed to get other ID. Only births registered in Ontario can get an Ontario certificate.",
     who: "People whose birth was registered in Ontario, or an authorized person such as a parent or guardian.",
-    docs: ["The application (online, by mail, or in person at 47 Sheppard Avenue East, Toronto)", "A guarantor is required if the person is older than 9", "Ordering a replacement cancels the previously issued certificate"],
+    docs: [
+      "The application (online, by mail, or in person at 47 Sheppard Avenue East, Toronto)",
+      "A guarantor is required if the person is older than 9",
+      "Ordering a replacement cancels the previously issued certificate"
+    ],
     where: "Online, by mail, or in person at 47 Sheppard Ave E, Toronto.",
-    steps: ["Choose the certificate type (some uses, like a child's passport, need the version with parental information).", "Find a guarantor if needed.", "Order online or by mail and pay the fee.", "Keep your order number to check status."],
+    steps: [
+      "Choose the certificate type (some uses, like a child's passport, need the version with parental information).",
+      "Find a guarantor if needed.",
+      "Order online or by mail and pay the fee.",
+      "Keep your order number to check status."
+    ],
     expect: "Fees and delivery times depend on the service level. Check the official fee table before ordering.",
     next: "Born in another province? Contact that province's vital statistics office.",
     contacts: [],
-    links: [{ label: "Get or replace a birth certificate (Ontario.ca)", url: "https://www.ontario.ca/page/get-or-replace-ontario-birth-certificate" }, { label: "Choosing a guarantor", url: "https://www.ontario.ca/page/choosing-guarantor-birth-certificate" }],
+    links: [
+      {
+        label: "Get or replace a birth certificate (Ontario.ca)",
+        url: "https://www.ontario.ca/page/get-or-replace-ontario-birth-certificate"
+      },
+      { label: "Choosing a guarantor", url: "https://www.ontario.ca/page/choosing-guarantor-birth-certificate" }
+    ],
     related: ["svc-clasp-id"],
-    sources: ["https://ontario.ca/birthcertificate", "https://www.ontario.ca/page/choosing-guarantor-birth-certificate"],
+    sources: ["https://ontario.ca/birthcertificate", "https://www.ontario.ca/page/choosing-guarantor-birth-certificate"]
   },
-  "sin": {
-    title: "Apply for a Social Insurance Number (SIN)", level: "federal", cat: "id",
+  sin: {
+    title: "Apply for a Social Insurance Number (SIN)",
+    level: "federal",
+    cat: "id",
     summary: "A SIN is a 9-digit number you need to work in Canada and to get government programs and benefits.",
     who: "Canadian citizens, permanent residents and temporary residents allowed to work.",
-    docs: ["1 primary identity document proving your status in Canada", "1 secondary document confirming your identity (in some cases)", "Online: clear digital copies of both sides. By mail or in person: originals"],
+    docs: [
+      "1 primary identity document proving your status in Canada",
+      "1 secondary document confirming your identity (in some cases)",
+      "Online: clear digital copies of both sides. By mail or in person: originals"
+    ],
     where: "Online, by mail, or in person at a Service Canada Centre. There is no fee.",
-    steps: ["Check which documents you need for your situation on Canada.ca.", "Apply online, or visit a Service Canada Centre with original documents.", "Keep your SIN private. Don't store the full number in BETWEEN notes."],
+    steps: [
+      "Check which documents you need for your situation on Canada.ca.",
+      "Apply online, or visit a Service Canada Centre with original documents.",
+      "Keep your SIN private. Don't store the full number in BETWEEN notes."
+    ],
     expect: "Your number is confirmed by Service Canada.",
     next: "Already have a SIN but lost the card or letter? Canada.ca explains how to find or get a copy of your SIN.",
     contacts: [{ label: "Service Canada", phone: "1-800-622-6232" }],
-    links: [{ label: "Required documents for SIN (Canada.ca)", url: "https://www.canada.ca/en/employment-social-development/services/sin/before-applying.html" }],
+    links: [
+      {
+        label: "Required documents for SIN (Canada.ca)",
+        url: "https://www.canada.ca/en/employment-social-development/services/sin/before-applying.html"
+      }
+    ],
     related: [],
-    sources: ["https://www.canada.ca/en/employment-social-development/services/sin/before-applying/", "https://www.canada.ca/en/employment-social-development/services/sin/required-documents"],
+    sources: [
+      "https://www.canada.ca/en/employment-social-development/services/sin/before-applying/",
+      "https://www.canada.ca/en/employment-social-development/services/sin/required-documents"
+    ]
   },
-  "passport": {
-    title: "Apply for a Canadian passport", level: "federal", cat: "id",
+  passport: {
+    title: "Apply for a Canadian passport",
+    level: "federal",
+    cat: "id",
     summary: "A passport is a travel document for Canadian citizens. Renewing is simpler than applying for a new one.",
     who: "Canadian citizens. A new adult passport needs proof of citizenship and an ID document.",
-    docs: ["The adult application form (PPTC 153), or the renewal form if you qualify", "Proof of Canadian citizenship (for example a birth certificate if born in Canada)", "At least 1 valid document supporting your identity", "Passport photos"],
+    docs: [
+      "The adult application form (PPTC 153), or the renewal form if you qualify",
+      "Proof of Canadian citizenship (for example a birth certificate if born in Canada)",
+      "At least 1 valid document supporting your identity",
+      "Passport photos"
+    ],
     where: "In person or by mail. Check Canada.ca for options and current processing times.",
-    steps: ["Check whether you can renew instead.", "Download and complete the form.", "Gather proof of citizenship and ID.", "Get photos and submit."],
-    expect: "Adult fees listed on Canada.ca start at $120 (5-year) and $160 (10-year). Canada.ca notes that most fees increased as of March 31, 2026, so check the current fee before paying.",
+    steps: [
+      "Check whether you can renew instead.",
+      "Download and complete the form.",
+      "Gather proof of citizenship and ID.",
+      "Get photos and submit."
+    ],
+    expect:
+      "Adult fees listed on Canada.ca start at $120 (5-year) and $160 (10-year). Canada.ca notes that most fees increased as of March 31, 2026, so check the current fee before paying.",
     next: "Lost your passport? Report it first; Canada.ca explains how.",
     contacts: [],
-    links: [{ label: "Passports (Canada.ca)", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports.html" }],
+    links: [
+      {
+        label: "Passports (Canada.ca)",
+        url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports.html"
+      }
+    ],
     related: ["birth-cert"],
-    sources: ["https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/new-adult-passport/apply.html", "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/new-adult-passport/apply-submit-fees.html"],
+    sources: [
+      "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/new-adult-passport/apply.html",
+      "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/new-adult-passport/apply-submit-fees.html"
+    ]
   },
   "pr-card": {
-    title: "Get, renew or replace a Permanent Resident card", level: "federal", cat: "newcomer",
+    title: "Get, renew or replace a Permanent Resident card",
+    level: "federal",
+    cat: "newcomer",
     summary: "A PR card proves your permanent resident status, and you need it to return to Canada after travel.",
     who: "Permanent residents. New PRs usually get their first card by mail.",
-    docs: ["The PR card application (IMM 5444), which you can start online in the Permanent Residence Portal", "Photos that meet the specifications", "If lost or stolen, you must report what happened before you apply"],
+    docs: [
+      "The PR card application (IMM 5444), which you can start online in the Permanent Residence Portal",
+      "Photos that meet the specifications",
+      "If lost or stolen, you must report what happened before you apply"
+    ],
     where: "Online through the Permanent Residence Portal, or by mail.",
-    steps: ["Check you're eligible. Don't renew if your card is valid for more than 9 months, unless your name or gender changed.", "Apply online or by mail and pay the fee.", "Keep your address up to date with IRCC."],
+    steps: [
+      "Check you're eligible. Don't renew if your card is valid for more than 9 months, unless your name or gender changed.",
+      "Apply online or by mail and pay the fee.",
+      "Keep your address up to date with IRCC."
+    ],
     expect: "Fee listed on Canada.ca: $50.",
     next: "Outside Canada without a valid card? You need a PR travel document to return.",
     contacts: [],
-    links: [{ label: "PR card (Canada.ca)", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/pr-card/how-to-apply.html" }],
+    links: [
+      {
+        label: "PR card (Canada.ca)",
+        url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/pr-card/how-to-apply.html"
+      }
+    ],
     related: [],
-    sources: ["https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/pr-card/how-to-apply.html", "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/pr-card/apply-renew-replace.html"],
+    sources: [
+      "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/pr-card/how-to-apply.html",
+      "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/pr-card/apply-renew-replace.html"
+    ]
   },
-  "shelter": {
-    title: "Find emergency shelter tonight", level: "city", cat: "housing",
-    summary: "In Toronto, shelter spaces are assigned through Central Intake, a 24/7 phone line. BETWEEN does not show shelter vacancies.",
+  shelter: {
+    title: "Find emergency shelter tonight",
+    level: "city",
+    cat: "housing",
+    summary:
+      "In Toronto, shelter spaces are assigned through Central Intake, a 24/7 phone line. BETWEEN does not show shelter vacancies.",
     who: "Anyone in Toronto who needs a place to stay tonight.",
     docs: ["You don't need documents to call."],
-    where: "Call Central Intake at 416-338-4766 (toll-free 1-877-338-3398) or 311. In-person support is also available through the Streets to Homes Assessment and Referral Centre.",
-    steps: ["Call Central Intake.", "A caseworker asks about your needs (for example family, couple, pets, accessibility).", "They look for an available space that fits and refer you.", "If nothing fits right now, ask when to call back and about drop-ins and respite sites."],
-    expect: "You may not be offered a space on the first call, depending on availability. Some shelters (for example for people leaving violence) are confidential and not publicly listed.",
+    where:
+      "Call Central Intake at 416-338-4766 (toll-free 1-877-338-3398) or 311. In-person support is also available through the Streets to Homes Assessment and Referral Centre.",
+    steps: [
+      "Call Central Intake.",
+      "A caseworker asks about your needs (for example family, couple, pets, accessibility).",
+      "They look for an available space that fits and refer you.",
+      "If nothing fits right now, ask when to call back and about drop-ins and respite sites."
+    ],
+    expect:
+      "You may not be offered a space on the first call, depending on availability. Some shelters (for example for people leaving violence) are confidential and not publicly listed.",
     next: "Women experiencing abuse can call the Assaulted Women's Helpline (416-863-0511) for shelter intake. You can also look for warm places and washrooms on the map.",
-    contacts: [{ label: "Central Intake", phone: "416-338-4766" }, { label: "Toll-free", phone: "1-877-338-3398" }, { label: "Street outreach", phone: "311" }],
-    links: [{ label: "Central Intake (toronto.ca)", url: "https://www.toronto.ca/community-people/housing-shelter/homeless-help/central-intake/" }, { label: "Homelessness services", url: "https://toronto.ca/homelesshelp" }],
-    related: ["svc-awhl", "svc-211"], mapLayers: ["washrooms", "libraries", "wifi"],
-    sources: ["https://www.toronto.ca/community-people/housing-shelter/homeless-help/central-intake/", "https://www.toronto.ca/community-people/housing-shelter/shelters/"],
+    contacts: [
+      { label: "Central Intake", phone: "416-338-4766" },
+      { label: "Toll-free", phone: "1-877-338-3398" },
+      { label: "Street outreach", phone: "311" }
+    ],
+    links: [
+      {
+        label: "Central Intake (toronto.ca)",
+        url: "https://www.toronto.ca/community-people/housing-shelter/homeless-help/central-intake/"
+      },
+      { label: "Homelessness services", url: "https://toronto.ca/homelesshelp" }
+    ],
+    related: ["svc-awhl", "svc-211"],
+    mapLayers: ["washrooms", "libraries", "wifi"],
+    sources: [
+      "https://www.toronto.ca/community-people/housing-shelter/homeless-help/central-intake/",
+      "https://www.toronto.ca/community-people/housing-shelter/shelters/"
+    ]
   },
-  "eviction": {
-    title: "Got an eviction notice for unpaid rent (N4)", level: "provincial", cat: "housing",
-    summary: "An N4 notice is the first step a landlord takes, not an eviction order. Only the Landlord and Tenant Board (LTB) can order an eviction after a hearing.",
+  eviction: {
+    title: "Got an eviction notice for unpaid rent (N4)",
+    level: "provincial",
+    cat: "housing",
+    summary:
+      "An N4 notice is the first step a landlord takes, not an eviction order. Only the Landlord and Tenant Board (LTB) can order an eviction after a hearing.",
     who: "Tenants in Ontario covered by the Residential Tenancies Act.",
-    docs: ["The notice itself: check its title and form number (N4, N5, N12, etc.)", "Your lease, if you have one, and proof of rent payments"],
+    docs: [
+      "The notice itself: check its title and form number (N4, N5, N12, etc.)",
+      "Your lease, if you have one, and proof of rent payments"
+    ],
     where: "The LTB is a provincial tribunal. Free legal help comes from community legal clinics.",
-    steps: ["Read the termination date on the notice.", "If you agree you owe the amount, paying it all by the termination date voids the notice. For N4s given on or after September 21, 2026, that date can be as little as 7 days away for monthly tenancies.", "If you can't pay, contact the Toronto Rent Bank right away.", "If you disagree, or the landlord files with the LTB, call a community legal clinic.", "If the landlord applies, you'll get a Notice of Hearing. Go to the hearing; tenant duty counsel can help."],
-    expect: "You do not have to move out by the date on an N4 notice. The landlord would have to apply to the LTB and win at a hearing first.",
+    steps: [
+      "Read the termination date on the notice.",
+      "If you agree you owe the amount, paying it all by the termination date voids the notice. For N4s given on or after September 21, 2026, that date can be as little as 7 days away for monthly tenancies.",
+      "If you can't pay, contact the Toronto Rent Bank right away.",
+      "If you disagree, or the landlord files with the LTB, call a community legal clinic.",
+      "If the landlord applies, you'll get a Notice of Hearing. Go to the hearing; tenant duty counsel can help."
+    ],
+    expect:
+      "You do not have to move out by the date on an N4 notice. The landlord would have to apply to the LTB and win at a hearing first.",
     next: "Received a different notice (N5, N12, N13)? Rules and deadlines differ. Call a legal clinic.",
-    contacts: [{ label: "Toronto Rent Bank", phone: "416-397-7368" }, { label: "Legal Aid Ontario (clinics)", phone: "1-800-668-8258" }],
-    links: [{ label: "Understand & prevent evictions (toronto.ca)", url: "https://www.toronto.ca/community-people/housing-shelter/rental-housing-rights-information/understand-prevent-evictions/" }, { label: "What to do if you get an N4 (ACTO)", url: "https://www.acto.ca/documents/n4_notice_eviction/" }],
+    contacts: [
+      { label: "Toronto Rent Bank", phone: "416-397-7368" },
+      { label: "Legal Aid Ontario (clinics)", phone: "1-800-668-8258" }
+    ],
+    links: [
+      {
+        label: "Understand & prevent evictions (toronto.ca)",
+        url: "https://www.toronto.ca/community-people/housing-shelter/rental-housing-rights-information/understand-prevent-evictions/"
+      },
+      { label: "What to do if you get an N4 (ACTO)", url: "https://www.acto.ca/documents/n4_notice_eviction/" }
+    ],
     related: ["svc-rent-bank", "svc-legal-aid"],
-    sources: ["https://tribunalsontario.ca/documents/ltb/Brochures/If%20a%20Tenant%20Does%20Not%20Pay%20Rent.html", "https://www.toronto.ca/community-people/housing-shelter/rental-housing-rights-information/understand-prevent-evictions/", "https://moneysense.ca/spend/real-estate/renting/ontario-rental-rules-new-changes-september-2026/"],
+    sources: [
+      "https://tribunalsontario.ca/documents/ltb/Brochures/If%20a%20Tenant%20Does%20Not%20Pay%20Rent.html",
+      "https://www.toronto.ca/community-people/housing-shelter/rental-housing-rights-information/understand-prevent-evictions/",
+      "https://moneysense.ca/spend/real-estate/renting/ontario-rental-rules-new-changes-september-2026/"
+    ]
   },
   "rent-help": {
-    title: "Get help paying rent or a deposit", level: "city", cat: "housing",
+    title: "Get help paying rent or a deposit",
+    level: "city",
+    cat: "housing",
     summary: "The Toronto Rent Bank gives grants for rent arrears and rental deposits.",
     who: "Toronto renters behind on rent, or moving into a Toronto rental. Income and other criteria apply.",
-    docs: ["Identification (you can apply without it; an intake worker will help)", "Information about your tenancy and arrears"],
+    docs: [
+      "Identification (you can apply without it; an intake worker will help)",
+      "Information about your tenancy and arrears"
+    ],
     where: "Online at the Toronto Rent Bank application site, or by phone.",
-    steps: ["Check the screening questions.", "Apply online or call 416-397-7368 (Mon–Fri, 9 a.m.–4:30 p.m.).", "An intake worker reviews your situation."],
-    expect: "The maximum grant for rent arrears is listed by the City as up to $5,000. You may still apply if you owe more.",
+    steps: [
+      "Check the screening questions.",
+      "Apply online or call 416-397-7368 (Mon–Fri, 9 a.m.–4:30 p.m.).",
+      "An intake worker reviews your situation."
+    ],
+    expect:
+      "The maximum grant for rent arrears is listed by the City as up to $5,000. You may still apply if you owe more.",
     next: "Behind on hydro or gas instead? See the Emergency Energy Fund and LEAP in Resources, Benefits & Grants. On Ontario Works or ODSP? Ask your caseworker about the Housing Stabilization Fund.",
     contacts: [{ label: "Toronto Rent Bank", phone: "416-397-7368" }],
-    links: [{ label: "Toronto Rent Bank (toronto.ca)", url: "https://www.toronto.ca/rentbank" }, { label: "Apply online", url: "https://applicant.torontorentbank.ca/" }],
+    links: [
+      { label: "Toronto Rent Bank (toronto.ca)", url: "https://www.toronto.ca/rentbank" },
+      { label: "Apply online", url: "https://applicant.torontorentbank.ca/" }
+    ],
     related: ["svc-rent-bank", "svc-eef"],
-    sources: ["https://www.toronto.ca/rentbank", "https://www.toronto.ca/community-people/employment-social-support/housing-support/financial-housing-support/toronto-rent-bank/"],
+    sources: [
+      "https://www.toronto.ca/rentbank",
+      "https://www.toronto.ca/community-people/employment-social-support/housing-support/financial-housing-support/toronto-rent-bank/"
+    ]
   },
-  "rgi": {
-    title: "Apply for subsidized (RGI) housing", level: "city", cat: "housing",
+  rgi: {
+    title: "Apply for subsidized (RGI) housing",
+    level: "city",
+    cat: "housing",
     summary: "Rent-Geared-to-Income housing sets rent at about 30% of household income. Wait times are long.",
     who: "Low-income households that meet City eligibility rules. Priority groups exist, including people who have experienced domestic abuse or human trafficking.",
-    docs: ["Information for every household member", "Income documents, including Notices of Assessment from your tax return (a temporary waiver may be possible)"],
+    docs: [
+      "Information for every household member",
+      "Income documents, including Notices of Assessment from your tax return (a temporary waiver may be possible)"
+    ],
     where: "Online through MyAccesstoHousingTO. Help: Application Support Centre, 416-338-8888.",
-    steps: ["Check eligibility.", "Create a MyAccesstoHousingTO account and apply.", "Choose the buildings or wards you're interested in.", "Express interest in vacancies posted every two weeks. You won't get an offer if you don't.", "Keep your information and Notice of Assessment up to date, and complete the 24-month review, or you may lose your place."],
-    expect: "Applicants are generally served first-come, first-served unless they have priority access. A Single Offer Rule applies.",
+    steps: [
+      "Check eligibility.",
+      "Create a MyAccesstoHousingTO account and apply.",
+      "Choose the buildings or wards you're interested in.",
+      "Express interest in vacancies posted every two weeks. You won't get an offer if you don't.",
+      "Keep your information and Notice of Assessment up to date, and complete the 24-month review, or you may lose your place."
+    ],
+    expect:
+      "Applicants are generally served first-come, first-served unless they have priority access. A Single Offer Rule applies.",
     next: "Need housing now? See emergency shelter and the Rent Bank.",
     contacts: [{ label: "Application Support Centre", phone: "416-338-8888" }],
-    links: [{ label: "Apply for RGI housing (toronto.ca)", url: "https://www.toronto.ca/community-people/employment-social-support/housing-support/rent-geared-to-income-subsidy/applying-for-rent-geared-to-income-housing" }],
+    links: [
+      {
+        label: "Apply for RGI housing (toronto.ca)",
+        url: "https://www.toronto.ca/community-people/employment-social-support/housing-support/rent-geared-to-income-subsidy/applying-for-rent-geared-to-income-housing"
+      }
+    ],
     related: ["svc-rgi"],
-    sources: ["https://www.toronto.ca/community-people/employment-social-support/housing-support/rent-geared-to-income-subsidy/applying-for-rent-geared-to-income-housing", "https://www.toronto.ca/community-people/housing-shelter/access-community-housing/rent-geared-to-income-subsidy/choice-based-housing-offer/"],
+    sources: [
+      "https://www.toronto.ca/community-people/employment-social-support/housing-support/rent-geared-to-income-subsidy/applying-for-rent-geared-to-income-housing",
+      "https://www.toronto.ca/community-people/housing-shelter/access-community-housing/rent-geared-to-income-subsidy/choice-based-housing-offer/"
+    ]
   },
   "ontario-works": {
-    title: "Apply for Ontario Works", level: "provincial", cat: "money",
+    title: "Apply for Ontario Works",
+    level: "provincial",
+    cat: "money",
     summary: "Money for food and housing if you are in financial need, plus help finding work.",
     who: "People in Ontario in financial need. Your income, assets, living situation and family size are considered. Only Ontario Works can decide if you qualify.",
-    docs: ["SIN, OHIP cards, birth certificates or immigration papers for everyone on the application", "Tax returns and banking information", "An email address to apply online"],
-    where: "Online (24/7, about 20–30 minutes) or by phone at 1-888-999-1142. In Toronto, documents can be uploaded through MyBenefits or dropped off at a Toronto Employment & Social Services office.",
-    steps: ["Gather information for you and family members who live with you.", "Apply online or by phone (one application for the household).", "A caseworker contacts you to verify your information.", "Report changes through MyBenefits once you receive assistance."],
+    docs: [
+      "SIN, OHIP cards, birth certificates or immigration papers for everyone on the application",
+      "Tax returns and banking information",
+      "An email address to apply online"
+    ],
+    where:
+      "Online (24/7, about 20–30 minutes) or by phone at 1-888-999-1142. In Toronto, documents can be uploaded through MyBenefits or dropped off at a Toronto Employment & Social Services office.",
+    steps: [
+      "Gather information for you and family members who live with you.",
+      "Apply online or by phone (one application for the household).",
+      "A caseworker contacts you to verify your information.",
+      "Report changes through MyBenefits once you receive assistance."
+    ],
     expect: "In an emergency, Toronto also offers short-term Emergency Assistance.",
     next: "Have a disability? You can apply for Ontario Works and ODSP at the same time.",
     contacts: [{ label: "Social Assistance Contact Centre", phone: "1-888-999-1142" }],
-    links: [{ label: "Ontario Works (Ontario.ca)", url: "https://www.ontario.ca/page/ontario-works" }, { label: "Ontario Works in Toronto", url: "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works" }],
+    links: [
+      { label: "Ontario Works (Ontario.ca)", url: "https://www.ontario.ca/page/ontario-works" },
+      {
+        label: "Ontario Works in Toronto",
+        url: "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works"
+      }
+    ],
     related: ["svc-odsp"],
-    sources: ["https://ontario.ca/page/ontario-works", "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works"],
+    sources: [
+      "https://ontario.ca/page/ontario-works",
+      "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works"
+    ]
   },
-  "odsp": {
-    title: "Apply for ODSP", level: "provincial", cat: "money",
+  odsp: {
+    title: "Apply for ODSP",
+    level: "provincial",
+    cat: "money",
     summary: "Income support and health benefits for people with disabilities in financial need.",
     who: "18 or older, living in Ontario, with assets within limits, and usually meeting the ODSP definition of a person with a disability.",
     docs: ["Financial information for your household", "Medical information completed later in the process"],
     where: "Online (20–30 minutes), by phone at 1-888-999-1142, or through your Ontario Works caseworker.",
-    steps: ["Apply online or by phone.", "Your financial eligibility is checked first.", "You then complete the disability determination.", "If you need money right away, apply for Ontario Works at the same time."],
+    steps: [
+      "Apply online or by phone.",
+      "Your financial eligibility is checked first.",
+      "You then complete the disability determination.",
+      "If you need money right away, apply for Ontario Works at the same time."
+    ],
     expect: "Decisions can be appealed. In Toronto, a written request is due within 30 days of the decision.",
     next: "A community legal clinic can help with ODSP applications and appeals.",
     contacts: [{ label: "Social Assistance Contact Centre", phone: "1-888-999-1142" }],
     links: [{ label: "ODSP (Ontario.ca)", url: "https://www.ontario.ca/page/ontario-disability-support-program" }],
     related: ["svc-legal-aid", "svc-ow"],
-    sources: ["https://www.ontario.ca/page/ontario-disability-support-program", "https://www.toronto.ca/community-people/employment-social-support/health-support/disability-support"],
+    sources: [
+      "https://www.ontario.ca/page/ontario-disability-support-program",
+      "https://www.toronto.ca/community-people/employment-social-support/health-support/disability-support"
+    ]
   },
-  "ei": {
-    title: "Apply for Employment Insurance", level: "federal", cat: "money",
+  ei: {
+    title: "Apply for Employment Insurance",
+    level: "federal",
+    cat: "money",
     summary: "Temporary income if you lost your job through no fault of your own.",
     who: "Decided by Service Canada after you apply.",
-    docs: ["SIN", "Records of Employment (ROE) for jobs in the past year (you can apply before you have them)", "Banking information for direct deposit"],
+    docs: [
+      "SIN",
+      "Records of Employment (ROE) for jobs in the past year (you can apply before you have them)",
+      "Banking information for direct deposit"
+    ],
     where: "Online at Canada.ca (about 1 hour).",
-    steps: ["Apply as soon as you stop working.", "Sign up for direct deposit.", "Check your ROEs in My Service Canada Account."],
+    steps: [
+      "Apply as soon as you stop working.",
+      "Sign up for direct deposit.",
+      "Check your ROEs in My Service Canada Account."
+    ],
     expect: "Applying more than 4 weeks after your last day of work may cost you benefits.",
     next: "Not eligible? Ontario Works may help.",
     contacts: [{ label: "Service Canada", phone: "1-800-622-6232" }],
-    links: [{ label: "EI regular benefits: Apply (Canada.ca)", url: "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html" }],
+    links: [
+      {
+        label: "EI regular benefits: Apply (Canada.ca)",
+        url: "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html"
+      }
+    ],
     related: ["svc-ow", "svc-employment-ontario"],
-    sources: ["https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html"],
+    sources: ["https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html"]
   },
   "benefits-taxes": {
-    title: "Get benefits by filing your taxes", level: "federal", cat: "money",
-    summary: "Many federal payments, including the Canada child benefit and the Canada Groceries and Essentials Benefit (formerly the GST/HST credit), depend on filing a tax return every year, even with no income.",
+    title: "Get benefits by filing your taxes",
+    level: "federal",
+    cat: "money",
+    summary:
+      "Many federal payments, including the Canada child benefit and the Canada Groceries and Essentials Benefit (formerly the GST/HST credit), depend on filing a tax return every year, even with no income.",
     who: "Residents of Canada. Newcomers apply with Form RC151 (or RC66 with children) for their first year.",
     docs: ["Your SIN", "Income slips, if any"],
     where: "Canada Revenue Agency (CRA).",
-    steps: ["File your return by April 30 each year.", "Newcomers: apply for benefits as soon as you arrive.", "Keep your address up to date with the CRA."],
+    steps: [
+      "File your return by April 30 each year.",
+      "Newcomers: apply for benefits as soon as you arrive.",
+      "Keep your address up to date with the CRA."
+    ],
     expect: "Payments may stop for a while if you file late.",
     next: "Look for free tax clinics through 211.",
     contacts: [],
-    links: [{ label: "Child and family benefits (Canada.ca)", url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits.html" }, { label: "Canada Groceries and Essentials Benefit (formerly the GST/HST credit)", url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html" }],
+    links: [
+      {
+        label: "Child and family benefits (Canada.ca)",
+        url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits.html"
+      },
+      {
+        label: "Canada Groceries and Essentials Benefit (formerly the GST/HST credit)",
+        url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html"
+      }
+    ],
     related: ["svc-ccb", "svc-gst", "svc-211"],
-    sources: ["https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html", "https://www.canada.ca/en/revenue-agency/services/tax/individuals/educational-programs/accessing-benefits-credits.html"],
+    sources: [
+      "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/educational-programs/accessing-benefits-credits.html"
+    ]
   },
   "health-no-ohip": {
-    title: "Get health care without OHIP", level: "community", cat: "health",
-    summary: "If you don't have OHIP or a health card yet, because of your status, a lost card or no ID, you can still get some care in Toronto.",
+    title: "Get health care without OHIP",
+    level: "community",
+    cat: "health",
+    summary:
+      "If you don't have OHIP or a health card yet, because of your status, a lost card or no ID, you can still get some care in Toronto.",
     who: "Anyone in Toronto without health coverage, including newcomers, refugee claimants and people experiencing homelessness.",
-    docs: ["Clinics will tell you what they need. Many don't require OHIP.", "Lost your ID? The CLASP ID Clinic helps people get identification documents."],
-    where: "Community health centres and non-insured clinics; Health811 for nurse advice; doctors and nurses in shelters and drop-ins.",
-    steps: ["Life-threatening emergency: call 911 or go to an emergency department. Without any health coverage, the hospital will bill you.", "For advice anytime, call Health811 (811). No OHIP number is needed.", "For ongoing care, contact a non-insured clinic or community health centre.", "Living in a shelter or on the street? Inner City Health Associates doctors and nurses work in Toronto shelters and drop-ins.", "Refugee claimant? The Interim Federal Health Program may cover you.", "If you may be eligible for OHIP, apply now: there's no waiting period."],
-    expect: "Availability and appointments vary by clinic. On Ontario Works or ODSP? Government-funded physiotherapy doesn't need a health card.",
+    docs: [
+      "Clinics will tell you what they need. Many don't require OHIP.",
+      "Lost your ID? The CLASP ID Clinic helps people get identification documents."
+    ],
+    where:
+      "Community health centres and non-insured clinics; Health811 for nurse advice; doctors and nurses in shelters and drop-ins.",
+    steps: [
+      "Life-threatening emergency: call 911 or go to an emergency department. Without any health coverage, the hospital will bill you.",
+      "For advice anytime, call Health811 (811). No OHIP number is needed.",
+      "For ongoing care, contact a non-insured clinic or community health centre.",
+      "Living in a shelter or on the street? Inner City Health Associates doctors and nurses work in Toronto shelters and drop-ins.",
+      "Refugee claimant? The Interim Federal Health Program may cover you.",
+      "If you may be eligible for OHIP, apply now: there's no waiting period."
+    ],
+    expect:
+      "Availability and appointments vary by clinic. On Ontario Works or ODSP? Government-funded physiotherapy doesn't need a health card.",
     next: "Apply for OHIP as soon as you may be eligible, or replace a lost card.",
-    contacts: [{ label: "Health811", phone: "811" }, { label: "Emergency", phone: "911" }],
-    links: [{ label: "Apply for OHIP (Ontario.ca)", url: "https://www.ontario.ca/page/apply-ohip-and-get-health-card" }, { label: "Health services for newcomers (toronto.ca)", url: "https://www.toronto.ca/community-people/health-wellness-care/health-services-for-newcomers/" }],
+    contacts: [
+      { label: "Health811", phone: "811" },
+      { label: "Emergency", phone: "911" }
+    ],
+    links: [
+      { label: "Apply for OHIP (Ontario.ca)", url: "https://www.ontario.ca/page/apply-ohip-and-get-health-card" },
+      {
+        label: "Health services for newcomers (toronto.ca)",
+        url: "https://www.toronto.ca/community-people/health-wellness-care/health-services-for-newcomers/"
+      }
+    ],
     related: ["svc-uninsured", "svc-health811", "svc-icha", "svc-clasp-id", "ohip", "ifhp"],
-    sources: ["https://www.ontario.ca/page/apply-ohip-and-get-health-card", "https://www.toronto.ca/community-people/health-wellness-care/health-services-for-newcomers/", "https://accessalliance.ca/programs-services/primary-health-care-services/non-insured-clinic/", "https://www.icha-toronto.ca/", "https://www.ontario.ca/page/physiotherapy-clinics-government-funded"],
+    sources: [
+      "https://www.ontario.ca/page/apply-ohip-and-get-health-card",
+      "https://www.toronto.ca/community-people/health-wellness-care/health-services-for-newcomers/",
+      "https://accessalliance.ca/programs-services/primary-health-care-services/non-insured-clinic/",
+      "https://www.icha-toronto.ca/",
+      "https://www.ontario.ca/page/physiotherapy-clinics-government-funded"
+    ]
   },
   "mental-health": {
-    title: "Mental health and crisis support", level: "city", cat: "health",
-    summary: "Know which line to call. 911 is for immediate danger. 988 is for suicide crisis. 211 connects you to Toronto's mobile crisis service and other supports.",
+    title: "Mental health and crisis support",
+    level: "city",
+    cat: "health",
+    summary:
+      "Know which line to call. 911 is for immediate danger. 988 is for suicide crisis. 211 connects you to Toronto's mobile crisis service and other supports.",
     who: "Anyone.",
     docs: [],
     where: "By phone or text.",
-    steps: ["Immediate danger: call 911.", "Thinking about suicide, or worried about someone: call or text 988.", "Mental health crisis in Toronto (16+): call 211 for the Toronto Community Crisis Service.", "Not urgent but want to talk to a nurse: call 811.", "Ongoing anxiety or depression (18+)? Ontario Structured Psychotherapy offers free cognitive behavioural therapy (CBT). Ask a doctor, nurse practitioner or other health professional to refer you; in some areas you can refer yourself. In Toronto, CAMH coordinates the program."],
+    steps: [
+      "Immediate danger: call 911.",
+      "Thinking about suicide, or worried about someone: call or text 988.",
+      "Mental health crisis in Toronto (16+): call 211 for the Toronto Community Crisis Service.",
+      "Not urgent but want to talk to a nurse: call 811.",
+      "Ongoing anxiety or depression (18+)? Ontario Structured Psychotherapy offers free cognitive behavioural therapy (CBT). Ask a doctor, nurse practitioner or other health professional to refer you; in some areas you can refer yourself. In Toronto, CAMH coordinates the program."
+    ],
     expect: "These services are free.",
     next: "",
-    contacts: [{ label: "Emergency", phone: "911" }, { label: "Suicide Crisis Helpline", phone: "988" }, { label: "Toronto Community Crisis Service", phone: "211" }],
-    links: [{ label: "Toronto Community Crisis Service", url: "https://www.toronto.ca/CrisisService" }, { label: "Ontario Structured Psychotherapy (Ontario.ca)", url: "https://www.ontario.ca/page/mental-health-services" }, { label: "Mental health resources (toronto.ca)", url: "https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/mental-health-resources/" }],
+    contacts: [
+      { label: "Emergency", phone: "911" },
+      { label: "Suicide Crisis Helpline", phone: "988" },
+      { label: "Toronto Community Crisis Service", phone: "211" }
+    ],
+    links: [
+      { label: "Toronto Community Crisis Service", url: "https://www.toronto.ca/CrisisService" },
+      {
+        label: "Ontario Structured Psychotherapy (Ontario.ca)",
+        url: "https://www.ontario.ca/page/mental-health-services"
+      },
+      {
+        label: "Mental health resources (toronto.ca)",
+        url: "https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/mental-health-resources/"
+      }
+    ],
     related: ["svc-tccs", "svc-988", "svc-osp"],
-    sources: ["https://www.toronto.ca/CrisisService", "https://988.ca/get-help/what-to-expect", "https://www.ontario.ca/page/mental-health-services"],
+    sources: [
+      "https://www.toronto.ca/CrisisService",
+      "https://988.ca/get-help/what-to-expect",
+      "https://www.ontario.ca/page/mental-health-services"
+    ]
   },
   "find-work": {
-    title: "Find work with free help", level: "provincial", cat: "work",
+    title: "Find work with free help",
+    level: "provincial",
+    cat: "work",
     summary: "Employment Ontario counsellors help with resumes, interviews, training and job searching, at no cost.",
     who: "Job seekers in Ontario.",
     docs: ["Your resume if you have one (they can help you make one)", "A SIN to work in Canada"],
     where: "Employment Ontario offices, by phone, live chat or email.",
-    steps: ["Call Employment Ontario or use their finder to locate an office near you.", "Book a one-on-one with a counsellor.", "Use library computers and Wi-Fi for applications."],
+    steps: [
+      "Call Employment Ontario or use their finder to locate an office near you.",
+      "Book a one-on-one with a counsellor.",
+      "Use library computers and Wi-Fi for applications."
+    ],
     expect: "Services are free.",
     next: "Lost your job? Apply for EI within 4 weeks.",
     contacts: [{ label: "Employment Ontario", phone: "1-800-387-5656" }],
     links: [{ label: "Employment Ontario", url: "https://www.ontario.ca/page/employment-ontario" }],
-    related: ["svc-employment-ontario", "svc-ei", "svc-tpl-wifi"], mapLayers: ["libraries", "wifi"],
-    sources: ["https://www.ontario.ca/page/ministry-run-employment-ontario-offices"],
+    related: ["svc-employment-ontario", "svc-ei", "svc-tpl-wifi"],
+    mapLayers: ["libraries", "wifi"],
+    sources: ["https://www.ontario.ca/page/ministry-run-employment-ontario-offices"]
   },
   "child-care": {
-    title: "Find licensed child care and help paying for it", level: "city", cat: "family",
-    summary: "BETWEEN maps every licensed child care centre in the City's data. Fee subsidy has a waitlist, so apply early.",
+    title: "Find licensed child care and help paying for it",
+    level: "city",
+    cat: "family",
+    summary:
+      "BETWEEN maps every licensed child care centre in the City's data. Fee subsidy has a waitlist, so apply early.",
     who: "Families in Toronto.",
     docs: ["For subsidy: documents to verify eligibility, submitted through My Child Care Account"],
     where: "Search centres on the map; apply for subsidy online or at 416-338-8888.",
-    steps: ["Apply for a Child Care Fee Subsidy as early as possible (you can apply while expecting).", "Use the map to find centres; filter for subsidy agreements or the $10-a-day program.", "Contact centres directly; licensed spaces are capacity, not vacancies.", "Tell the centres you like that you're on the subsidy waitlist."],
+    steps: [
+      "Apply for a Child Care Fee Subsidy as early as possible (you can apply while expecting).",
+      "Use the map to find centres; filter for subsidy agreements or the $10-a-day program.",
+      "Contact centres directly; licensed spaces are capacity, not vacancies.",
+      "Tell the centres you like that you're on the subsidy waitlist."
+    ],
     expect: "Families with a subsidy may get an extra fee reduction at centres in the CWELCC program.",
     next: "For free drop-in programs for children 0–6, see EarlyON centres.",
     contacts: [{ label: "Children's Services", phone: "416-338-8888" }],
-    links: [{ label: "Child Care Fee Subsidy (toronto.ca)", url: "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program" }],
-    related: ["svc-fee-subsidy", "svc-ccb"], mapLayers: ["childcare", "earlyon"],
-    sources: ["https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program", "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/"],
+    links: [
+      {
+        label: "Child Care Fee Subsidy (toronto.ca)",
+        url: "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program"
+      }
+    ],
+    related: ["svc-fee-subsidy", "svc-ccb"],
+    mapLayers: ["childcare", "earlyon"],
+    sources: [
+      "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program",
+      "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/"
+    ]
   },
-  "earlyon": {
-    title: "Free programs for young children: EarlyON", level: "city", cat: "family",
+  earlyon: {
+    title: "Free programs for young children: EarlyON",
+    level: "city",
+    cat: "family",
     summary: "EarlyON Child and Family Centres offer free programs for children 0–6 and their parents or caregivers.",
     who: "Children 0–6 with a parent or caregiver.",
     docs: [],
     where: "232 centres across Toronto on the BETWEEN map, with drop-in hours and languages from City data.",
-    steps: ["Open the EarlyON layer on the map.", "Check drop-in hours and languages.", "Call the centre to confirm before you go."],
+    steps: [
+      "Open the EarlyON layer on the map.",
+      "Check drop-in hours and languages.",
+      "Call the centre to confirm before you go."
+    ],
     expect: "Hours change by season.",
     next: "",
     contacts: [],
     links: [],
-    related: ["svc-fee-subsidy"], mapLayers: ["earlyon"],
-    sources: ["https://www.toronto.ca/community-people/children-parenting/children-programs-activities/child-family-programs-and-groups/child-family-programs/"],
+    related: ["svc-fee-subsidy"],
+    mapLayers: ["earlyon"],
+    sources: [
+      "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/child-family-programs-and-groups/child-family-programs/"
+    ]
   },
-  "ltc": {
-    title: "Apply for long-term care", level: "provincial", cat: "seniors",
-    summary: "All applications and admissions to long-term care homes in Ontario are arranged by Ontario Health atHome, not by the homes themselves.",
+  ltc: {
+    title: "Apply for long-term care",
+    level: "provincial",
+    cat: "seniors",
+    summary:
+      "All applications and admissions to long-term care homes in Ontario are arranged by Ontario Health atHome, not by the homes themselves.",
     who: "People with care needs that can't be met at home but can be met in a long-term care home. A valid Ontario health card is required.",
-    docs: ["Health assessment (arranged by Ontario Health atHome)", "Power of Attorney for Personal Care, if someone decides for you"],
+    docs: [
+      "Health assessment (arranged by Ontario Health atHome)",
+      "Power of Attorney for Personal Care, if someone decides for you"
+    ],
     where: "Ontario Health atHome: 1-833-515-1234.",
-    steps: ["Call Ontario Health atHome for an assessment.", "Research and visit homes (the BETWEEN map shows homes in City data).", "Choose up to five homes for waitlists.", "When a bed is offered, you have 24 hours to accept."],
+    steps: [
+      "Call Ontario Health atHome for an assessment.",
+      "Research and visit homes (the BETWEEN map shows homes in City data).",
+      "Choose up to five homes for waitlists.",
+      "When a bed is offered, you have 24 hours to accept."
+    ],
     expect: "Wait times vary. Bed counts on the map are capacity, not availability.",
     next: "Want to stay home? Ask about home care.",
     contacts: [{ label: "Ontario Health atHome", phone: "1-833-515-1234" }],
-    links: [{ label: "Apply for long-term care (Ontario.ca)", url: "https://www.ontario.ca/page/apply-long-term-care" }],
-    related: ["svc-ohah", "svc-seniors-helpline"], mapLayers: ["ltc", "retirement"],
-    sources: ["https://www.ontario.ca/page/apply-long-term-care", "https://ontariohealthathome.ca/?p=87", "https://ontariohealthathome.ca/document/long-term-care-in-ontario/"],
+    links: [
+      { label: "Apply for long-term care (Ontario.ca)", url: "https://www.ontario.ca/page/apply-long-term-care" }
+    ],
+    related: ["svc-ohah", "svc-seniors-helpline"],
+    mapLayers: ["ltc", "retirement"],
+    sources: [
+      "https://www.ontario.ca/page/apply-long-term-care",
+      "https://ontariohealthathome.ca/?p=87",
+      "https://ontariohealthathome.ca/document/long-term-care-in-ontario/"
+    ]
   },
-  "food": {
-    title: "Get food today", level: "community", cat: "family",
-    summary: "Food banks and meal programs in Toronto are run by community organizations. 211 and Daily Bread list current locations and hours.",
+  food: {
+    title: "Get food today",
+    level: "community",
+    cat: "family",
+    summary:
+      "Food banks and meal programs in Toronto are run by community organizations. 211 and Daily Bread list current locations and hours.",
     who: "Anyone who needs food.",
     docs: ["A single person doesn't need ID at Daily Bread member food banks, but each program is different."],
     where: "Call 211 or use Daily Bread's food bank finder.",
-    steps: ["Call 211 or search Daily Bread for the nearest food bank.", "Check hours and whether an appointment is needed.", "Some food banks only serve certain areas, so check before travelling."],
-    expect: "BETWEEN doesn't yet have an official open dataset of food programs, so it points you to these directories instead of listing locations.",
+    steps: [
+      "Call 211 or search Daily Bread for the nearest food bank.",
+      "Check hours and whether an appointment is needed.",
+      "Some food banks only serve certain areas, so check before travelling."
+    ],
+    expect:
+      "BETWEEN doesn't yet have an official open dataset of food programs, so it points you to these directories instead of listing locations.",
     next: "",
-    contacts: [{ label: "211", phone: "211" }, { label: "Daily Bread", phone: "416-203-0050" }],
+    contacts: [
+      { label: "211", phone: "211" },
+      { label: "Daily Bread", phone: "416-203-0050" }
+    ],
     links: [{ label: "Daily Bread – how it works", url: "https://www.dailybread.ca/?p=30135" }],
     related: ["svc-daily-bread", "svc-211"],
-    sources: ["https://www.dailybread.ca/?p=30135"],
-  },
+    sources: ["https://www.dailybread.ca/?p=30135"]
+  }
 };
 
 /* ------------------------------------------------------------------ Journey structure */
 const JOURNEY = [
-  { id: "housing", icon: "home", title: "Housing and stability", blurb: "Shelter tonight, keeping your home, and longer-term housing.",
-    topics: [{ g: "shelter" }, { g: "eviction" }, { g: "rent-help" }, { g: "rgi" }, { s: "svc-legal-aid" }, { s: "svc-eef" }] },
-  { id: "id", icon: "id", title: "Identification and documents", blurb: "Health card, photo ID, birth certificate, SIN and more.",
-    topics: [{ g: "ohip", featured: true }, { g: "ohip-replace" }, { g: "photo-card" }, { g: "birth-cert" }, { g: "sin" }, { g: "passport" }, { g: "pr-card" }, { s: "svc-clasp-id" }, { nav: "id-recovery" }] },
-  { id: "work", icon: "work", title: "Work and school", blurb: "Job search help, training and getting online.",
-    topics: [{ g: "find-work" }, { g: "ei" }, { s: "svc-tpl-wifi" }] },
-  { id: "money", icon: "money", title: "Financial support", blurb: "Income support, benefits and help with bills.",
-    topics: [{ g: "ontario-works" }, { g: "odsp" }, { g: "ei" }, { g: "benefits-taxes" }, { g: "rent-help" }, { s: "svc-eef" }, { nav: "benefits-check" }, { g: "scammed" }] },
-  { id: "newcomer", icon: "globe", title: "Newcomer and settlement", blurb: "Documents, health care and benefits when you're new to Canada.",
-    topics: [{ g: "pr-card" }, { g: "health-no-ohip" }, { g: "ohip" }, { g: "sin" }, { g: "benefits-taxes" }] },
-  { id: "health", icon: "health", title: "Health and well-being", blurb: "Nurse advice, crisis lines and care without OHIP.",
-    topics: [{ g: "mental-health" }, { s: "svc-health811" }, { g: "health-no-ohip" }, { g: "ohip" }] },
-  { id: "family", icon: "family", title: "Family and community", blurb: "Child care, EarlyON, food and safety.",
-    topics: [{ g: "child-care" }, { g: "earlyon" }, { g: "food" }, { s: "svc-ccb" }, { s: "svc-awhl" }] },
-  { id: "seniors", icon: "seniors", title: "Senior services", blurb: "Long-term care, home care and support lines.",
-    topics: [{ g: "ltc" }, { s: "svc-ohah" }, { s: "svc-seniors-helpline" }] },
+  {
+    id: "housing",
+    icon: "home",
+    title: "Housing and stability",
+    blurb: "Shelter tonight, keeping your home, and longer-term housing.",
+    topics: [
+      { g: "shelter" },
+      { g: "eviction" },
+      { g: "rent-help" },
+      { g: "rgi" },
+      { s: "svc-legal-aid" },
+      { s: "svc-eef" }
+    ]
+  },
+  {
+    id: "id",
+    icon: "id",
+    title: "Identification and documents",
+    blurb: "Health card, photo ID, birth certificate, SIN and more.",
+    topics: [
+      { g: "ohip", featured: true },
+      { g: "ohip-replace" },
+      { g: "photo-card" },
+      { g: "birth-cert" },
+      { g: "sin" },
+      { g: "passport" },
+      { g: "pr-card" },
+      { s: "svc-clasp-id" },
+      { nav: "id-recovery" }
+    ]
+  },
+  {
+    id: "work",
+    icon: "work",
+    title: "Work and school",
+    blurb: "Job search help, training and getting online.",
+    topics: [{ g: "find-work" }, { g: "ei" }, { s: "svc-tpl-wifi" }]
+  },
+  {
+    id: "money",
+    icon: "money",
+    title: "Financial support",
+    blurb: "Income support, benefits and help with bills.",
+    topics: [
+      { g: "ontario-works" },
+      { g: "odsp" },
+      { g: "ei" },
+      { g: "benefits-taxes" },
+      { g: "rent-help" },
+      { s: "svc-eef" },
+      { nav: "benefits-check" },
+      { g: "scammed" }
+    ]
+  },
+  {
+    id: "newcomer",
+    icon: "globe",
+    title: "Newcomer and settlement",
+    blurb: "Documents, health care and benefits when you're new to Canada.",
+    topics: [{ g: "pr-card" }, { g: "health-no-ohip" }, { g: "ohip" }, { g: "sin" }, { g: "benefits-taxes" }]
+  },
+  {
+    id: "health",
+    icon: "health",
+    title: "Health and well-being",
+    blurb: "Nurse advice, crisis lines and care without OHIP.",
+    topics: [{ g: "mental-health" }, { s: "svc-health811" }, { g: "health-no-ohip" }, { g: "ohip" }]
+  },
+  {
+    id: "family",
+    icon: "family",
+    title: "Family and community",
+    blurb: "Child care, EarlyON, food and safety.",
+    topics: [{ g: "child-care" }, { g: "earlyon" }, { g: "food" }, { s: "svc-ccb" }, { s: "svc-awhl" }]
+  },
+  {
+    id: "seniors",
+    icon: "seniors",
+    title: "Senior services",
+    blurb: "Long-term care, home care and support lines.",
+    topics: [{ g: "ltc" }, { s: "svc-ohah" }, { s: "svc-seniors-helpline" }]
+  }
 ];
 
 /* ------------------------------------------------------------------ Resource directory categories */
 const RESOURCE_CATS = [
-  { id: "food", title: "Food and basic needs", layers: [], note: "There is no official open dataset of food banks in the files BETWEEN uses yet, so this category points to verified directories." },
-  { id: "shelter", title: "Shelter and housing", layers: [], note: "Shelter locations are assigned through Central Intake. BETWEEN does not map shelters, because the only shelter location file provided is from 2012." },
-  { id: "hygiene", title: "Washrooms and personal care", layers: ["washrooms"], note: "Showers and laundry aren't in the City files BETWEEN uses, except where a seasonal cool space lists showers." },
-  { id: "safe", title: "Warm and safe places", layers: ["libraries", "pops", "cooling"], note: "Warming centres aren't in the downloaded data. Libraries are indoor public spaces. POPS are mostly outdoor. Cool spaces are summer only." },
+  {
+    id: "food",
+    title: "Food and basic needs",
+    layers: [],
+    note: "There is no official open dataset of food banks in the files BETWEEN uses yet, so this category points to verified directories."
+  },
+  {
+    id: "shelter",
+    title: "Shelter and housing",
+    layers: [],
+    note: "Shelter locations are assigned through Central Intake. BETWEEN does not map shelters, because the only shelter location file provided is from 2012."
+  },
+  {
+    id: "hygiene",
+    title: "Washrooms and personal care",
+    layers: ["washrooms"],
+    note: "Showers and laundry aren't in the City files BETWEEN uses, except where a seasonal cool space lists showers."
+  },
+  {
+    id: "safe",
+    title: "Warm and safe places",
+    layers: ["libraries", "pops", "cooling"],
+    note: "Warming centres aren't in the downloaded data. Libraries are indoor public spaces. POPS are mostly outdoor. Cool spaces are summer only."
+  },
   { id: "health", title: "Health and wellness", layers: [] },
   { id: "id", title: "Identification and documents", layers: [] },
   { id: "tech", title: "Internet, phone and technology", layers: ["wifi", "libraries"] },
@@ -433,8 +1382,19 @@ const RESOURCE_CATS = [
   { id: "seniors", title: "Seniors", layers: ["ltc", "retirement"] },
   { id: "transit", title: "Transit and getting around", layers: ["presto"], added: true },
   { id: "legal", title: "Legal and community services", layers: [] },
-  { id: "faith", title: "Places of worship", layers: ["worship"], added: true, note: "Places of worship from many faith traditions, as recorded in the City's open data. Faith traditions are shown as the City lists them. Call or check a website before you visit." },
-  { id: "business", title: "Business and grants", layers: [], note: "No verified resources yet. BETWEEN won't list programs it hasn't checked." },
+  {
+    id: "faith",
+    title: "Places of worship",
+    layers: ["worship"],
+    added: true,
+    note: "Places of worship from many faith traditions, as recorded in the City's open data. Faith traditions are shown as the City lists them. Call or check a website before you visit."
+  },
+  {
+    id: "business",
+    title: "Business and grants",
+    layers: [],
+    note: "No verified resources yet. BETWEEN won't list programs it hasn't checked."
+  }
 ];
 
 /* ------------------------------------------------------------------ Map layers */
@@ -456,14 +1416,18 @@ const LAYERS = {
   chc: { title: "Community health centres", color: "#0B6E8A", glyph: "CH", src: "moh", level: "provincial" },
   pharmacies: { title: "Pharmacies", color: "#335C67", glyph: "Rx", src: "moh", level: "provincial" },
   serviceontario: { title: "ServiceOntario", color: "#4B3A8C", glyph: "SO", src: "so", level: "provincial" },
-  servicecanada: { title: "Service Canada", color: "#9E2A4F", glyph: "SC", src: "sc", level: "federal" },
+  servicecanada: { title: "Service Canada", color: "#9E2A4F", glyph: "SC", src: "sc", level: "federal" }
 };
 // Map sources other than City of Toronto open data, checked 2026-12-02 (see tools/build_health.py).
 const LAYER_SOURCES = {
-  moh: { label: "Ontario Ministry of Health open data (Service Provider Locations)", date: "2026-12-02", note: "Updated yearly. Ontario says these locations are for planning, not navigation. Confirm before you go." },
+  moh: {
+    label: "Ontario Ministry of Health open data (Service Provider Locations)",
+    date: "2026-12-02",
+    note: "Updated yearly. Ontario says these locations are for planning, not navigation. Confirm before you go."
+  },
   ed: { label: "Checked by BETWEEN on each hospital's website", date: "2026-12-02", note: "Recheck every 3 months." },
   so: { label: "ontario.ca ServiceOntario location pages", date: "2026-12-02", note: "Hours can change on holidays." },
-  sc: { label: "Service Canada office finder (canada.ca)", date: "2026-12-02", note: "Hours can change on holidays." },
+  sc: { label: "Service Canada office finder (canada.ca)", date: "2026-12-02", note: "Hours can change on holidays." }
 };
 // Maps shortcuts: place types for a need. `cat` keeps the old #/maps?cat= link for that category.
 const MAP_SHORTCUTS = [
@@ -475,243 +1439,699 @@ const MAP_SHORTCUTS = [
   { id: "transit", cat: "transit", layers: ["presto"] },
   { id: "faith", cat: "faith", layers: ["worship"] },
   { id: "health", layers: ["emergency", "hospitals", "chc", "pharmacies"] },
-  { id: "gov", layers: ["serviceontario", "servicecanada"] },
+  { id: "gov", layers: ["serviceontario", "servicecanada"] }
 ];
 
 /* ------------------------------------------------------------------ Navigator workflows */
 const NAVIGATOR = [
   {
-    id: "id-recovery", title: "Replace lost identification", blurb: "Find out which ID to get first and what to bring.", minutes: 3,
+    id: "id-recovery",
+    title: "Replace lost identification",
+    blurb: "Find out which ID to get first and what to bring.",
+    minutes: 3,
     questions: [
-      { id: "born", q: "Where were you born?", opts: [["on", "In Ontario"], ["ca", "Elsewhere in Canada"], ["out", "Outside Canada"]] },
-      { id: "have", q: "Which of these do you still have?", multi: true, opts: [["bc", "Birth certificate"], ["hc", "Ontario health card"], ["pc", "Photo ID (photo card, driver's licence or passport)"], ["sin", "SIN"], ["pr", "PR card or citizenship document"], ["none", "None of these"]] },
-      { id: "need", q: "What do you need ID for most right now?", opts: [["health", "Health care"], ["money", "Income support or benefits"], ["work", "A job"], ["housing", "Housing or a lease"], ["all", "Not sure / everything"]] },
+      {
+        id: "born",
+        q: "Where were you born?",
+        opts: [
+          ["on", "In Ontario"],
+          ["ca", "Elsewhere in Canada"],
+          ["out", "Outside Canada"]
+        ]
+      },
+      {
+        id: "have",
+        q: "Which of these do you still have?",
+        multi: true,
+        opts: [
+          ["bc", "Birth certificate"],
+          ["hc", "Ontario health card"],
+          ["pc", "Photo ID (photo card, driver's licence or passport)"],
+          ["sin", "SIN"],
+          ["pr", "PR card or citizenship document"],
+          ["none", "None of these"]
+        ]
+      },
+      {
+        id: "need",
+        q: "What do you need ID for most right now?",
+        opts: [
+          ["health", "Health care"],
+          ["money", "Income support or benefits"],
+          ["work", "A job"],
+          ["housing", "Housing or a lease"],
+          ["all", "Not sure / everything"]
+        ]
+      }
     ],
     plan(a) {
       const have = new Set(a.have || []);
       const steps = [];
-      if (!have.has("bc") && a.born === "on") steps.push({ t: "Order an Ontario birth certificate (online or 47 Sheppard Ave E). You'll need a guarantor if you're older than 9.", g: "birth-cert" });
-      if (!have.has("bc") && a.born === "ca") steps.push({ t: "Contact the vital statistics office of the province where you were born for a birth certificate." });
-      if (!have.has("pr") && a.born === "out") steps.push({ t: "Replace your PR card or citizenship proof through IRCC. Report a lost card first.", g: "pr-card" });
-      if (!have.has("hc")) steps.push({ t: "Apply for or replace your Ontario health card at ServiceOntario. Bring 3 original documents.", g: have.has("bc") || have.has("pr") ? "ohip-replace" : "ohip" });
-      if (!have.has("pc")) steps.push({ t: "Get an Ontario Photo Card at ServiceOntario ($35) if you don't drive.", g: "photo-card" });
-      if (!have.has("sin")) steps.push({ t: "Replace or apply for your SIN through Service Canada. It's free.", g: "sin" });
+      if (!have.has("bc") && a.born === "on")
+        steps.push({
+          t: "Order an Ontario birth certificate (online or 47 Sheppard Ave E). You'll need a guarantor if you're older than 9.",
+          g: "birth-cert"
+        });
+      if (!have.has("bc") && a.born === "ca")
+        steps.push({
+          t: "Contact the vital statistics office of the province where you were born for a birth certificate."
+        });
+      if (!have.has("pr") && a.born === "out")
+        steps.push({
+          t: "Replace your PR card or citizenship proof through IRCC. Report a lost card first.",
+          g: "pr-card"
+        });
+      if (!have.has("hc"))
+        steps.push({
+          t: "Apply for or replace your Ontario health card at ServiceOntario. Bring 3 original documents.",
+          g: have.has("bc") || have.has("pr") ? "ohip-replace" : "ohip"
+        });
+      if (!have.has("pc"))
+        steps.push({ t: "Get an Ontario Photo Card at ServiceOntario ($35) if you don't drive.", g: "photo-card" });
+      if (!have.has("sin"))
+        steps.push({ t: "Replace or apply for your SIN through Service Canada. It's free.", g: "sin" });
       steps.push({ t: "Stuck without any documents? Contact an ID clinic for help.", s: "svc-clasp-id" });
-      if (a.need === "health") steps.push({ t: "While you wait: Health811 (call 811) gives nurse advice without OHIP.", s: "svc-health811" });
-      if (a.need === "money") steps.push({ t: "You can apply to the Toronto Rent Bank without ID; an intake worker will help. Ontario Works asks for documents, so tell them what's missing.", s: "svc-rent-bank" });
-      return { title: "Your ID recovery plan", note: "Order matters: a birth certificate or status document usually comes first, because other ID asks for it. Check each official page for the exact documents.", steps };
-    },
+      if (a.need === "health")
+        steps.push({ t: "While you wait: Health811 (call 811) gives nurse advice without OHIP.", s: "svc-health811" });
+      if (a.need === "money")
+        steps.push({
+          t: "You can apply to the Toronto Rent Bank without ID; an intake worker will help. Ontario Works asks for documents, so tell them what's missing.",
+          s: "svc-rent-bank"
+        });
+      return {
+        title: "Your ID recovery plan",
+        note: "Order matters: a birth certificate or status document usually comes first, because other ID asks for it. Check each official page for the exact documents.",
+        steps
+      };
+    }
   },
   {
-    id: "benefits-check", title: "See what support might fit", blurb: "Answer a few questions to see which programs are worth checking. This is not an eligibility decision.", minutes: 2,
+    id: "benefits-check",
+    title: "See what support might fit",
+    blurb: "Answer a few questions to see which programs are worth checking. This is not an eligibility decision.",
+    minutes: 2,
     questions: [
-      { id: "now", q: "Do you need money for food or housing right now?", opts: [["y", "Yes"], ["n", "No"]] },
-      { id: "job", q: "Did you lose a job in the last 4 weeks?", opts: [["y", "Yes"], ["n", "No"]] },
-      { id: "dis", q: "Do you have a disability or long-term health condition that affects daily life or work?", opts: [["y", "Yes"], ["n", "No"], ["u", "Prefer not to say"]] },
-      { id: "kids", q: "Do you have children under 18 living with you?", opts: [["y", "Yes"], ["n", "No"]] },
-      { id: "rent", q: "Are you behind on rent or utility bills?", opts: [["y", "Yes"], ["n", "No"]] },
-      { id: "tax", q: "Did you file a tax return last year?", opts: [["y", "Yes"], ["n", "No"], ["u", "Not sure"]] },
+      {
+        id: "now",
+        q: "Do you need money for food or housing right now?",
+        opts: [
+          ["y", "Yes"],
+          ["n", "No"]
+        ]
+      },
+      {
+        id: "job",
+        q: "Did you lose a job in the last 4 weeks?",
+        opts: [
+          ["y", "Yes"],
+          ["n", "No"]
+        ]
+      },
+      {
+        id: "dis",
+        q: "Do you have a disability or long-term health condition that affects daily life or work?",
+        opts: [
+          ["y", "Yes"],
+          ["n", "No"],
+          ["u", "Prefer not to say"]
+        ]
+      },
+      {
+        id: "kids",
+        q: "Do you have children under 18 living with you?",
+        opts: [
+          ["y", "Yes"],
+          ["n", "No"]
+        ]
+      },
+      {
+        id: "rent",
+        q: "Are you behind on rent or utility bills?",
+        opts: [
+          ["y", "Yes"],
+          ["n", "No"]
+        ]
+      },
+      {
+        id: "tax",
+        q: "Did you file a tax return last year?",
+        opts: [
+          ["y", "Yes"],
+          ["n", "No"],
+          ["u", "Not sure"]
+        ]
+      }
     ],
     plan(a) {
       const steps = [];
-      if (a.now === "y") steps.push({ t: "Ontario Works may be worth applying for. Apply online or call 1-888-999-1142.", g: "ontario-works" });
-      if (a.dis === "y") steps.push({ t: "ODSP may be worth looking into. You can apply for Ontario Works and ODSP together.", g: "odsp" });
-      if (a.job === "y") steps.push({ t: "Apply for Employment Insurance now. Waiting more than 4 weeks after your last day may cost you benefits.", g: "ei" });
-      if (a.rent === "y") steps.push({ t: "Behind on rent: call the Toronto Rent Bank at 416-397-7368. Behind on utilities: see the Emergency Energy Fund (its phone number is being confirmed) and LEAP.", g: "rent-help" });
-      if (a.kids === "y") steps.push({ t: "Make sure you receive the Canada child benefit, and consider a Child Care Fee Subsidy.", s: "svc-ccb" });
-      if (a.tax !== "y") steps.push({ t: "File your taxes, even with no income. Many benefits depend on it.", g: "benefits-taxes" });
-      if (!steps.length) steps.push({ t: "None of these programs stood out from your answers. Call 211 to talk through other options.", s: "svc-211" });
-      return { title: "Programs to look into", note: "Only each program can decide if you qualify. These are suggestions based on your answers, not decisions.", steps };
-    },
+      if (a.now === "y")
+        steps.push({
+          t: "Ontario Works may be worth applying for. Apply online or call 1-888-999-1142.",
+          g: "ontario-works"
+        });
+      if (a.dis === "y")
+        steps.push({
+          t: "ODSP may be worth looking into. You can apply for Ontario Works and ODSP together.",
+          g: "odsp"
+        });
+      if (a.job === "y")
+        steps.push({
+          t: "Apply for Employment Insurance now. Waiting more than 4 weeks after your last day may cost you benefits.",
+          g: "ei"
+        });
+      if (a.rent === "y")
+        steps.push({
+          t: "Behind on rent: call the Toronto Rent Bank at 416-397-7368. Behind on utilities: see the Emergency Energy Fund (its phone number is being confirmed) and LEAP.",
+          g: "rent-help"
+        });
+      if (a.kids === "y")
+        steps.push({
+          t: "Make sure you receive the Canada child benefit, and consider a Child Care Fee Subsidy.",
+          s: "svc-ccb"
+        });
+      if (a.tax !== "y")
+        steps.push({ t: "File your taxes, even with no income. Many benefits depend on it.", g: "benefits-taxes" });
+      if (!steps.length)
+        steps.push({
+          t: "None of these programs stood out from your answers. Call 211 to talk through other options.",
+          s: "svc-211"
+        });
+      return {
+        title: "Programs to look into",
+        note: "Only each program can decide if you qualify. These are suggestions based on your answers, not decisions.",
+        steps
+      };
+    }
   },
   {
-    id: "notice", title: "I got a notice from my landlord", blurb: "Understand what the notice means and what to do next.", minutes: 2,
+    id: "notice",
+    title: "I got a notice from my landlord",
+    blurb: "Understand what the notice means and what to do next.",
+    minutes: 2,
     questions: [
-      { id: "form", q: "What does the top of the notice say?", opts: [["n4", "N4 – non-payment of rent"], ["other", "Another N form (N5, N12, N13…)"], ["hearing", "Notice of Hearing from the Landlord and Tenant Board"], ["order", "Eviction order from the LTB"], ["unsure", "I'm not sure"]] },
-      { id: "pay", q: "Can you pay what's owed by the date on the notice?", opts: [["y", "Yes"], ["part", "Part of it"], ["n", "No"]], when: (a) => a.form === "n4" },
+      {
+        id: "form",
+        q: "What does the top of the notice say?",
+        opts: [
+          ["n4", "N4 – non-payment of rent"],
+          ["other", "Another N form (N5, N12, N13…)"],
+          ["hearing", "Notice of Hearing from the Landlord and Tenant Board"],
+          ["order", "Eviction order from the LTB"],
+          ["unsure", "I'm not sure"]
+        ]
+      },
+      {
+        id: "pay",
+        q: "Can you pay what's owed by the date on the notice?",
+        opts: [
+          ["y", "Yes"],
+          ["part", "Part of it"],
+          ["n", "No"]
+        ],
+        when: (a) => a.form === "n4"
+      }
     ],
     plan(a) {
       const steps = [];
       if (a.form === "n4") {
-        steps.push({ t: "An N4 is not an eviction order. Only the LTB can order an eviction after a hearing.", g: "eviction" });
-        if (a.pay === "y") steps.push({ t: "Paying the full amount by the termination date voids the notice. Keep proof of payment." });
+        steps.push({
+          t: "An N4 is not an eviction order. Only the LTB can order an eviction after a hearing.",
+          g: "eviction"
+        });
+        if (a.pay === "y")
+          steps.push({ t: "Paying the full amount by the termination date voids the notice. Keep proof of payment." });
         else steps.push({ t: "Call the Toronto Rent Bank right away: 416-397-7368.", s: "svc-rent-bank" });
         steps.push({ t: "If you disagree with the amount, call a community legal clinic.", s: "svc-legal-aid" });
       } else if (a.form === "hearing") {
         steps.push({ t: "Go to your hearing. Free tenant duty counsel can advise you before it." });
         steps.push({ t: "Call a community legal clinic now to prepare.", s: "svc-legal-aid" });
       } else if (a.form === "order") {
-        steps.push({ t: "Call a community legal clinic today. Ask about your options and deadlines.", s: "svc-legal-aid" });
-        steps.push({ t: "If you may lose housing, call Central Intake for shelter options: 416-338-4766.", g: "shelter" });
+        steps.push({
+          t: "Call a community legal clinic today. Ask about your options and deadlines.",
+          s: "svc-legal-aid"
+        });
+        steps.push({
+          t: "If you may lose housing, call Central Intake for shelter options: 416-338-4766.",
+          g: "shelter"
+        });
       } else {
-        steps.push({ t: "Different notices have different rules and deadlines. Write down the form number at the top." });
+        steps.push({
+          t: "Different notices have different rules and deadlines. Write down the form number at the top."
+        });
         steps.push({ t: "Call a community legal clinic for advice about your notice.", s: "svc-legal-aid" });
       }
       steps.push({ t: "Save the notice, your lease and rent receipts in one place. Add the key dates to My Notes." });
       return { title: "What to do about your notice", note: "This is general information, not legal advice.", steps };
-    },
+    }
   },
   {
-    id: "appointment", title: "Prepare for an appointment", blurb: "Make a checklist of what to bring.", minutes: 1,
+    id: "appointment",
+    title: "Prepare for an appointment",
+    blurb: "Make a checklist of what to bring.",
+    minutes: 1,
     questions: [
-      { id: "where", q: "Where is your appointment?", opts: [["so", "ServiceOntario (health card, photo card)"], ["sc", "Service Canada (SIN, EI)"], ["ow", "Ontario Works caseworker"], ["ltb", "Landlord and Tenant Board hearing"], ["doc", "Doctor or clinic"], ["other", "Somewhere else"]] },
+      {
+        id: "where",
+        q: "Where is your appointment?",
+        opts: [
+          ["so", "ServiceOntario (health card, photo card)"],
+          ["sc", "Service Canada (SIN, EI)"],
+          ["ow", "Ontario Works caseworker"],
+          ["ltb", "Landlord and Tenant Board hearing"],
+          ["doc", "Doctor or clinic"],
+          ["other", "Somewhere else"]
+        ]
+      }
     ],
     plan(a) {
-      const common = [{ t: "Write down the date, time, address and how to get there." }, { t: "Bring a phone number or email where they can reach you." }];
+      const common = [
+        { t: "Write down the date, time, address and how to get there." },
+        { t: "Bring a phone number or email where they can reach you." }
+      ];
       const by = {
-        so: [{ t: "Completed application form (download it before you go)." }, { t: "Original documents only. For a health card, 3 separate originals from the official list.", g: "ohip" }, { t: "Payment for fees (for example $35 for a Photo Card)." }],
-        sc: [{ t: "Original primary identity document proving your status in Canada.", g: "sin" }, { t: "Records of Employment, if this is about EI." }],
-        ow: [{ t: "SIN, OHIP card, birth certificate or immigration papers for each household member.", g: "ontario-works" }, { t: "Banking information and recent tax return." }, { t: "Rent receipts or lease." }],
-        ltb: [{ t: "The notice and the Notice of Hearing." }, { t: "Lease, rent receipts, messages with your landlord, photos." }, { t: "Contact a legal clinic before the hearing.", s: "svc-legal-aid" }],
-        doc: [{ t: "Health card, or say if you don't have one." }, { t: "List of medications and questions you want to ask." }],
-        other: [{ t: "Any letters you received about this appointment." }, { t: "Photo ID if you have it." }],
+        so: [
+          { t: "Completed application form (download it before you go)." },
+          { t: "Original documents only. For a health card, 3 separate originals from the official list.", g: "ohip" },
+          { t: "Payment for fees (for example $35 for a Photo Card)." }
+        ],
+        sc: [
+          { t: "Original primary identity document proving your status in Canada.", g: "sin" },
+          { t: "Records of Employment, if this is about EI." }
+        ],
+        ow: [
+          {
+            t: "SIN, OHIP card, birth certificate or immigration papers for each household member.",
+            g: "ontario-works"
+          },
+          { t: "Banking information and recent tax return." },
+          { t: "Rent receipts or lease." }
+        ],
+        ltb: [
+          { t: "The notice and the Notice of Hearing." },
+          { t: "Lease, rent receipts, messages with your landlord, photos." },
+          { t: "Contact a legal clinic before the hearing.", s: "svc-legal-aid" }
+        ],
+        doc: [
+          { t: "Health card, or say if you don't have one." },
+          { t: "List of medications and questions you want to ask." }
+        ],
+        other: [{ t: "Any letters you received about this appointment." }, { t: "Photo ID if you have it." }]
       };
-      return { title: "Appointment checklist", note: "Requirements can change. Check the official page or call ahead.", steps: [...(by[a.where] || by.other), ...common] };
-    },
+      return {
+        title: "Appointment checklist",
+        note: "Requirements can change. Check the official page or call ahead.",
+        steps: [...(by[a.where] || by.other), ...common]
+      };
+    }
   },
   {
-    id: "which-office", title: "Find the right office", blurb: "Find out which level of government handles what you need.", minutes: 1,
+    id: "which-office",
+    title: "Find the right office",
+    blurb: "Find out which level of government handles what you need.",
+    minutes: 1,
     questions: [
-      { id: "task", q: "What are you trying to do?", opts: [["hc", "Health card"], ["pc", "Photo card or driver's licence"], ["bc", "Birth certificate"], ["sin", "SIN or EI"], ["pass", "Passport or PR card"], ["ow", "Ontario Works or ODSP"], ["rent", "Rent help or subsidized housing"], ["shelter", "Shelter"], ["cc", "Child care subsidy"]] },
+      {
+        id: "task",
+        q: "What are you trying to do?",
+        opts: [
+          ["hc", "Health card"],
+          ["pc", "Photo card or driver's licence"],
+          ["bc", "Birth certificate"],
+          ["sin", "SIN or EI"],
+          ["pass", "Passport or PR card"],
+          ["ow", "Ontario Works or ODSP"],
+          ["rent", "Rent help or subsidized housing"],
+          ["shelter", "Shelter"],
+          ["cc", "Child care subsidy"]
+        ]
+      }
     ],
     plan(a) {
       const map = {
         hc: [{ t: "Government of Ontario – ServiceOntario centre, in person.", g: "ohip" }],
         pc: [{ t: "Government of Ontario – ServiceOntario centre, in person.", g: "photo-card" }],
         bc: [{ t: "Government of Ontario – online, by mail or 47 Sheppard Ave E.", g: "birth-cert" }],
-        sin: [{ t: "Government of Canada – Service Canada, online or at a Service Canada Centre.", g: "sin" }, { t: "EI is also Service Canada.", g: "ei" }],
-        pass: [{ t: "Government of Canada – Immigration, Refugees and Citizenship Canada (IRCC).", g: "passport" }, { t: "PR cards are also IRCC.", g: "pr-card" }],
-        ow: [{ t: "Government of Ontario program, delivered in Toronto by the City (Toronto Employment & Social Services). Apply online or 1-888-999-1142.", g: "ontario-works" }],
-        rent: [{ t: "City of Toronto – Toronto Rent Bank and MyAccesstoHousingTO.", g: "rent-help" }, { t: "Subsidized housing application.", g: "rgi" }],
+        sin: [
+          { t: "Government of Canada – Service Canada, online or at a Service Canada Centre.", g: "sin" },
+          { t: "EI is also Service Canada.", g: "ei" }
+        ],
+        pass: [
+          { t: "Government of Canada – Immigration, Refugees and Citizenship Canada (IRCC).", g: "passport" },
+          { t: "PR cards are also IRCC.", g: "pr-card" }
+        ],
+        ow: [
+          {
+            t: "Government of Ontario program, delivered in Toronto by the City (Toronto Employment & Social Services). Apply online or 1-888-999-1142.",
+            g: "ontario-works"
+          }
+        ],
+        rent: [
+          { t: "City of Toronto – Toronto Rent Bank and MyAccesstoHousingTO.", g: "rent-help" },
+          { t: "Subsidized housing application.", g: "rgi" }
+        ],
         shelter: [{ t: "City of Toronto – Central Intake, 416-338-4766, 24/7.", g: "shelter" }],
-        cc: [{ t: "City of Toronto – Children's Services, 416-338-8888.", g: "child-care" }],
+        cc: [{ t: "City of Toronto – Children's Services, 416-338-8888.", g: "child-care" }]
       };
-      return { title: "Who handles this", note: "City, provincial and federal services are separate offices with separate rules.", steps: map[a.task] || [] };
-    },
-  },
+      return {
+        title: "Who handles this",
+        note: "City, provincial and federal services are separate offices with separate rules.",
+        steps: map[a.task] || []
+      };
+    }
+  }
 ];
 
-window.BETWEEN_CONTENT = { CHECKED, LEVELS, URGENT, SERVICES, GUIDES, JOURNEY, RESOURCE_CATS, LAYERS, LAYER_SOURCES, MAP_SHORTCUTS, NAVIGATOR };
+window.BETWEEN_CONTENT = {
+  CHECKED,
+  LEVELS,
+  URGENT,
+  SERVICES,
+  GUIDES,
+  JOURNEY,
+  RESOURCE_CATS,
+  LAYERS,
+  LAYER_SOURCES,
+  MAP_SHORTCUTS,
+  NAVIGATOR
+};
 
 /* ------------------------------------------------------------------ Resources directory: apps & platforms
  * Each entry checked on TOOLS_CHECKED against the sources listed. cost: "free" | "paid" | "mixed".
  * Between is not affiliated with any of these companies and doesn't recommend one over another. */
 const TOOLS_CHECKED = "2026-11-25";
 const TOOL_CATS = [
-  { id: "services", title: "Help lines and programs", blurb: "Government and community services you can call or apply to." },
+  {
+    id: "services",
+    title: "Help lines and programs",
+    blurb: "Government and community services you can call or apply to."
+  },
   { id: "food", title: "Food and savings", blurb: "Apps that sell surplus or near-date food at a discount." },
   { id: "documents", title: "Documents and forms", blurb: "Sign and send documents without printing." },
   { id: "learning", title: "Learning and skills", blurb: "Free and low-cost courses, including digital skills." },
   { id: "jobs", title: "Find a job", blurb: "Job search tools." },
   { id: "flexible", title: "Flexible work and income", blurb: "Gig, delivery, task and freelance platforms." },
   { id: "money", title: "Money and taxes", blurb: "Free tax help and ways to lower bills." },
-  { id: "transit", title: "Transit", blurb: "Manage fares and transit cards." },
+  { id: "transit", title: "Transit", blurb: "Manage fares and transit cards." }
 ];
 const TOOLS = [
-  { id: "tool-tgtg", cat: "food", name: "Too Good To Go", url: "https://www.toogoodtogo.com/en-ca",
+  {
+    id: "tool-tgtg",
+    cat: "food",
+    name: "Too Good To Go",
+    url: "https://www.toogoodtogo.com/en-ca",
     what: "Reserve a \"surprise bag\" of food that a local restaurant, bakery or store didn't sell that day, pay in the app, then pick it up during the store's pickup window.",
     who: "Anyone looking for cheaper prepared food or baked goods.",
-    cost: "mixed", fees: "The app is free. You pay for each bag; many Toronto bags are listed for under $8. What's inside depends on what's left, and stores may cancel a bag if they sell out.",
-    where: "Operates in Canada, including Toronto.", signup: "Download the app and pay by card in the app.",
-    sources: ["https://torontotoday.ca/local/food-dining/too-good-to-go-9751742", "https://rcbc.ca/zero-waste/using-a-popular-app-to-reduce-food-waste-in-vancouver/"] },
-  { id: "tool-flashfood", cat: "food", name: "Flashfood", url: "https://www.flashfood.com/",
+    cost: "mixed",
+    fees: "The app is free. You pay for each bag; many Toronto bags are listed for under $8. What's inside depends on what's left, and stores may cancel a bag if they sell out.",
+    where: "Operates in Canada, including Toronto.",
+    signup: "Download the app and pay by card in the app.",
+    sources: [
+      "https://torontotoday.ca/local/food-dining/too-good-to-go-9751742",
+      "https://rcbc.ca/zero-waste/using-a-popular-app-to-reduce-food-waste-in-vancouver/"
+    ]
+  },
+  {
+    id: "tool-flashfood",
+    cat: "food",
+    name: "Flashfood",
+    url: "https://www.flashfood.com/",
     what: "Browse groceries that are close to their best-before date at participating stores, buy them at a discount in the app, then collect them from the store's Flashfood zone.",
     who: "Anyone trying to lower their grocery bill.",
-    cost: "mixed", fees: "The app is free; you pay for the groceries. Popular items sell quickly.",
-    where: "Participating grocery stores across Canada, including many Loblaw stores.", signup: "Download the app; pay in the app before pickup.",
-    sources: ["https://www.ctvnews.ca/toronto/consumer-alert/article/why-more-shoppers-are-turning-to-food-rescue-apps-to-save-on-groceries/", "https://www.loblaw.ca/en/reduce-waste-save-money"] },
-  { id: "tool-docusign", cat: "documents", name: "Docusign", url: "https://www.docusign.com/en-ca/free-account",
+    cost: "mixed",
+    fees: "The app is free; you pay for the groceries. Popular items sell quickly.",
+    where: "Participating grocery stores across Canada, including many Loblaw stores.",
+    signup: "Download the app; pay in the app before pickup.",
+    sources: [
+      "https://www.ctvnews.ca/toronto/consumer-alert/article/why-more-shoppers-are-turning-to-food-rescue-apps-to-save-on-groceries/",
+      "https://www.loblaw.ca/en/reduce-waste-save-money"
+    ]
+  },
+  {
+    id: "tool-docusign",
+    cat: "documents",
+    name: "Docusign",
+    url: "https://www.docusign.com/en-ca/free-account",
     what: "Sign documents electronically. If someone sends you a document through Docusign, you can sign it for free without an account. A free account also lets you upload a PDF or email attachment, sign it and send it back.",
     who: "Anyone asked to sign a lease, form or agreement who doesn't have a printer or scanner.",
-    cost: "mixed", fees: "Signing is free. Sending your own documents for other people to sign needs a paid plan after the free trial.",
-    where: "Available in Canada.", signup: "No account needed to sign a document sent to you. An email address is needed for a free account.",
-    sources: ["https://www.docusign.com/blog/docusign-plans-and-pricing", "https://www.docusign.com/en-ca/free-account"] },
-  { id: "tool-coursera", cat: "learning", name: "Coursera", url: "https://www.coursera.org/",
-    what: "Online courses from universities and companies. Most individual courses can be \"audited\" for free, which gives you the videos and readings but not graded work or a certificate.",
+    cost: "mixed",
+    fees: "Signing is free. Sending your own documents for other people to sign needs a paid plan after the free trial.",
+    where: "Available in Canada.",
+    signup: "No account needed to sign a document sent to you. An email address is needed for a free account.",
+    sources: ["https://www.docusign.com/blog/docusign-plans-and-pricing", "https://www.docusign.com/en-ca/free-account"]
+  },
+  {
+    id: "tool-coursera",
+    cat: "learning",
+    name: "Coursera",
+    url: "https://www.coursera.org/",
+    what: 'Online courses from universities and companies. Most individual courses can be "audited" for free, which gives you the videos and readings but not graded work or a certificate.',
     who: "People building job skills or exploring a new field.",
-    cost: "mixed", fees: "Auditing is free; certificates cost money. You can apply for Coursera Financial Aid, course by course; reviews can take up to about two weeks, and you can start in audit mode while you wait.",
-    where: "Online, available in Canada.", signup: "Free account with an email address.",
-    sources: ["https://learn.org/financial-aid/coursera-scholarships-financial-aid", "https://www.classcentral.com/help/coursera-financial-aid"] },
-  { id: "tool-linkedin-learning", cat: "learning", name: "LinkedIn Learning (free with a Toronto Public Library card)", url: "https://tpl.ca/elearning/",
+    cost: "mixed",
+    fees: "Auditing is free; certificates cost money. You can apply for Coursera Financial Aid, course by course; reviews can take up to about two weeks, and you can start in audit mode while you wait.",
+    where: "Online, available in Canada.",
+    signup: "Free account with an email address.",
+    sources: [
+      "https://learn.org/financial-aid/coursera-scholarships-financial-aid",
+      "https://www.classcentral.com/help/coursera-financial-aid"
+    ]
+  },
+  {
+    id: "tool-linkedin-learning",
+    cat: "learning",
+    name: "LinkedIn Learning (free with a Toronto Public Library card)",
+    url: "https://tpl.ca/elearning/",
     what: "Thousands of video courses on software, business, design and more, free through Toronto Public Library. Library users' names aren't kept in LinkedIn Learning, so certificates don't show your name.",
     who: "Anyone with a Toronto Public Library card in good standing.",
-    cost: "free", fees: "Free with a library card.",
-    where: "Toronto. Anyone who lives, works or studies in Toronto can get a TPL card at a branch.", signup: "Sign in with your library card number and PIN. In the mobile app, choose \"Sign in with your library card\" and use the library ID \"tpl\".",
-    sources: ["https://tpl.ca/elearning/", "https://blogs.tpl.ca/database-guides/2021/07/getting-started-with-lyndacom/", "https://torontomu.ca/linkedinlearning"] },
-  { id: "tool-gcfglobal", cat: "learning", name: "LearnFree (formerly GCFGlobal)", url: "https://www.learnfree.org/",
+    cost: "free",
+    fees: "Free with a library card.",
+    where: "Toronto. Anyone who lives, works or studies in Toronto can get a TPL card at a branch.",
+    signup:
+      'Sign in with your library card number and PIN. In the mobile app, choose "Sign in with your library card" and use the library ID "tpl".',
+    sources: [
+      "https://tpl.ca/elearning/",
+      "https://blogs.tpl.ca/database-guides/2021/07/getting-started-with-lyndacom/",
+      "https://torontomu.ca/linkedinlearning"
+    ]
+  },
+  {
+    id: "tool-gcfglobal",
+    cat: "learning",
+    name: "LearnFree (formerly GCFGlobal)",
+    url: "https://www.learnfree.org/",
     what: "Free, self-paced lessons on computer and internet basics: email, using the internet, online safety, Microsoft Office and more.",
     who: "People who are new to computers or want to build digital skills at their own pace.",
-    cost: "free", fees: "Free.", where: "Online, anywhere.", signup: "Free. Some features use a free account.",
-    sources: ["https://www.learnfree.org/"] },
-  { id: "tool-khan", cat: "learning", name: "Khan Academy", url: "https://www.khanacademy.org/",
+    cost: "free",
+    fees: "Free.",
+    where: "Online, anywhere.",
+    signup: "Free. Some features use a free account.",
+    sources: ["https://www.learnfree.org/"]
+  },
+  {
+    id: "tool-khan",
+    cat: "learning",
+    name: "Khan Academy",
+    url: "https://www.khanacademy.org/",
     what: "A non-profit offering free lessons and practice in math, science, computing, economics and more, for children and adult learners.",
     who: "Adults refreshing math or other subjects, students, and parents supporting learning at home.",
-    cost: "free", fees: "Free.", where: "Online, anywhere.", signup: "Optional free account to track progress.",
-    sources: ["https://www.khanacademy.org/"] },
-  { id: "tool-jobbank", cat: "jobs", name: "Job Bank (Government of Canada)", url: "https://www.jobbank.gc.ca/",
+    cost: "free",
+    fees: "Free.",
+    where: "Online, anywhere.",
+    signup: "Optional free account to track progress.",
+    sources: ["https://www.khanacademy.org/"]
+  },
+  {
+    id: "tool-jobbank",
+    cat: "jobs",
+    name: "Job Bank (Government of Canada)",
+    url: "https://www.jobbank.gc.ca/",
     what: "Canada's national employment service: search job postings across Canada or near you, set up job alerts, and explore career information.",
     who: "Anyone looking for work in Canada.",
-    cost: "free", fees: "Free, with no hidden fees.", where: "Canada-wide, including Ontario and Toronto. Website and mobile app.", signup: "No registration needed to search jobs.",
-    sources: ["https://www.canada.ca/en/mobile/job-bank-job-search.html", "https://nb.jobbank.gc.ca/aboutus"] },
-  { id: "tool-taskrabbit", cat: "flexible", name: "Taskrabbit", url: "https://www.taskrabbit.ca/",
+    cost: "free",
+    fees: "Free, with no hidden fees.",
+    where: "Canada-wide, including Ontario and Toronto. Website and mobile app.",
+    signup: "No registration needed to search jobs.",
+    sources: ["https://www.canada.ca/en/mobile/job-bank-job-search.html", "https://nb.jobbank.gc.ca/aboutus"]
+  },
+  {
+    id: "tool-taskrabbit",
+    cat: "flexible",
+    name: "Taskrabbit",
+    url: "https://www.taskrabbit.ca/",
     what: "Get paid for tasks such as furniture assembly, moving help, cleaning, yard work and errands, booked by people in your area. Taskers are independent, not Taskrabbit employees.",
     who: "People with practical skills who want flexible, task-based work.",
-    cost: "mixed", fees: "One-time, non-refundable $25 registration fee in applicable cities. Paying the fee doesn't guarantee you'll be accepted. Platform fees are charged to clients, not Taskers.",
-    where: "Active cities in Canada, including the Greater Toronto Area.", signup: "Be at least 19 in Canada, work in an active city, have a valid credit or debit card, and complete identity verification (and background checks where required).",
-    sources: ["https://support.taskrabbit.com/hc/en-ca/articles/204411070", "https://support.taskrabbit.com/hc/en-ca/articles/204411070-What-s-Required-to-Become-a-Tasker", "https://support.taskrabbit.com/hc/en-us/articles/360032936511-What-s-the-Registration-Fee-", "https://www.taskrabbit.com/blog/?p=8825"] },
-  { id: "tool-ubereats", cat: "flexible", name: "Uber Eats (delivering)", url: "https://www.uber.com/ca/en/drive/toronto/delivery",
+    cost: "mixed",
+    fees: "One-time, non-refundable $25 registration fee in applicable cities. Paying the fee doesn't guarantee you'll be accepted. Platform fees are charged to clients, not Taskers.",
+    where: "Active cities in Canada, including the Greater Toronto Area.",
+    signup:
+      "Be at least 19 in Canada, work in an active city, have a valid credit or debit card, and complete identity verification (and background checks where required).",
+    sources: [
+      "https://support.taskrabbit.com/hc/en-ca/articles/204411070",
+      "https://support.taskrabbit.com/hc/en-ca/articles/204411070-What-s-Required-to-Become-a-Tasker",
+      "https://support.taskrabbit.com/hc/en-us/articles/360032936511-What-s-the-Registration-Fee-",
+      "https://www.taskrabbit.com/blog/?p=8825"
+    ]
+  },
+  {
+    id: "tool-ubereats",
+    cat: "flexible",
+    name: "Uber Eats (delivering)",
+    url: "https://www.uber.com/ca/en/drive/toronto/delivery",
     what: "Deliver food and orders from local restaurants and shops by car, bike, scooter or on foot, whenever you choose to go online. Delivery people using Uber are independent contractors.",
     who: "People who want flexible delivery work.",
-    cost: "mixed", fees: "No fee to sign up listed. If you deliver by car, you pay for fuel, maintenance and insurance yourself.",
-    where: "Toronto and cities across Canada.", signup: "Bike or foot: 18 or 19 depending on the province, plus proof you can work in Canada. Car: valid driver's licence, vehicle insurance and registration, a vehicle 20 model years old or newer, and background screening that includes a driving history check.",
-    sources: ["https://www.uber.com/ca/en/drive/toronto/delivery", "https://www.uber.com/ca/ar/deliver/", "https://www.uber.com/en-CA/drive/resources/documents/", "https://www.uber.com/ca/en/e/deliver/ottawa-on-ca/"] },
-  { id: "tool-doordash", cat: "flexible", name: "DoorDash (Dashing)", url: "https://dasher.doordash.com/en-ca",
-    what: "Deliver orders as a \"Dasher\" by car, scooter, or bike where available, choosing when to go online and which offers to accept.",
+    cost: "mixed",
+    fees: "No fee to sign up listed. If you deliver by car, you pay for fuel, maintenance and insurance yourself.",
+    where: "Toronto and cities across Canada.",
+    signup:
+      "Bike or foot: 18 or 19 depending on the province, plus proof you can work in Canada. Car: valid driver's licence, vehicle insurance and registration, a vehicle 20 model years old or newer, and background screening that includes a driving history check.",
+    sources: [
+      "https://www.uber.com/ca/en/drive/toronto/delivery",
+      "https://www.uber.com/ca/ar/deliver/",
+      "https://www.uber.com/en-CA/drive/resources/documents/",
+      "https://www.uber.com/ca/en/e/deliver/ottawa-on-ca/"
+    ]
+  },
+  {
+    id: "tool-doordash",
+    cat: "flexible",
+    name: "DoorDash (Dashing)",
+    url: "https://dasher.doordash.com/en-ca",
+    what: 'Deliver orders as a "Dasher" by car, scooter, or bike where available, choosing when to go online and which offers to accept.',
     who: "People who want flexible delivery work.",
-    cost: "mixed", fees: "If you deliver by car or scooter, you pay your own vehicle and insurance costs.",
-    where: "Over 80 cities across Canada, including Toronto.", signup: "Be 18 or older, have an iPhone or Android smartphone, and a vehicle (a bike counts where available). A valid driver's licence and insurance are needed if you deliver by car or scooter.",
-    sources: ["https://dasher.doordash.com/en-ca", "https://help.doordash.com/en-ca/dashers/article/requirements-for-dashing", "https://dasher.doordash.com/en-us/delivery-driving-jobs/on/toronto"] },
-  { id: "tool-fiverr", cat: "flexible", name: "Fiverr", url: "https://www.fiverr.com/",
-    what: "A freelance marketplace where you post fixed-price services (\"gigs\") such as design, writing, translation or video editing, and clients buy them.",
+    cost: "mixed",
+    fees: "If you deliver by car or scooter, you pay your own vehicle and insurance costs.",
+    where: "Over 80 cities across Canada, including Toronto.",
+    signup:
+      "Be 18 or older, have an iPhone or Android smartphone, and a vehicle (a bike counts where available). A valid driver's licence and insurance are needed if you deliver by car or scooter.",
+    sources: [
+      "https://dasher.doordash.com/en-ca",
+      "https://help.doordash.com/en-ca/dashers/article/requirements-for-dashing",
+      "https://dasher.doordash.com/en-us/delivery-driving-jobs/on/toronto"
+    ]
+  },
+  {
+    id: "tool-fiverr",
+    cat: "flexible",
+    name: "Fiverr",
+    url: "https://www.fiverr.com/",
+    what: 'A freelance marketplace where you post fixed-price services ("gigs") such as design, writing, translation or video editing, and clients buy them.',
     who: "People with skills they can deliver online.",
-    cost: "mixed", fees: "Free to join. Fiverr keeps 20% of what each client pays you.",
-    where: "Online, open to sellers in Canada.", signup: "Free seller account.",
-    sources: ["https://www.upwork.com/tools/fiverr-fee-calculator", "https://www.lilachbullock.com/freelancing-platforms-by-the-numbers/"] },
-  { id: "tool-upwork", cat: "flexible", name: "Upwork", url: "https://www.upwork.com/",
+    cost: "mixed",
+    fees: "Free to join. Fiverr keeps 20% of what each client pays you.",
+    where: "Online, open to sellers in Canada.",
+    signup: "Free seller account.",
+    sources: [
+      "https://www.upwork.com/tools/fiverr-fee-calculator",
+      "https://www.lilachbullock.com/freelancing-platforms-by-the-numbers/"
+    ]
+  },
+  {
+    id: "tool-upwork",
+    cat: "flexible",
+    name: "Upwork",
+    url: "https://www.upwork.com/",
     what: "A freelance marketplace where you send proposals for posted jobs, and work hourly or fixed-price with clients.",
     who: "Freelancers in writing, design, tech, admin support and many other fields.",
-    cost: "mixed", fees: "Upwork charges freelancers a service fee of 0% to 15% per contract. Sending proposals uses \"Connects\", which can cost money.",
-    where: "Online, open to freelancers in Canada.", signup: "Free account and profile approval.",
-    sources: ["https://www.lilachbullock.com/freelancing-platforms-by-the-numbers/", "https://www.jobbers.io/the-freelance-platform-fee-encyclopedia-every-fee-on-every-platform-documented/"] },
-  { id: "tool-cvitp", cat: "money", name: "Free tax clinics (CVITP)", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/community-volunteer-income-tax-program.html",
+    cost: "mixed",
+    fees: 'Upwork charges freelancers a service fee of 0% to 15% per contract. Sending proposals uses "Connects", which can cost money.',
+    where: "Online, open to freelancers in Canada.",
+    signup: "Free account and profile approval.",
+    sources: [
+      "https://www.lilachbullock.com/freelancing-platforms-by-the-numbers/",
+      "https://www.jobbers.io/the-freelance-platform-fee-encyclopedia-every-fee-on-every-platform-documented/"
+    ]
+  },
+  {
+    id: "tool-cvitp",
+    cat: "money",
+    name: "Free tax clinics (CVITP)",
+    url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/community-volunteer-income-tax-program.html",
     what: "Volunteers at community organizations do your taxes for free, including past years. Filing taxes is how you get many benefits, such as the Canada child benefit and the Canada Groceries and Essentials Benefit (formerly the GST/HST credit).",
     who: "People with a modest income and a simple tax situation.",
-    cost: "free", fees: "Free.", where: "In person and virtual clinics across Canada. Most run from mid-February to the end of April; some are open year-round.", signup: "Find a clinic through the CRA's clinic finder and check what to bring.",
-    sources: ["https://www.canada.ca/en/revenue-agency/services/tax/individuals/community-volunteer-income-tax-program.html"] },
-  { id: "tool-connecting-families", cat: "money", name: "Connecting Families ($20 home internet)", url: "https://ised-isde.canada.ca/site/ised/en/programs-and-initiatives/connecting-families-initiative",
+    cost: "free",
+    fees: "Free.",
+    where:
+      "In person and virtual clinics across Canada. Most run from mid-February to the end of April; some are open year-round.",
+    signup: "Find a clinic through the CRA's clinic finder and check what to bring.",
+    sources: [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/community-volunteer-income-tax-program.html"
+    ]
+  },
+  {
+    id: "tool-connecting-families",
+    cat: "money",
+    name: "Connecting Families ($20 home internet)",
+    url: "https://ised-isde.canada.ca/site/ised/en/programs-and-initiatives/connecting-families-initiative",
     what: "A Government of Canada initiative with participating internet providers: home internet for $20 a month (plus tax) with 50 Mbps download, 10 Mbps upload and 200 GB of data. Eligible households may also request a low-cost device while supplies last.",
     who: "Families receiving the maximum Canada child benefit, or seniors receiving the maximum Guaranteed Income Supplement.",
-    cost: "paid", fees: "$20 a month plus tax.", where: "Canada, where a participating provider offers service. One provider lists the initiative as running until March 2027.", signup: "You can only sign up if you received an invitation letter from the Government of Canada with an access code. Not everyone who qualifies gets a letter.",
-    sources: ["https://ised-isde.canada.ca/site/ised/en/programs-and-initiatives/connecting-families-initiative", "https://ised-isde.canada.ca/site/ised/en/node/709", "https://hipinfo.cioc.ca/record/BTN0044?Number=401", "https://www.cogeco.ca/en/connecting-families", "https://bc.211.ca/result/connecting-families-initiative-84459181"] },
-  { id: "tool-presto-app", cat: "transit", name: "PRESTO app", url: "https://www.prestocard.ca/",
+    cost: "paid",
+    fees: "$20 a month plus tax.",
+    where:
+      "Canada, where a participating provider offers service. One provider lists the initiative as running until March 2027.",
+    signup:
+      "You can only sign up if you received an invitation letter from the Government of Canada with an access code. Not everyone who qualifies gets a letter.",
+    sources: [
+      "https://ised-isde.canada.ca/site/ised/en/programs-and-initiatives/connecting-families-initiative",
+      "https://ised-isde.canada.ca/site/ised/en/node/709",
+      "https://hipinfo.cioc.ca/record/BTN0044?Number=401",
+      "https://www.cogeco.ca/en/connecting-families",
+      "https://bc.211.ca/result/connecting-families-initiative-84459181"
+    ]
+  },
+  {
+    id: "tool-presto-app",
+    cat: "transit",
+    name: "PRESTO app",
+    url: "https://www.prestocard.ca/",
     what: "Official Metrolinx app to load funds and passes onto your PRESTO card instantly, check your balance and history, set reminders, and manage cards.",
     who: "Transit riders in Toronto and the GTA.",
-    cost: "free", fees: "The app is free; you pay for fares and passes.", where: "Toronto and GTA transit systems that use PRESTO. Android and iPhone.", signup: "Log in with a My PRESTO account. Instant loading uses your phone's NFC.",
-    sources: ["https://apps.apple.com/ca/app/presto/id1437927882", "https://www.mississauga.ca/miway-transit/?p=11278", "https://www.metrolinx.com/en/discover/no-more-waiting-%E2%80%93-presto-launches-enhanced-app"] },
+    cost: "free",
+    fees: "The app is free; you pay for fares and passes.",
+    where: "Toronto and GTA transit systems that use PRESTO. Android and iPhone.",
+    signup: "Log in with a My PRESTO account. Instant loading uses your phone's NFC.",
+    sources: [
+      "https://apps.apple.com/ca/app/presto/id1437927882",
+      "https://www.mississauga.ca/miway-transit/?p=11278",
+      "https://www.metrolinx.com/en/discover/no-more-waiting-%E2%80%93-presto-launches-enhanced-app"
+    ]
+  }
 ];
 
 /* Plain-language explainer for flexible work. */
 const FLEX_GUIDE = {
   title: "Before you start gig or freelance work",
   points: [
-    { h: "Contractor, freelancer or employee?", t: "On gig platforms you usually work as an independent contractor or freelancer, not as an employee. That generally means no employer deducts taxes for you, and you pay your own costs. A traditional job means an employer hires you, deducts taxes and must follow employment standards." },
-    { h: "Ontario rights for delivery and ride-share", t: "Since July 1, 2025, Ontario's Digital Platform Workers' Rights Act gives people doing ride-share, delivery or courier work through an app rights including information about how pay is calculated, at least the general minimum wage for each work assignment (not counting tips), and receiving all tips." },
-    { h: "Income tax", t: "Report all income from gig work on your tax return. Self-employment income goes on Form T2125. Keep records of what you earn and spend; you may be able to claim business expenses. You may also have to pay Canada Pension Plan contributions on self-employment earnings." },
-    { h: "GST/HST", t: "You generally must register for GST/HST once your taxable sales go over $30,000 over four calendar quarters. Delivery-only work follows that rule. Commercial ride-share drivers must register from the start." },
-    { h: "Costs and fees", t: "Platform fees vary: for example, Fiverr keeps 20% of each order and Taskrabbit charges some new Taskers a $25 registration fee. If you deliver by car you pay fuel, maintenance and insurance. Ask your insurer whether your policy covers delivery use." },
-    { h: "No guaranteed earnings", t: "Work depends on demand in your area and time of day. Platforms can change pay rules. Treat gig income as variable, and keep looking at steady options too." },
+    {
+      h: "Contractor, freelancer or employee?",
+      t: "On gig platforms you usually work as an independent contractor or freelancer, not as an employee. That generally means no employer deducts taxes for you, and you pay your own costs. A traditional job means an employer hires you, deducts taxes and must follow employment standards."
+    },
+    {
+      h: "Ontario rights for delivery and ride-share",
+      t: "Since July 1, 2025, Ontario's Digital Platform Workers' Rights Act gives people doing ride-share, delivery or courier work through an app rights including information about how pay is calculated, at least the general minimum wage for each work assignment (not counting tips), and receiving all tips."
+    },
+    {
+      h: "Income tax",
+      t: "Report all income from gig work on your tax return. Self-employment income goes on Form T2125. Keep records of what you earn and spend; you may be able to claim business expenses. You may also have to pay Canada Pension Plan contributions on self-employment earnings."
+    },
+    {
+      h: "GST/HST",
+      t: "You generally must register for GST/HST once your taxable sales go over $30,000 over four calendar quarters. Delivery-only work follows that rule. Commercial ride-share drivers must register from the start."
+    },
+    {
+      h: "Costs and fees",
+      t: "Platform fees vary: for example, Fiverr keeps 20% of each order and Taskrabbit charges some new Taskers a $25 registration fee. If you deliver by car you pay fuel, maintenance and insurance. Ask your insurer whether your policy covers delivery use."
+    },
+    {
+      h: "No guaranteed earnings",
+      t: "Work depends on demand in your area and time of day. Platforms can change pay rules. Treat gig income as variable, and keep looking at steady options too."
+    }
   ],
-  sources: ["https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/compliance/platform-economy/gig-economy.html", "https://www.canada.ca/en/revenue-agency/news/newsroom/tax-tips/tax-tips-2024/revised-tax-obligations-for-commercial-ridesharing-and-delivery-services.html", "https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/compliance/platform-economy/sharing-economy.html", "https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/compliance/platform-economy/understanding-tax-obligations.html", "https://www.ontario.ca/page/rights-and-protections-digital-platform-workers"],
+  sources: [
+    "https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/compliance/platform-economy/gig-economy.html",
+    "https://www.canada.ca/en/revenue-agency/news/newsroom/tax-tips/tax-tips-2024/revised-tax-obligations-for-commercial-ridesharing-and-delivery-services.html",
+    "https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/compliance/platform-economy/sharing-economy.html",
+    "https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/compliance/platform-economy/understanding-tax-obligations.html",
+    "https://www.ontario.ca/page/rights-and-protections-digital-platform-workers"
+  ]
 };
 
 /* ------------------------------------------------------------------ Between AI instructions (shared by both providers) */
@@ -755,1272 +2175,2749 @@ Object.assign(window.BETWEEN_CONTENT, { TOOLS, TOOL_CATS, TOOLS_CHECKED, FLEX_GU
  * Rules that changed on September 21, 2026 (Ontario rental rules) are reflected where they apply.
  */
 (() => {
-const C2 = window.BETWEEN_CONTENT;
-const LTB = { label: "Landlord and Tenant Board", phone: "416-645-8080" };
-const HOTLINE = { label: "Tenant Hotline (FMTA)", phone: "416-921-9494" };
-const CLINICS = { label: "Legal Aid Ontario (find your clinic)", phone: "1-800-668-8258" };
+  const C2 = window.BETWEEN_CONTENT;
+  const LTB = { label: "Landlord and Tenant Board", phone: "416-645-8080" };
+  const HOTLINE = { label: "Tenant Hotline (FMTA)", phone: "416-921-9494" };
+  const CLINICS = { label: "Legal Aid Ontario (find your clinic)", phone: "1-800-668-8258" };
 
-C2.SERVICES.push(
-  { id: "svc-tenant-hotline", cats: ["legal", "shelter"], level: "community", name: "Tenant Hotline – Federation of Metro Tenants' Associations", desc: "Free tenant rights counselling for Toronto renters by phone, email and social media. Counsellors explain your rights and options and refer you to legal clinics or City services. Part of the City-funded Toronto Tenant Support Program.", phone: "416-921-9494", altPhone: "hotline@torontotenants.org", hours: "Mon–Fri 8:30 a.m.–6 p.m., Sat 10 a.m.–5 p.m. (as listed in the Toronto health services directory)", eligibility: "Tenants living in Toronto.", url: "https://www.torontotenants.org/", sources: ["https://www.toronto.ca/community-people/housing-shelter/housing-at-risk", "https://torontocentralhealthline.ca/printService.aspx?id=132505"] },
-  { id: "svc-cics-housing", cats: ["legal", "shelter", "newcomer"], level: "community", name: "CICS Housing Support (Toronto Tenant Support Program)", desc: "Housing information and referrals for tenants, from the Centre for Immigrant and Community Services. Text, WhatsApp and WeChat available.", phone: "416-292-7510 ext. 1222", altPhone: "Text/WhatsApp/WeChat 647-473-2065", url: "https://ttsp.cicscanada.com/", sources: ["https://www.toronto.ca/community-people/housing-shelter/housing-at-risk"] },
-  { id: "svc-ltb", cats: ["legal", "shelter"], level: "provincial", name: "Landlord and Tenant Board (LTB)", desc: "The provincial tribunal that decides disputes between landlords and tenants, including eviction applications. It does not enforce eviction orders; only the Court Enforcement Office (Sheriff) can.", phone: "416-645-8080", altPhone: "1-888-332-3234 (toll-free)", url: "https://tribunalsontario.ca/ltb/", sources: ["https://tribunalsontario.ca/documents/ltb/Brochures/How%20a%20Landlord%20Can%20End%20a%20Tenancy%20(EN).html"] },
-  { id: "svc-connex", cats: ["health"], level: "provincial", name: "ConnexOntario", desc: "Free, confidential information and referral to mental health, addiction and problem gambling services in Ontario, 24/7, by phone, text or chat. Interpretation available. Not a crisis line: in a crisis call 988 or 911.", phone: "1-866-531-2600", altPhone: "Text CONNEX to 247247", hours: "24 hours", url: "https://www.connexontario.ca/", sources: ["https://www.ontario.ca/page/mental-health-services", "https://connexontario.ca/contact-us/"] },
-  { id: "svc-esa-info", cats: ["work", "legal"], level: "provincial", name: "Employment Standards Information Centre", desc: "Information about your rights under Ontario's Employment Standards Act: pay, hours, termination and more. You can also file a claim online if your employer broke the rules.", phone: "1-800-531-5551", url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim", sources: ["https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment", "https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim"] },
-);
+  C2.SERVICES.push(
+    {
+      id: "svc-tenant-hotline",
+      cats: ["legal", "shelter"],
+      level: "community",
+      name: "Tenant Hotline – Federation of Metro Tenants' Associations",
+      desc: "Free tenant rights counselling for Toronto renters by phone, email and social media. Counsellors explain your rights and options and refer you to legal clinics or City services. Part of the City-funded Toronto Tenant Support Program.",
+      phone: "416-921-9494",
+      altPhone: "hotline@torontotenants.org",
+      hours: "Mon–Fri 8:30 a.m.–6 p.m., Sat 10 a.m.–5 p.m. (as listed in the Toronto health services directory)",
+      eligibility: "Tenants living in Toronto.",
+      url: "https://www.torontotenants.org/",
+      sources: [
+        "https://www.toronto.ca/community-people/housing-shelter/housing-at-risk",
+        "https://torontocentralhealthline.ca/printService.aspx?id=132505"
+      ]
+    },
+    {
+      id: "svc-cics-housing",
+      cats: ["legal", "shelter", "newcomer"],
+      level: "community",
+      name: "CICS Housing Support (Toronto Tenant Support Program)",
+      desc: "Housing information and referrals for tenants, from the Centre for Immigrant and Community Services. Text, WhatsApp and WeChat available.",
+      phone: "416-292-7510 ext. 1222",
+      altPhone: "Text/WhatsApp/WeChat 647-473-2065",
+      url: "https://ttsp.cicscanada.com/",
+      sources: ["https://www.toronto.ca/community-people/housing-shelter/housing-at-risk"]
+    },
+    {
+      id: "svc-ltb",
+      cats: ["legal", "shelter"],
+      level: "provincial",
+      name: "Landlord and Tenant Board (LTB)",
+      desc: "The provincial tribunal that decides disputes between landlords and tenants, including eviction applications. It does not enforce eviction orders; only the Court Enforcement Office (Sheriff) can.",
+      phone: "416-645-8080",
+      altPhone: "1-888-332-3234 (toll-free)",
+      url: "https://tribunalsontario.ca/ltb/",
+      sources: [
+        "https://tribunalsontario.ca/documents/ltb/Brochures/How%20a%20Landlord%20Can%20End%20a%20Tenancy%20(EN).html"
+      ]
+    },
+    {
+      id: "svc-connex",
+      cats: ["health"],
+      level: "provincial",
+      name: "ConnexOntario",
+      desc: "Free, confidential information and referral to mental health, addiction and problem gambling services in Ontario, 24/7, by phone, text or chat. Interpretation available. Not a crisis line: in a crisis call 988 or 911.",
+      phone: "1-866-531-2600",
+      altPhone: "Text CONNEX to 247247",
+      hours: "24 hours",
+      url: "https://www.connexontario.ca/",
+      sources: ["https://www.ontario.ca/page/mental-health-services", "https://connexontario.ca/contact-us/"]
+    },
+    {
+      id: "svc-esa-info",
+      cats: ["work", "legal"],
+      level: "provincial",
+      name: "Employment Standards Information Centre",
+      desc: "Information about your rights under Ontario's Employment Standards Act: pay, hours, termination and more. You can also file a claim online if your employer broke the rules.",
+      phone: "1-800-531-5551",
+      url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim",
+      sources: [
+        "https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment",
+        "https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim"
+      ]
+    }
+  );
 
-Object.assign(C2.GUIDES, {
-  /* ---------------- Housing */
-  "landlord-use": {
-    title: "Got a notice to move for the landlord's own use or renovations (N12, N13)", level: "provincial", cat: "housing",
-    summary: "An N12 says the landlord, a family member or a buyer wants to live in your unit. An N13 is for demolition, renovations or repairs that need the unit empty, or converting it to another use. Neither one is an eviction order.",
-    who: "Tenants in Ontario covered by the Residential Tenancies Act.",
-    docs: ["The notice itself", "Your lease and rent receipts", "Any messages from your landlord about the move"],
-    where: "The Landlord and Tenant Board (LTB) decides if the tenancy ends. In Toronto, the City also licenses renovations under an N13.",
-    steps: [
-      "Check the termination date. An N12 must give at least 60 days and an N13 at least 120 days, ending on the last day of a rental period or fixed term.",
-      "You don't have to move out by that date. Your landlord would have to apply to the LTB and get an order first.",
-      "N12 compensation: for notices served before September 21, 2026, the landlord must pay one month's rent (or offer an acceptable unit) by the termination date. For notices served on or after that date, no compensation is required if the notice gives at least 120 days. Ask a legal clinic which rule applies to you.",
-      "N13 compensation: 3 months' rent in buildings with 5 or more units, or 1 month's rent in smaller buildings, or an acceptable other unit. An N13 for repairs is void if required information, such as a professional's report, is missing.",
-      "In Toronto: since July 31, 2025, a landlord who gives an N13 for repairs or renovations must apply to the City for a Rental Renovation Licence within 7 days. Report concerns to 311.",
-      "If you find a new place sooner, you can end your tenancy with 10 days' notice using Form N9.",
-      "If you think the notice was given in bad faith, a legal clinic can explain the T5 application.",
-    ],
-    expect: "Only the Court Enforcement Office (Sheriff) can enforce an eviction order. Your landlord cannot change the locks or remove you.",
-    next: "Call the Tenant Hotline or a community legal clinic as soon as you get the notice.",
-    contacts: [HOTLINE, CLINICS, LTB],
-    links: [{ label: "How a Landlord Can End a Tenancy (LTB)", url: "https://tribunalsontario.ca/documents/ltb/Brochures/How%20a%20Landlord%20Can%20End%20a%20Tenancy%20(EN).html" }, { label: "Rental Renovation Licence: information for tenants (toronto.ca)", url: "https://www.toronto.ca/services-payments/permits-licences-bylaws/renovictions-bylaw-development/information-for-tenants/" }],
-    related: ["svc-tenant-hotline", "svc-legal-aid", "svc-ltb"],
-    sources: ["https://tribunalsontario.ca/documents/ltb/Brochures/How%20a%20Landlord%20Can%20End%20a%20Tenancy%20(EN).html", "https://TribunalsOntario.ca/documents/ltb/Notices%20of%20Termination%20&%20Instructions/N9.pdf", "https://www.toronto.ca/renovictions", "https://www.toronto.ca/services-payments/permits-licences-bylaws/renovictions-bylaw-development/information-for-landlords/"],
-  },
-  "other-notices": {
-    title: "Got a notice about behaviour, damage or late rent (N5, N6, N7, N8)", level: "provincial", cat: "housing",
-    summary: "These notices say the landlord wants to end your tenancy for a reason other than unpaid rent. Each has its own minimum notice period, and some can be cancelled by fixing the problem.",
-    who: "Tenants in Ontario covered by the Residential Tenancies Act.",
-    docs: ["The notice", "Anything that shows your side: messages, photos, receipts, names of witnesses"],
-    where: "The Landlord and Tenant Board decides at a hearing if the landlord applies.",
-    steps: [
-      "N5 (damage, interfering with others, overcrowding): at least 20 days for a first notice. You can void a first N5 by fixing the problem within 7 days: stop the activity, repair or pay for the damage, or reduce the number of people living there.",
-      "N6 (illegal act, or misrepresenting income in subsidized housing): at least 10 days if drug-related, otherwise 20 days.",
-      "N7 (serious damage, impaired safety, or interference in a building with 3 or fewer units): at least 10 days.",
-      "N8 (persistent late rent and some other reasons): at least 60 days for monthly tenancies, ending on the last day of a rental period. Since September 21, 2026, 'persistent late' means paying more than 7 days late at least 3 times in 6 months.",
-      "Write down what happened and keep evidence.",
-      "Get advice from the Tenant Hotline or a legal clinic before any hearing.",
-    ],
-    expect: "A notice is not an eviction order. You keep your home unless the LTB orders otherwise and the Sheriff enforces it.",
-    next: "Use the guided tool 'I got a notice from my landlord' to work out your key dates.",
-    contacts: [HOTLINE, CLINICS, LTB],
-    links: [{ label: "How a Landlord Can End a Tenancy (LTB)", url: "https://tribunalsontario.ca/documents/ltb/Brochures/How%20a%20Landlord%20Can%20End%20a%20Tenancy%20(EN).html" }],
-    related: ["svc-tenant-hotline", "svc-legal-aid", "svc-ltb"],
-    sources: ["https://tribunalsontario.ca/documents/ltb/Brochures/How%20a%20Landlord%20Can%20End%20a%20Tenancy%20(EN).html", "https://TribunalsOntario.ca/documents/ltb/Notices%20of%20Termination%20&%20Instructions/N5.pdf"],
-  },
-  "rent-increase": {
-    title: "Check if a rent increase is allowed", level: "provincial", cat: "housing",
-    summary: "For most Ontario tenants, rent can go up once every 12 months, by no more than the yearly guideline, with 90 days' written notice on the official form.",
-    who: "Most tenants in Ontario. Units first occupied for residential purposes after November 15, 2018 are generally exempt from the guideline, and so is community housing.",
-    docs: ["The rent increase notice", "Your lease and the date of your last increase"],
-    where: "Rules set by Ontario. The Landlord and Tenant Board approves any increase above the guideline.",
-    steps: [
-      "Check the date: at least 12 months must have passed since your last increase or since you moved in.",
-      "Check the notice: it must be in writing, on the proper LTB form, at least 90 days before the increase.",
-      "Check the amount: the guideline is 2.1% for increases in 2026 and 1.9% for 2027.",
-      "A bigger increase needs LTB approval (an 'above guideline increase'). You can take part in that hearing.",
-      "If something looks wrong, call the Tenant Hotline before paying the higher amount.",
-    ],
-    expect: "Rent you agree to when you first move in is not limited by the guideline.",
-    next: "Facing an above-guideline increase in Toronto? The City-funded Toronto Tenant Support Program offers legal help to tenant groups.",
-    contacts: [HOTLINE, LTB],
-    links: [{ label: "Residential rent increases (Ontario.ca)", url: "https://www.ontario.ca/page/residential-rent-increases" }],
-    related: ["svc-tenant-hotline", "svc-ltb"],
-    sources: ["https://www.ontario.ca/page/residential-rent-increases", "https://www.toronto.ca/community-people/community-partners/social-housing-providers/affordable-housing-operators/rent-increase-guideline-for-affordable-housing-program/"],
-  },
-  "repairs-heat": {
-    title: "Get repairs done, or no heat in your unit", level: "city", cat: "housing",
-    summary: "Your landlord must keep your unit in good repair and deal with pests. In Toronto, units heated at the landlord's expense must be at least 21°C from October 1 to May 15.",
-    who: "Tenants in Toronto.",
-    docs: ["Photos and dates of the problem", "Copies of your requests to the landlord"],
-    where: "Start with your landlord. If that doesn't work, the City of Toronto enforces property standards through 311.",
-    steps: [
-      "Tell your landlord in writing and keep a copy.",
-      "If it isn't fixed, contact 311 to make a service request.",
-      "If your landlord cuts off a vital service like heat, hydro or water, or changes your locks, call the Rental Housing Enforcement Unit: 1-888-772-9277 or 416-585-7214.",
-      "If your building has air conditioning supplied by the owner, it must run from June 1 to September 30 and keep the unit at no more than 26°C.",
-      "Don't hold back rent. That can lead to an eviction application. Instead, a legal clinic can explain the T2 application about tenant rights.",
-    ],
-    expect: "Buildings with 3 or more storeys and 10 or more units are in RentSafeTO, which publishes building evaluation scores.",
-    next: "Need advice? Call the Tenant Hotline.",
-    contacts: [{ label: "City of Toronto", phone: "311" }, HOTLINE],
-    links: [{ label: "Indoor temperatures in apartment units (toronto.ca)", url: "https://www.toronto.ca/community-people/housing-shelter/rental-housing-rights-information/rental-housing-standards/indoor-temperatures-in-apartment-units/" }, { label: "Housing at risk (toronto.ca)", url: "https://www.toronto.ca/community-people/housing-shelter/housing-at-risk" }],
-    related: ["svc-tenant-hotline", "svc-legal-aid"],
-    sources: ["https://www.toronto.ca/heatbylaw", "https://www.toronto.ca/community-people/housing-shelter/rental-housing-rights-information/rental-housing-standards/indoor-temperatures-in-apartment-units/", "https://www.toronto.ca/community-people/housing-shelter/housing-at-risk"],
-  },
-
-  /* ---------------- Work and school */
-  "job-loss": {
-    title: "Lost your job: pay, paperwork and next steps", level: "provincial", cat: "work",
-    summary: "When a job ends, your employer owes you your final pay, and often notice or termination pay. Apply for EI right away.",
-    who: "Employees in Ontario covered by the Employment Standards Act (ESA). Some jobs are not covered, or only partly.",
-    docs: ["Your last pay stubs", "Your employment contract or offer letter, if any", "Your Record of Employment (ROE) when it's issued"],
-    where: "Employment standards are provincial. EI and ROEs are federal (Service Canada).",
-    steps: [
-      "Apply for EI as soon as you stop working, even before you have your ROE. Applying more than 4 weeks after your last day may cost you benefits.",
-      "Final pay, including vacation pay, is due by whichever is later: 7 days after your job ended, or your next regular payday.",
-      "If you worked there for 3 months or more, your employer usually has to give you written notice, termination pay, or a mix of both.",
-      "If money is owed and not paid, you can file an employment standards claim online. Generally you must file within 2 years.",
-      "Get free job search help and ask about retraining through Employment Ontario.",
-    ],
-    expect: "Your employer doesn't have to tell you why your job ended, but it can't end it because you asked about or used your ESA rights.",
-    next: "No income while you wait? Ontario Works may help.",
-    contacts: [{ label: "Employment Standards Information Centre", phone: "1-800-531-5551" }, { label: "Service Canada (EI)", phone: "1-800-622-6232" }],
-    links: [{ label: "Termination of employment (Ontario.ca)", url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment" }, { label: "Payment of wages (Ontario.ca)", url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/payment-wages" }, { label: "File an employment standards claim", url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim" }],
-    related: ["svc-ei", "svc-esa-info", "svc-employment-ontario", "svc-ow"],
-    sources: ["https://www.ontario.ca/terminationofemployment", "https://ontario.ca/document/your-guide-employment-standards-act-0/payment-wages", "https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim", "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html"],
-  },
-  "ei-sickness": {
-    title: "Can't work because you're sick or injured (EI sickness)", level: "federal", cat: "work",
-    summary: "EI sickness benefits can pay up to 26 weeks if you can't work for medical reasons, including illness, injury or quarantine.",
-    who: "Decided by Service Canada after you apply. You need enough insured work hours and a medical certificate.",
-    docs: ["A medical certificate from your treating medical practitioner, saying you can't work and for about how long", "Your SIN", "Records of Employment"],
-    where: "Online through Service Canada.",
-    steps: [
-      "Ask your doctor or other medical practitioner for a medical certificate (Service Canada's form or their own).",
-      "Apply online as soon as you stop working.",
-      "If you're asked for the certificate, upload it in My Service Canada Account or mail it. Otherwise keep it for 6 years.",
-    ],
-    expect: "Benefits are 55% of your average insurable weekly earnings, up to a weekly maximum. The number of weeks depends on how long you can't work.",
-    next: "Not enough insured hours? Ontario Works may help while you recover.",
-    contacts: [{ label: "Service Canada (EI)", phone: "1-800-622-6232" }],
-    links: [{ label: "EI sickness benefits (Canada.ca)", url: "https://www.canada.ca/en/services/benefits/ei/ei-sickness.html" }],
-    related: ["svc-ow", "svc-health811"],
-    sources: ["https://www.canada.ca/en/services/benefits/ei/ei-sickness.html", "https://www.canada.ca/en/services/benefits/ei/ei-sickness/qualify.html", "https://www.canada.ca/en/services/benefits/ei/ei-sickness/benefit-amount.html"],
-  },
-  "work-rights": {
-    title: "Know your basic rights at work in Ontario", level: "provincial", cat: "work",
-    summary: "Most employees in Ontario are covered by the Employment Standards Act. It sets minimum pay, when you must be paid, and what happens when a job ends.",
-    who: "Most employees in Ontario. Some jobs and federally regulated workplaces (like banks and airlines) follow different rules.",
-    docs: ["Pay stubs and records of hours worked"],
-    where: "Ontario Ministry of Labour, Immigration, Training and Skills Development.",
-    steps: [
-      "Minimum wage from October 1, 2026: $17.95 an hour general, $16.90 for students under 18. It goes up every October 1.",
-      "You must be paid all wages earned in a pay period by its regular payday.",
-      "Your employer can only deduct money from your pay where the law allows it.",
-      "If you aren't paid what you're owed, you can file a free claim online. Generally file within 2 years.",
-    ],
-    expect: "Your employer can't punish you for asking about or using your rights under the ESA.",
-    next: "Doing app-based delivery or ride-share work? See 'Before you start gig or freelance work' in Resources.",
-    contacts: [{ label: "Employment Standards Information Centre", phone: "1-800-531-5551" }],
-    links: [{ label: "Minimum wage (Ontario.ca)", url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/minimum-wage" }, { label: "File a claim", url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim" }],
-    related: ["svc-esa-info", "svc-employment-ontario"],
-    sources: ["https://www.ontario.ca/page/minimum-wage-increase", "https://www.ontario.ca/document/your-guide-employment-standards-act-0/minimum-wage", "https://ontario.ca/document/your-guide-employment-standards-act-0/payment-wages", "https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim"],
-  },
-  "better-jobs": {
-    title: "Get paid training for a new career (Better Jobs Ontario)", level: "provincial", cat: "work",
-    summary: "Better Jobs Ontario can pay for skills training for in-demand jobs and give financial support while you train.",
-    who: "People who were laid off and aren't working (or are working a temporary job just to cover costs), or who haven't been laid off but have been unemployed 12 weeks or longer and are in a low-income household. You can still apply if you get EI, Ontario Works or ODSP.",
-    docs: ["Proof of your layoff or unemployment", "Information about the training program you want"],
-    where: "Through an Employment Ontario service provider, who assesses whether you qualify and helps with the application.",
-    steps: ["Contact Employment Ontario and ask about Better Jobs Ontario.", "Work with a service provider to check eligibility and choose training for a job in demand.", "Submit the application with their help."],
-    expect: "Funding can cover costs like tuition and books. Training longer than a year may be better funded through OSAP.",
-    next: "Want school instead? See 'Pay for college or university (OSAP)'.",
-    contacts: [{ label: "Employment Ontario", phone: "1-800-387-5656" }],
-    links: [{ label: "Better Jobs Ontario (Ontario.ca)", url: "https://www.ontario.ca/betterjobsontario" }],
-    related: ["svc-employment-ontario"],
-    sources: ["https://www.ontario.ca/betterjobsontario", "https://ontario.ca/betterjobsontario"],
-  },
-  "osap": {
-    title: "Pay for college or university (OSAP)", level: "provincial", cat: "work",
-    summary: "OSAP gives grants (money you don't pay back) and loans for postsecondary school, based on financial need.",
-    who: "Canadian citizens, permanent residents and protected persons who meet Ontario residency rules, at any age.",
-    docs: ["Your SIN", "Income information for you (and your parents or spouse, if they count in your application)"],
-    where: "Online at ontario.ca/osap.",
-    steps: ["Create an OSAP account and start an application for the school year (a new application each year).", "Use the aid estimator to see what you might get.", "Apply early so funding is ready when classes begin.", "You're automatically considered for grants and loans. You can decline the loan after you're approved."],
-    expect: "For 2026–27, more provincial OSAP funding comes as loans rather than grants, and career college students get all provincial funding as loans. OSAP for private postsecondary institutions is paused for 2025–26 and 2026–27 while Ontario audits the system.",
-    next: "Laid off? Better Jobs Ontario may pay for short training instead.",
-    contacts: [],
-    links: [{ label: "OSAP (Ontario.ca)", url: "https://ontario.ca/osap" }, { label: "What is OSAP", url: "https://www.ontario.ca/page/learn-about-osap" }],
-    related: [],
-    sources: ["https://www.ontario.ca/page/learn-about-osap", "https://ontario.ca/osap", "https://carleton.ca/awards/government-financial-aid/osap/application/fall-winter-full-time/", "https://www.ontario.ca/page/learn-about-osap"],
-  },
-
-  /* ---------------- Money */
-  "cdb": {
-    title: "Apply for the Canada Disability Benefit", level: "federal", cat: "money",
-    summary: "A monthly federal payment for working-age people with disabilities who have low income. The amount depends on family income.",
-    who: "People aged 18 to 64 who have been approved for the Disability Tax Credit (DTC), filed a tax return for the previous year, and meet residency rules.",
-    docs: ["DTC approval (if you aren't approved yet, apply for the DTC first)", "Your SIN", "Banking information"],
-    where: "Apply online through Service Canada.",
-    steps: ["Make sure you're approved for the Disability Tax Credit.", "File your tax return every year (and your spouse or partner, if you have one).", "Apply online.", "Check the official estimator for how much you could get."],
-    expect: "You may get back payments for up to 24 months. Your first payment is on the third Thursday of the month after you're approved. Recipients also get a one-time $150 payment toward the cost of getting the DTC; you don't need to apply for it.",
-    next: "On ODSP? Ask your caseworker how the benefit works with your ODSP income support.",
-    contacts: [],
-    links: [{ label: "Canada Disability Benefit (Canada.ca)", url: "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit.html" }],
-    related: ["svc-odsp"],
-    sources: ["https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit.html", "https://www.canada.ca/en/employment-social-development/programs/disability-benefit"],
-  },
-  "trillium-benefit": {
-    title: "Get the Ontario Trillium Benefit", level: "provincial", cat: "money",
-    summary: "A tax-free payment that helps low- to moderate-income Ontario residents with energy costs and sales and property taxes, including rent.",
-    who: "Ontario residents who qualify for at least one of its credits. If you turn 18 before June 2027, file a return to be considered.",
-    docs: ["Your tax return", "The amount of rent or property tax you paid"],
-    where: "Through your tax return, with the Canada Revenue Agency.",
-    steps: ["File your tax return every year, even with no income.", "Fill in Form ON-BEN with your return to apply for the energy and property tax part.", "You don't need to apply for the sales tax credit part; the CRA works it out."],
-    expect: "It's paid the same way as your tax refund: by direct deposit if you have it set up.",
-    next: "See also 'Get benefits by filing your taxes'.",
-    contacts: [],
-    links: [{ label: "Ontario Trillium Benefit (Ontario.ca)", url: "https://www.ontario.ca/trilliumbenefit" }],
-    related: ["svc-gst"],
-    sources: ["https://www.ontario.ca/trilliumbenefit", "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-trillium-benefit-questions-answers.html"],
-  },
-  "electricity-help": {
-    title: "Lower your electricity bill (OESP)", level: "provincial", cat: "money",
-    summary: "The Ontario Electricity Support Program gives lower-income households a monthly credit on their electricity bill.",
-    who: "Electricity account holders with lower household income. The credit depends on household size and income. People on Ontario Works or ODSP qualify and should contact their caseworker.",
-    docs: ["Your electricity bill or account number", "Names and birthdates of everyone in your home", "SINs (or tax numbers) for people over 16"],
-    where: "Ontario Energy Board program, through your utility bill.",
-    steps: ["Check the self-assessment on the OESP website.", "Apply online, then sign the consent form.", "Haven't filed taxes recently? Apply through an intake agency with proof of income."],
-    expect: "If you qualify, the credit appears on your electricity bill.",
-    next: "Behind on your bill? Ask your utility about the Low-income Energy Assistance Program (LEAP), and in Toronto about the City's Emergency Energy Fund.",
-    contacts: [],
-    links: [{ label: "Ontario Electricity Support Program (OEB)", url: "https://oeb.ca/node/121" }],
-    related: ["svc-eef"],
-    sources: ["https://oeb.ca/node/121", "https://torontohydro.com/for-home/financial-assistance", "https://www.notlhydro.com/customer-service/support-programs/ontario-electricity-support-program-oesp/"],
-  },
-  "fair-pass": {
-    title: "Pay less for the TTC (Fair Pass)", level: "city", cat: "money",
-    summary: "The Fair Pass Transit Discount gives eligible low-income Toronto residents 36% off adult single fares on the TTC and Wheel-Trans, on their PRESTO card, for a year.",
-    who: "Toronto residents aged 20 to 64 with income below 75% of Statistics Canada's Low-Income Measure, and a PRESTO card number. People 13 to 19 and 65+ already have discounted fares.",
-    docs: ["A PRESTO card number (free cards are available at participating library branches)", "Your Ontario Works, ODSP or Child Care Fee Subsidy number, or income documents for adults in your family"],
-    where: "City of Toronto, online or by phone.",
-    steps: ["Get a PRESTO card if you don't have one.", "Apply online, or by phone at 416-338-8888 (interpretation available).", "By phone, you'll hear if you qualify before the call ends."],
-    expect: "The discount is loaded onto your PRESTO card. Starting August 1, 2026, the City reviews eligibility every year.",
-    next: "Need a free PRESTO card? Ask Toronto Public Library.",
-    contacts: [{ label: "Application & Support Centre", phone: "416-338-8888" }],
-    links: [{ label: "Fair Pass Transit Discount (toronto.ca)", url: "https://www.toronto.ca/transitdiscount" }],
-    related: ["svc-tpl-presto"],
-    sources: ["https://www.toronto.ca/transitdiscount", "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/fair-pass-transit-discount-program/", "https://www.ttc.ca/Fares-and-passes/Fares-types-and-discounts"],
-  },
-
-  /* ---------------- Newcomer */
-  "settlement": {
-    title: "Get free newcomer settlement services", level: "federal", cat: "newcomer",
-    summary: "Government-funded organizations help newcomers with things like finding work, language classes, getting credentials recognized and connecting with the community.",
-    who: "Permanent residents (including resettled refugees), people approved to become permanent residents, protected persons, and some temporary residents. Since April 1, 2026, economic class permanent residents can use these services for a limited time.",
-    docs: ["Your PR card, confirmation of PR, or other status document"],
-    where: "Community organizations funded by Immigration, Refugees and Citizenship Canada (IRCC).",
-    steps: ["Use IRCC's 'Find free newcomer services near you' with your postal code.", "Contact an organization and ask what they offer.", "Ask about free English or French classes."],
-    expect: "Services are free if you're eligible.",
-    next: "Not eligible for IRCC services? 211 can point you to other community programs.",
-    contacts: [{ label: "211 Ontario", phone: "211" }],
-    links: [{ label: "Find free newcomer services (IRCC)", url: "https://ircc.canada.ca/english/newcomers/services/index.asp" }, { label: "Newcomer services eligibility", url: "https://www.canada.ca/en/immigration-refugees-citizenship/campaigns/newcomer-services.html" }],
-    related: ["svc-211"],
-    sources: ["https://ircc.canada.ca/english/newcomers/services", "https://www.canada.ca/en/immigration-refugees-citizenship/campaigns/newcomer-services.html", "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/new-life-canada.html"],
-  },
-  "ifhp": {
-    title: "Health coverage for refugee claimants (IFHP)", level: "federal", cat: "newcomer",
-    summary: "The Interim Federal Health Program gives limited, temporary health coverage to refugee claimants, resettled refugees and some other groups until they qualify for provincial coverage like OHIP.",
-    who: "Refugee claimants, resettled refugees, protected persons and some other groups who aren't eligible for provincial health insurance.",
-    docs: ["Your Refugee Protection Claimant Document (RPCD), Refugee Protection Identity Document (RPID), or Interim Federal Health Certificate"],
-    where: "Federal program (IRCC), administered by Medavie Blue Cross.",
-    steps: ["Bring your eligibility document to every appointment.", "Find a health provider registered with the IFHP using the Medavie Blue Cross provider search.", "Only apply for coverage if you don't have an eligibility document, yours has expired, or you need to restart or extend coverage."],
-    expect: "Basic coverage is free. Not every service is covered, and since May 1, 2026 some supplemental benefits, like prescriptions, have a small co-payment.",
-    next: "Once your claim is accepted, apply for OHIP.",
-    contacts: [{ label: "Medavie Blue Cross (IFHP coverage)", phone: "1-888-614-1880" }],
-    links: [{ label: "Interim Federal Health Program (IRCC)", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care/interim-federal-health-program/services.html" }, { label: "When to apply for coverage", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care/interim-federal-health-program/apply.html" }],
-    related: ["svc-uninsured", "svc-health811"],
-    sources: ["https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care/interim-federal-health-program/apply.html", "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5568-application-interim-federal-health-program-coverage.html", "https://torontocentralhealthline.ca/printService.aspx?id=169988"],
-  },
-
-  /* ---------------- Health */
-  "family-doctor": {
-    title: "Find a family doctor or nurse practitioner", level: "provincial", cat: "health",
-    summary: "Health Care Connect searches for a family doctor or nurse practitioner who is accepting new patients near you. People with greater health needs are matched first.",
-    who: "Ontario residents with a valid health card who don't have a family health care provider.",
-    docs: ["Your Ontario health card number", "Your contact information and postal code"],
-    where: "Online, or by phone at 811 (24/7, in many languages).",
-    steps: ["Register online or call 811. You can register yourself or your whole family.", "Answer some questions about your health needs.", "Keep your registration up to date if you move.", "If you used Health Care Connect before, register again by calling 811."],
-    expect: "It doesn't guarantee a quick match. You can keep seeing your current provider while you wait.",
-    next: "Need advice while you wait? Health811 nurses are available 24/7.",
-    contacts: [{ label: "Health811", phone: "811" }],
-    links: [{ label: "Health Care Connect (Ontario.ca)", url: "https://www.ontario.ca/page/find-family-doctor-or-nurse-practitioner" }],
-    related: ["svc-health811"],
-    sources: ["https://www.ontario.ca/page/family-doctors"],
-  },
-  "dental": {
-    title: "Get help paying for dental care (CDCP)", level: "federal", cat: "health",
-    summary: "The Canadian Dental Care Plan helps pay for dental care for people without dental insurance and with family income under $90,000.",
-    who: "Canadian residents for tax purposes who don't have access to dental insurance, have an adjusted family net income under $90,000, and have filed their taxes.",
-    docs: ["Your SIN", "Your address", "Your spouse's or partner's information, if you have one"],
-    where: "Apply through My Service Canada Account, online at Canada.ca, or by phone.",
-    steps: ["File your taxes (and your spouse or partner, if you have one).", "Apply online or call 1-833-537-4342.", "Once you're enrolled, find a dental provider that accepts the plan.", "Renew every year to avoid a gap in coverage."],
-    expect: "The plan pays its own set fees: 100% if family income is under $70,000, 60% from $70,000 to $79,999, and 40% from $80,000 to $89,999. Your dentist can still charge extra if their fee is higher than the plan's, so ask about costs first. Some services need approval first.",
-    next: "65 or older with low income? The Ontario Seniors Dental Care Program may cover routine care for free.",
-    contacts: [{ label: "CDCP (Service Canada)", phone: "1-833-537-4342" }],
-    links: [{ label: "Canadian Dental Care Plan (Canada.ca)", url: "https://www.canada.ca/en/services/benefits/dental/dental-care-plan.html" }],
-    related: [],
-    sources: ["https://www.canada.ca/en/services/benefits/dental/dental-care-plan/apply.html", "https://www.canada.ca/my-dental-application", "https://www.oda.ca/visiting-the-dentist/government-dental-programs/canadian-dental-care-plan/"],
-  },
-  "prescriptions": {
-    title: "Get help paying for prescriptions", level: "provincial", cat: "health",
-    summary: "Ontario pays for many prescriptions through the Ontario Drug Benefit program, including for young people, seniors, people on social assistance, and households with high drug costs.",
-    who: "Ontario residents with a valid health card in one of the groups below.",
-    docs: ["Your Ontario health card", "Your prescription"],
-    where: "At the pharmacy. The Trillium Drug Program needs an application.",
-    steps: ["Under 25 without a private drug plan: OHIP+ covers most common prescriptions at no charge. Show your health card.", "On Ontario Works or ODSP, 65 or older, or in long-term care: you're covered by the Ontario Drug Benefit.", "65 or older with low income? Apply to the Seniors Co-Payment Program: no $100 deductible and up to $2 per prescription.", "Ages 25 to 64 with high drug costs (around 4% or more of your household's net income): apply to the Trillium Drug Program.", "Check if a medication is covered with Ontario's online coverage checker."],
-    expect: "Covered drugs must be on the Ontario Drug Benefit list. Some others may be covered through the Exceptional Access Program.",
-    next: "No OHIP? See 'Health care without OHIP'.",
-    contacts: [],
-    links: [{ label: "OHIP+ (Ontario.ca)", url: "https://www.ontario.ca/page/learn-about-ohip-plus" }, { label: "Seniors Co-Payment Program (Ontario.ca)", url: "https://www.ontario.ca/page/seniors-ontario-drug-benefit-deductible-and-prescription-co-payment" }, { label: "Check medication coverage", url: "https://www.ontario.ca/page/check-medication-coverage/" }],
-    related: [],
-    sources: ["https://ontario.ca/page/learn-about-ohip-plus", "https://www.ontario.ca/ohipplus", "https://ontario.ca/check-medication-coverage/", "https://forms.mgcs.gov.on.ca/dataset/3d092ae0-4efe-4b33-9a58-b935cf2728bf/resource/147dc3fa-0991-4312-aaac-d9523b472ad2/download/3693-87e_guide.pdf"],
-  },
-
-  /* ---------------- Family */
-  "newborn": {
-    title: "Register a new baby and sign up for benefits", level: "provincial", cat: "family",
-    summary: "Ontario's free online 5-in-1 newborn bundle lets you register your baby's birth, apply for a birth certificate and SIN, and sign up for the Canada child benefit, which includes Ontario's child benefits.",
-    who: "Parents of a baby born in Ontario who is under 12 months old and whose birth hasn't been registered yet.",
-    docs: ["Details about the birth, including the baby's weight and the length of the pregnancy", "Information about the parents"],
-    where: "Online with ServiceOntario. You can also register by mail, but online is faster.",
-    steps: ["Open the 5-in-1 newborn bundle on Ontario.ca.", "Register the birth (free).", "Choose to apply for the birth certificate (fee) and SIN (free).", "Choose 'Canada child benefits' and agree to share your information with the CRA."],
-    expect: "Birth registration and SIN take about 6 to 8 weeks.",
-    next: "Keep filing your taxes every year to keep getting child benefits.",
-    contacts: [],
-    links: [{ label: "Register a birth (Ontario.ca)", url: "https://www.ontario.ca/page/register-birth-new-baby" }],
-    related: ["svc-ccb"],
-    sources: ["https://www.ontario.ca/newborn", "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4476-on/birth-registration-canada-child-benefits.html"],
-  },
-
-  /* ---------------- Seniors */
-  "oas-gis": {
-    title: "Get Old Age Security and the Guaranteed Income Supplement", level: "federal", cat: "seniors",
-    summary: "Old Age Security (OAS) is a monthly pension from age 65. The Guaranteed Income Supplement (GIS) is an extra tax-free monthly payment for OAS recipients with low income.",
-    who: "People 65 and older who meet residence rules. You can apply even if you never worked or are still working.",
-    docs: ["Your SIN", "Information about where you've lived"],
-    where: "Service Canada.",
-    steps: ["Watch for a letter shortly after your 64th birthday. Many people are enrolled automatically.", "If you don't get a letter, apply online through My Service Canada Account or with the paper form.", "File your taxes every year. If you don't, your GIS payments may stop or be reduced."],
-    expect: "If Service Canada has enough information, it also tries to enroll you for the GIS automatically.",
-    next: "Low income at 65 or older? See 'Free dental care for seniors'.",
-    contacts: [{ label: "Service Canada (OAS)", phone: "1-800-277-9914" }],
-    links: [{ label: "Old Age Security (Canada.ca)", url: "https://www.canada.ca/oas" }, { label: "Apply for the GIS", url: "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/apply.html" }],
-    related: ["svc-seniors-helpline"],
-    sources: ["https://www.canada.ca/oas", "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/apply.html", "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement.html"],
-  },
-  "seniors-dental": {
-    title: "Free dental care for seniors", level: "provincial", cat: "seniors",
-    summary: "The Ontario Seniors Dental Care Program gives free routine dental care to low-income seniors.",
-    who: "Ontario residents 65 or older with annual net income of $25,480 or less (single) or $42,290 or less combined (couple), as of August 1, 2026, and no other dental benefits except the Canadian Dental Care Plan.",
-    docs: ["Your SIN (used to check your income from your tax return)", "If you don't have a SIN or didn't file taxes, use the guarantor application form"],
-    where: "Care is provided through public health units and participating community health centres.",
-    steps: ["Apply online at ontario.ca/SeniorsDental or by mail (forms are also at public health units).", "If you apply online, sign and mail the consent form.", "Each person applies separately; a couple sends two applications."],
-    expect: "Coverage ends on July 31 each year. You'll get a letter about renewing.",
-    next: "Don't qualify? The Canadian Dental Care Plan may help.",
-    contacts: [{ label: "Ontario Seniors Dental Care Program", phone: "1-833-207-4435" }],
-    links: [{ label: "Dental care for seniors (Ontario.ca)", url: "https://www.ontario.ca/page/dental-care-low-income-seniors" }],
-    related: [],
-    sources: ["https://www.ontario.ca/page/dental-care-low-income-seniors", "https://www.ontario.ca/files/2026-07/moh-seniors-dental-en-2026-07-29.pdf", "https://www.ontario.ca/seniorsdental"],
-  },
-});
-
-/* Tighten the existing N4 guide with the September 21, 2026 changes. */
-Object.assign(C2.GUIDES["eviction"], {
-  steps: [
-    "Read the termination date on the notice. For N4s given on or after September 21, 2026, it must be at least 7 days after you got the notice (14 days before that, for monthly rent).",
-    "If you agree you owe the amount, pay all of it, plus any rent that has come due since, by the termination date. The notice is void if you pay before the landlord files an application. Keep proof of payment.",
-    "If you can't pay, contact the Toronto Rent Bank right away.",
-    "If you disagree, or the landlord files with the LTB, call the Tenant Hotline or a community legal clinic.",
-    "If the landlord applies, you'll get a Notice of Hearing. Go to the hearing; tenant duty counsel can help.",
-    "For applications filed on or after September 21, 2026: to raise other issues at the hearing (like repairs), you must pay at least half the arrears directly to your landlord, and give a written description of each issue with your evidence, at least 7 days before the hearing.",
-  ],
-  contacts: [{ label: "Toronto Rent Bank", phone: "416-397-7368" }, HOTLINE, CLINICS],
-  related: ["svc-rent-bank", "svc-tenant-hotline", "svc-legal-aid", "svc-ltb"],
-  sources: ["https://tribunalsontario.ca/documents/ltb/Brochures/If%20a%20Tenant%20Does%20Not%20Pay%20Rent.html", "https://tribunalsontario.ca/documents/ltb/Interpretation%20Guidelines/11%20-%20Rent%20Arrears.html", "https://www.toronto.ca/community-people/housing-shelter/housing-at-risk"],
-});
-C2.GUIDES["mental-health"].related = Array.from(new Set([...(C2.GUIDES["mental-health"].related || []), "svc-connex"]));
-
-/* Journey: add the new guides to their areas (existing order kept, new items appended). */
-const addTopics = {
-  housing: [{ g: "landlord-use" }, { g: "other-notices" }, { g: "rent-increase" }, { g: "repairs-heat" }, { s: "svc-tenant-hotline" }, { nav: "notice" }],
-  work: [{ g: "job-loss" }, { g: "ei-sickness" }, { g: "work-rights" }, { g: "better-jobs" }, { g: "osap" }, { nav: "job-loss" }],
-  money: [{ g: "cdb" }, { g: "trillium-benefit" }, { g: "electricity-help" }, { g: "fair-pass" }],
-  newcomer: [{ g: "settlement" }, { g: "ifhp" }, { nav: "newcomer-start" }],
-  health: [{ g: "family-doctor" }, { g: "dental" }, { g: "prescriptions" }, { s: "svc-connex" }, { nav: "no-ohip" }],
-  family: [{ g: "newborn" }],
-  seniors: [{ g: "oas-gis" }, { g: "seniors-dental" }],
-};
-for (const area of C2.JOURNEY) {
-  const extra = addTopics[area.id] || [];
-  const key = (tp) => tp.g || tp.s || tp.nav;
-  const have = new Set(area.topics.map(key));
-  for (const tp of extra) if (!have.has(key(tp))) area.topics.push(tp);
-}
-
-/* ---------------- Guided tools */
-const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
-const daysBetween = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000);
-const isDate = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
-const CHANGE = "2026-09-21";
-
-const NOTICE_MIN = {
-  n4: (a) => (isDate(a.given) && a.given < CHANGE ? (a.period === "dw" ? 7 : 14) : 7),
-  n5: (a) => (a.second === "y" ? 14 : 20), n6: (a) => (a.drug === "y" ? 10 : 20), n7: () => 10,
-  n8: (a) => (a.period === "dw" ? 28 : 60), n12: () => 60, n13: () => 120,
-};
-const FORM_NAMES = { n4: "N4", n5: "N5", n6: "N6", n7: "N7", n8: "N8", n12: "N12", n13: "N13" };
-
-const notice = {
-  id: "notice", title: "I got a notice from my landlord", blurb: "Find out what your notice means, your key dates and who can help. Not legal advice.", minutes: 3,
-  questions: [
-    { id: "form", q: "What does the top of the notice or letter say?", help: "Look for a form number in the top corner, like N4 or L1.", opts: [["n4", "N4 – unpaid rent"], ["n5", "N5 – damage, interfering with others or overcrowding"], ["n6", "N6 – illegal act"], ["n7", "N7 – serious damage or safety"], ["n8", "N8 – persistent late rent or other reasons"], ["n12", "N12 – landlord, family or buyer will move in"], ["n13", "N13 – renovations, repairs or demolition"], ["n11", "N11 – agreement to end the tenancy"], ["hearing", "Notice of Hearing or an application (L1, L2) from the LTB"], ["order", "An eviction order from the LTB"], ["sheriff", "A notice from the Sheriff (Court Enforcement Office)"], ["unsure", "I'm not sure"]] },
-    { id: "given", type: "date", q: "On what date did you get it?", help: "If it came by mail, enter the date it was mailed if you know it.", when: (a) => FORM_NAMES[a.form] },
-    { id: "how", q: "How did you get it?", opts: [["hand", "Handed to me or left at my door"], ["mail", "By mail"], ["email", "By email"], ["unsure", "Not sure"]], when: (a) => FORM_NAMES[a.form] },
-    { id: "term", type: "date", q: "What termination date is written on it?", help: "It's on the first page.", when: (a) => FORM_NAMES[a.form] },
-    { id: "period", q: "How often do you pay rent?", opts: [["m", "Monthly"], ["dw", "Daily or weekly"]], when: (a) => a.form === "n4" || a.form === "n8" },
-    { id: "pay", q: "Could you pay everything owed by the termination date?", opts: [["y", "Yes"], ["part", "Part of it"], ["n", "No"], ["dispute", "I don't agree with the amount"]], when: (a) => a.form === "n4" },
-    { id: "second", q: "Is this the second N5 you've had in 6 months?", opts: [["n", "No, it's the first"], ["y", "Yes"], ["unsure", "Not sure"]], when: (a) => a.form === "n5" },
-    { id: "drug", q: "Does the notice say it's about drugs?", opts: [["y", "Yes"], ["n", "No"]], when: (a) => a.form === "n6" },
-    { id: "hdate", type: "date", q: "What is the hearing date?", when: (a) => a.form === "hearing" },
-    { id: "rentcase", q: "Is the application about unpaid rent (L1)?", opts: [["y", "Yes"], ["n", "No"], ["unsure", "Not sure"]], when: (a) => a.form === "hearing" },
-  ],
-  plan(a) {
-    const steps = []; const dates = []; let alert = "";
-    const f = a.form;
-    const base = { t: "You don't have to move out because of a notice. Only the Landlord and Tenant Board (LTB) can order an eviction, after the landlord applies and a hearing. Only the Sheriff (Court Enforcement Office) can enforce that order. Your landlord can't change your locks or remove you." };
-    if (FORM_NAMES[f]) {
-      steps.push(base);
-      const min = NOTICE_MIN[f](a);
-      if (isDate(a.given)) {
-        const effectiveGiven = a.how === "mail" ? addDays(a.given, 5) : a.given;
-        if (isDate(a.term)) {
-          const gap = daysBetween(effectiveGiven, a.term);
-          dates.push({ label: "Termination date on the notice", iso: a.term });
-          if (gap < min) {
-            alert = `The termination date looks too early. An ${FORM_NAMES[f]} usually needs at least ${min} days${a.how === "mail" ? " (plus 5 days when it's mailed)" : ""}, and yours gives ${gap}. A notice with the wrong date may not be valid. Don't ignore it: tell a legal clinic or the Tenant Hotline.`;
-          }
-        } else {
-          dates.push({ label: `Earliest termination date allowed (${min} days${a.how === "mail" ? " + 5 for mail" : ""})`, iso: addDays(effectiveGiven, min) });
+  Object.assign(C2.GUIDES, {
+    /* ---------------- Housing */
+    "landlord-use": {
+      title: "Got a notice to move for the landlord's own use or renovations (N12, N13)",
+      level: "provincial",
+      cat: "housing",
+      summary:
+        "An N12 says the landlord, a family member or a buyer wants to live in your unit. An N13 is for demolition, renovations or repairs that need the unit empty, or converting it to another use. Neither one is an eviction order.",
+      who: "Tenants in Ontario covered by the Residential Tenancies Act.",
+      docs: ["The notice itself", "Your lease and rent receipts", "Any messages from your landlord about the move"],
+      where:
+        "The Landlord and Tenant Board (LTB) decides if the tenancy ends. In Toronto, the City also licenses renovations under an N13.",
+      steps: [
+        "Check the termination date. An N12 must give at least 60 days and an N13 at least 120 days, ending on the last day of a rental period or fixed term.",
+        "You don't have to move out by that date. Your landlord would have to apply to the LTB and get an order first.",
+        "N12 compensation: for notices served before September 21, 2026, the landlord must pay one month's rent (or offer an acceptable unit) by the termination date. For notices served on or after that date, no compensation is required if the notice gives at least 120 days. Ask a legal clinic which rule applies to you.",
+        "N13 compensation: 3 months' rent in buildings with 5 or more units, or 1 month's rent in smaller buildings, or an acceptable other unit. An N13 for repairs is void if required information, such as a professional's report, is missing.",
+        "In Toronto: since July 31, 2025, a landlord who gives an N13 for repairs or renovations must apply to the City for a Rental Renovation Licence within 7 days. Report concerns to 311.",
+        "If you find a new place sooner, you can end your tenancy with 10 days' notice using Form N9.",
+        "If you think the notice was given in bad faith, a legal clinic can explain the T5 application."
+      ],
+      expect:
+        "Only the Court Enforcement Office (Sheriff) can enforce an eviction order. Your landlord cannot change the locks or remove you.",
+      next: "Call the Tenant Hotline or a community legal clinic as soon as you get the notice.",
+      contacts: [HOTLINE, CLINICS, LTB],
+      links: [
+        {
+          label: "How a Landlord Can End a Tenancy (LTB)",
+          url: "https://tribunalsontario.ca/documents/ltb/Brochures/How%20a%20Landlord%20Can%20End%20a%20Tenancy%20(EN).html"
+        },
+        {
+          label: "Rental Renovation Licence: information for tenants (toronto.ca)",
+          url: "https://www.toronto.ca/services-payments/permits-licences-bylaws/renovictions-bylaw-development/information-for-tenants/"
         }
-      } else if (isDate(a.term)) dates.push({ label: "Termination date on the notice", iso: a.term });
-      if (f === "n4") {
-        if (isDate(a.term)) dates.push({ label: "Earliest date the landlord can file an application (L1)", iso: addDays(a.term, 1) });
-        if (a.pay === "y") steps.push({ t: "Pay everything on the notice, plus any rent that has come due since, before the landlord files an application. The safest deadline is the termination date. This makes the notice void. Get a receipt.", g: "eviction" });
-        else if (a.pay === "dispute") steps.push({ t: "You think the amount is wrong. Gather your rent receipts and bank records, and call the Tenant Hotline or a legal clinic now.", s: "svc-tenant-hotline" });
-        else steps.push({ t: "Apply to the Toronto Rent Bank right away. It gives grants for rent arrears: 416-397-7368.", s: "svc-rent-bank" });
-        if (a.pay === "part") steps.push({ t: "Paying part doesn't void the notice, but it reduces what you owe. Keep receipts." });
-        steps.push({ t: "If the landlord applies, you'll get a Notice of Hearing. For applications filed on or after September 21, 2026, raising other issues at the hearing means paying at least half the arrears to your landlord at least 7 days before it.", g: "eviction" });
-      }
-      if (f === "n5") {
-        if (a.second !== "y" && isDate(a.given)) dates.push({ label: "Fix the problem by (7 days to void a first N5)", iso: addDays(a.given, 7) });
-        steps.push({ t: a.second === "y" ? "A second N5 within 6 months can't be voided by fixing the problem. Get legal advice now." : "A first N5 can be voided if you fix the problem within 7 days: stop the activity, repair or pay for the damage, or reduce the number of people living there. Keep proof.", g: "other-notices" });
-      }
-      if (f === "n6" || f === "n7") steps.push({ t: "This notice can't be voided by fixing the problem. You can tell your side at a hearing. Get legal advice now.", g: "other-notices" });
-      if (f === "n8") steps.push({ t: "Since September 21, 2026, 'persistent late payment' means paying more than 7 days late at least 3 times in 6 months. Check your payment records.", g: "other-notices" });
-      if (f === "n12") steps.push({ t: "Check compensation: one month's rent (or an acceptable unit) for N12s served before September 21, 2026. For later N12s, none is required if the notice gave at least 120 days. If you find a place sooner, you can leave with 10 days' notice (Form N9).", g: "landlord-use" });
-      if (f === "n13") steps.push({ t: "Check compensation (3 months' rent in buildings with 5+ units, 1 month in smaller ones, or an acceptable unit). In Toronto, the landlord must apply for a Rental Renovation Licence within 7 days of giving an N13. Report concerns to 311.", g: "landlord-use" });
-      steps.push({ t: "Call the Tenant Hotline for free advice about your rights: 416-921-9494.", s: "svc-tenant-hotline" });
-      steps.push({ t: "Low income? A community legal clinic can give free legal help.", s: "svc-legal-aid" });
-    } else if (f === "n11") {
-      steps.push({ t: "An N11 is an agreement, not a notice. You don't have to sign it. If you sign, you're agreeing to move out by the date on it." });
-      steps.push({ t: "Before signing, call the Tenant Hotline or a legal clinic.", s: "svc-tenant-hotline" });
-    } else if (f === "hearing") {
-      if (isDate(a.hdate)) { dates.push({ label: "Your hearing", iso: a.hdate }); dates.push({ label: "Send your written issues and evidence by", iso: addDays(a.hdate, -7) }); }
-      steps.push({ t: "Go to your hearing, even if you've already paid or moved. The notice tells you how it will happen (in person, by video or by phone). If you don't take part, a decision can be made without you." });
-      if (a.rentcase !== "n") steps.push({ t: "For rent applications filed on or after September 21, 2026: to raise other issues, pay at least half the arrears directly to your landlord at least 7 days before the hearing and keep a receipt.", g: "eviction" });
-      steps.push({ t: "Gather your lease, receipts, messages and photos. Write down what you want the LTB member to know." });
-      steps.push({ t: "Call a legal clinic now. Free tenant duty counsel can also advise you on the hearing day.", s: "svc-legal-aid" });
-    } else if (f === "order") {
-      alert = "Act today. Eviction orders have deadlines.";
-      steps.push({ t: "Read the order carefully for dates. Some orders for unpaid rent let you keep your home if you pay everything owed by a deadline." });
-      steps.push({ t: "Call a community legal clinic today to ask about your options.", s: "svc-legal-aid" });
-      steps.push({ t: "If you might lose your housing, call Central Intake for shelter options: 416-338-4766 (24/7).", g: "shelter" });
-    } else if (f === "sheriff") {
-      alert = "Get help now. A Sheriff's notice means an eviction is scheduled.";
-      steps.push({ t: "The Sheriff's notice gives the date the eviction will be enforced. Call a legal clinic immediately.", s: "svc-legal-aid" });
-      steps.push({ t: "Make a plan for your belongings, important documents and medications." });
-      steps.push({ t: "If you need a place to stay, call Central Intake: 416-338-4766 (24/7).", g: "shelter" });
-    } else {
-      steps.push(base);
-      steps.push({ t: "Find the form number in the top corner of the first page, then start this tool again." });
-      steps.push({ t: "Or read it to the Tenant Hotline: 416-921-9494.", s: "svc-tenant-hotline" });
+      ],
+      related: ["svc-tenant-hotline", "svc-legal-aid", "svc-ltb"],
+      sources: [
+        "https://tribunalsontario.ca/documents/ltb/Brochures/How%20a%20Landlord%20Can%20End%20a%20Tenancy%20(EN).html",
+        "https://TribunalsOntario.ca/documents/ltb/Notices%20of%20Termination%20&%20Instructions/N9.pdf",
+        "https://www.toronto.ca/renovictions",
+        "https://www.toronto.ca/services-payments/permits-licences-bylaws/renovictions-bylaw-development/information-for-landlords/"
+      ]
+    },
+    "other-notices": {
+      title: "Got a notice about behaviour, damage or late rent (N5, N6, N7, N8)",
+      level: "provincial",
+      cat: "housing",
+      summary:
+        "These notices say the landlord wants to end your tenancy for a reason other than unpaid rent. Each has its own minimum notice period, and some can be cancelled by fixing the problem.",
+      who: "Tenants in Ontario covered by the Residential Tenancies Act.",
+      docs: ["The notice", "Anything that shows your side: messages, photos, receipts, names of witnesses"],
+      where: "The Landlord and Tenant Board decides at a hearing if the landlord applies.",
+      steps: [
+        "N5 (damage, interfering with others, overcrowding): at least 20 days for a first notice. You can void a first N5 by fixing the problem within 7 days: stop the activity, repair or pay for the damage, or reduce the number of people living there.",
+        "N6 (illegal act, or misrepresenting income in subsidized housing): at least 10 days if drug-related, otherwise 20 days.",
+        "N7 (serious damage, impaired safety, or interference in a building with 3 or fewer units): at least 10 days.",
+        "N8 (persistent late rent and some other reasons): at least 60 days for monthly tenancies, ending on the last day of a rental period. Since September 21, 2026, 'persistent late' means paying more than 7 days late at least 3 times in 6 months.",
+        "Write down what happened and keep evidence.",
+        "Get advice from the Tenant Hotline or a legal clinic before any hearing."
+      ],
+      expect:
+        "A notice is not an eviction order. You keep your home unless the LTB orders otherwise and the Sheriff enforces it.",
+      next: "Use the guided tool 'I got a notice from my landlord' to work out your key dates.",
+      contacts: [HOTLINE, CLINICS, LTB],
+      links: [
+        {
+          label: "How a Landlord Can End a Tenancy (LTB)",
+          url: "https://tribunalsontario.ca/documents/ltb/Brochures/How%20a%20Landlord%20Can%20End%20a%20Tenancy%20(EN).html"
+        }
+      ],
+      related: ["svc-tenant-hotline", "svc-legal-aid", "svc-ltb"],
+      sources: [
+        "https://tribunalsontario.ca/documents/ltb/Brochures/How%20a%20Landlord%20Can%20End%20a%20Tenancy%20(EN).html",
+        "https://TribunalsOntario.ca/documents/ltb/Notices%20of%20Termination%20&%20Instructions/N5.pdf"
+      ]
+    },
+    "rent-increase": {
+      title: "Check if a rent increase is allowed",
+      level: "provincial",
+      cat: "housing",
+      summary:
+        "For most Ontario tenants, rent can go up once every 12 months, by no more than the yearly guideline, with 90 days' written notice on the official form.",
+      who: "Most tenants in Ontario. Units first occupied for residential purposes after November 15, 2018 are generally exempt from the guideline, and so is community housing.",
+      docs: ["The rent increase notice", "Your lease and the date of your last increase"],
+      where: "Rules set by Ontario. The Landlord and Tenant Board approves any increase above the guideline.",
+      steps: [
+        "Check the date: at least 12 months must have passed since your last increase or since you moved in.",
+        "Check the notice: it must be in writing, on the proper LTB form, at least 90 days before the increase.",
+        "Check the amount: the guideline is 2.1% for increases in 2026 and 1.9% for 2027.",
+        "A bigger increase needs LTB approval (an 'above guideline increase'). You can take part in that hearing.",
+        "If something looks wrong, call the Tenant Hotline before paying the higher amount."
+      ],
+      expect: "Rent you agree to when you first move in is not limited by the guideline.",
+      next: "Facing an above-guideline increase in Toronto? The City-funded Toronto Tenant Support Program offers legal help to tenant groups.",
+      contacts: [HOTLINE, LTB],
+      links: [
+        {
+          label: "Residential rent increases (Ontario.ca)",
+          url: "https://www.ontario.ca/page/residential-rent-increases"
+        }
+      ],
+      related: ["svc-tenant-hotline", "svc-ltb"],
+      sources: [
+        "https://www.ontario.ca/page/residential-rent-increases",
+        "https://www.toronto.ca/community-people/community-partners/social-housing-providers/affordable-housing-operators/rent-increase-guideline-for-affordable-housing-program/"
+      ]
+    },
+    "repairs-heat": {
+      title: "Get repairs done, or no heat in your unit",
+      level: "city",
+      cat: "housing",
+      summary:
+        "Your landlord must keep your unit in good repair and deal with pests. In Toronto, units heated at the landlord's expense must be at least 21°C from October 1 to May 15.",
+      who: "Tenants in Toronto.",
+      docs: ["Photos and dates of the problem", "Copies of your requests to the landlord"],
+      where:
+        "Start with your landlord. If that doesn't work, the City of Toronto enforces property standards through 311.",
+      steps: [
+        "Tell your landlord in writing and keep a copy.",
+        "If it isn't fixed, contact 311 to make a service request.",
+        "If your landlord cuts off a vital service like heat, hydro or water, or changes your locks, call the Rental Housing Enforcement Unit: 1-888-772-9277 or 416-585-7214.",
+        "If your building has air conditioning supplied by the owner, it must run from June 1 to September 30 and keep the unit at no more than 26°C.",
+        "Don't hold back rent. That can lead to an eviction application. Instead, a legal clinic can explain the T2 application about tenant rights."
+      ],
+      expect:
+        "Buildings with 3 or more storeys and 10 or more units are in RentSafeTO, which publishes building evaluation scores.",
+      next: "Need advice? Call the Tenant Hotline.",
+      contacts: [{ label: "City of Toronto", phone: "311" }, HOTLINE],
+      links: [
+        {
+          label: "Indoor temperatures in apartment units (toronto.ca)",
+          url: "https://www.toronto.ca/community-people/housing-shelter/rental-housing-rights-information/rental-housing-standards/indoor-temperatures-in-apartment-units/"
+        },
+        {
+          label: "Housing at risk (toronto.ca)",
+          url: "https://www.toronto.ca/community-people/housing-shelter/housing-at-risk"
+        }
+      ],
+      related: ["svc-tenant-hotline", "svc-legal-aid"],
+      sources: [
+        "https://www.toronto.ca/heatbylaw",
+        "https://www.toronto.ca/community-people/housing-shelter/rental-housing-rights-information/rental-housing-standards/indoor-temperatures-in-apartment-units/",
+        "https://www.toronto.ca/community-people/housing-shelter/housing-at-risk"
+      ]
+    },
+
+    /* ---------------- Work and school */
+    "job-loss": {
+      title: "Lost your job: pay, paperwork and next steps",
+      level: "provincial",
+      cat: "work",
+      summary:
+        "When a job ends, your employer owes you your final pay, and often notice or termination pay. Apply for EI right away.",
+      who: "Employees in Ontario covered by the Employment Standards Act (ESA). Some jobs are not covered, or only partly.",
+      docs: [
+        "Your last pay stubs",
+        "Your employment contract or offer letter, if any",
+        "Your Record of Employment (ROE) when it's issued"
+      ],
+      where: "Employment standards are provincial. EI and ROEs are federal (Service Canada).",
+      steps: [
+        "Apply for EI as soon as you stop working, even before you have your ROE. Applying more than 4 weeks after your last day may cost you benefits.",
+        "Final pay, including vacation pay, is due by whichever is later: 7 days after your job ended, or your next regular payday.",
+        "If you worked there for 3 months or more, your employer usually has to give you written notice, termination pay, or a mix of both.",
+        "If money is owed and not paid, you can file an employment standards claim online. Generally you must file within 2 years.",
+        "Get free job search help and ask about retraining through Employment Ontario."
+      ],
+      expect:
+        "Your employer doesn't have to tell you why your job ended, but it can't end it because you asked about or used your ESA rights.",
+      next: "No income while you wait? Ontario Works may help.",
+      contacts: [
+        { label: "Employment Standards Information Centre", phone: "1-800-531-5551" },
+        { label: "Service Canada (EI)", phone: "1-800-622-6232" }
+      ],
+      links: [
+        {
+          label: "Termination of employment (Ontario.ca)",
+          url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/termination-employment"
+        },
+        {
+          label: "Payment of wages (Ontario.ca)",
+          url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/payment-wages"
+        },
+        {
+          label: "File an employment standards claim",
+          url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim"
+        }
+      ],
+      related: ["svc-ei", "svc-esa-info", "svc-employment-ontario", "svc-ow"],
+      sources: [
+        "https://www.ontario.ca/terminationofemployment",
+        "https://ontario.ca/document/your-guide-employment-standards-act-0/payment-wages",
+        "https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim",
+        "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html"
+      ]
+    },
+    "ei-sickness": {
+      title: "Can't work because you're sick or injured (EI sickness)",
+      level: "federal",
+      cat: "work",
+      summary:
+        "EI sickness benefits can pay up to 26 weeks if you can't work for medical reasons, including illness, injury or quarantine.",
+      who: "Decided by Service Canada after you apply. You need enough insured work hours and a medical certificate.",
+      docs: [
+        "A medical certificate from your treating medical practitioner, saying you can't work and for about how long",
+        "Your SIN",
+        "Records of Employment"
+      ],
+      where: "Online through Service Canada.",
+      steps: [
+        "Ask your doctor or other medical practitioner for a medical certificate (Service Canada's form or their own).",
+        "Apply online as soon as you stop working.",
+        "If you're asked for the certificate, upload it in My Service Canada Account or mail it. Otherwise keep it for 6 years."
+      ],
+      expect:
+        "Benefits are 55% of your average insurable weekly earnings, up to a weekly maximum. The number of weeks depends on how long you can't work.",
+      next: "Not enough insured hours? Ontario Works may help while you recover.",
+      contacts: [{ label: "Service Canada (EI)", phone: "1-800-622-6232" }],
+      links: [
+        {
+          label: "EI sickness benefits (Canada.ca)",
+          url: "https://www.canada.ca/en/services/benefits/ei/ei-sickness.html"
+        }
+      ],
+      related: ["svc-ow", "svc-health811"],
+      sources: [
+        "https://www.canada.ca/en/services/benefits/ei/ei-sickness.html",
+        "https://www.canada.ca/en/services/benefits/ei/ei-sickness/qualify.html",
+        "https://www.canada.ca/en/services/benefits/ei/ei-sickness/benefit-amount.html"
+      ]
+    },
+    "work-rights": {
+      title: "Know your basic rights at work in Ontario",
+      level: "provincial",
+      cat: "work",
+      summary:
+        "Most employees in Ontario are covered by the Employment Standards Act. It sets minimum pay, when you must be paid, and what happens when a job ends.",
+      who: "Most employees in Ontario. Some jobs and federally regulated workplaces (like banks and airlines) follow different rules.",
+      docs: ["Pay stubs and records of hours worked"],
+      where: "Ontario Ministry of Labour, Immigration, Training and Skills Development.",
+      steps: [
+        "Minimum wage from October 1, 2026: $17.95 an hour general, $16.90 for students under 18. It goes up every October 1.",
+        "You must be paid all wages earned in a pay period by its regular payday.",
+        "Your employer can only deduct money from your pay where the law allows it.",
+        "If you aren't paid what you're owed, you can file a free claim online. Generally file within 2 years."
+      ],
+      expect: "Your employer can't punish you for asking about or using your rights under the ESA.",
+      next: "Doing app-based delivery or ride-share work? See 'Before you start gig or freelance work' in Resources.",
+      contacts: [{ label: "Employment Standards Information Centre", phone: "1-800-531-5551" }],
+      links: [
+        {
+          label: "Minimum wage (Ontario.ca)",
+          url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/minimum-wage"
+        },
+        {
+          label: "File a claim",
+          url: "https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim"
+        }
+      ],
+      related: ["svc-esa-info", "svc-employment-ontario"],
+      sources: [
+        "https://www.ontario.ca/page/minimum-wage-increase",
+        "https://www.ontario.ca/document/your-guide-employment-standards-act-0/minimum-wage",
+        "https://ontario.ca/document/your-guide-employment-standards-act-0/payment-wages",
+        "https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim"
+      ]
+    },
+    "better-jobs": {
+      title: "Get paid training for a new career (Better Jobs Ontario)",
+      level: "provincial",
+      cat: "work",
+      summary:
+        "Better Jobs Ontario can pay for skills training for in-demand jobs and give financial support while you train.",
+      who: "People who were laid off and aren't working (or are working a temporary job just to cover costs), or who haven't been laid off but have been unemployed 12 weeks or longer and are in a low-income household. You can still apply if you get EI, Ontario Works or ODSP.",
+      docs: ["Proof of your layoff or unemployment", "Information about the training program you want"],
+      where:
+        "Through an Employment Ontario service provider, who assesses whether you qualify and helps with the application.",
+      steps: [
+        "Contact Employment Ontario and ask about Better Jobs Ontario.",
+        "Work with a service provider to check eligibility and choose training for a job in demand.",
+        "Submit the application with their help."
+      ],
+      expect:
+        "Funding can cover costs like tuition and books. Training longer than a year may be better funded through OSAP.",
+      next: "Want school instead? See 'Pay for college or university (OSAP)'.",
+      contacts: [{ label: "Employment Ontario", phone: "1-800-387-5656" }],
+      links: [{ label: "Better Jobs Ontario (Ontario.ca)", url: "https://www.ontario.ca/betterjobsontario" }],
+      related: ["svc-employment-ontario"],
+      sources: ["https://www.ontario.ca/betterjobsontario", "https://ontario.ca/betterjobsontario"]
+    },
+    osap: {
+      title: "Pay for college or university (OSAP)",
+      level: "provincial",
+      cat: "work",
+      summary:
+        "OSAP gives grants (money you don't pay back) and loans for postsecondary school, based on financial need.",
+      who: "Canadian citizens, permanent residents and protected persons who meet Ontario residency rules, at any age.",
+      docs: ["Your SIN", "Income information for you (and your parents or spouse, if they count in your application)"],
+      where: "Online at ontario.ca/osap.",
+      steps: [
+        "Create an OSAP account and start an application for the school year (a new application each year).",
+        "Use the aid estimator to see what you might get.",
+        "Apply early so funding is ready when classes begin.",
+        "You're automatically considered for grants and loans. You can decline the loan after you're approved."
+      ],
+      expect:
+        "For 2026–27, more provincial OSAP funding comes as loans rather than grants, and career college students get all provincial funding as loans. OSAP for private postsecondary institutions is paused for 2025–26 and 2026–27 while Ontario audits the system.",
+      next: "Laid off? Better Jobs Ontario may pay for short training instead.",
+      contacts: [],
+      links: [
+        { label: "OSAP (Ontario.ca)", url: "https://ontario.ca/osap" },
+        { label: "What is OSAP", url: "https://www.ontario.ca/page/learn-about-osap" }
+      ],
+      related: [],
+      sources: [
+        "https://www.ontario.ca/page/learn-about-osap",
+        "https://ontario.ca/osap",
+        "https://carleton.ca/awards/government-financial-aid/osap/application/fall-winter-full-time/",
+        "https://www.ontario.ca/page/learn-about-osap"
+      ]
+    },
+
+    /* ---------------- Money */
+    cdb: {
+      title: "Apply for the Canada Disability Benefit",
+      level: "federal",
+      cat: "money",
+      summary:
+        "A monthly federal payment for working-age people with disabilities who have low income. The amount depends on family income.",
+      who: "People aged 18 to 64 who have been approved for the Disability Tax Credit (DTC), filed a tax return for the previous year, and meet residency rules.",
+      docs: ["DTC approval (if you aren't approved yet, apply for the DTC first)", "Your SIN", "Banking information"],
+      where: "Apply online through Service Canada.",
+      steps: [
+        "Make sure you're approved for the Disability Tax Credit.",
+        "File your tax return every year (and your spouse or partner, if you have one).",
+        "Apply online.",
+        "Check the official estimator for how much you could get."
+      ],
+      expect:
+        "You may get back payments for up to 24 months. Your first payment is on the third Thursday of the month after you're approved. Recipients also get a one-time $150 payment toward the cost of getting the DTC; you don't need to apply for it.",
+      next: "On ODSP? Ask your caseworker how the benefit works with your ODSP income support.",
+      contacts: [],
+      links: [
+        {
+          label: "Canada Disability Benefit (Canada.ca)",
+          url: "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit.html"
+        }
+      ],
+      related: ["svc-odsp"],
+      sources: [
+        "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit.html",
+        "https://www.canada.ca/en/employment-social-development/programs/disability-benefit"
+      ]
+    },
+    "trillium-benefit": {
+      title: "Get the Ontario Trillium Benefit",
+      level: "provincial",
+      cat: "money",
+      summary:
+        "A tax-free payment that helps low- to moderate-income Ontario residents with energy costs and sales and property taxes, including rent.",
+      who: "Ontario residents who qualify for at least one of its credits. If you turn 18 before June 2027, file a return to be considered.",
+      docs: ["Your tax return", "The amount of rent or property tax you paid"],
+      where: "Through your tax return, with the Canada Revenue Agency.",
+      steps: [
+        "File your tax return every year, even with no income.",
+        "Fill in Form ON-BEN with your return to apply for the energy and property tax part.",
+        "You don't need to apply for the sales tax credit part; the CRA works it out."
+      ],
+      expect: "It's paid the same way as your tax refund: by direct deposit if you have it set up.",
+      next: "See also 'Get benefits by filing your taxes'.",
+      contacts: [],
+      links: [{ label: "Ontario Trillium Benefit (Ontario.ca)", url: "https://www.ontario.ca/trilliumbenefit" }],
+      related: ["svc-gst"],
+      sources: [
+        "https://www.ontario.ca/trilliumbenefit",
+        "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-trillium-benefit-questions-answers.html"
+      ]
+    },
+    "electricity-help": {
+      title: "Lower your electricity bill (OESP)",
+      level: "provincial",
+      cat: "money",
+      summary:
+        "The Ontario Electricity Support Program gives lower-income households a monthly credit on their electricity bill.",
+      who: "Electricity account holders with lower household income. The credit depends on household size and income. People on Ontario Works or ODSP qualify and should contact their caseworker.",
+      docs: [
+        "Your electricity bill or account number",
+        "Names and birthdates of everyone in your home",
+        "SINs (or tax numbers) for people over 16"
+      ],
+      where: "Ontario Energy Board program, through your utility bill.",
+      steps: [
+        "Check the self-assessment on the OESP website.",
+        "Apply online, then sign the consent form.",
+        "Haven't filed taxes recently? Apply through an intake agency with proof of income."
+      ],
+      expect: "If you qualify, the credit appears on your electricity bill.",
+      next: "Behind on your bill? Ask your utility about the Low-income Energy Assistance Program (LEAP), and in Toronto about the City's Emergency Energy Fund.",
+      contacts: [],
+      links: [{ label: "Ontario Electricity Support Program (OEB)", url: "https://oeb.ca/node/121" }],
+      related: ["svc-eef"],
+      sources: [
+        "https://oeb.ca/node/121",
+        "https://torontohydro.com/for-home/financial-assistance",
+        "https://www.notlhydro.com/customer-service/support-programs/ontario-electricity-support-program-oesp/"
+      ]
+    },
+    "fair-pass": {
+      title: "Pay less for the TTC (Fair Pass)",
+      level: "city",
+      cat: "money",
+      summary:
+        "The Fair Pass Transit Discount gives eligible low-income Toronto residents 36% off adult single fares on the TTC and Wheel-Trans, on their PRESTO card, for a year.",
+      who: "Toronto residents aged 20 to 64 with income below 75% of Statistics Canada's Low-Income Measure, and a PRESTO card number. People 13 to 19 and 65+ already have discounted fares.",
+      docs: [
+        "A PRESTO card number (free cards are available at participating library branches)",
+        "Your Ontario Works, ODSP or Child Care Fee Subsidy number, or income documents for adults in your family"
+      ],
+      where: "City of Toronto, online or by phone.",
+      steps: [
+        "Get a PRESTO card if you don't have one.",
+        "Apply online, or by phone at 416-338-8888 (interpretation available).",
+        "By phone, you'll hear if you qualify before the call ends."
+      ],
+      expect:
+        "The discount is loaded onto your PRESTO card. Starting August 1, 2026, the City reviews eligibility every year.",
+      next: "Need a free PRESTO card? Ask Toronto Public Library.",
+      contacts: [{ label: "Application & Support Centre", phone: "416-338-8888" }],
+      links: [{ label: "Fair Pass Transit Discount (toronto.ca)", url: "https://www.toronto.ca/transitdiscount" }],
+      related: ["svc-tpl-presto"],
+      sources: [
+        "https://www.toronto.ca/transitdiscount",
+        "https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/fair-pass-transit-discount-program/",
+        "https://www.ttc.ca/Fares-and-passes/Fares-types-and-discounts"
+      ]
+    },
+
+    /* ---------------- Newcomer */
+    settlement: {
+      title: "Get free newcomer settlement services",
+      level: "federal",
+      cat: "newcomer",
+      summary:
+        "Government-funded organizations help newcomers with things like finding work, language classes, getting credentials recognized and connecting with the community.",
+      who: "Permanent residents (including resettled refugees), people approved to become permanent residents, protected persons, and some temporary residents. Since April 1, 2026, economic class permanent residents can use these services for a limited time.",
+      docs: ["Your PR card, confirmation of PR, or other status document"],
+      where: "Community organizations funded by Immigration, Refugees and Citizenship Canada (IRCC).",
+      steps: [
+        "Use IRCC's 'Find free newcomer services near you' with your postal code.",
+        "Contact an organization and ask what they offer.",
+        "Ask about free English or French classes."
+      ],
+      expect: "Services are free if you're eligible.",
+      next: "Not eligible for IRCC services? 211 can point you to other community programs.",
+      contacts: [{ label: "211 Ontario", phone: "211" }],
+      links: [
+        {
+          label: "Find free newcomer services (IRCC)",
+          url: "https://ircc.canada.ca/english/newcomers/services/index.asp"
+        },
+        {
+          label: "Newcomer services eligibility",
+          url: "https://www.canada.ca/en/immigration-refugees-citizenship/campaigns/newcomer-services.html"
+        }
+      ],
+      related: ["svc-211"],
+      sources: [
+        "https://ircc.canada.ca/english/newcomers/services",
+        "https://www.canada.ca/en/immigration-refugees-citizenship/campaigns/newcomer-services.html",
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/new-life-canada.html"
+      ]
+    },
+    ifhp: {
+      title: "Health coverage for refugee claimants (IFHP)",
+      level: "federal",
+      cat: "newcomer",
+      summary:
+        "The Interim Federal Health Program gives limited, temporary health coverage to refugee claimants, resettled refugees and some other groups until they qualify for provincial coverage like OHIP.",
+      who: "Refugee claimants, resettled refugees, protected persons and some other groups who aren't eligible for provincial health insurance.",
+      docs: [
+        "Your Refugee Protection Claimant Document (RPCD), Refugee Protection Identity Document (RPID), or Interim Federal Health Certificate"
+      ],
+      where: "Federal program (IRCC), administered by Medavie Blue Cross.",
+      steps: [
+        "Bring your eligibility document to every appointment.",
+        "Find a health provider registered with the IFHP using the Medavie Blue Cross provider search.",
+        "Only apply for coverage if you don't have an eligibility document, yours has expired, or you need to restart or extend coverage."
+      ],
+      expect:
+        "Basic coverage is free. Not every service is covered, and since May 1, 2026 some supplemental benefits, like prescriptions, have a small co-payment.",
+      next: "Once your claim is accepted, apply for OHIP.",
+      contacts: [{ label: "Medavie Blue Cross (IFHP coverage)", phone: "1-888-614-1880" }],
+      links: [
+        {
+          label: "Interim Federal Health Program (IRCC)",
+          url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care/interim-federal-health-program/services.html"
+        },
+        {
+          label: "When to apply for coverage",
+          url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care/interim-federal-health-program/apply.html"
+        }
+      ],
+      related: ["svc-uninsured", "svc-health811"],
+      sources: [
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care/interim-federal-health-program/apply.html",
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5568-application-interim-federal-health-program-coverage.html",
+        "https://torontocentralhealthline.ca/printService.aspx?id=169988"
+      ]
+    },
+
+    /* ---------------- Health */
+    "family-doctor": {
+      title: "Find a family doctor or nurse practitioner",
+      level: "provincial",
+      cat: "health",
+      summary:
+        "Health Care Connect searches for a family doctor or nurse practitioner who is accepting new patients near you. People with greater health needs are matched first.",
+      who: "Ontario residents with a valid health card who don't have a family health care provider.",
+      docs: ["Your Ontario health card number", "Your contact information and postal code"],
+      where: "Online, or by phone at 811 (24/7, in many languages).",
+      steps: [
+        "Register online or call 811. You can register yourself or your whole family.",
+        "Answer some questions about your health needs.",
+        "Keep your registration up to date if you move.",
+        "If you used Health Care Connect before, register again by calling 811."
+      ],
+      expect: "It doesn't guarantee a quick match. You can keep seeing your current provider while you wait.",
+      next: "Need advice while you wait? Health811 nurses are available 24/7.",
+      contacts: [{ label: "Health811", phone: "811" }],
+      links: [
+        {
+          label: "Health Care Connect (Ontario.ca)",
+          url: "https://www.ontario.ca/page/find-family-doctor-or-nurse-practitioner"
+        }
+      ],
+      related: ["svc-health811"],
+      sources: ["https://www.ontario.ca/page/family-doctors"]
+    },
+    dental: {
+      title: "Get help paying for dental care (CDCP)",
+      level: "federal",
+      cat: "health",
+      summary:
+        "The Canadian Dental Care Plan helps pay for dental care for people without dental insurance and with family income under $90,000.",
+      who: "Canadian residents for tax purposes who don't have access to dental insurance, have an adjusted family net income under $90,000, and have filed their taxes.",
+      docs: ["Your SIN", "Your address", "Your spouse's or partner's information, if you have one"],
+      where: "Apply through My Service Canada Account, online at Canada.ca, or by phone.",
+      steps: [
+        "File your taxes (and your spouse or partner, if you have one).",
+        "Apply online or call 1-833-537-4342.",
+        "Once you're enrolled, find a dental provider that accepts the plan.",
+        "Renew every year to avoid a gap in coverage."
+      ],
+      expect:
+        "The plan pays its own set fees: 100% if family income is under $70,000, 60% from $70,000 to $79,999, and 40% from $80,000 to $89,999. Your dentist can still charge extra if their fee is higher than the plan's, so ask about costs first. Some services need approval first.",
+      next: "65 or older with low income? The Ontario Seniors Dental Care Program may cover routine care for free.",
+      contacts: [{ label: "CDCP (Service Canada)", phone: "1-833-537-4342" }],
+      links: [
+        {
+          label: "Canadian Dental Care Plan (Canada.ca)",
+          url: "https://www.canada.ca/en/services/benefits/dental/dental-care-plan.html"
+        }
+      ],
+      related: [],
+      sources: [
+        "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/apply.html",
+        "https://www.canada.ca/my-dental-application",
+        "https://www.oda.ca/visiting-the-dentist/government-dental-programs/canadian-dental-care-plan/"
+      ]
+    },
+    prescriptions: {
+      title: "Get help paying for prescriptions",
+      level: "provincial",
+      cat: "health",
+      summary:
+        "Ontario pays for many prescriptions through the Ontario Drug Benefit program, including for young people, seniors, people on social assistance, and households with high drug costs.",
+      who: "Ontario residents with a valid health card in one of the groups below.",
+      docs: ["Your Ontario health card", "Your prescription"],
+      where: "At the pharmacy. The Trillium Drug Program needs an application.",
+      steps: [
+        "Under 25 without a private drug plan: OHIP+ covers most common prescriptions at no charge. Show your health card.",
+        "On Ontario Works or ODSP, 65 or older, or in long-term care: you're covered by the Ontario Drug Benefit.",
+        "65 or older with low income? Apply to the Seniors Co-Payment Program: no $100 deductible and up to $2 per prescription.",
+        "Ages 25 to 64 with high drug costs (around 4% or more of your household's net income): apply to the Trillium Drug Program.",
+        "Check if a medication is covered with Ontario's online coverage checker."
+      ],
+      expect:
+        "Covered drugs must be on the Ontario Drug Benefit list. Some others may be covered through the Exceptional Access Program.",
+      next: "No OHIP? See 'Health care without OHIP'.",
+      contacts: [],
+      links: [
+        { label: "OHIP+ (Ontario.ca)", url: "https://www.ontario.ca/page/learn-about-ohip-plus" },
+        {
+          label: "Seniors Co-Payment Program (Ontario.ca)",
+          url: "https://www.ontario.ca/page/seniors-ontario-drug-benefit-deductible-and-prescription-co-payment"
+        },
+        { label: "Check medication coverage", url: "https://www.ontario.ca/page/check-medication-coverage/" }
+      ],
+      related: [],
+      sources: [
+        "https://ontario.ca/page/learn-about-ohip-plus",
+        "https://www.ontario.ca/ohipplus",
+        "https://ontario.ca/check-medication-coverage/",
+        "https://forms.mgcs.gov.on.ca/dataset/3d092ae0-4efe-4b33-9a58-b935cf2728bf/resource/147dc3fa-0991-4312-aaac-d9523b472ad2/download/3693-87e_guide.pdf"
+      ]
+    },
+
+    /* ---------------- Family */
+    newborn: {
+      title: "Register a new baby and sign up for benefits",
+      level: "provincial",
+      cat: "family",
+      summary:
+        "Ontario's free online 5-in-1 newborn bundle lets you register your baby's birth, apply for a birth certificate and SIN, and sign up for the Canada child benefit, which includes Ontario's child benefits.",
+      who: "Parents of a baby born in Ontario who is under 12 months old and whose birth hasn't been registered yet.",
+      docs: [
+        "Details about the birth, including the baby's weight and the length of the pregnancy",
+        "Information about the parents"
+      ],
+      where: "Online with ServiceOntario. You can also register by mail, but online is faster.",
+      steps: [
+        "Open the 5-in-1 newborn bundle on Ontario.ca.",
+        "Register the birth (free).",
+        "Choose to apply for the birth certificate (fee) and SIN (free).",
+        "Choose 'Canada child benefits' and agree to share your information with the CRA."
+      ],
+      expect: "Birth registration and SIN take about 6 to 8 weeks.",
+      next: "Keep filing your taxes every year to keep getting child benefits.",
+      contacts: [],
+      links: [{ label: "Register a birth (Ontario.ca)", url: "https://www.ontario.ca/page/register-birth-new-baby" }],
+      related: ["svc-ccb"],
+      sources: [
+        "https://www.ontario.ca/newborn",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4476-on/birth-registration-canada-child-benefits.html"
+      ]
+    },
+
+    /* ---------------- Seniors */
+    "oas-gis": {
+      title: "Get Old Age Security and the Guaranteed Income Supplement",
+      level: "federal",
+      cat: "seniors",
+      summary:
+        "Old Age Security (OAS) is a monthly pension from age 65. The Guaranteed Income Supplement (GIS) is an extra tax-free monthly payment for OAS recipients with low income.",
+      who: "People 65 and older who meet residence rules. You can apply even if you never worked or are still working.",
+      docs: ["Your SIN", "Information about where you've lived"],
+      where: "Service Canada.",
+      steps: [
+        "Watch for a letter shortly after your 64th birthday. Many people are enrolled automatically.",
+        "If you don't get a letter, apply online through My Service Canada Account or with the paper form.",
+        "File your taxes every year. If you don't, your GIS payments may stop or be reduced."
+      ],
+      expect: "If Service Canada has enough information, it also tries to enroll you for the GIS automatically.",
+      next: "Low income at 65 or older? See 'Free dental care for seniors'.",
+      contacts: [{ label: "Service Canada (OAS)", phone: "1-800-277-9914" }],
+      links: [
+        { label: "Old Age Security (Canada.ca)", url: "https://www.canada.ca/oas" },
+        {
+          label: "Apply for the GIS",
+          url: "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/apply.html"
+        }
+      ],
+      related: ["svc-seniors-helpline"],
+      sources: [
+        "https://www.canada.ca/oas",
+        "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/apply.html",
+        "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement.html"
+      ]
+    },
+    "seniors-dental": {
+      title: "Free dental care for seniors",
+      level: "provincial",
+      cat: "seniors",
+      summary: "The Ontario Seniors Dental Care Program gives free routine dental care to low-income seniors.",
+      who: "Ontario residents 65 or older with annual net income of $25,480 or less (single) or $42,290 or less combined (couple), as of August 1, 2026, and no other dental benefits except the Canadian Dental Care Plan.",
+      docs: [
+        "Your SIN (used to check your income from your tax return)",
+        "If you don't have a SIN or didn't file taxes, use the guarantor application form"
+      ],
+      where: "Care is provided through public health units and participating community health centres.",
+      steps: [
+        "Apply online at ontario.ca/SeniorsDental or by mail (forms are also at public health units).",
+        "If you apply online, sign and mail the consent form.",
+        "Each person applies separately; a couple sends two applications."
+      ],
+      expect: "Coverage ends on July 31 each year. You'll get a letter about renewing.",
+      next: "Don't qualify? The Canadian Dental Care Plan may help.",
+      contacts: [{ label: "Ontario Seniors Dental Care Program", phone: "1-833-207-4435" }],
+      links: [
+        {
+          label: "Dental care for seniors (Ontario.ca)",
+          url: "https://www.ontario.ca/page/dental-care-low-income-seniors"
+        }
+      ],
+      related: [],
+      sources: [
+        "https://www.ontario.ca/page/dental-care-low-income-seniors",
+        "https://www.ontario.ca/files/2026-07/moh-seniors-dental-en-2026-07-29.pdf",
+        "https://www.ontario.ca/seniorsdental"
+      ]
     }
-    steps.push({ t: "Keep the notice, your lease and receipts together. Save this plan to Your Journey so you can track the dates." });
-    return { title: "What to do about your notice", alert, dates, note: "General information based on Landlord and Tenant Board rules, checked November 25, 2026. It isn't legal advice, and rules have exceptions. Confirm with a legal clinic or the Tenant Hotline.", steps };
-  },
-};
+  });
 
-const jobLoss = {
-  id: "job-loss", title: "I lost my job or my hours", blurb: "Get your pay, apply for EI and plan next steps.", minutes: 2,
-  questions: [
-    { id: "what", q: "What happened?", opts: [["laid", "I was laid off or fired"], ["quit", "I quit"], ["sick", "I can't work because I'm sick or injured"], ["hours", "My hours were cut a lot"]] },
-    { id: "last", type: "date", q: "What was your last day of work?", when: (a) => a.what !== "hours" },
-    { id: "months", q: "How long did you work there?", opts: [["lt3", "Less than 3 months"], ["gte3", "3 months or more"]], when: (a) => a.what === "laid" },
-    { id: "paid", q: "Have you received your final pay?", opts: [["y", "Yes"], ["n", "No"], ["unsure", "Not sure"]], when: (a) => a.what !== "hours" },
-  ],
-  plan(a) {
-    const steps = []; const dates = [];
-    if (isDate(a.last)) {
-      if (a.what !== "sick") dates.push({ label: "Apply for EI by (4 weeks after your last day)", iso: addDays(a.last, 28) });
-      dates.push({ label: "Final pay due by (7 days, or your next payday if later)", iso: addDays(a.last, 7) });
-      dates.push({ label: "Last day to file an employment standards claim (generally 2 years)", iso: addDays(a.last, 730) });
+  /* Tighten the existing N4 guide with the September 21, 2026 changes. */
+  Object.assign(C2.GUIDES["eviction"], {
+    steps: [
+      "Read the termination date on the notice. For N4s given on or after September 21, 2026, it must be at least 7 days after you got the notice (14 days before that, for monthly rent).",
+      "If you agree you owe the amount, pay all of it, plus any rent that has come due since, by the termination date. The notice is void if you pay before the landlord files an application. Keep proof of payment.",
+      "If you can't pay, contact the Toronto Rent Bank right away.",
+      "If you disagree, or the landlord files with the LTB, call the Tenant Hotline or a community legal clinic.",
+      "If the landlord applies, you'll get a Notice of Hearing. Go to the hearing; tenant duty counsel can help.",
+      "For applications filed on or after September 21, 2026: to raise other issues at the hearing (like repairs), you must pay at least half the arrears directly to your landlord, and give a written description of each issue with your evidence, at least 7 days before the hearing."
+    ],
+    contacts: [{ label: "Toronto Rent Bank", phone: "416-397-7368" }, HOTLINE, CLINICS],
+    related: ["svc-rent-bank", "svc-tenant-hotline", "svc-legal-aid", "svc-ltb"],
+    sources: [
+      "https://tribunalsontario.ca/documents/ltb/Brochures/If%20a%20Tenant%20Does%20Not%20Pay%20Rent.html",
+      "https://tribunalsontario.ca/documents/ltb/Interpretation%20Guidelines/11%20-%20Rent%20Arrears.html",
+      "https://www.toronto.ca/community-people/housing-shelter/housing-at-risk"
+    ]
+  });
+  C2.GUIDES["mental-health"].related = Array.from(
+    new Set([...(C2.GUIDES["mental-health"].related || []), "svc-connex"])
+  );
+
+  /* Journey: add the new guides to their areas (existing order kept, new items appended). */
+  const addTopics = {
+    housing: [
+      { g: "landlord-use" },
+      { g: "other-notices" },
+      { g: "rent-increase" },
+      { g: "repairs-heat" },
+      { s: "svc-tenant-hotline" },
+      { nav: "notice" }
+    ],
+    work: [
+      { g: "job-loss" },
+      { g: "ei-sickness" },
+      { g: "work-rights" },
+      { g: "better-jobs" },
+      { g: "osap" },
+      { nav: "job-loss" }
+    ],
+    money: [{ g: "cdb" }, { g: "trillium-benefit" }, { g: "electricity-help" }, { g: "fair-pass" }],
+    newcomer: [{ g: "settlement" }, { g: "ifhp" }, { nav: "newcomer-start" }],
+    health: [{ g: "family-doctor" }, { g: "dental" }, { g: "prescriptions" }, { s: "svc-connex" }, { nav: "no-ohip" }],
+    family: [{ g: "newborn" }],
+    seniors: [{ g: "oas-gis" }, { g: "seniors-dental" }]
+  };
+  for (const area of C2.JOURNEY) {
+    const extra = addTopics[area.id] || [];
+    const key = (tp) => tp.g || tp.s || tp.nav;
+    const have = new Set(area.topics.map(key));
+    for (const tp of extra) if (!have.has(key(tp))) area.topics.push(tp);
+  }
+
+  /* ---------------- Guided tools */
+  const addDays = (iso, n) => {
+    const d = new Date(iso + "T12:00:00");
+    d.setDate(d.getDate() + n);
+    return d.toISOString().slice(0, 10);
+  };
+  const daysBetween = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000);
+  const isDate = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  const CHANGE = "2026-09-21";
+
+  const NOTICE_MIN = {
+    n4: (a) => (isDate(a.given) && a.given < CHANGE ? (a.period === "dw" ? 7 : 14) : 7),
+    n5: (a) => (a.second === "y" ? 14 : 20),
+    n6: (a) => (a.drug === "y" ? 10 : 20),
+    n7: () => 10,
+    n8: (a) => (a.period === "dw" ? 28 : 60),
+    n12: () => 60,
+    n13: () => 120
+  };
+  const FORM_NAMES = { n4: "N4", n5: "N5", n6: "N6", n7: "N7", n8: "N8", n12: "N12", n13: "N13" };
+
+  const notice = {
+    id: "notice",
+    title: "I got a notice from my landlord",
+    blurb: "Find out what your notice means, your key dates and who can help. Not legal advice.",
+    minutes: 3,
+    questions: [
+      {
+        id: "form",
+        q: "What does the top of the notice or letter say?",
+        help: "Look for a form number in the top corner, like N4 or L1.",
+        opts: [
+          ["n4", "N4 – unpaid rent"],
+          ["n5", "N5 – damage, interfering with others or overcrowding"],
+          ["n6", "N6 – illegal act"],
+          ["n7", "N7 – serious damage or safety"],
+          ["n8", "N8 – persistent late rent or other reasons"],
+          ["n12", "N12 – landlord, family or buyer will move in"],
+          ["n13", "N13 – renovations, repairs or demolition"],
+          ["n11", "N11 – agreement to end the tenancy"],
+          ["hearing", "Notice of Hearing or an application (L1, L2) from the LTB"],
+          ["order", "An eviction order from the LTB"],
+          ["sheriff", "A notice from the Sheriff (Court Enforcement Office)"],
+          ["unsure", "I'm not sure"]
+        ]
+      },
+      {
+        id: "given",
+        type: "date",
+        q: "On what date did you get it?",
+        help: "If it came by mail, enter the date it was mailed if you know it.",
+        when: (a) => FORM_NAMES[a.form]
+      },
+      {
+        id: "how",
+        q: "How did you get it?",
+        opts: [
+          ["hand", "Handed to me or left at my door"],
+          ["mail", "By mail"],
+          ["email", "By email"],
+          ["unsure", "Not sure"]
+        ],
+        when: (a) => FORM_NAMES[a.form]
+      },
+      {
+        id: "term",
+        type: "date",
+        q: "What termination date is written on it?",
+        help: "It's on the first page.",
+        when: (a) => FORM_NAMES[a.form]
+      },
+      {
+        id: "period",
+        q: "How often do you pay rent?",
+        opts: [
+          ["m", "Monthly"],
+          ["dw", "Daily or weekly"]
+        ],
+        when: (a) => a.form === "n4" || a.form === "n8"
+      },
+      {
+        id: "pay",
+        q: "Could you pay everything owed by the termination date?",
+        opts: [
+          ["y", "Yes"],
+          ["part", "Part of it"],
+          ["n", "No"],
+          ["dispute", "I don't agree with the amount"]
+        ],
+        when: (a) => a.form === "n4"
+      },
+      {
+        id: "second",
+        q: "Is this the second N5 you've had in 6 months?",
+        opts: [
+          ["n", "No, it's the first"],
+          ["y", "Yes"],
+          ["unsure", "Not sure"]
+        ],
+        when: (a) => a.form === "n5"
+      },
+      {
+        id: "drug",
+        q: "Does the notice say it's about drugs?",
+        opts: [
+          ["y", "Yes"],
+          ["n", "No"]
+        ],
+        when: (a) => a.form === "n6"
+      },
+      { id: "hdate", type: "date", q: "What is the hearing date?", when: (a) => a.form === "hearing" },
+      {
+        id: "rentcase",
+        q: "Is the application about unpaid rent (L1)?",
+        opts: [
+          ["y", "Yes"],
+          ["n", "No"],
+          ["unsure", "Not sure"]
+        ],
+        when: (a) => a.form === "hearing"
+      }
+    ],
+    plan(a) {
+      const steps = [];
+      const dates = [];
+      let alert = "";
+      const f = a.form;
+      const base = {
+        t: "You don't have to move out because of a notice. Only the Landlord and Tenant Board (LTB) can order an eviction, after the landlord applies and a hearing. Only the Sheriff (Court Enforcement Office) can enforce that order. Your landlord can't change your locks or remove you."
+      };
+      if (FORM_NAMES[f]) {
+        steps.push(base);
+        const min = NOTICE_MIN[f](a);
+        if (isDate(a.given)) {
+          const effectiveGiven = a.how === "mail" ? addDays(a.given, 5) : a.given;
+          if (isDate(a.term)) {
+            const gap = daysBetween(effectiveGiven, a.term);
+            dates.push({ label: "Termination date on the notice", iso: a.term });
+            if (gap < min) {
+              alert = `The termination date looks too early. An ${FORM_NAMES[f]} usually needs at least ${min} days${a.how === "mail" ? " (plus 5 days when it's mailed)" : ""}, and yours gives ${gap}. A notice with the wrong date may not be valid. Don't ignore it: tell a legal clinic or the Tenant Hotline.`;
+            }
+          } else {
+            dates.push({
+              label: `Earliest termination date allowed (${min} days${a.how === "mail" ? " + 5 for mail" : ""})`,
+              iso: addDays(effectiveGiven, min)
+            });
+          }
+        } else if (isDate(a.term)) dates.push({ label: "Termination date on the notice", iso: a.term });
+        if (f === "n4") {
+          if (isDate(a.term))
+            dates.push({ label: "Earliest date the landlord can file an application (L1)", iso: addDays(a.term, 1) });
+          if (a.pay === "y")
+            steps.push({
+              t: "Pay everything on the notice, plus any rent that has come due since, before the landlord files an application. The safest deadline is the termination date. This makes the notice void. Get a receipt.",
+              g: "eviction"
+            });
+          else if (a.pay === "dispute")
+            steps.push({
+              t: "You think the amount is wrong. Gather your rent receipts and bank records, and call the Tenant Hotline or a legal clinic now.",
+              s: "svc-tenant-hotline"
+            });
+          else
+            steps.push({
+              t: "Apply to the Toronto Rent Bank right away. It gives grants for rent arrears: 416-397-7368.",
+              s: "svc-rent-bank"
+            });
+          if (a.pay === "part")
+            steps.push({ t: "Paying part doesn't void the notice, but it reduces what you owe. Keep receipts." });
+          steps.push({
+            t: "If the landlord applies, you'll get a Notice of Hearing. For applications filed on or after September 21, 2026, raising other issues at the hearing means paying at least half the arrears to your landlord at least 7 days before it.",
+            g: "eviction"
+          });
+        }
+        if (f === "n5") {
+          if (a.second !== "y" && isDate(a.given))
+            dates.push({ label: "Fix the problem by (7 days to void a first N5)", iso: addDays(a.given, 7) });
+          steps.push({
+            t:
+              a.second === "y"
+                ? "A second N5 within 6 months can't be voided by fixing the problem. Get legal advice now."
+                : "A first N5 can be voided if you fix the problem within 7 days: stop the activity, repair or pay for the damage, or reduce the number of people living there. Keep proof.",
+            g: "other-notices"
+          });
+        }
+        if (f === "n6" || f === "n7")
+          steps.push({
+            t: "This notice can't be voided by fixing the problem. You can tell your side at a hearing. Get legal advice now.",
+            g: "other-notices"
+          });
+        if (f === "n8")
+          steps.push({
+            t: "Since September 21, 2026, 'persistent late payment' means paying more than 7 days late at least 3 times in 6 months. Check your payment records.",
+            g: "other-notices"
+          });
+        if (f === "n12")
+          steps.push({
+            t: "Check compensation: one month's rent (or an acceptable unit) for N12s served before September 21, 2026. For later N12s, none is required if the notice gave at least 120 days. If you find a place sooner, you can leave with 10 days' notice (Form N9).",
+            g: "landlord-use"
+          });
+        if (f === "n13")
+          steps.push({
+            t: "Check compensation (3 months' rent in buildings with 5+ units, 1 month in smaller ones, or an acceptable unit). In Toronto, the landlord must apply for a Rental Renovation Licence within 7 days of giving an N13. Report concerns to 311.",
+            g: "landlord-use"
+          });
+        steps.push({
+          t: "Call the Tenant Hotline for free advice about your rights: 416-921-9494.",
+          s: "svc-tenant-hotline"
+        });
+        steps.push({ t: "Low income? A community legal clinic can give free legal help.", s: "svc-legal-aid" });
+      } else if (f === "n11") {
+        steps.push({
+          t: "An N11 is an agreement, not a notice. You don't have to sign it. If you sign, you're agreeing to move out by the date on it."
+        });
+        steps.push({ t: "Before signing, call the Tenant Hotline or a legal clinic.", s: "svc-tenant-hotline" });
+      } else if (f === "hearing") {
+        if (isDate(a.hdate)) {
+          dates.push({ label: "Your hearing", iso: a.hdate });
+          dates.push({ label: "Send your written issues and evidence by", iso: addDays(a.hdate, -7) });
+        }
+        steps.push({
+          t: "Go to your hearing, even if you've already paid or moved. The notice tells you how it will happen (in person, by video or by phone). If you don't take part, a decision can be made without you."
+        });
+        if (a.rentcase !== "n")
+          steps.push({
+            t: "For rent applications filed on or after September 21, 2026: to raise other issues, pay at least half the arrears directly to your landlord at least 7 days before the hearing and keep a receipt.",
+            g: "eviction"
+          });
+        steps.push({
+          t: "Gather your lease, receipts, messages and photos. Write down what you want the LTB member to know."
+        });
+        steps.push({
+          t: "Call a legal clinic now. Free tenant duty counsel can also advise you on the hearing day.",
+          s: "svc-legal-aid"
+        });
+      } else if (f === "order") {
+        alert = "Act today. Eviction orders have deadlines.";
+        steps.push({
+          t: "Read the order carefully for dates. Some orders for unpaid rent let you keep your home if you pay everything owed by a deadline."
+        });
+        steps.push({ t: "Call a community legal clinic today to ask about your options.", s: "svc-legal-aid" });
+        steps.push({
+          t: "If you might lose your housing, call Central Intake for shelter options: 416-338-4766 (24/7).",
+          g: "shelter"
+        });
+      } else if (f === "sheriff") {
+        alert = "Get help now. A Sheriff's notice means an eviction is scheduled.";
+        steps.push({
+          t: "The Sheriff's notice gives the date the eviction will be enforced. Call a legal clinic immediately.",
+          s: "svc-legal-aid"
+        });
+        steps.push({ t: "Make a plan for your belongings, important documents and medications." });
+        steps.push({ t: "If you need a place to stay, call Central Intake: 416-338-4766 (24/7).", g: "shelter" });
+      } else {
+        steps.push(base);
+        steps.push({ t: "Find the form number in the top corner of the first page, then start this tool again." });
+        steps.push({ t: "Or read it to the Tenant Hotline: 416-921-9494.", s: "svc-tenant-hotline" });
+      }
+      steps.push({
+        t: "Keep the notice, your lease and receipts together. Save this plan to Your Journey so you can track the dates."
+      });
+      return {
+        title: "What to do about your notice",
+        alert,
+        dates,
+        note: "General information based on Landlord and Tenant Board rules, checked November 25, 2026. It isn't legal advice, and rules have exceptions. Confirm with a legal clinic or the Tenant Hotline.",
+        steps
+      };
     }
-    if (a.what === "sick") steps.push({ t: "Ask your doctor or medical practitioner for a medical certificate, and apply for EI sickness benefits as soon as you stop working.", g: "ei-sickness" });
-    else if (a.what === "quit") steps.push({ t: "You can still apply for EI. Service Canada decides if you had a good reason for leaving. Apply within 4 weeks.", g: "ei" });
-    else if (a.what === "hours") steps.push({ t: "Apply for EI. Service Canada decides if you qualify while working fewer hours.", g: "ei" });
-    else steps.push({ t: "Apply for EI now, even before you get your Record of Employment.", g: "ei" });
-    if (a.what !== "hours") steps.push({ t: a.paid === "y" ? "Check your final pay included vacation pay." : "Your final pay, including vacation pay, is due by the later of 7 days after your job ended or your next regular payday.", g: "job-loss" });
-    if (a.months === "gte3") steps.push({ t: "After 3 months or more, your employer usually owes you written notice, termination pay, or a mix. Ask the Employment Standards Information Centre: 1-800-531-5551.", s: "svc-esa-info" });
-    if (a.paid === "n") steps.push({ t: "If your pay doesn't come, you can file a free claim online with the Ministry of Labour.", g: "work-rights" });
-    steps.push({ t: "Get free job search help, and ask about paid retraining (Better Jobs Ontario).", g: "better-jobs" });
-    steps.push({ t: "No income right now? Ontario Works may help with food and housing costs.", g: "ontario-works" });
-    steps.push({ t: "Worried about rent? Contact the Toronto Rent Bank early.", s: "svc-rent-bank" });
-    return { title: "Your plan after losing work", dates, datesNote: "Worked out from your last day of work. Your actual final pay date may be your next regular payday if that comes later.", note: "General information about Ontario and federal rules, checked November 25, 2026. Service Canada and the Ministry of Labour make the decisions.", steps };
-  },
-};
+  };
 
-const noOhip = {
-  id: "no-ohip", title: "I need health care but don't have OHIP", blurb: "Find care you can use now, and how to get coverage.", minutes: 2,
-  questions: [
-    { id: "urgent", q: "Is this an emergency?", opts: [["y", "Yes, it's an emergency"], ["n", "No"]] },
-    { id: "status", q: "Which describes you best?", opts: [["claimant", "Refugee claimant or resettled refugee"], ["waiting", "New to Ontario, waiting for OHIP"], ["lost", "I had OHIP but lost my card"], ["other", "Other or not sure"]], when: (a) => a.urgent === "n" },
-  ],
-  plan(a) {
-    const steps = [];
-    if (a.urgent === "y") return { title: "Get emergency help", alert: "Call 911 or go to the nearest emergency department now.", note: "Emergency care is available even without OHIP. You may be billed later, but don't let that stop you in an emergency.", steps: [{ t: "Call 911 or go to the nearest emergency department." }, { t: "In a mental health crisis, call or text 988, or call 211 for the Toronto Community Crisis Service.", s: "svc-tccs" }] };
-    if (a.status === "claimant") steps.push({ t: "You're likely covered by the Interim Federal Health Program. Bring your RPCD, RPID or IFHP certificate to every appointment.", g: "ifhp" });
-    if (a.status === "lost") steps.push({ t: "Replace your health card at ServiceOntario. Bring original documents.", g: "ohip-replace" });
-    if (a.status === "waiting" || a.status === "other") steps.push({ t: "Apply for OHIP in person at ServiceOntario with 3 original documents.", g: "ohip" });
-    steps.push({ t: "Call Health811 (811) for free nurse advice 24/7. You don't need an OHIP number.", s: "svc-health811" });
-    steps.push({ t: "Staying in a shelter or on the street? Inner City Health Associates doctors and nurses work in Toronto shelters and drop-ins.", s: "svc-icha" });
-    steps.push({ t: "Some community health centres see people without coverage, like Access Alliance's Non-Insured Clinic (by appointment).", s: "svc-uninsured" });
-    steps.push({ t: "Need prescriptions? Ask the clinic about options; see the prescriptions guide once you have OHIP.", g: "prescriptions" });
-    return { title: "Your plan for health care without OHIP", note: "General information, checked November 25, 2026. Clinics set their own eligibility, so call ahead.", steps };
-  },
-};
+  const jobLoss = {
+    id: "job-loss",
+    title: "I lost my job or my hours",
+    blurb: "Get your pay, apply for EI and plan next steps.",
+    minutes: 2,
+    questions: [
+      {
+        id: "what",
+        q: "What happened?",
+        opts: [
+          ["laid", "I was laid off or fired"],
+          ["quit", "I quit"],
+          ["sick", "I can't work because I'm sick or injured"],
+          ["hours", "My hours were cut a lot"]
+        ]
+      },
+      { id: "last", type: "date", q: "What was your last day of work?", when: (a) => a.what !== "hours" },
+      {
+        id: "months",
+        q: "How long did you work there?",
+        opts: [
+          ["lt3", "Less than 3 months"],
+          ["gte3", "3 months or more"]
+        ],
+        when: (a) => a.what === "laid"
+      },
+      {
+        id: "paid",
+        q: "Have you received your final pay?",
+        opts: [
+          ["y", "Yes"],
+          ["n", "No"],
+          ["unsure", "Not sure"]
+        ],
+        when: (a) => a.what !== "hours"
+      }
+    ],
+    plan(a) {
+      const steps = [];
+      const dates = [];
+      if (isDate(a.last)) {
+        if (a.what !== "sick")
+          dates.push({ label: "Apply for EI by (4 weeks after your last day)", iso: addDays(a.last, 28) });
+        dates.push({ label: "Final pay due by (7 days, or your next payday if later)", iso: addDays(a.last, 7) });
+        dates.push({
+          label: "Last day to file an employment standards claim (generally 2 years)",
+          iso: addDays(a.last, 730)
+        });
+      }
+      if (a.what === "sick")
+        steps.push({
+          t: "Ask your doctor or medical practitioner for a medical certificate, and apply for EI sickness benefits as soon as you stop working.",
+          g: "ei-sickness"
+        });
+      else if (a.what === "quit")
+        steps.push({
+          t: "You can still apply for EI. Service Canada decides if you had a good reason for leaving. Apply within 4 weeks.",
+          g: "ei"
+        });
+      else if (a.what === "hours")
+        steps.push({ t: "Apply for EI. Service Canada decides if you qualify while working fewer hours.", g: "ei" });
+      else steps.push({ t: "Apply for EI now, even before you get your Record of Employment.", g: "ei" });
+      if (a.what !== "hours")
+        steps.push({
+          t:
+            a.paid === "y"
+              ? "Check your final pay included vacation pay."
+              : "Your final pay, including vacation pay, is due by the later of 7 days after your job ended or your next regular payday.",
+          g: "job-loss"
+        });
+      if (a.months === "gte3")
+        steps.push({
+          t: "After 3 months or more, your employer usually owes you written notice, termination pay, or a mix. Ask the Employment Standards Information Centre: 1-800-531-5551.",
+          s: "svc-esa-info"
+        });
+      if (a.paid === "n")
+        steps.push({
+          t: "If your pay doesn't come, you can file a free claim online with the Ministry of Labour.",
+          g: "work-rights"
+        });
+      steps.push({
+        t: "Get free job search help, and ask about paid retraining (Better Jobs Ontario).",
+        g: "better-jobs"
+      });
+      steps.push({ t: "No income right now? Ontario Works may help with food and housing costs.", g: "ontario-works" });
+      steps.push({ t: "Worried about rent? Contact the Toronto Rent Bank early.", s: "svc-rent-bank" });
+      return {
+        title: "Your plan after losing work",
+        dates,
+        datesNote:
+          "Worked out from your last day of work. Your actual final pay date may be your next regular payday if that comes later.",
+        note: "General information about Ontario and federal rules, checked November 25, 2026. Service Canada and the Ministry of Labour make the decisions.",
+        steps
+      };
+    }
+  };
 
-const newcomer = {
-  id: "newcomer-start", title: "New to Canada: first steps", blurb: "A checklist of what to do first, based on your status.", minutes: 2,
-  questions: [
-    { id: "status", q: "What is your status in Canada?", opts: [["pr", "Permanent resident"], ["claimant", "Refugee claimant"], ["protected", "Protected person or resettled refugee"], ["temp", "Work or study permit"], ["unsure", "I'm not sure"]] },
-    { id: "kids", q: "Do you have children under 18 living with you?", opts: [["y", "Yes"], ["n", "No"]] },
-  ],
-  plan(a) {
-    const steps = [];
-    steps.push({ t: "Apply for your Social Insurance Number (SIN). You need it to work and to get benefits.", g: "sin" });
-    if (a.status === "claimant") steps.push({ t: "Use your IFHP coverage for health care until you're eligible for OHIP.", g: "ifhp" });
-    else steps.push({ t: "Apply for OHIP at ServiceOntario. Bring 3 original documents.", g: "ohip" });
-    steps.push({ t: "Apply for benefits: newcomers apply with Form RC151 (or RC66 if you have children), then file taxes every year.", g: "benefits-taxes" });
-    if (a.kids === "y") steps.push({ t: "Look into child care and EarlyON programs for your children.", g: "child-care" });
-    if (a.status === "pr" || a.status === "protected") steps.push({ t: "Use free settlement services for help with jobs, language classes and more.", g: "settlement" });
-    else steps.push({ t: "Call 211 to find community services that can help with your status.", s: "svc-211" });
-    steps.push({ t: "Find a family doctor through Health Care Connect once you have OHIP.", g: "family-doctor" });
-    steps.push({ t: "Learn your rights at work.", g: "work-rights" });
-    return { title: "Your first-steps checklist", note: "General information, checked November 25, 2026. What you can access depends on your status; each official page has the details.", steps };
-  },
-};
+  const noOhip = {
+    id: "no-ohip",
+    title: "I need health care but don't have OHIP",
+    blurb: "Find care you can use now, and how to get coverage.",
+    minutes: 2,
+    questions: [
+      {
+        id: "urgent",
+        q: "Is this an emergency?",
+        opts: [
+          ["y", "Yes, it's an emergency"],
+          ["n", "No"]
+        ]
+      },
+      {
+        id: "status",
+        q: "Which describes you best?",
+        opts: [
+          ["claimant", "Refugee claimant or resettled refugee"],
+          ["waiting", "New to Ontario, waiting for OHIP"],
+          ["lost", "I had OHIP but lost my card"],
+          ["other", "Other or not sure"]
+        ],
+        when: (a) => a.urgent === "n"
+      }
+    ],
+    plan(a) {
+      const steps = [];
+      if (a.urgent === "y")
+        return {
+          title: "Get emergency help",
+          alert: "Call 911 or go to the nearest emergency department now.",
+          note: "Emergency care is available even without OHIP. You may be billed later, but don't let that stop you in an emergency.",
+          steps: [
+            { t: "Call 911 or go to the nearest emergency department." },
+            {
+              t: "In a mental health crisis, call or text 988, or call 211 for the Toronto Community Crisis Service.",
+              s: "svc-tccs"
+            }
+          ]
+        };
+      if (a.status === "claimant")
+        steps.push({
+          t: "You're likely covered by the Interim Federal Health Program. Bring your RPCD, RPID or IFHP certificate to every appointment.",
+          g: "ifhp"
+        });
+      if (a.status === "lost")
+        steps.push({ t: "Replace your health card at ServiceOntario. Bring original documents.", g: "ohip-replace" });
+      if (a.status === "waiting" || a.status === "other")
+        steps.push({ t: "Apply for OHIP in person at ServiceOntario with 3 original documents.", g: "ohip" });
+      steps.push({
+        t: "Call Health811 (811) for free nurse advice 24/7. You don't need an OHIP number.",
+        s: "svc-health811"
+      });
+      steps.push({
+        t: "Staying in a shelter or on the street? Inner City Health Associates doctors and nurses work in Toronto shelters and drop-ins.",
+        s: "svc-icha"
+      });
+      steps.push({
+        t: "Some community health centres see people without coverage, like Access Alliance's Non-Insured Clinic (by appointment).",
+        s: "svc-uninsured"
+      });
+      steps.push({
+        t: "Need prescriptions? Ask the clinic about options; see the prescriptions guide once you have OHIP.",
+        g: "prescriptions"
+      });
+      return {
+        title: "Your plan for health care without OHIP",
+        note: "General information, checked November 25, 2026. Clinics set their own eligibility, so call ahead.",
+        steps
+      };
+    }
+  };
 
-const ix = C2.NAVIGATOR.findIndex((n) => n.id === "notice");
-if (ix >= 0) C2.NAVIGATOR[ix] = notice; else C2.NAVIGATOR.push(notice);
-C2.NAVIGATOR.push(jobLoss, noOhip, newcomer);
+  const newcomer = {
+    id: "newcomer-start",
+    title: "New to Canada: first steps",
+    blurb: "A checklist of what to do first, based on your status.",
+    minutes: 2,
+    questions: [
+      {
+        id: "status",
+        q: "What is your status in Canada?",
+        opts: [
+          ["pr", "Permanent resident"],
+          ["claimant", "Refugee claimant"],
+          ["protected", "Protected person or resettled refugee"],
+          ["temp", "Work or study permit"],
+          ["unsure", "I'm not sure"]
+        ]
+      },
+      {
+        id: "kids",
+        q: "Do you have children under 18 living with you?",
+        opts: [
+          ["y", "Yes"],
+          ["n", "No"]
+        ]
+      }
+    ],
+    plan(a) {
+      const steps = [];
+      steps.push({
+        t: "Apply for your Social Insurance Number (SIN). You need it to work and to get benefits.",
+        g: "sin"
+      });
+      if (a.status === "claimant")
+        steps.push({ t: "Use your IFHP coverage for health care until you're eligible for OHIP.", g: "ifhp" });
+      else steps.push({ t: "Apply for OHIP at ServiceOntario. Bring 3 original documents.", g: "ohip" });
+      steps.push({
+        t: "Apply for benefits: newcomers apply with Form RC151 (or RC66 if you have children), then file taxes every year.",
+        g: "benefits-taxes"
+      });
+      if (a.kids === "y")
+        steps.push({ t: "Look into child care and EarlyON programs for your children.", g: "child-care" });
+      if (a.status === "pr" || a.status === "protected")
+        steps.push({
+          t: "Use free settlement services for help with jobs, language classes and more.",
+          g: "settlement"
+        });
+      else steps.push({ t: "Call 211 to find community services that can help with your status.", s: "svc-211" });
+      steps.push({ t: "Find a family doctor through Health Care Connect once you have OHIP.", g: "family-doctor" });
+      steps.push({ t: "Learn your rights at work.", g: "work-rights" });
+      return {
+        title: "Your first-steps checklist",
+        note: "General information, checked November 25, 2026. What you can access depends on your status; each official page has the details.",
+        steps
+      };
+    }
+  };
+
+  const ix = C2.NAVIGATOR.findIndex((n) => n.id === "notice");
+  if (ix >= 0) C2.NAVIGATOR[ix] = notice;
+  else C2.NAVIGATOR.push(notice);
+  C2.NAVIGATOR.push(jobLoss, noOhip, newcomer);
 })();
 
 /* ================================================================== Phase 2b: school, child care and learning (checked 2026-11-25) */
 (() => {
-const C3 = window.BETWEEN_CONTENT;
-const TDSB = { label: "TDSB (general enquiries)", phone: "416-397-3000" };
-const TCDSB = { label: "TCDSB Admissions", phone: "416-397-6900" };
-const CHILDREN = { label: "Toronto Children's Services", phone: "416-338-8888" };
-const DOCS_LIST = "Proof of age (for example a birth certificate, passport, citizenship card or certificate, PR card or confirmation of PR, or refugee claimant papers); 2 current proofs of address; your child's immunization record; proof of arrival date if your child was born outside Canada; custody papers if they apply";
+  const C3 = window.BETWEEN_CONTENT;
+  const TDSB = { label: "TDSB (general enquiries)", phone: "416-397-3000" };
+  const TCDSB = { label: "TCDSB Admissions", phone: "416-397-6900" };
+  const CHILDREN = { label: "Toronto Children's Services", phone: "416-338-8888" };
+  const DOCS_LIST =
+    "Proof of age (for example a birth certificate, passport, citizenship card or certificate, PR card or confirmation of PR, or refugee claimant papers); 2 current proofs of address; your child's immunization record; proof of arrival date if your child was born outside Canada; custody papers if they apply";
 
-Object.assign(C3.GUIDES, {
-  /* ---------------- School registration and enrolment */
-  "school-public": {
-    title: "Register your child for public school (TDSB)", level: "city", cat: "school",
-    summary: "Every child who lives in Toronto can attend a Toronto District School Board school. Your child's school is set by your home address.",
-    who: "Children who live in Toronto. Only a parent or legal guardian can register a child.",
-    docs: [DOCS_LIST, "Only originals or the documents the school asks for; missing documents delay registration"],
-    where: "Start online at tdsb.on.ca, then visit the school to show your documents. You can also register in person at the school.",
-    steps: [
-      "Find your designated school by address with TDSB's Find Your School tool.",
-      "Gather the documents listed here.",
-      "Complete the online registration (or contact the school). Registration is free for residents.",
-      "Book a time with the school office to show your documents. Registration is finished once they're checked.",
-      "If your child was born outside Canada, see 'Register a child who is new to Canada'.",
-    ],
-    expect: "The school confirms your child's start date and class. School is required from age 6; kindergarten is optional but most children attend.",
-    next: "Want a school that isn't your designated one? See 'Choose or change schools'.",
-    contacts: [TDSB],
-    links: [{ label: "TDSB registration", url: "https://www.tdsb.on.ca/Find-your/School/Registration" }, { label: "Find Your School (TDSB)", url: "https://www.tdsb.on.ca/Find-your/School" }],
-    related: ["school-documents", "school-catchment"],
-    sources: ["https://www.tdsb.on.ca/Registration", "https://www.tdsb.on.ca/Find-your/School/Registration", "https://schoolweb.tdsb.on.ca/davidlewis/Register-For-School", "https://settlement.org/ontario/education/elementary-and-secondary-school/enrol-your-child-in-school/how-do-i-enrol-my-child-in-school"],
-  },
-  "school-catholic": {
-    title: "Register your child for Catholic school (TCDSB)", level: "city", cat: "school",
-    summary: "The Toronto Catholic District School Board runs publicly funded Catholic elementary and secondary schools. Catholic high schools in Toronto are open to all students; elementary admission follows the board's admission policy.",
-    who: "Elementary: usually children who are baptized Roman Catholic or have a Catholic parent; the board's policy sets exceptions. Secondary: open to students who live in Toronto, Catholic or not. TCDSB admits students regardless of their parents' immigration status.",
-    docs: [DOCS_LIST, "For elementary: a Roman Catholic baptismal certificate for your child or a parent, if you have one"],
-    where: "Apply online through TCDSB; the school then contacts you to check documents.",
-    steps: [
-      "Find your local Catholic school with TCDSB's school locator.",
-      "Complete TCDSB's online application for elementary or secondary school.",
-      "Bring your documents to the school when it contacts you.",
-      "Not baptized Catholic? Ask TCDSB Admissions how its policy applies to your child before applying to elementary school.",
-      "Newcomer students aged 14 to 20 start at TCDSB's Orientation Centre for high school registration.",
-    ],
-    expect: "Non-Catholic secondary students are expected to respect the Catholic character of the school.",
-    next: "Prefer a public school? See 'Register your child for public school (TDSB)'.",
-    contacts: [TCDSB],
-    links: [{ label: "TCDSB elementary registration", url: "https://tcdsb.org/page/elementary-school-registration" }, { label: "TCDSB secondary registration", url: "https://www.tcdsb.org/page/secondary-school-registration" }],
-    related: ["school-documents"],
-    sources: ["https://tcdsb.org/page/elementary-school-registration", "https://www.tcdsb.org/page/secondary-school-registration"],
-  },
-  "school-french": {
-    title: "French-language school or French Immersion", level: "provincial", cat: "school",
-    summary: "There are two different options. French-language schools teach everything in French and are run by French boards. French Immersion is a program at English boards like the TDSB.",
-    who: "French-language schools: children of parents who hold French-language education rights under section 23 of the Charter are admitted automatically; other families can apply through an admission committee. French Immersion: open to students in the board's area, by application.",
-    docs: ["Registration documents for the board you choose", "For a French-language school: information about your own language rights, if you hold them"],
-    where: "In Toronto: Conseil scolaire Viamonde (public French-language) and Conseil scolaire catholique MonAvenir (Catholic French-language). French Immersion: apply through the TDSB or TCDSB.",
-    steps: [
-      "Decide which option fits your family: a French-language school or a French Immersion program at an English board.",
-      "French-language school: contact the board. A parent is usually a rights-holder if they're a Canadian citizen and meet a condition such as French being their first language or having received French-language schooling in Canada. Others can ask about the admission committee.",
-      "TDSB Early French Immersion starts in Junior Kindergarten. Applications for September 2027 (children born in 2023) close November 27, 2026 at 4 p.m. Applications after that, until May 31, 2027, go on a late waitlist.",
-      "TDSB Middle French Immersion starts in Grade 4, with applications in January.",
-    ],
-    expect: "Placements in TDSB French Immersion are based on your home address before the deadline, not on child care location.",
-    next: "Viamonde can also be reached toll-free at 1-877-342-3683.",
-    contacts: [{ label: "Conseil scolaire Viamonde", phone: "1-877-342-3683" }],
-    links: [{ label: "Viamonde: school registration (English)", url: "https://csviamonde.ca/english/school-registration" }, { label: "TDSB Early French Immersion", url: "https://www.tdsb.on.ca/EFI" }, { label: "Ontario: French-language education and admission", url: "https://www.ontario.ca/page/french-language-education" }],
-    related: ["kindergarten"],
-    sources: ["https://www.tdsb.on.ca/Elementary-School/School-Choices/French-Programs/Application-Early-French-Immersion", "https://www.tdsb.on.ca/EarlyYears/KindergartenMonth", "https://www.ontario.ca/fr/document/les-ecoles-de-lontario-de-la-maternelle-et-du-jardin-denfants-la-12e-annee/admission-dans-conseils-scolaires-et-renseignements", "https://csviamonde.ca/english/school-registration"],
-  },
-  "kindergarten": {
-    title: "Register for Junior or Senior Kindergarten", level: "city", cat: "school",
-    summary: "Ontario offers free, full-day kindergarten. Children can start Junior Kindergarten (JK) in September of the year they turn 4, and Senior Kindergarten (SK) the year they turn 5.",
-    who: "JK: children who will be 4 by December 31 of the school year. SK: children who will be 5 by December 31. Kindergarten is optional.",
-    docs: [DOCS_LIST],
-    where: "Your designated school (TDSB, TCDSB or a French-language board).",
-    steps: [
-      "Check your designated school by address.",
-      "TDSB English kindergarten registration opens in January for the following September. Register online or at the school, then visit the school to check documents.",
-      "Want Early French Immersion at the TDSB? Apply in November of the year before JK. For September 2027, the deadline is November 27, 2026 at 4 p.m.",
-      "Need care before and after school? Ask about the school's before- and after-school program when you register.",
-    ],
-    expect: "TDSB kindergarten classes are taught all day by a teacher and an early childhood educator.",
-    next: "See 'Before- and after-school programs' and 'Get help paying for child care'.",
-    contacts: [TDSB, TCDSB],
-    links: [{ label: "TDSB Kindergarten", url: "https://www.tdsb.on.ca/kindergarten" }, { label: "TDSB Kindergarten FAQ", url: "https://www.tdsb.on.ca/EarlyYears/Kindergarten/Frequently-Asked-Questions" }],
-    related: ["school-documents", "school-french", "before-after-school"],
-    sources: ["https://www.tdsb.on.ca/EarlyYears/Kindergarten/Frequently-Asked-Questions", "https://www.tdsb.on.ca/EarlyYears/KindergartenMonth", "https://www.tdsb.on.ca/earlyyears/kindergarten", "https://schoolweb.tdsb.on.ca/fairbank/Full-Day-Kindergarten-Registration"],
-  },
-  "school-newcomer": {
-    title: "Register a child who is new to Canada", level: "provincial", cat: "school",
-    summary: "In Ontario, every child has the right to go to school, whatever their or their parents' immigration status. If you arrive after the school year starts, your child can start right away.",
-    who: "Children under 18 living in Ontario. Children of refugee claimants and protected persons don't need a study permit. Some students, such as those on a study permit or visiting temporarily, may be charged international fees.",
-    docs: [DOCS_LIST, "Your immigration or status documents, if you have them; the school can't refuse a child only because of immigration status"],
-    where: "At the TDSB, permanent residents and refugee claimants can register directly at the school. Parents on study permits go first to the TDSB International Programs and Admissions Office, 5050 Yonge Street, for an admission letter.",
-    steps: [
-      "Find your designated school by address.",
-      "Gather the documents you have. Bring your child's vaccination records from your home country; Toronto Public Health accepts and translates foreign immunization records.",
-      "Register at the school (or at the International Programs and Admissions Office if you're on a study permit).",
-      "For TCDSB high school, newcomer students aged 14 to 20 start at the TCDSB Orientation Centre.",
-      "Ask the school about English language support and newcomer welcome services.",
-    ],
-    expect: "Section 49.1 of Ontario's Education Act says a child who is otherwise entitled to attend school can't be refused because the child or parent is in Canada without legal status.",
-    next: "Also see 'Get free newcomer settlement services'.",
-    contacts: [TDSB, TCDSB],
-    links: [{ label: "Education Act s. 49.1: Ontario policy memo 136", url: "https://ontario.ca/document/education-ontario-policy-and-program-direction/policyprogram-memorandum-136" }, { label: "Steps to Justice: school and immigration status", url: "https://stepstojustice.ca/steps/education/3-understand-attendance-rules-related-immigration/" }],
-    related: ["school-documents", "settlement"],
-    sources: ["https://ontario.ca/document/education-ontario-policy-and-program-direction/policyprogram-memorandum-136", "https://stepstojustice.ca/steps/education/3-understand-attendance-rules-related-immigration/", "https://settlement.org/ontario/education/elementary-and-secondary-school/enrol-your-child-in-school/how-do-i-enrol-my-child-in-school", "https://www.tdsb.on.ca/Registration", "https://schoolweb.tdsb.on.ca/ogden/Gr-1-6-Registration", "https://www.tcdsb.org/page/secondary-school-registration"],
-  },
-  "school-catchment": {
-    title: "Understand school catchment areas", level: "city", cat: "school",
-    summary: "Your home address decides your designated (catchment) school. Your child has a right to attend that school.",
-    who: "Families in Toronto choosing a school.",
-    docs: ["Your home address"],
-    where: "TDSB 'Find Your School' and the TCDSB school locator.",
-    steps: [
-      "Enter your address in TDSB's Find Your School (or TCDSB's locator) to see your designated schools.",
-      "If you want a different school, it must have space. Each TDSB school has an out-of-area status for the year, such as Closed or Limited.",
-      "Placement in programs like French Immersion is based on your home address on record before the deadline.",
-      "If you move, your designated school may change. Tell your current school as soon as possible.",
-    ],
-    expect: "The TDSB doesn't provide transportation for students attending a school outside their area.",
-    next: "See 'Choose or change schools'.",
-    contacts: [TDSB],
-    links: [{ label: "Find Your School (TDSB)", url: "https://www.tdsb.on.ca/Find-your/School" }, { label: "TDSB out-of-area admissions", url: "https://tdsb.on.ca/Find-your/School/Optional-Attendance" }],
-    related: ["school-transfer", "school-public"],
-    sources: ["https://tdsb.on.ca/Find-your/School/Optional-Attendance", "https://www.tdsb.on.ca/Elementary-School/School-Choices/French-Programs/Application-Middle-French-Immersion", "https://schoolweb.tdsb.on.ca/rolphroad/Registration/Registration-Gr-1-6"],
-  },
-  "school-documents": {
-    title: "Documents you need to register for school", level: "city", cat: "school",
-    summary: "Toronto school boards ask for the same main documents: proof of your child's age, proof of your address, an immunization record, and proof of arrival if your child was born outside Canada.",
-    who: "Parents and legal guardians registering a child.",
-    docs: [
-      "Proof of age: birth certificate, passport, Canadian citizenship card or certificate, baptismal record, PR card or confirmation of PR, or refugee claimant papers",
-      "Proof of address: 2 current documents in the parent's or guardian's name, such as a lease or rental agreement, utility bill, home internet or phone bill, insurance policy, mortgage statement or property tax bill. Letters from a government agency or legal clinic may count as a second proof.",
-      "Not accepted as proof of address at the TDSB: driver's licence, health card, credit card statement or cell phone bill",
-      "Immunization record (the card listing your child's vaccines)",
-      "Proof of date of arrival, if your child was born outside Canada",
-      "Custody or guardianship papers, if they apply",
-    ],
-    where: "Bring them to the school when you register.",
-    steps: ["Collect the documents before your appointment.", "Missing something? Tell the school; they'll explain what to do. Missing documents can delay registration.", "Report your child's vaccines to Toronto Public Health online, or give them to the school."],
-    expect: "Lost a birth certificate? See 'Get or replace an Ontario birth certificate'.",
-    next: "Ready? See 'Register your child for public school (TDSB)'.",
-    contacts: [TDSB],
-    links: [{ label: "TDSB required documents", url: "https://www.tdsb.on.ca/Find-your/School/Registration" }],
-    related: ["school-public", "school-catholic", "birth-cert"],
-    sources: ["https://schoolweb.tdsb.on.ca/davidlewis/Register-For-School", "https://schoolweb.tdsb.on.ca/williammiller/Registration-for-New-Students", "https://schoolweb.tdsb.on.ca/elkhorn/Registration-for-New-Students", "https://schoolweb.tdsb.on.ca/ogden/Gr-1-6-Registration"],
-  },
-  "school-transfer": {
-    title: "Choose or change schools", level: "city", cat: "school",
-    summary: "To attend a TDSB school outside your designated area, apply through Out-of-Area Admissions each January. If you move, register at your new designated school.",
-    who: "Families who want a different school, or who are moving.",
-    docs: ["Registration documents for the new school"],
-    where: "TDSB Out-of-Area Admissions (online), or the school you're moving to.",
-    steps: [
-      "Moving within Toronto? Contact your new designated school to register, and tell your current school.",
-      "TDSB elementary out-of-area applications for September 2027: January 4 to January 22, 2027 at 4 p.m. Secondary uses the same window.",
-      "Check the school's out-of-area status; admission depends on space.",
-      "Results come by email; accept offers online by the deadline.",
-      "Already a TDSB student changing schools? Contact the school instead of using online registration.",
-    ],
-    expect: "The TDSB doesn't provide transportation for out-of-area students.",
-    next: "Specialized programs (like arts programs) have their own application, through the TDSB Central Program Admissions Office.",
-    contacts: [TDSB],
-    links: [{ label: "TDSB elementary out-of-area admissions", url: "https://www.tdsb.on.ca/Find-your/School/Out-of-Area-Admissions/Elementary" }, { label: "TDSB secondary out-of-area admissions", url: "https://www.tdsb.on.ca/Find-your/School/Out-of-Area-Admissions/Secondary" }],
-    related: ["school-catchment"],
-    sources: ["https://www.tdsb.on.ca/Find-your/School/Out-of-Area-Admissions/Elementary", "https://www.tdsb.on.ca/High-School/Going-to-High-School/Secondary-Schools-Without-a-Boundary", "https://tdsb.on.ca/Find-your/School/Optional-Attendance", "https://www.tdsb.on.ca/CPAO"],
-  },
+  Object.assign(C3.GUIDES, {
+    /* ---------------- School registration and enrolment */
+    "school-public": {
+      title: "Register your child for public school (TDSB)",
+      level: "city",
+      cat: "school",
+      summary:
+        "Every child who lives in Toronto can attend a Toronto District School Board school. Your child's school is set by your home address.",
+      who: "Children who live in Toronto. Only a parent or legal guardian can register a child.",
+      docs: [DOCS_LIST, "Only originals or the documents the school asks for; missing documents delay registration"],
+      where:
+        "Start online at tdsb.on.ca, then visit the school to show your documents. You can also register in person at the school.",
+      steps: [
+        "Find your designated school by address with TDSB's Find Your School tool.",
+        "Gather the documents listed here.",
+        "Complete the online registration (or contact the school). Registration is free for residents.",
+        "Book a time with the school office to show your documents. Registration is finished once they're checked.",
+        "If your child was born outside Canada, see 'Register a child who is new to Canada'."
+      ],
+      expect:
+        "The school confirms your child's start date and class. School is required from age 6; kindergarten is optional but most children attend.",
+      next: "Want a school that isn't your designated one? See 'Choose or change schools'.",
+      contacts: [TDSB],
+      links: [
+        { label: "TDSB registration", url: "https://www.tdsb.on.ca/Find-your/School/Registration" },
+        { label: "Find Your School (TDSB)", url: "https://www.tdsb.on.ca/Find-your/School" }
+      ],
+      related: ["school-documents", "school-catchment"],
+      sources: [
+        "https://www.tdsb.on.ca/Registration",
+        "https://www.tdsb.on.ca/Find-your/School/Registration",
+        "https://schoolweb.tdsb.on.ca/davidlewis/Register-For-School",
+        "https://settlement.org/ontario/education/elementary-and-secondary-school/enrol-your-child-in-school/how-do-i-enrol-my-child-in-school"
+      ]
+    },
+    "school-catholic": {
+      title: "Register your child for Catholic school (TCDSB)",
+      level: "city",
+      cat: "school",
+      summary:
+        "The Toronto Catholic District School Board runs publicly funded Catholic elementary and secondary schools. Catholic high schools in Toronto are open to all students; elementary admission follows the board's admission policy.",
+      who: "Elementary: usually children who are baptized Roman Catholic or have a Catholic parent; the board's policy sets exceptions. Secondary: open to students who live in Toronto, Catholic or not. TCDSB admits students regardless of their parents' immigration status.",
+      docs: [
+        DOCS_LIST,
+        "For elementary: a Roman Catholic baptismal certificate for your child or a parent, if you have one"
+      ],
+      where: "Apply online through TCDSB; the school then contacts you to check documents.",
+      steps: [
+        "Find your local Catholic school with TCDSB's school locator.",
+        "Complete TCDSB's online application for elementary or secondary school.",
+        "Bring your documents to the school when it contacts you.",
+        "Not baptized Catholic? Ask TCDSB Admissions how its policy applies to your child before applying to elementary school.",
+        "Newcomer students aged 14 to 20 start at TCDSB's Orientation Centre for high school registration."
+      ],
+      expect: "Non-Catholic secondary students are expected to respect the Catholic character of the school.",
+      next: "Prefer a public school? See 'Register your child for public school (TDSB)'.",
+      contacts: [TCDSB],
+      links: [
+        { label: "TCDSB elementary registration", url: "https://tcdsb.org/page/elementary-school-registration" },
+        { label: "TCDSB secondary registration", url: "https://www.tcdsb.org/page/secondary-school-registration" }
+      ],
+      related: ["school-documents"],
+      sources: [
+        "https://tcdsb.org/page/elementary-school-registration",
+        "https://www.tcdsb.org/page/secondary-school-registration"
+      ]
+    },
+    "school-french": {
+      title: "French-language school or French Immersion",
+      level: "provincial",
+      cat: "school",
+      summary:
+        "There are two different options. French-language schools teach everything in French and are run by French boards. French Immersion is a program at English boards like the TDSB.",
+      who: "French-language schools: children of parents who hold French-language education rights under section 23 of the Charter are admitted automatically; other families can apply through an admission committee. French Immersion: open to students in the board's area, by application.",
+      docs: [
+        "Registration documents for the board you choose",
+        "For a French-language school: information about your own language rights, if you hold them"
+      ],
+      where:
+        "In Toronto: Conseil scolaire Viamonde (public French-language) and Conseil scolaire catholique MonAvenir (Catholic French-language). French Immersion: apply through the TDSB or TCDSB.",
+      steps: [
+        "Decide which option fits your family: a French-language school or a French Immersion program at an English board.",
+        "French-language school: contact the board. A parent is usually a rights-holder if they're a Canadian citizen and meet a condition such as French being their first language or having received French-language schooling in Canada. Others can ask about the admission committee.",
+        "TDSB Early French Immersion starts in Junior Kindergarten. Applications for September 2027 (children born in 2023) close November 27, 2026 at 4 p.m. Applications after that, until May 31, 2027, go on a late waitlist.",
+        "TDSB Middle French Immersion starts in Grade 4, with applications in January."
+      ],
+      expect:
+        "Placements in TDSB French Immersion are based on your home address before the deadline, not on child care location.",
+      next: "Viamonde can also be reached toll-free at 1-877-342-3683.",
+      contacts: [{ label: "Conseil scolaire Viamonde", phone: "1-877-342-3683" }],
+      links: [
+        { label: "Viamonde: school registration (English)", url: "https://csviamonde.ca/english/school-registration" },
+        { label: "TDSB Early French Immersion", url: "https://www.tdsb.on.ca/EFI" },
+        {
+          label: "Ontario: French-language education and admission",
+          url: "https://www.ontario.ca/page/french-language-education"
+        }
+      ],
+      related: ["kindergarten"],
+      sources: [
+        "https://www.tdsb.on.ca/Elementary-School/School-Choices/French-Programs/Application-Early-French-Immersion",
+        "https://www.tdsb.on.ca/EarlyYears/KindergartenMonth",
+        "https://www.ontario.ca/fr/document/les-ecoles-de-lontario-de-la-maternelle-et-du-jardin-denfants-la-12e-annee/admission-dans-conseils-scolaires-et-renseignements",
+        "https://csviamonde.ca/english/school-registration"
+      ]
+    },
+    kindergarten: {
+      title: "Register for Junior or Senior Kindergarten",
+      level: "city",
+      cat: "school",
+      summary:
+        "Ontario offers free, full-day kindergarten. Children can start Junior Kindergarten (JK) in September of the year they turn 4, and Senior Kindergarten (SK) the year they turn 5.",
+      who: "JK: children who will be 4 by December 31 of the school year. SK: children who will be 5 by December 31. Kindergarten is optional.",
+      docs: [DOCS_LIST],
+      where: "Your designated school (TDSB, TCDSB or a French-language board).",
+      steps: [
+        "Check your designated school by address.",
+        "TDSB English kindergarten registration opens in January for the following September. Register online or at the school, then visit the school to check documents.",
+        "Want Early French Immersion at the TDSB? Apply in November of the year before JK. For September 2027, the deadline is November 27, 2026 at 4 p.m.",
+        "Need care before and after school? Ask about the school's before- and after-school program when you register."
+      ],
+      expect: "TDSB kindergarten classes are taught all day by a teacher and an early childhood educator.",
+      next: "See 'Before- and after-school programs' and 'Get help paying for child care'.",
+      contacts: [TDSB, TCDSB],
+      links: [
+        { label: "TDSB Kindergarten", url: "https://www.tdsb.on.ca/kindergarten" },
+        {
+          label: "TDSB Kindergarten FAQ",
+          url: "https://www.tdsb.on.ca/EarlyYears/Kindergarten/Frequently-Asked-Questions"
+        }
+      ],
+      related: ["school-documents", "school-french", "before-after-school"],
+      sources: [
+        "https://www.tdsb.on.ca/EarlyYears/Kindergarten/Frequently-Asked-Questions",
+        "https://www.tdsb.on.ca/EarlyYears/KindergartenMonth",
+        "https://www.tdsb.on.ca/earlyyears/kindergarten",
+        "https://schoolweb.tdsb.on.ca/fairbank/Full-Day-Kindergarten-Registration"
+      ]
+    },
+    "school-newcomer": {
+      title: "Register a child who is new to Canada",
+      level: "provincial",
+      cat: "school",
+      summary:
+        "In Ontario, every child has the right to go to school, whatever their or their parents' immigration status. If you arrive after the school year starts, your child can start right away.",
+      who: "Children under 18 living in Ontario. Children of refugee claimants and protected persons don't need a study permit. Some students, such as those on a study permit or visiting temporarily, may be charged international fees.",
+      docs: [
+        DOCS_LIST,
+        "Your immigration or status documents, if you have them; the school can't refuse a child only because of immigration status"
+      ],
+      where:
+        "At the TDSB, permanent residents and refugee claimants can register directly at the school. Parents on study permits go first to the TDSB International Programs and Admissions Office, 5050 Yonge Street, for an admission letter.",
+      steps: [
+        "Find your designated school by address.",
+        "Gather the documents you have. Bring your child's vaccination records from your home country; Toronto Public Health accepts and translates foreign immunization records.",
+        "Register at the school (or at the International Programs and Admissions Office if you're on a study permit).",
+        "For TCDSB high school, newcomer students aged 14 to 20 start at the TCDSB Orientation Centre.",
+        "Ask the school about English language support and newcomer welcome services."
+      ],
+      expect:
+        "Section 49.1 of Ontario's Education Act says a child who is otherwise entitled to attend school can't be refused because the child or parent is in Canada without legal status.",
+      next: "Also see 'Get free newcomer settlement services'.",
+      contacts: [TDSB, TCDSB],
+      links: [
+        {
+          label: "Education Act s. 49.1: Ontario policy memo 136",
+          url: "https://ontario.ca/document/education-ontario-policy-and-program-direction/policyprogram-memorandum-136"
+        },
+        {
+          label: "Steps to Justice: school and immigration status",
+          url: "https://stepstojustice.ca/steps/education/3-understand-attendance-rules-related-immigration/"
+        }
+      ],
+      related: ["school-documents", "settlement"],
+      sources: [
+        "https://ontario.ca/document/education-ontario-policy-and-program-direction/policyprogram-memorandum-136",
+        "https://stepstojustice.ca/steps/education/3-understand-attendance-rules-related-immigration/",
+        "https://settlement.org/ontario/education/elementary-and-secondary-school/enrol-your-child-in-school/how-do-i-enrol-my-child-in-school",
+        "https://www.tdsb.on.ca/Registration",
+        "https://schoolweb.tdsb.on.ca/ogden/Gr-1-6-Registration",
+        "https://www.tcdsb.org/page/secondary-school-registration"
+      ]
+    },
+    "school-catchment": {
+      title: "Understand school catchment areas",
+      level: "city",
+      cat: "school",
+      summary:
+        "Your home address decides your designated (catchment) school. Your child has a right to attend that school.",
+      who: "Families in Toronto choosing a school.",
+      docs: ["Your home address"],
+      where: "TDSB 'Find Your School' and the TCDSB school locator.",
+      steps: [
+        "Enter your address in TDSB's Find Your School (or TCDSB's locator) to see your designated schools.",
+        "If you want a different school, it must have space. Each TDSB school has an out-of-area status for the year, such as Closed or Limited.",
+        "Placement in programs like French Immersion is based on your home address on record before the deadline.",
+        "If you move, your designated school may change. Tell your current school as soon as possible."
+      ],
+      expect: "The TDSB doesn't provide transportation for students attending a school outside their area.",
+      next: "See 'Choose or change schools'.",
+      contacts: [TDSB],
+      links: [
+        { label: "Find Your School (TDSB)", url: "https://www.tdsb.on.ca/Find-your/School" },
+        { label: "TDSB out-of-area admissions", url: "https://tdsb.on.ca/Find-your/School/Optional-Attendance" }
+      ],
+      related: ["school-transfer", "school-public"],
+      sources: [
+        "https://tdsb.on.ca/Find-your/School/Optional-Attendance",
+        "https://www.tdsb.on.ca/Elementary-School/School-Choices/French-Programs/Application-Middle-French-Immersion",
+        "https://schoolweb.tdsb.on.ca/rolphroad/Registration/Registration-Gr-1-6"
+      ]
+    },
+    "school-documents": {
+      title: "Documents you need to register for school",
+      level: "city",
+      cat: "school",
+      summary:
+        "Toronto school boards ask for the same main documents: proof of your child's age, proof of your address, an immunization record, and proof of arrival if your child was born outside Canada.",
+      who: "Parents and legal guardians registering a child.",
+      docs: [
+        "Proof of age: birth certificate, passport, Canadian citizenship card or certificate, baptismal record, PR card or confirmation of PR, or refugee claimant papers",
+        "Proof of address: 2 current documents in the parent's or guardian's name, such as a lease or rental agreement, utility bill, home internet or phone bill, insurance policy, mortgage statement or property tax bill. Letters from a government agency or legal clinic may count as a second proof.",
+        "Not accepted as proof of address at the TDSB: driver's licence, health card, credit card statement or cell phone bill",
+        "Immunization record (the card listing your child's vaccines)",
+        "Proof of date of arrival, if your child was born outside Canada",
+        "Custody or guardianship papers, if they apply"
+      ],
+      where: "Bring them to the school when you register.",
+      steps: [
+        "Collect the documents before your appointment.",
+        "Missing something? Tell the school; they'll explain what to do. Missing documents can delay registration.",
+        "Report your child's vaccines to Toronto Public Health online, or give them to the school."
+      ],
+      expect: "Lost a birth certificate? See 'Get or replace an Ontario birth certificate'.",
+      next: "Ready? See 'Register your child for public school (TDSB)'.",
+      contacts: [TDSB],
+      links: [{ label: "TDSB required documents", url: "https://www.tdsb.on.ca/Find-your/School/Registration" }],
+      related: ["school-public", "school-catholic", "birth-cert"],
+      sources: [
+        "https://schoolweb.tdsb.on.ca/davidlewis/Register-For-School",
+        "https://schoolweb.tdsb.on.ca/williammiller/Registration-for-New-Students",
+        "https://schoolweb.tdsb.on.ca/elkhorn/Registration-for-New-Students",
+        "https://schoolweb.tdsb.on.ca/ogden/Gr-1-6-Registration"
+      ]
+    },
+    "school-transfer": {
+      title: "Choose or change schools",
+      level: "city",
+      cat: "school",
+      summary:
+        "To attend a TDSB school outside your designated area, apply through Out-of-Area Admissions each January. If you move, register at your new designated school.",
+      who: "Families who want a different school, or who are moving.",
+      docs: ["Registration documents for the new school"],
+      where: "TDSB Out-of-Area Admissions (online), or the school you're moving to.",
+      steps: [
+        "Moving within Toronto? Contact your new designated school to register, and tell your current school.",
+        "TDSB elementary out-of-area applications for September 2027: January 4 to January 22, 2027 at 4 p.m. Secondary uses the same window.",
+        "Check the school's out-of-area status; admission depends on space.",
+        "Results come by email; accept offers online by the deadline.",
+        "Already a TDSB student changing schools? Contact the school instead of using online registration."
+      ],
+      expect: "The TDSB doesn't provide transportation for out-of-area students.",
+      next: "Specialized programs (like arts programs) have their own application, through the TDSB Central Program Admissions Office.",
+      contacts: [TDSB],
+      links: [
+        {
+          label: "TDSB elementary out-of-area admissions",
+          url: "https://www.tdsb.on.ca/Find-your/School/Out-of-Area-Admissions/Elementary"
+        },
+        {
+          label: "TDSB secondary out-of-area admissions",
+          url: "https://www.tdsb.on.ca/Find-your/School/Out-of-Area-Admissions/Secondary"
+        }
+      ],
+      related: ["school-catchment"],
+      sources: [
+        "https://www.tdsb.on.ca/Find-your/School/Out-of-Area-Admissions/Elementary",
+        "https://www.tdsb.on.ca/High-School/Going-to-High-School/Secondary-Schools-Without-a-Boundary",
+        "https://tdsb.on.ca/Find-your/School/Optional-Attendance",
+        "https://www.tdsb.on.ca/CPAO"
+      ]
+    },
 
-  /* ---------------- Child care and early learning */
-  "childcare-subsidy": {
-    title: "Get help paying for child care (fee subsidy)", level: "city", cat: "family",
-    summary: "Toronto's Child Care Fee Subsidy helps eligible families pay for licensed child care, before- and after-school programs and some camps for children up to 12.",
-    who: "Families who live in, or are moving to, Toronto and meet the City's criteria. There's a waitlist, so apply as early as you can, even while expecting a child.",
-    docs: ["Information about your household and income"],
-    where: "City of Toronto Children's Services: online or by phone.",
-    steps: [
-      "Apply online or call 416-338-8888. On Ontario Works? Ask your caseworker to apply.",
-      "Applying also puts you on the waitlist for the City-run (TELCCS) programs you choose.",
-      "Contact the child care programs you like and tell them you're on the subsidy waitlist.",
-      "To update an existing application, call 416-338-8888; you can't use the online form for changes.",
-    ],
-    expect: "Programs enrolled in the Canada-wide child care system charge no more than $22 a day for children under 6, even without a subsidy.",
-    next: "See 'Find licensed child care and join waitlists'.",
-    contacts: [CHILDREN],
-    links: [{ label: "Child Care Fee Subsidy (toronto.ca)", url: "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program" }],
-    related: ["svc-fee-subsidy", "childcare-waitlist"],
-    sources: ["https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program", "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/", "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/toronto-early-learning-and-child-care-services/registration/", "https://www.ontario.ca/page/canada-ontario-early-years-and-child-care-agreement"],
-  },
-  "childcare-waitlist": {
-    title: "Find licensed child care and join waitlists", level: "city", cat: "family",
-    summary: "Toronto has over 1,000 licensed child care centres and 24 home child care agencies. Most have waitlists, so search early and join several.",
-    who: "Families with children up to 12 years old.",
-    docs: ["Your child's date of birth and the care you need"],
-    where: "The City of Toronto's Child Care Locator.",
-    steps: [
-      "Search the City's Child Care Locator by location and age group. It shows whether each program accepts fee subsidy and whether it's in the Canada-wide ($22-a-day) system.",
-      "Visit centres if you can and ask about wait times.",
-      "Join the waitlists of programs you like through the City's online waitlist.",
-      "Can pay full fees for a City-run (TELCCS) centre? Use the TELCCS waitlist registration. Need help with costs? The subsidy application puts you on both lists.",
-      "Need help? Call Toronto Children's Services at 416-338-8888.",
-    ],
-    expect: "Not every licensed program takes part in the Canada-wide system; check each listing.",
-    next: "Home child care is arranged through licensed home child care agencies.",
-    contacts: [CHILDREN],
-    links: [{ label: "Child Care Locator (toronto.ca)", url: "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/child-care-locator/" }, { label: "Licensed child care in Toronto", url: "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/" }],
-    related: ["childcare-subsidy", "child-care"],
-    sources: ["https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/", "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/child-care-locator/", "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/toronto-early-learning-and-child-care-services/"],
-  },
-  "before-after-school": {
-    title: "Before- and after-school programs", level: "city", cat: "family",
-    summary: "Programs that care for children before and after the school day. At the TDSB there are over 360, run by licensed child care operators, recreation programs or the board's own Extended Day Program.",
-    who: "Children from kindergarten to about Grade 6.",
-    docs: ["Your child's school and grade"],
-    where: "At many schools, or community programs nearby.",
-    steps: [
-      "Ask your school if it has a before- and after-school program, or check TDSB's program list.",
-      "If your school doesn't have one, search the City's Child Care Locator for community programs.",
-      "Programs charge fees. TDSB's Extended Day Program charged $42.50 per school day and $65 per non-school day in 2025–26.",
-      "Need help paying? Child Care Fee Subsidy can cover eligible programs, and the City's Welcome Policy credit can be used for City after-school recreation care.",
-    ],
-    expect: "Programs often fill up; register early, often during kindergarten registration in January.",
-    next: "See 'Get help paying for child care'.",
-    contacts: [{ label: "TDSB Child Care Services", phone: "416-394-7965" }, CHILDREN],
-    links: [{ label: "TDSB Before- and After-School Programs", url: "https://www.tdsb.on.ca/basp" }, { label: "TDSB Extended Day Program fees", url: "https://www.tdsb.on.ca/EarlyYears/Extended-Day-Program/Fees-and-Payments" }],
-    related: ["childcare-subsidy"],
-    sources: ["https://www.tdsb.on.ca/basp", "https://www.tdsb.on.ca/EarlyYears/Extended-Day-Program/Fees-and-Payments", "https://ontario.ca/document/before-and-after-school-programs-kindergarten-grade-6-policies-and-guidelines-school-boards/program-fees-and-access-child-care-subsidy", "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/?WT_rd_id=%2Fwp"],
-  },
-  "early-learning": {
-    title: "Early learning from birth to age 6", level: "provincial", cat: "family",
-    summary: "Before Grade 1, children can learn through free EarlyON centres, licensed child care and free full-day kindergarten.",
-    who: "Families with children from birth to 6.",
-    docs: [],
-    where: "EarlyON centres, licensed child care and your local school.",
-    steps: [
-      "Birth to 6: EarlyON Child and Family Centres offer free drop-in play and learning programs with your child.",
-      "Licensed child care: in programs enrolled in the Canada-wide system, fees for children under 6 are capped at $22 a day. Ontario is working toward an average of $10 a day.",
-      "Age 4 by December 31: your child can start Junior Kindergarten in September.",
-      "Need help with costs? Apply for the Child Care Fee Subsidy early.",
-    ],
-    expect: "School becomes required at age 6.",
-    next: "Find EarlyON centres and child care on the Maps page.",
-    contacts: [CHILDREN],
-    links: [{ label: "Canada-Ontario child care agreement (fees)", url: "https://www.ontario.ca/page/canada-ontario-early-years-and-child-care-agreement" }],
-    related: ["earlyon", "kindergarten", "childcare-subsidy"],
-    sources: ["https://www.ontario.ca/page/canada-ontario-early-years-and-child-care-agreement", "https://www.ontario.ca/page/quality-child-care-more-families", "https://www.tdsb.on.ca/EarlyYears/Kindergarten/Frequently-Asked-Questions"],
-  },
+    /* ---------------- Child care and early learning */
+    "childcare-subsidy": {
+      title: "Get help paying for child care (fee subsidy)",
+      level: "city",
+      cat: "family",
+      summary:
+        "Toronto's Child Care Fee Subsidy helps eligible families pay for licensed child care, before- and after-school programs and some camps for children up to 12.",
+      who: "Families who live in, or are moving to, Toronto and meet the City's criteria. There's a waitlist, so apply as early as you can, even while expecting a child.",
+      docs: ["Information about your household and income"],
+      where: "City of Toronto Children's Services: online or by phone.",
+      steps: [
+        "Apply online or call 416-338-8888. On Ontario Works? Ask your caseworker to apply.",
+        "Applying also puts you on the waitlist for the City-run (TELCCS) programs you choose.",
+        "Contact the child care programs you like and tell them you're on the subsidy waitlist.",
+        "To update an existing application, call 416-338-8888; you can't use the online form for changes."
+      ],
+      expect:
+        "Programs enrolled in the Canada-wide child care system charge no more than $22 a day for children under 6, even without a subsidy.",
+      next: "See 'Find licensed child care and join waitlists'.",
+      contacts: [CHILDREN],
+      links: [
+        {
+          label: "Child Care Fee Subsidy (toronto.ca)",
+          url: "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program"
+        }
+      ],
+      related: ["svc-fee-subsidy", "childcare-waitlist"],
+      sources: [
+        "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/paying-your-fees-to-the-child-care-program",
+        "https://www.toronto.ca/community-people/employment-social-support/child-family-support/child-care-support/",
+        "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/toronto-early-learning-and-child-care-services/registration/",
+        "https://www.ontario.ca/page/canada-ontario-early-years-and-child-care-agreement"
+      ]
+    },
+    "childcare-waitlist": {
+      title: "Find licensed child care and join waitlists",
+      level: "city",
+      cat: "family",
+      summary:
+        "Toronto has over 1,000 licensed child care centres and 24 home child care agencies. Most have waitlists, so search early and join several.",
+      who: "Families with children up to 12 years old.",
+      docs: ["Your child's date of birth and the care you need"],
+      where: "The City of Toronto's Child Care Locator.",
+      steps: [
+        "Search the City's Child Care Locator by location and age group. It shows whether each program accepts fee subsidy and whether it's in the Canada-wide ($22-a-day) system.",
+        "Visit centres if you can and ask about wait times.",
+        "Join the waitlists of programs you like through the City's online waitlist.",
+        "Can pay full fees for a City-run (TELCCS) centre? Use the TELCCS waitlist registration. Need help with costs? The subsidy application puts you on both lists.",
+        "Need help? Call Toronto Children's Services at 416-338-8888."
+      ],
+      expect: "Not every licensed program takes part in the Canada-wide system; check each listing.",
+      next: "Home child care is arranged through licensed home child care agencies.",
+      contacts: [CHILDREN],
+      links: [
+        {
+          label: "Child Care Locator (toronto.ca)",
+          url: "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/child-care-locator/"
+        },
+        {
+          label: "Licensed child care in Toronto",
+          url: "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/"
+        }
+      ],
+      related: ["childcare-subsidy", "child-care"],
+      sources: [
+        "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/",
+        "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/child-care-locator/",
+        "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/toronto-early-learning-and-child-care-services/"
+      ]
+    },
+    "before-after-school": {
+      title: "Before- and after-school programs",
+      level: "city",
+      cat: "family",
+      summary:
+        "Programs that care for children before and after the school day. At the TDSB there are over 360, run by licensed child care operators, recreation programs or the board's own Extended Day Program.",
+      who: "Children from kindergarten to about Grade 6.",
+      docs: ["Your child's school and grade"],
+      where: "At many schools, or community programs nearby.",
+      steps: [
+        "Ask your school if it has a before- and after-school program, or check TDSB's program list.",
+        "If your school doesn't have one, search the City's Child Care Locator for community programs.",
+        "Programs charge fees. TDSB's Extended Day Program charged $42.50 per school day and $65 per non-school day in 2025–26.",
+        "Need help paying? Child Care Fee Subsidy can cover eligible programs, and the City's Welcome Policy credit can be used for City after-school recreation care."
+      ],
+      expect: "Programs often fill up; register early, often during kindergarten registration in January.",
+      next: "See 'Get help paying for child care'.",
+      contacts: [{ label: "TDSB Child Care Services", phone: "416-394-7965" }, CHILDREN],
+      links: [
+        { label: "TDSB Before- and After-School Programs", url: "https://www.tdsb.on.ca/basp" },
+        {
+          label: "TDSB Extended Day Program fees",
+          url: "https://www.tdsb.on.ca/EarlyYears/Extended-Day-Program/Fees-and-Payments"
+        }
+      ],
+      related: ["childcare-subsidy"],
+      sources: [
+        "https://www.tdsb.on.ca/basp",
+        "https://www.tdsb.on.ca/EarlyYears/Extended-Day-Program/Fees-and-Payments",
+        "https://ontario.ca/document/before-and-after-school-programs-kindergarten-grade-6-policies-and-guidelines-school-boards/program-fees-and-access-child-care-subsidy",
+        "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/?WT_rd_id=%2Fwp"
+      ]
+    },
+    "early-learning": {
+      title: "Early learning from birth to age 6",
+      level: "provincial",
+      cat: "family",
+      summary:
+        "Before Grade 1, children can learn through free EarlyON centres, licensed child care and free full-day kindergarten.",
+      who: "Families with children from birth to 6.",
+      docs: [],
+      where: "EarlyON centres, licensed child care and your local school.",
+      steps: [
+        "Birth to 6: EarlyON Child and Family Centres offer free drop-in play and learning programs with your child.",
+        "Licensed child care: in programs enrolled in the Canada-wide system, fees for children under 6 are capped at $22 a day. Ontario is working toward an average of $10 a day.",
+        "Age 4 by December 31: your child can start Junior Kindergarten in September.",
+        "Need help with costs? Apply for the Child Care Fee Subsidy early."
+      ],
+      expect: "School becomes required at age 6.",
+      next: "Find EarlyON centres and child care on the Maps page.",
+      contacts: [CHILDREN],
+      links: [
+        {
+          label: "Canada-Ontario child care agreement (fees)",
+          url: "https://www.ontario.ca/page/canada-ontario-early-years-and-child-care-agreement"
+        }
+      ],
+      related: ["earlyon", "kindergarten", "childcare-subsidy"],
+      sources: [
+        "https://www.ontario.ca/page/canada-ontario-early-years-and-child-care-agreement",
+        "https://www.ontario.ca/page/quality-child-care-more-families",
+        "https://www.tdsb.on.ca/EarlyYears/Kindergarten/Frequently-Asked-Questions"
+      ]
+    },
 
-  /* ---------------- Educational support for children */
-  "special-education": {
-    title: "Get special education support at school", level: "provincial", cat: "school",
-    summary: "Ontario school boards must provide special education programs and services for students who need them. A committee called an IPRC can formally identify your child's needs and decide on placement.",
-    who: "Students with learning, behaviour, communication, intellectual, physical or multiple needs, and their parents.",
-    docs: ["Report cards, assessments or letters from doctors or specialists, if you have them"],
-    where: "Your child's school principal.",
-    steps: [
-      "Talk to your child's teacher and principal about your concerns.",
-      "Ask for an IPRC (Identification, Placement and Review Committee) in writing to the principal. The principal can't refuse a written request.",
-      "Within 15 days, the principal must send you the board's parent guide to special education and roughly when the IPRC will meet.",
-      "Go to the meeting. You can bring someone to support you.",
-      "If you disagree with the decision, you can ask for a second meeting within 15 days, or appeal to the Special Education Appeal Board within 30 days.",
-    ],
-    expect: "Once your child is placed in a special education program, the school must complete an Individual Education Plan (IEP) within 30 school days and give you a copy.",
-    next: "See 'Understand your child's IEP'. The Learning Disabilities Association of Toronto District gives free guidance to parents.",
-    contacts: [{ label: "Learning Disabilities Association of Toronto District", phone: "416-229-1680" }],
-    links: [{ label: "Identifying students with special education needs (Ontario.ca)", url: "https://www.ontario.ca/page/identifying-students-special-education-needs" }, { label: "Tribunals Ontario: appeal a special education decision", url: "https://tribunalsontario.ca/oset/application-and-hearing-process/" }],
-    related: ["iep", "learning-support"],
-    sources: ["https://www.ontario.ca/document/special-education-ontario-policy-and-resource-guide-kindergarten-grade-12/identification", "https://www.ontario.ca/page/identifying-students-special-education-needs", "https://tribunalsontario.ca/oset/application-and-hearing-process/", "https://www.ldao.ca/", "https://jfcy.org/en/rights/special-education-iprc/"],
-  },
-  "iep": {
-    title: "Understand your child's IEP", level: "provincial", cat: "school",
-    summary: "An Individual Education Plan (IEP) is a written plan describing the special education program and services, accommodations and any changed expectations for your child.",
-    who: "Students who need special education support, including every student identified through an IPRC.",
-    docs: ["The IEP the school sends you", "Your child's report cards"],
-    where: "Your child's school.",
-    steps: [
-      "For a student placed through an IPRC, the principal must make sure the IEP is completed within 30 school days of placement, and send a copy to you (and to your child, if 16 or older).",
-      "Read it: it should list your child's strengths and needs, learning goals, accommodations (like extra time) and any modified expectations.",
-      "Ask questions and share what works at home. You can ask for a meeting.",
-      "You can request a review IPRC any time after your child has been in a special education program for 3 months.",
-    ],
-    expect: "The IEP is kept in your child's Ontario Student Record.",
-    next: "Need help preparing? The Learning Disabilities Association of Toronto District offers guidance on children's rights at school.",
-    contacts: [{ label: "Learning Disabilities Association of Toronto District", phone: "416-229-1680" }],
-    links: [{ label: "Learning Disabilities Association of Ontario (LDAO)", url: "https://www.ldao.ca/" }, { label: "Ontario's IPRC guide for parents", url: "https://www.ontario.ca/document/special-education-ontario-policy-and-resource-guide-kindergarten-grade-12/appendix-d-1" }],
-    related: ["special-education"],
-    sources: ["https://www.ldao.ca/", "https://www.ontario.ca/document/special-education-ontario-policy-and-resource-guide-kindergarten-grade-12/appendix-d-1", "https://jfcy.org/en/?p=11428"],
-  },
-  "learning-support": {
-    title: "Find extra learning support for your child", level: "community", cat: "school",
-    summary: "If your child is struggling, start with the school, then add free help from the library and TVO.",
-    who: "Parents of children who need extra help with reading, math or school work.",
-    docs: ["Recent report cards or notes from the teacher"],
-    where: "Your child's school, Toronto Public Library and TVO Learn.",
-    steps: [
-      "Meet the teacher. Ask what your child finds hard and what support the school can offer. For English language learners, ask what language support is available.",
-      "If you think your child has a learning disability or other special need, ask about an IPRC.",
-      "Grades 4 to 12 in Ontario's publicly funded English-language schools: free one-on-one online math tutoring from Ontario Certified Teachers through TVO Learn Mathify.",
-      "With a Toronto Public Library card: free online homework help for grades K to 12 through Brainfuse.",
-      "Grades 1 to 6 reading below grade level: Toronto Public Library's free Leading to Reading program.",
-    ],
-    expect: "A Toronto Public Library card is free for anyone who goes to school in Toronto.",
-    next: "See the Education and learning section in Resources for more options, including tutoring businesses.",
-    contacts: [],
-    links: [{ label: "TVO Learn Mathify", url: "https://mathify.tvolearn.com/" }, { label: "TPL homework help", url: "https://tpl.ca/resources-for-teachers-parents/" }],
-    related: ["special-education", "homework-reading"],
-    sources: ["https://mathify.tvolearn.com/", "https://tpl.ca/resources-for-teachers-parents/", "https://tpl.ca/services/leading-to-reading.jsp", "https://www.tdsb.on.ca/library/HOME/Public-Library"],
-  },
-  "tutoring-affordable": {
-    title: "Find affordable tutoring", level: "community", cat: "school",
-    summary: "Free tutoring exists in Toronto for many students. Paid tutoring centres set their own prices, which vary by location.",
-    who: "Students and parents looking for academic help.",
-    docs: [],
-    where: "Online, at libraries, at community agencies and at tutoring centres.",
-    steps: [
-      "Free math tutoring for grades 4 to 12: TVO Learn Mathify, with Ontario Certified Teachers.",
-      "Free K to 12 homework help and live tutoring online: Brainfuse, with a Toronto Public Library card.",
-      "Free reading help for grades 1 to 6: TPL's Leading to Reading, at 29 library locations.",
-      "High school students living in Lawrence Heights, Scarborough Village, Rexdale or Regent Park: free tutoring, mentoring and supports through Pathways to Education.",
-      "Children with learning disabilities: the Learning Disabilities Association of Toronto District runs programs; some charge fees, and families may qualify for subsidies or payment plans.",
-      "Paid centres such as Kumon, Oxford Learning and Sylvan don't publish one price; call the centre near you and ask about costs before signing up.",
-    ],
-    expect: "Ask any paid provider about contracts, cancellation and total cost before you pay.",
-    next: "Browse tutoring options in Resources › Education and learning.",
-    contacts: [{ label: "Pathways to Education (Toronto)", phone: "416-646-0123" }],
-    links: [{ label: "TVO Learn Mathify", url: "https://mathify.tvolearn.com/" }, { label: "Pathways to Education", url: "https://www.pathwaystoeducation.ca/" }],
-    related: ["learning-support", "homework-reading"],
-    sources: ["https://mathify.tvolearn.com/", "https://tpl.ca/elearning/", "https://tpl.ca/wp-content/uploads/sites/164/2025/09/accessible-volunteer-profile-leading-to-reading-may-2025.pdf", "https://torontocentralhealthline.ca/printService.aspx?id=132641"],
-  },
-  "homework-reading": {
-    title: "Free homework help and reading programs", level: "city", cat: "school",
-    summary: "Toronto Public Library offers free homework help, reading programs and study space for children and teens.",
-    who: "Children and teens in Toronto, and their families.",
-    docs: ["A Toronto Public Library card (free)"],
-    where: "Toronto Public Library branches and online.",
-    steps: [
-      "Get a free library card at any branch.",
-      "Brainfuse: online homework help, live tutoring and practice tests for grades K to 12.",
-      "Leading to Reading: free one-on-one help with a trained volunteer for grades 1 to 6 who read and write below grade level in English. Parents apply at a participating branch; spaces are limited.",
-      "Youth Hubs at some branches offer drop-in homework space after school, with staff, laptops and printing.",
-      "Grades 4 to 12 math: free tutoring through TVO Learn Mathify.",
-    ],
-    expect: "Leading to Reading isn't at every branch; check locations before you go.",
-    next: "Adults who want to improve reading, writing or math can use TPL's free Adult Literacy Program.",
-    contacts: [{ label: "TPL Answerline", phone: "416-397-5981" }],
-    links: [{ label: "Leading to Reading (TPL)", url: "https://tpl.ca/services/leading-to-reading.jsp" }, { label: "Homework help (TPL)", url: "https://tpl.ca/resources-for-teachers-parents/" }],
-    related: ["learning-support"],
-    sources: ["https://tpl.ca/services/leading-to-reading.jsp", "https://kids.tpl.ca/posts/268", "https://tpl.ca/elearning/", "https://tpl.ca/resources-for-teachers-parents/"],
-  },
+    /* ---------------- Educational support for children */
+    "special-education": {
+      title: "Get special education support at school",
+      level: "provincial",
+      cat: "school",
+      summary:
+        "Ontario school boards must provide special education programs and services for students who need them. A committee called an IPRC can formally identify your child's needs and decide on placement.",
+      who: "Students with learning, behaviour, communication, intellectual, physical or multiple needs, and their parents.",
+      docs: ["Report cards, assessments or letters from doctors or specialists, if you have them"],
+      where: "Your child's school principal.",
+      steps: [
+        "Talk to your child's teacher and principal about your concerns.",
+        "Ask for an IPRC (Identification, Placement and Review Committee) in writing to the principal. The principal can't refuse a written request.",
+        "Within 15 days, the principal must send you the board's parent guide to special education and roughly when the IPRC will meet.",
+        "Go to the meeting. You can bring someone to support you.",
+        "If you disagree with the decision, you can ask for a second meeting within 15 days, or appeal to the Special Education Appeal Board within 30 days."
+      ],
+      expect:
+        "Once your child is placed in a special education program, the school must complete an Individual Education Plan (IEP) within 30 school days and give you a copy.",
+      next: "See 'Understand your child's IEP'. The Learning Disabilities Association of Toronto District gives free guidance to parents.",
+      contacts: [{ label: "Learning Disabilities Association of Toronto District", phone: "416-229-1680" }],
+      links: [
+        {
+          label: "Identifying students with special education needs (Ontario.ca)",
+          url: "https://www.ontario.ca/page/identifying-students-special-education-needs"
+        },
+        {
+          label: "Tribunals Ontario: appeal a special education decision",
+          url: "https://tribunalsontario.ca/oset/application-and-hearing-process/"
+        }
+      ],
+      related: ["iep", "learning-support"],
+      sources: [
+        "https://www.ontario.ca/document/special-education-ontario-policy-and-resource-guide-kindergarten-grade-12/identification",
+        "https://www.ontario.ca/page/identifying-students-special-education-needs",
+        "https://tribunalsontario.ca/oset/application-and-hearing-process/",
+        "https://www.ldao.ca/",
+        "https://jfcy.org/en/rights/special-education-iprc/"
+      ]
+    },
+    iep: {
+      title: "Understand your child's IEP",
+      level: "provincial",
+      cat: "school",
+      summary:
+        "An Individual Education Plan (IEP) is a written plan describing the special education program and services, accommodations and any changed expectations for your child.",
+      who: "Students who need special education support, including every student identified through an IPRC.",
+      docs: ["The IEP the school sends you", "Your child's report cards"],
+      where: "Your child's school.",
+      steps: [
+        "For a student placed through an IPRC, the principal must make sure the IEP is completed within 30 school days of placement, and send a copy to you (and to your child, if 16 or older).",
+        "Read it: it should list your child's strengths and needs, learning goals, accommodations (like extra time) and any modified expectations.",
+        "Ask questions and share what works at home. You can ask for a meeting.",
+        "You can request a review IPRC any time after your child has been in a special education program for 3 months."
+      ],
+      expect: "The IEP is kept in your child's Ontario Student Record.",
+      next: "Need help preparing? The Learning Disabilities Association of Toronto District offers guidance on children's rights at school.",
+      contacts: [{ label: "Learning Disabilities Association of Toronto District", phone: "416-229-1680" }],
+      links: [
+        { label: "Learning Disabilities Association of Ontario (LDAO)", url: "https://www.ldao.ca/" },
+        {
+          label: "Ontario's IPRC guide for parents",
+          url: "https://www.ontario.ca/document/special-education-ontario-policy-and-resource-guide-kindergarten-grade-12/appendix-d-1"
+        }
+      ],
+      related: ["special-education"],
+      sources: [
+        "https://www.ldao.ca/",
+        "https://www.ontario.ca/document/special-education-ontario-policy-and-resource-guide-kindergarten-grade-12/appendix-d-1",
+        "https://jfcy.org/en/?p=11428"
+      ]
+    },
+    "learning-support": {
+      title: "Find extra learning support for your child",
+      level: "community",
+      cat: "school",
+      summary: "If your child is struggling, start with the school, then add free help from the library and TVO.",
+      who: "Parents of children who need extra help with reading, math or school work.",
+      docs: ["Recent report cards or notes from the teacher"],
+      where: "Your child's school, Toronto Public Library and TVO Learn.",
+      steps: [
+        "Meet the teacher. Ask what your child finds hard and what support the school can offer. For English language learners, ask what language support is available.",
+        "If you think your child has a learning disability or other special need, ask about an IPRC.",
+        "Grades 4 to 12 in Ontario's publicly funded English-language schools: free one-on-one online math tutoring from Ontario Certified Teachers through TVO Learn Mathify.",
+        "With a Toronto Public Library card: free online homework help for grades K to 12 through Brainfuse.",
+        "Grades 1 to 6 reading below grade level: Toronto Public Library's free Leading to Reading program."
+      ],
+      expect: "A Toronto Public Library card is free for anyone who goes to school in Toronto.",
+      next: "See the Education and learning section in Resources for more options, including tutoring businesses.",
+      contacts: [],
+      links: [
+        { label: "TVO Learn Mathify", url: "https://mathify.tvolearn.com/" },
+        { label: "TPL homework help", url: "https://tpl.ca/resources-for-teachers-parents/" }
+      ],
+      related: ["special-education", "homework-reading"],
+      sources: [
+        "https://mathify.tvolearn.com/",
+        "https://tpl.ca/resources-for-teachers-parents/",
+        "https://tpl.ca/services/leading-to-reading.jsp",
+        "https://www.tdsb.on.ca/library/HOME/Public-Library"
+      ]
+    },
+    "tutoring-affordable": {
+      title: "Find affordable tutoring",
+      level: "community",
+      cat: "school",
+      summary:
+        "Free tutoring exists in Toronto for many students. Paid tutoring centres set their own prices, which vary by location.",
+      who: "Students and parents looking for academic help.",
+      docs: [],
+      where: "Online, at libraries, at community agencies and at tutoring centres.",
+      steps: [
+        "Free math tutoring for grades 4 to 12: TVO Learn Mathify, with Ontario Certified Teachers.",
+        "Free K to 12 homework help and live tutoring online: Brainfuse, with a Toronto Public Library card.",
+        "Free reading help for grades 1 to 6: TPL's Leading to Reading, at 29 library locations.",
+        "High school students living in Lawrence Heights, Scarborough Village, Rexdale or Regent Park: free tutoring, mentoring and supports through Pathways to Education.",
+        "Children with learning disabilities: the Learning Disabilities Association of Toronto District runs programs; some charge fees, and families may qualify for subsidies or payment plans.",
+        "Paid centres such as Kumon, Oxford Learning and Sylvan don't publish one price; call the centre near you and ask about costs before signing up."
+      ],
+      expect: "Ask any paid provider about contracts, cancellation and total cost before you pay.",
+      next: "Browse tutoring options in Resources › Education and learning.",
+      contacts: [{ label: "Pathways to Education (Toronto)", phone: "416-646-0123" }],
+      links: [
+        { label: "TVO Learn Mathify", url: "https://mathify.tvolearn.com/" },
+        { label: "Pathways to Education", url: "https://www.pathwaystoeducation.ca/" }
+      ],
+      related: ["learning-support", "homework-reading"],
+      sources: [
+        "https://mathify.tvolearn.com/",
+        "https://tpl.ca/elearning/",
+        "https://tpl.ca/wp-content/uploads/sites/164/2025/09/accessible-volunteer-profile-leading-to-reading-may-2025.pdf",
+        "https://torontocentralhealthline.ca/printService.aspx?id=132641"
+      ]
+    },
+    "homework-reading": {
+      title: "Free homework help and reading programs",
+      level: "city",
+      cat: "school",
+      summary:
+        "Toronto Public Library offers free homework help, reading programs and study space for children and teens.",
+      who: "Children and teens in Toronto, and their families.",
+      docs: ["A Toronto Public Library card (free)"],
+      where: "Toronto Public Library branches and online.",
+      steps: [
+        "Get a free library card at any branch.",
+        "Brainfuse: online homework help, live tutoring and practice tests for grades K to 12.",
+        "Leading to Reading: free one-on-one help with a trained volunteer for grades 1 to 6 who read and write below grade level in English. Parents apply at a participating branch; spaces are limited.",
+        "Youth Hubs at some branches offer drop-in homework space after school, with staff, laptops and printing.",
+        "Grades 4 to 12 math: free tutoring through TVO Learn Mathify."
+      ],
+      expect: "Leading to Reading isn't at every branch; check locations before you go.",
+      next: "Adults who want to improve reading, writing or math can use TPL's free Adult Literacy Program.",
+      contacts: [{ label: "TPL Answerline", phone: "416-397-5981" }],
+      links: [
+        { label: "Leading to Reading (TPL)", url: "https://tpl.ca/services/leading-to-reading.jsp" },
+        { label: "Homework help (TPL)", url: "https://tpl.ca/resources-for-teachers-parents/" }
+      ],
+      related: ["learning-support"],
+      sources: [
+        "https://tpl.ca/services/leading-to-reading.jsp",
+        "https://kids.tpl.ca/posts/268",
+        "https://tpl.ca/elearning/",
+        "https://tpl.ca/resources-for-teachers-parents/"
+      ]
+    },
 
-  /* ---------------- School transportation and costs */
-  "school-bus": {
-    title: "School bus and transit for students", level: "city", cat: "school",
-    summary: "Toronto school boards provide buses or TTC tickets to some students, based on distance and program. Children 12 and under ride the TTC for free.",
-    who: "Students who meet their board's rules.",
-    docs: ["The board's transportation application form, if needed"],
-    where: "Your school board; buses are run by the Toronto Student Transportation Group for the TDSB and TCDSB.",
-    steps: [
-      "TDSB: buses are mainly for students placed in a program not offered at their home school (such as French Immersion or some special education programs) who live far enough away: JK to Grade 5, 1.6 km or more. Grades 6 to 8 may get TTC tickets at 3.2 km or more; Grades 9 to 12 at 4.8 km or more, with financial criteria.",
-      "TCDSB: elementary students in Kindergarten to Grade 8 must live 1.5 km or more from school, within an approved transportation area. Secondary students can apply for TTC fare support based on financial need.",
-      "Apply with your board's form, or ask your principal how TTC tickets are given out.",
-      "Students with special education needs may be eligible for a school bus.",
-    ],
-    expect: "No transportation is provided for students attending a school outside their area by choice.",
-    next: "Teens 13 to 19 can use the TTC's discounted youth fare.",
-    contacts: [TDSB, TCDSB],
-    links: [{ label: "TDSB transportation eligibility", url: "https://www.tdsb.on.ca/EarlyYears/Kindergarten/Transportation/Eligibility" }, { label: "TCDSB student transportation", url: "https://www.tcdsb.org/page/transportation/" }],
-    related: ["school-costs"],
-    sources: ["https://www.tdsb.on.ca/EarlyYears/Kindergarten/Transportation/Eligibility", "https://www.tdsb.on.ca/EarlyYears/Kindergarten/Transportation/FAQs", "https://schoolweb.tdsb.on.ca/Portals/johnenglish/docs/tdsb%20Transportation%20handout.pdf", "https://www.tdsb.on.ca/High-School/Going-to-High-School/Transportation", "https://www.tcdsb.org/page/transportation/"],
-  },
-  "school-costs": {
-    title: "Help with school costs and family benefits", level: "federal", cat: "school",
-    summary: "Several programs help families with the costs of raising and educating children.",
-    who: "Families with children in Ontario.",
-    docs: ["Your tax return each year (most benefits depend on it)"],
-    where: "Federal, provincial and City programs.",
-    steps: [
-      "File your taxes every year to get the Canada child benefit, which also signs you up for Ontario's child benefits.",
-      "Transit: children 12 and under ride the TTC for free; your school board may provide tickets or buses (see 'School bus and transit for students').",
-      "Activities and camps: the City's Welcome Policy credit helps low-income Toronto families pay for City recreation programs, including camps and after-school care.",
-      "Child care and before- and after-school programs: apply for the Child Care Fee Subsidy.",
-      "Ask your school if help is available for trips or other costs.",
-    ],
-    expect: "The Welcome Policy credit lasts 12 months from when your application is approved.",
-    next: "Saving for your child's education after high school? See 'Free money for your child's education (RESP and Canada Learning Bond)'.",
-    contacts: [{ label: "City of Toronto", phone: "311" }],
-    links: [{ label: "Welcome Policy (toronto.ca)", url: "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/" }, { label: "Child and family benefits (CRA)", url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits.html" }],
-    related: ["svc-ccb", "education-savings", "childcare-subsidy"],
-    sources: ["https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview/canada-child-benefit-apply", "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/", "https://www.toronto.ca/wp"],
-  },
-  "education-savings": {
-    title: "Free money for your child's education (RESP and Canada Learning Bond)", level: "federal", cat: "school",
-    summary: "The Canada Learning Bond puts up to $2,000 into a Registered Education Savings Plan (RESP) for children from low-income families, with no contributions needed.",
-    who: "Children born in 2004 or later from low-income families. The primary caregiver must have filed taxes and be eligible for the Canada child benefit.",
-    docs: ["Social Insurance Numbers for you and your child (free from Service Canada)"],
-    where: "An RESP provider (such as a bank or credit union) that offers the Canada Learning Bond.",
-    steps: [
-      "Get a SIN for yourself and your child.",
-      "Find an RESP provider that offers the Canada Learning Bond (Canada.ca has a list).",
-      "Open an RESP and ask for the Canada Learning Bond.",
-      "The government deposits $500 for the first eligible year, then $100 for each eligible year up to age 15.",
-      "Missed earlier years? The bond can be claimed for past eligible years. Young adults can apply themselves from age 18 until the day before they turn 21.",
-      "Coming in April 2028: the Government of Canada will open an RESP automatically for eligible children born in 2024 or later who don't have one by age 4. Families can ask to opt out starting in 2027.",
-    ],
-    expect: "If you also put money in, the Canada Education Savings Grant adds 20% of the first $2,500 you contribute each year, plus a little more for low- and middle-income families.",
-    next: "The money can be used for full- or part-time studies after high school, including college, university and apprenticeships.",
-    contacts: [{ label: "Service Canada", phone: "1-800-622-6232" }],
-    links: [{ label: "Canada Learning Bond (Canada.ca)", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/canada-education-savings-programs-cesp/canada-learning-bond.html" }],
-    related: ["svc-ccb"],
-    sources: ["https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/canada-education-savings-programs-cesp/canada-learning-bond.html", "https://www.canada.ca/en/services/benefits/education/education-savings/savings-grant.html", "https://www.canada.ca/en/services/benefits/education/education-savings/canada-learning-bond.html", "https://www.canada.ca/en/employment-social-development/services/student-financial-aid/education-savings/reports/learning-bond-under-18-brochure.html", "https://www.canada.ca/en/employment-social-development/services/student-financial-aid/education-savings/reports/learning-bond-18-20-brochure.html"],
-  },
+    /* ---------------- School transportation and costs */
+    "school-bus": {
+      title: "School bus and transit for students",
+      level: "city",
+      cat: "school",
+      summary:
+        "Toronto school boards provide buses or TTC tickets to some students, based on distance and program. Children 12 and under ride the TTC for free.",
+      who: "Students who meet their board's rules.",
+      docs: ["The board's transportation application form, if needed"],
+      where: "Your school board; buses are run by the Toronto Student Transportation Group for the TDSB and TCDSB.",
+      steps: [
+        "TDSB: buses are mainly for students placed in a program not offered at their home school (such as French Immersion or some special education programs) who live far enough away: JK to Grade 5, 1.6 km or more. Grades 6 to 8 may get TTC tickets at 3.2 km or more; Grades 9 to 12 at 4.8 km or more, with financial criteria.",
+        "TCDSB: elementary students in Kindergarten to Grade 8 must live 1.5 km or more from school, within an approved transportation area. Secondary students can apply for TTC fare support based on financial need.",
+        "Apply with your board's form, or ask your principal how TTC tickets are given out.",
+        "Students with special education needs may be eligible for a school bus."
+      ],
+      expect: "No transportation is provided for students attending a school outside their area by choice.",
+      next: "Teens 13 to 19 can use the TTC's discounted youth fare.",
+      contacts: [TDSB, TCDSB],
+      links: [
+        {
+          label: "TDSB transportation eligibility",
+          url: "https://www.tdsb.on.ca/EarlyYears/Kindergarten/Transportation/Eligibility"
+        },
+        { label: "TCDSB student transportation", url: "https://www.tcdsb.org/page/transportation/" }
+      ],
+      related: ["school-costs"],
+      sources: [
+        "https://www.tdsb.on.ca/EarlyYears/Kindergarten/Transportation/Eligibility",
+        "https://www.tdsb.on.ca/EarlyYears/Kindergarten/Transportation/FAQs",
+        "https://schoolweb.tdsb.on.ca/Portals/johnenglish/docs/tdsb%20Transportation%20handout.pdf",
+        "https://www.tdsb.on.ca/High-School/Going-to-High-School/Transportation",
+        "https://www.tcdsb.org/page/transportation/"
+      ]
+    },
+    "school-costs": {
+      title: "Help with school costs and family benefits",
+      level: "federal",
+      cat: "school",
+      summary: "Several programs help families with the costs of raising and educating children.",
+      who: "Families with children in Ontario.",
+      docs: ["Your tax return each year (most benefits depend on it)"],
+      where: "Federal, provincial and City programs.",
+      steps: [
+        "File your taxes every year to get the Canada child benefit, which also signs you up for Ontario's child benefits.",
+        "Transit: children 12 and under ride the TTC for free; your school board may provide tickets or buses (see 'School bus and transit for students').",
+        "Activities and camps: the City's Welcome Policy credit helps low-income Toronto families pay for City recreation programs, including camps and after-school care.",
+        "Child care and before- and after-school programs: apply for the Child Care Fee Subsidy.",
+        "Ask your school if help is available for trips or other costs."
+      ],
+      expect: "The Welcome Policy credit lasts 12 months from when your application is approved.",
+      next: "Saving for your child's education after high school? See 'Free money for your child's education (RESP and Canada Learning Bond)'.",
+      contacts: [{ label: "City of Toronto", phone: "311" }],
+      links: [
+        {
+          label: "Welcome Policy (toronto.ca)",
+          url: "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"
+        },
+        {
+          label: "Child and family benefits (CRA)",
+          url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits.html"
+        }
+      ],
+      related: ["svc-ccb", "education-savings", "childcare-subsidy"],
+      sources: [
+        "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview/canada-child-benefit-apply",
+        "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/",
+        "https://www.toronto.ca/wp"
+      ]
+    },
+    "education-savings": {
+      title: "Free money for your child's education (RESP and Canada Learning Bond)",
+      level: "federal",
+      cat: "school",
+      summary:
+        "The Canada Learning Bond puts up to $2,000 into a Registered Education Savings Plan (RESP) for children from low-income families, with no contributions needed.",
+      who: "Children born in 2004 or later from low-income families. The primary caregiver must have filed taxes and be eligible for the Canada child benefit.",
+      docs: ["Social Insurance Numbers for you and your child (free from Service Canada)"],
+      where: "An RESP provider (such as a bank or credit union) that offers the Canada Learning Bond.",
+      steps: [
+        "Get a SIN for yourself and your child.",
+        "Find an RESP provider that offers the Canada Learning Bond (Canada.ca has a list).",
+        "Open an RESP and ask for the Canada Learning Bond.",
+        "The government deposits $500 for the first eligible year, then $100 for each eligible year up to age 15.",
+        "Missed earlier years? The bond can be claimed for past eligible years. Young adults can apply themselves from age 18 until the day before they turn 21.",
+        "Coming in April 2028: the Government of Canada will open an RESP automatically for eligible children born in 2024 or later who don't have one by age 4. Families can ask to opt out starting in 2027."
+      ],
+      expect:
+        "If you also put money in, the Canada Education Savings Grant adds 20% of the first $2,500 you contribute each year, plus a little more for low- and middle-income families.",
+      next: "The money can be used for full- or part-time studies after high school, including college, university and apprenticeships.",
+      contacts: [{ label: "Service Canada", phone: "1-800-622-6232" }],
+      links: [
+        {
+          label: "Canada Learning Bond (Canada.ca)",
+          url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/canada-education-savings-programs-cesp/canada-learning-bond.html"
+        }
+      ],
+      related: ["svc-ccb"],
+      sources: [
+        "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/canada-education-savings-programs-cesp/canada-learning-bond.html",
+        "https://www.canada.ca/en/services/benefits/education/education-savings/savings-grant.html",
+        "https://www.canada.ca/en/services/benefits/education/education-savings/canada-learning-bond.html",
+        "https://www.canada.ca/en/employment-social-development/services/student-financial-aid/education-savings/reports/learning-bond-under-18-brochure.html",
+        "https://www.canada.ca/en/employment-social-development/services/student-financial-aid/education-savings/reports/learning-bond-18-20-brochure.html"
+      ]
+    },
 
-  /* ---------------- Education and career development */
-  "college-university": {
-    title: "Apply to college or university in Ontario", level: "provincial", cat: "work",
-    summary: "Ontario's public colleges use one application site, ontariocolleges.ca. Ontario universities use the Ontario Universities' Application Centre (OUAC).",
-    who: "High school students and graduates, and mature students.",
-    docs: ["High school transcripts (Ontario high schools can often send them electronically)", "A valid email address"],
-    where: "ontariocolleges.ca for colleges; ouac.on.ca for universities.",
-    steps: [
-      "Colleges: create one ontariocolleges.ca account. The non-refundable application fee for programs starting August 2026 to July 2027 is $150 and covers up to 5 program choices, no more than 3 at one college.",
-      "Universities: Ontario high school students use the OUAC 101 application. The base fee covers 3 program choices, with $50 for each extra choice; some programs charge supplemental fees.",
-      "Order your transcripts; there may be extra fees.",
-      "Apply for OSAP at the same time to learn what grants and loans you could get.",
-      "Accept an offer online by its deadline.",
-    ],
-    expect: "Your application isn't sent to colleges or universities until the fee is paid.",
-    next: "Not ready yet? Free adult high school can help you earn missing credits.",
-    contacts: [],
-    links: [{ label: "ontariocolleges.ca: how to apply", url: "https://www.ontariocolleges.ca/en/apply" }, { label: "OUAC undergraduate fees", url: "https://ouac.on.ca/undergrad-fees" }],
-    related: ["osap", "adult-education"],
-    sources: ["https://www.ontariocolleges.ca/en/fees-and-aid/application-fees", "https://help.ocas.ca/docs/creating-an-application", "https://ouac.on.ca/guide/101-fees", "https://ouac.on.ca/undergrad-fees"],
-  },
-  "adult-education": {
-    title: "Finish high school or keep learning as an adult", level: "city", cat: "work",
-    summary: "Toronto adults can earn their high school diploma (OSSD) for free at TDSB adult high schools, take free English classes, and get free literacy tutoring at the library.",
-    who: "Adult high schools: generally adults 21 or older, or 18 or older who already have an OSSD; the EdVance program serves 18 to 20 year olds. Refugees, protected persons, permanent residents and Canadians are welcome.",
-    docs: ["Past transcripts or report cards, if you have them", "Identification"],
-    where: "TDSB's five adult high schools, TDSB Continuing Education, and Toronto Public Library.",
-    steps: [
-      "Adult high school: tuition is free for eligible students. You can earn up to 12 credits a year; the OSSD needs 30.",
-      "Prior learning (PLAR): you may be granted up to 26 of the 30 credits for past schooling, work and life experience. The last 4 Grade 11 or 12 credits must be earned in class.",
-      "Free adult English (ESL) classes are offered by the TDSB for eligible learners, including evenings and Saturdays online.",
-      "Reading, writing and math help: TPL's free Adult Literacy Program offers one-on-one tutoring for English-speaking adults 19 and older.",
-      "Night school credit courses are available through TDSB Continuing Education.",
-    ],
-    expect: "Adult high schools also offer co-op, certificate courses and preparation for college or university.",
-    next: "Ready for college or university? See 'Apply to college or university in Ontario'.",
-    contacts: [{ label: "TDSB Continuing Education", phone: "416-338-4000" }],
-    links: [{ label: "TDSB adult high schools", url: "https://www.tdsb.on.ca/Adult-Learners/Adult-Credit-Programs/Adult-High-Schools" }, { label: "TPL Adult Literacy Program", url: "https://tpl.ca/using-the-library/services/adult-literacy/" }],
-    related: ["college-university"],
-    sources: ["https://www.tdsb.on.ca/Adult-Learners/Adult-Credit-Programs/Adult-High-Schools", "https://www.tdsb.on.ca/portals/0/docs/adult-high-school.pdf", "https://schoolweb.tdsb.on.ca/yorkdalealc/", "https://www.tdsb.on.ca/Adult-Learners/Continuing-Education", "https://tpl.ca/using-the-library/services/adult-literacy/", "https://torontocentralhealthline.ca/displayService.aspx?id=143151"],
-  },
-  "apprenticeship": {
-    title: "Start an apprenticeship in a skilled trade", level: "provincial", cat: "work",
-    summary: "An apprenticeship combines paid on-the-job training with classroom learning. It starts when you and a sponsor sign a training agreement and register it with Skilled Trades Ontario.",
-    who: "People who meet the education requirements for their chosen trade and have a sponsor (usually an employer) in Ontario.",
-    docs: ["Proof of education for your trade's requirements"],
-    where: "Skilled Trades Ontario, with help from Employment Ontario apprenticeship offices.",
-    steps: [
-      "Explore Ontario's 140+ skilled trades on the Skilled Trades Ontario website and check each trade's requirements.",
-      "Find a sponsor or employer. Job Bank and Employment Ontario can help.",
-      "Your sponsor submits the apprenticeship application through the Skilled Trades Ontario Portal; you both sign a training agreement.",
-      "Complete your on-the-job hours and in-school training.",
-      "Still in high school? The Ontario Youth Apprenticeship Program (OYAP) lets Grade 11 and 12 students start in a trade.",
-    ],
-    expect: "Apprentices don't pay fees to Skilled Trades Ontario. In a compulsory trade, your name appears on the public register.",
-    next: "Grants and loans for apprenticeship training and tools are listed on Ontario.ca.",
-    contacts: [{ label: "Employment Ontario", phone: "1-800-387-5656" }],
-    links: [{ label: "Start an apprenticeship (Ontario.ca)", url: "https://www.ontario.ca/page/start-apprenticeship" }, { label: "Skilled Trades Ontario", url: "https://www.skilledtradesontario.ca/apprenticeship/starting-your-apprenticeship/" }],
-    related: ["svc-employment-ontario", "better-jobs"],
-    sources: ["https://www.ontario.ca/page/start-apprenticeship", "https://www.skilledtradesontario.ca/apprenticeship/starting-your-apprenticeship/", "https://skilledtradesontario.ca/?p=35634", "https://www.ontario.ca/apprenticeship", "https://www.ontario.ca/page/apprenticeship-ontario"],
-  },
-  "retraining": {
-    title: "Career retraining options", level: "provincial", cat: "work",
-    summary: "If you need new skills for work, there are free and funded options, from short online courses to paid training programs.",
-    who: "Adults changing careers, returning to work or building skills.",
-    docs: [],
-    where: "Employment Ontario, online learning platforms and Toronto Public Library.",
-    steps: [
-      "Laid off or unemployed? Better Jobs Ontario may pay for training in an in-demand job; apply through Employment Ontario.",
-      "Longer programs at college or university: apply for OSAP.",
-      "A skilled trade: see 'Start an apprenticeship in a skilled trade'.",
-      "Free online learning: LinkedIn Learning free with a Toronto Public Library card; Microsoft Learn training modules; edX courses you can audit for free.",
-      "Google Career Certificates are offered through Coursera by subscription; financial assistance is available through Coursera.",
-    ],
-    expect: "Employment Ontario counsellors can help you choose training that leads to jobs.",
-    next: "Browse Resources › Education and learning › Adult education and professional development.",
-    contacts: [{ label: "Employment Ontario", phone: "1-800-387-5656" }],
-    links: [{ label: "Better Jobs Ontario", url: "https://www.ontario.ca/betterjobsontario" }, { label: "Employment Ontario", url: "https://www.ontario.ca/page/employment-ontario" }],
-    related: ["better-jobs", "osap", "apprenticeship", "svc-employment-ontario"],
-    sources: ["https://www.ontario.ca/betterjobsontario", "https://tpl.ca/elearning/", "https://learn.microsoft.com/training/support/faq", "https://www.edx.org/how-it-works", "https://grow.google/certificates-coursera"],
-  },
-});
+    /* ---------------- Education and career development */
+    "college-university": {
+      title: "Apply to college or university in Ontario",
+      level: "provincial",
+      cat: "work",
+      summary:
+        "Ontario's public colleges use one application site, ontariocolleges.ca. Ontario universities use the Ontario Universities' Application Centre (OUAC).",
+      who: "High school students and graduates, and mature students.",
+      docs: [
+        "High school transcripts (Ontario high schools can often send them electronically)",
+        "A valid email address"
+      ],
+      where: "ontariocolleges.ca for colleges; ouac.on.ca for universities.",
+      steps: [
+        "Colleges: create one ontariocolleges.ca account. The non-refundable application fee for programs starting August 2026 to July 2027 is $150 and covers up to 5 program choices, no more than 3 at one college.",
+        "Universities: Ontario high school students use the OUAC 101 application. The base fee covers 3 program choices, with $50 for each extra choice; some programs charge supplemental fees.",
+        "Order your transcripts; there may be extra fees.",
+        "Apply for OSAP at the same time to learn what grants and loans you could get.",
+        "Accept an offer online by its deadline."
+      ],
+      expect: "Your application isn't sent to colleges or universities until the fee is paid.",
+      next: "Not ready yet? Free adult high school can help you earn missing credits.",
+      contacts: [],
+      links: [
+        { label: "ontariocolleges.ca: how to apply", url: "https://www.ontariocolleges.ca/en/apply" },
+        { label: "OUAC undergraduate fees", url: "https://ouac.on.ca/undergrad-fees" }
+      ],
+      related: ["osap", "adult-education"],
+      sources: [
+        "https://www.ontariocolleges.ca/en/fees-and-aid/application-fees",
+        "https://help.ocas.ca/docs/creating-an-application",
+        "https://ouac.on.ca/guide/101-fees",
+        "https://ouac.on.ca/undergrad-fees"
+      ]
+    },
+    "adult-education": {
+      title: "Finish high school or keep learning as an adult",
+      level: "city",
+      cat: "work",
+      summary:
+        "Toronto adults can earn their high school diploma (OSSD) for free at TDSB adult high schools, take free English classes, and get free literacy tutoring at the library.",
+      who: "Adult high schools: generally adults 21 or older, or 18 or older who already have an OSSD; the EdVance program serves 18 to 20 year olds. Refugees, protected persons, permanent residents and Canadians are welcome.",
+      docs: ["Past transcripts or report cards, if you have them", "Identification"],
+      where: "TDSB's five adult high schools, TDSB Continuing Education, and Toronto Public Library.",
+      steps: [
+        "Adult high school: tuition is free for eligible students. You can earn up to 12 credits a year; the OSSD needs 30.",
+        "Prior learning (PLAR): you may be granted up to 26 of the 30 credits for past schooling, work and life experience. The last 4 Grade 11 or 12 credits must be earned in class.",
+        "Free adult English (ESL) classes are offered by the TDSB for eligible learners, including evenings and Saturdays online.",
+        "Reading, writing and math help: TPL's free Adult Literacy Program offers one-on-one tutoring for English-speaking adults 19 and older.",
+        "Night school credit courses are available through TDSB Continuing Education."
+      ],
+      expect: "Adult high schools also offer co-op, certificate courses and preparation for college or university.",
+      next: "Ready for college or university? See 'Apply to college or university in Ontario'.",
+      contacts: [{ label: "TDSB Continuing Education", phone: "416-338-4000" }],
+      links: [
+        {
+          label: "TDSB adult high schools",
+          url: "https://www.tdsb.on.ca/Adult-Learners/Adult-Credit-Programs/Adult-High-Schools"
+        },
+        { label: "TPL Adult Literacy Program", url: "https://tpl.ca/using-the-library/services/adult-literacy/" }
+      ],
+      related: ["college-university"],
+      sources: [
+        "https://www.tdsb.on.ca/Adult-Learners/Adult-Credit-Programs/Adult-High-Schools",
+        "https://www.tdsb.on.ca/portals/0/docs/adult-high-school.pdf",
+        "https://schoolweb.tdsb.on.ca/yorkdalealc/",
+        "https://www.tdsb.on.ca/Adult-Learners/Continuing-Education",
+        "https://tpl.ca/using-the-library/services/adult-literacy/",
+        "https://torontocentralhealthline.ca/displayService.aspx?id=143151"
+      ]
+    },
+    apprenticeship: {
+      title: "Start an apprenticeship in a skilled trade",
+      level: "provincial",
+      cat: "work",
+      summary:
+        "An apprenticeship combines paid on-the-job training with classroom learning. It starts when you and a sponsor sign a training agreement and register it with Skilled Trades Ontario.",
+      who: "People who meet the education requirements for their chosen trade and have a sponsor (usually an employer) in Ontario.",
+      docs: ["Proof of education for your trade's requirements"],
+      where: "Skilled Trades Ontario, with help from Employment Ontario apprenticeship offices.",
+      steps: [
+        "Explore Ontario's 140+ skilled trades on the Skilled Trades Ontario website and check each trade's requirements.",
+        "Find a sponsor or employer. Job Bank and Employment Ontario can help.",
+        "Your sponsor submits the apprenticeship application through the Skilled Trades Ontario Portal; you both sign a training agreement.",
+        "Complete your on-the-job hours and in-school training.",
+        "Still in high school? The Ontario Youth Apprenticeship Program (OYAP) lets Grade 11 and 12 students start in a trade."
+      ],
+      expect:
+        "Apprentices don't pay fees to Skilled Trades Ontario. In a compulsory trade, your name appears on the public register.",
+      next: "Grants and loans for apprenticeship training and tools are listed on Ontario.ca.",
+      contacts: [{ label: "Employment Ontario", phone: "1-800-387-5656" }],
+      links: [
+        { label: "Start an apprenticeship (Ontario.ca)", url: "https://www.ontario.ca/page/start-apprenticeship" },
+        {
+          label: "Skilled Trades Ontario",
+          url: "https://www.skilledtradesontario.ca/apprenticeship/starting-your-apprenticeship/"
+        }
+      ],
+      related: ["svc-employment-ontario", "better-jobs"],
+      sources: [
+        "https://www.ontario.ca/page/start-apprenticeship",
+        "https://www.skilledtradesontario.ca/apprenticeship/starting-your-apprenticeship/",
+        "https://skilledtradesontario.ca/?p=35634",
+        "https://www.ontario.ca/apprenticeship",
+        "https://www.ontario.ca/page/apprenticeship-ontario"
+      ]
+    },
+    retraining: {
+      title: "Career retraining options",
+      level: "provincial",
+      cat: "work",
+      summary:
+        "If you need new skills for work, there are free and funded options, from short online courses to paid training programs.",
+      who: "Adults changing careers, returning to work or building skills.",
+      docs: [],
+      where: "Employment Ontario, online learning platforms and Toronto Public Library.",
+      steps: [
+        "Laid off or unemployed? Better Jobs Ontario may pay for training in an in-demand job; apply through Employment Ontario.",
+        "Longer programs at college or university: apply for OSAP.",
+        "A skilled trade: see 'Start an apprenticeship in a skilled trade'.",
+        "Free online learning: LinkedIn Learning free with a Toronto Public Library card; Microsoft Learn training modules; edX courses you can audit for free.",
+        "Google Career Certificates are offered through Coursera by subscription; financial assistance is available through Coursera."
+      ],
+      expect: "Employment Ontario counsellors can help you choose training that leads to jobs.",
+      next: "Browse Resources › Education and learning › Adult education and professional development.",
+      contacts: [{ label: "Employment Ontario", phone: "1-800-387-5656" }],
+      links: [
+        { label: "Better Jobs Ontario", url: "https://www.ontario.ca/betterjobsontario" },
+        { label: "Employment Ontario", url: "https://www.ontario.ca/page/employment-ontario" }
+      ],
+      related: ["better-jobs", "osap", "apprenticeship", "svc-employment-ontario"],
+      sources: [
+        "https://www.ontario.ca/betterjobsontario",
+        "https://tpl.ca/elearning/",
+        "https://learn.microsoft.com/training/support/faq",
+        "https://www.edx.org/how-it-works",
+        "https://grow.google/certificates-coursera"
+      ]
+    }
+  });
 
-/* Work and school: group topics into sections; every existing topic is kept. */
-const work = C3.JOURNEY.find((a) => a.id === "work");
-if (work) {
-  work.title = "Work and school";
-  work.blurb = "Jobs and income, school registration, child care, learning support and education.";
-  const existing = work.topics.slice();
-  const k = (tp) => tp.g || tp.s || tp.nav;
-  const used = new Set();
-  const take = (list) => list.filter((tp) => { const key = k(tp); if (used.has(key)) return false; used.add(key); return true; });
-  const fromExisting = (ids) => existing.filter((tp) => ids.includes(k(tp)));
-  const jobs = take(existing.filter((tp) => !["osap", "better-jobs"].includes(k(tp))));
-  work.topics = [
-    { h: "Jobs and income", id: "jobs" }, ...jobs,
-    { h: "School registration and enrolment", id: "school" }, ...take(["school-public", "school-catholic", "school-french", "kindergarten", "school-newcomer", "school-catchment", "school-documents", "school-transfer"].map((g) => ({ g }))),
-    { h: "Child care and early learning", id: "childcare" }, ...take([{ g: "child-care" }, { g: "childcare-waitlist" }, { g: "childcare-subsidy" }, { g: "before-after-school" }, { g: "early-learning" }, { g: "earlyon" }]),
-    { h: "Educational support for children", id: "support" }, ...take(["special-education", "iep", "learning-support", "tutoring-affordable", "homework-reading"].map((g) => ({ g }))),
-    { h: "School transportation and costs", id: "costs" }, ...take(["school-bus", "school-costs", "education-savings"].map((g) => ({ g }))),
-    { h: "Education and career development", id: "career" }, ...take([...fromExisting(["osap", "better-jobs"]), { g: "college-university" }, { g: "adult-education" }, { g: "apprenticeship" }, { g: "retraining" }]),
-  ];
-}
+  /* Work and school: group topics into sections; every existing topic is kept. */
+  const work = C3.JOURNEY.find((a) => a.id === "work");
+  if (work) {
+    work.title = "Work and school";
+    work.blurb = "Jobs and income, school registration, child care, learning support and education.";
+    const existing = work.topics.slice();
+    const k = (tp) => tp.g || tp.s || tp.nav;
+    const used = new Set();
+    const take = (list) =>
+      list.filter((tp) => {
+        const key = k(tp);
+        if (used.has(key)) return false;
+        used.add(key);
+        return true;
+      });
+    const fromExisting = (ids) => existing.filter((tp) => ids.includes(k(tp)));
+    const jobs = take(existing.filter((tp) => !["osap", "better-jobs"].includes(k(tp))));
+    work.topics = [
+      { h: "Jobs and income", id: "jobs" },
+      ...jobs,
+      { h: "School registration and enrolment", id: "school" },
+      ...take(
+        [
+          "school-public",
+          "school-catholic",
+          "school-french",
+          "kindergarten",
+          "school-newcomer",
+          "school-catchment",
+          "school-documents",
+          "school-transfer"
+        ].map((g) => ({ g }))
+      ),
+      { h: "Child care and early learning", id: "childcare" },
+      ...take([
+        { g: "child-care" },
+        { g: "childcare-waitlist" },
+        { g: "childcare-subsidy" },
+        { g: "before-after-school" },
+        { g: "early-learning" },
+        { g: "earlyon" }
+      ]),
+      { h: "Educational support for children", id: "support" },
+      ...take(
+        ["special-education", "iep", "learning-support", "tutoring-affordable", "homework-reading"].map((g) => ({ g }))
+      ),
+      { h: "School transportation and costs", id: "costs" },
+      ...take(["school-bus", "school-costs", "education-savings"].map((g) => ({ g }))),
+      { h: "Education and career development", id: "career" },
+      ...take([
+        ...fromExisting(["osap", "better-jobs"]),
+        { g: "college-university" },
+        { g: "adult-education" },
+        { g: "apprenticeship" },
+        { g: "retraining" }
+      ])
+    ];
+  }
 })();
 
 /* ================================================================== Education and learning resources (checked 2026-11-25) */
 (() => {
-const C4 = window.BETWEEN_CONTENT;
-const cat = C4.TOOL_CATS.find((c) => c.id === "learning");
-cat.title = "Education and learning";
-cat.blurb = "Tutoring, free learning platforms, children's programs, family supports and adult learning. Free and paid options are labelled.";
-cat.subs = [
-  { id: "tutoring", title: "Tutoring and academic support", blurb: "Free programs first, then paid tutoring businesses. Paid centres set their own prices, so ask the centre near you." },
-  { id: "free", title: "Free learning platforms", blurb: "Courses and practice you can use online at no cost. Some offer paid extras." },
-  { id: "kids", title: "Children's education and enrichment", blurb: "Learning, coding and reading for children." },
-  { id: "family", title: "Parent and family resources", blurb: "Finding child care, camps and support for learning disabilities." },
-  { id: "adult", title: "Adult education and professional development", blurb: "Finishing school, English classes and job skills." },
-];
-const setSub = (id, sub, extra) => { const x = C4.TOOLS.find((t) => t.id === id); if (x) Object.assign(x, { sub }, extra || {}); };
-setSub("tool-khan", "free", { kind: "nonprofit", ages: "All ages" });
-setSub("tool-coursera", "free");
-setSub("tool-gcfglobal", "free", { kind: "nonprofit" });
-setSub("tool-linkedin-learning", "adult", { kind: "public", ages: "Adults (library card holders)" });
+  const C4 = window.BETWEEN_CONTENT;
+  const cat = C4.TOOL_CATS.find((c) => c.id === "learning");
+  cat.title = "Education and learning";
+  cat.blurb =
+    "Tutoring, free learning platforms, children's programs, family supports and adult learning. Free and paid options are labelled.";
+  cat.subs = [
+    {
+      id: "tutoring",
+      title: "Tutoring and academic support",
+      blurb:
+        "Free programs first, then paid tutoring businesses. Paid centres set their own prices, so ask the centre near you."
+    },
+    {
+      id: "free",
+      title: "Free learning platforms",
+      blurb: "Courses and practice you can use online at no cost. Some offer paid extras."
+    },
+    { id: "kids", title: "Children's education and enrichment", blurb: "Learning, coding and reading for children." },
+    {
+      id: "family",
+      title: "Parent and family resources",
+      blurb: "Finding child care, camps and support for learning disabilities."
+    },
+    {
+      id: "adult",
+      title: "Adult education and professional development",
+      blurb: "Finishing school, English classes and job skills."
+    }
+  ];
+  const setSub = (id, sub, extra) => {
+    const x = C4.TOOLS.find((t) => t.id === id);
+    if (x) Object.assign(x, { sub }, extra || {});
+  };
+  setSub("tool-khan", "free", { kind: "nonprofit", ages: "All ages" });
+  setSub("tool-coursera", "free");
+  setSub("tool-gcfglobal", "free", { kind: "nonprofit" });
+  setSub("tool-linkedin-learning", "adult", { kind: "public", ages: "Adults (library card holders)" });
 
-const T = (o) => C4.TOOLS.push(Object.assign({ cat: "learning" }, o));
+  const T = (o) => C4.TOOLS.push(Object.assign({ cat: "learning" }, o));
 
-/* A. Tutoring and academic support */
-T({ id: "tool-mathify", sub: "tutoring", kind: "public", name: "TVO Learn Mathify", url: "https://mathify.tvolearn.com/",
-  what: "Free one-on-one online math tutoring with Ontario Certified Teachers, plus an online whiteboard for homework.",
-  who: "Students in Grades 4 to 12 attending Ontario's publicly funded English-language schools.", ages: "Grades 4 to 12",
-  cost: "free", fees: "Free.", where: "Online, Ontario.", signup: "Students sign in with their school board account.",
-  sources: ["https://mathify.tvolearn.com/", "https://www.tvo.org/"] });
-T({ id: "tool-brainfuse", sub: "tutoring", kind: "public", name: "Brainfuse homework help (Toronto Public Library)", url: "https://tpl.ca/resources-for-teachers-parents/",
-  what: "Free online homework help, live tutoring and test practice, offered through Toronto Public Library.",
-  who: "Students from kindergarten to Grade 12 with a TPL card.", ages: "Kindergarten to Grade 12",
-  cost: "free", fees: "Free with a library card.", where: "Online, Toronto.", signup: "A free Toronto Public Library card. Anyone who goes to school in Toronto can get one.",
-  sources: ["https://tpl.ca/resources-for-teachers-parents/", "https://www.tdsb.on.ca/library/HOME/Public-Library"] });
-T({ id: "tool-leading-reading", sub: "tutoring", kind: "public", name: "Leading to Reading (Toronto Public Library)", url: "https://tpl.ca/services/leading-to-reading.jsp",
-  what: "Free one-on-one reading and writing help with a trained volunteer tutor, at library branches.",
-  who: "Children in Grades 1 to 6 who read and write below grade level in English.", ages: "Grades 1 to 6",
-  cost: "free", fees: "Free.", where: "At 29 Toronto Public Library branches.", signup: "A parent or guardian applies at a participating branch. Spaces are limited.",
-  sources: ["https://tpl.ca/services/leading-to-reading.jsp", "https://tpl.ca/wp-content/uploads/sites/164/2025/09/accessible-volunteer-profile-leading-to-reading-may-2025.pdf"] });
-T({ id: "tool-pathways", sub: "tutoring", kind: "nonprofit", name: "Pathways to Education (Toronto)", url: "https://www.pathwaystoeducation.ca/",
-  what: "Free tutoring, mentoring and practical supports to help students graduate from high school.",
-  who: "High school students living in Pathways communities in Toronto: Lawrence Heights, Scarborough Village, Rexdale and Regent Park.", ages: "Grades 9 to 12",
-  cost: "free", fees: "Free.", where: "Toronto, in specific neighbourhoods.", signup: "Students register through the local Pathways program. Call 416-646-0123.",
-  sources: ["https://torontocentralhealthline.ca/printService.aspx?id=132641", "https://www.pathwaystoeducation.ca/"] });
-T({ id: "tool-tpl-chess", sub: "tutoring", kind: "public", name: "Free chess clubs (Toronto Public Library)", url: "https://tpl.ca/",
-  what: "Free drop-in chess clubs at several library branches for players of all levels.",
-  who: "Children, teens and adults; check each club's age range.", ages: "Varies by branch",
-  cost: "free", fees: "Free.", where: "Selected Toronto Public Library branches.", signup: "Drop in. Search 'chess' in TPL's programs and events listings for times and branches.",
-  sources: ["https://tpl.ca/"] });
-T({ id: "tool-kumon", sub: "tutoring", kind: "business", name: "Kumon", url: "https://www.kumon.com/ca-en/",
-  what: "A paid after-school math and reading program built on daily worksheets and regular centre visits.",
-  who: "Children, from preschool through high school.", ages: "Preschool to high school",
-  cost: "paid", fees: "Monthly fees set by each centre; ask your local centre. Many offer a free placement assessment.", where: "Many centres in Toronto; also across Canada.",
-  signup: "Book a free assessment at a centre. Call 1-800-ABC-MATH to find one.",
-  locations: ["6464 Yonge St, Unit 204 (North York), 416-499-2866", "930 Bloor St W", "611 Gerrard St E", "2480 Gerrard St E"],
-  sources: ["https://www.kumon.com/ca-en/"] });
-T({ id: "tool-oxford-learning", sub: "tutoring", kind: "business", name: "Oxford Learning", url: "https://www.oxfordlearning.com/",
-  what: "Paid tutoring centres offering help with subjects, study skills and test prep.",
-  who: "Students from preschool to university.", ages: "Preschool to university",
-  cost: "paid", fees: "Hourly rates vary by location and program; ask the centre.", where: "Many centres in Toronto; also across Canada.",
-  signup: "Contact a centre for an assessment.",
-  locations: ["High Park: 2218A Bloor St W, 416-762-4447", "Willowdale: 121 Willowdale Ave, Unit 302, 416-222-9493", "Forest Hill: 481 Eglinton Ave W"],
-  sources: ["https://www.oxfordlearning.com/"] });
-T({ id: "tool-sylvan", sub: "tutoring", kind: "business", name: "Sylvan Learning", url: "https://www.sylvanlearning.com/",
-  what: "Paid tutoring centres offering reading, math, writing, study skills and test prep.",
-  who: "Students from kindergarten to Grade 12.", ages: "Kindergarten to Grade 12",
-  cost: "paid", fees: "Prices vary by centre and program; ask the centre.", where: "Several centres in Toronto.",
-  signup: "Contact a centre for an assessment.",
-  locations: ["Rosedale: 60 St Clair Ave E, Suite 101", "North Toronto: 3310 Yonge St", "Scarborough: 2466 Eglinton Ave E, Unit 12B"],
-  sources: ["https://www.sylvanlearning.com/"] });
+  /* A. Tutoring and academic support */
+  T({
+    id: "tool-mathify",
+    sub: "tutoring",
+    kind: "public",
+    name: "TVO Learn Mathify",
+    url: "https://mathify.tvolearn.com/",
+    what: "Free one-on-one online math tutoring with Ontario Certified Teachers, plus an online whiteboard for homework.",
+    who: "Students in Grades 4 to 12 attending Ontario's publicly funded English-language schools.",
+    ages: "Grades 4 to 12",
+    cost: "free",
+    fees: "Free.",
+    where: "Online, Ontario.",
+    signup: "Students sign in with their school board account.",
+    sources: ["https://mathify.tvolearn.com/", "https://www.tvo.org/"]
+  });
+  T({
+    id: "tool-brainfuse",
+    sub: "tutoring",
+    kind: "public",
+    name: "Brainfuse homework help (Toronto Public Library)",
+    url: "https://tpl.ca/resources-for-teachers-parents/",
+    what: "Free online homework help, live tutoring and test practice, offered through Toronto Public Library.",
+    who: "Students from kindergarten to Grade 12 with a TPL card.",
+    ages: "Kindergarten to Grade 12",
+    cost: "free",
+    fees: "Free with a library card.",
+    where: "Online, Toronto.",
+    signup: "A free Toronto Public Library card. Anyone who goes to school in Toronto can get one.",
+    sources: ["https://tpl.ca/resources-for-teachers-parents/", "https://www.tdsb.on.ca/library/HOME/Public-Library"]
+  });
+  T({
+    id: "tool-leading-reading",
+    sub: "tutoring",
+    kind: "public",
+    name: "Leading to Reading (Toronto Public Library)",
+    url: "https://tpl.ca/services/leading-to-reading.jsp",
+    what: "Free one-on-one reading and writing help with a trained volunteer tutor, at library branches.",
+    who: "Children in Grades 1 to 6 who read and write below grade level in English.",
+    ages: "Grades 1 to 6",
+    cost: "free",
+    fees: "Free.",
+    where: "At 29 Toronto Public Library branches.",
+    signup: "A parent or guardian applies at a participating branch. Spaces are limited.",
+    sources: [
+      "https://tpl.ca/services/leading-to-reading.jsp",
+      "https://tpl.ca/wp-content/uploads/sites/164/2025/09/accessible-volunteer-profile-leading-to-reading-may-2025.pdf"
+    ]
+  });
+  T({
+    id: "tool-pathways",
+    sub: "tutoring",
+    kind: "nonprofit",
+    name: "Pathways to Education (Toronto)",
+    url: "https://www.pathwaystoeducation.ca/",
+    what: "Free tutoring, mentoring and practical supports to help students graduate from high school.",
+    who: "High school students living in Pathways communities in Toronto: Lawrence Heights, Scarborough Village, Rexdale and Regent Park.",
+    ages: "Grades 9 to 12",
+    cost: "free",
+    fees: "Free.",
+    where: "Toronto, in specific neighbourhoods.",
+    signup: "Students register through the local Pathways program. Call 416-646-0123.",
+    sources: ["https://torontocentralhealthline.ca/printService.aspx?id=132641", "https://www.pathwaystoeducation.ca/"]
+  });
+  T({
+    id: "tool-tpl-chess",
+    sub: "tutoring",
+    kind: "public",
+    name: "Free chess clubs (Toronto Public Library)",
+    url: "https://tpl.ca/",
+    what: "Free drop-in chess clubs at several library branches for players of all levels.",
+    who: "Children, teens and adults; check each club's age range.",
+    ages: "Varies by branch",
+    cost: "free",
+    fees: "Free.",
+    where: "Selected Toronto Public Library branches.",
+    signup: "Drop in. Search 'chess' in TPL's programs and events listings for times and branches.",
+    sources: ["https://tpl.ca/"]
+  });
+  T({
+    id: "tool-kumon",
+    sub: "tutoring",
+    kind: "business",
+    name: "Kumon",
+    url: "https://www.kumon.com/ca-en/",
+    what: "A paid after-school math and reading program built on daily worksheets and regular centre visits.",
+    who: "Children, from preschool through high school.",
+    ages: "Preschool to high school",
+    cost: "paid",
+    fees: "Monthly fees set by each centre; ask your local centre. Many offer a free placement assessment.",
+    where: "Many centres in Toronto; also across Canada.",
+    signup: "Book a free assessment at a centre. Call 1-800-ABC-MATH to find one.",
+    locations: [
+      "6464 Yonge St, Unit 204 (North York), 416-499-2866",
+      "930 Bloor St W",
+      "611 Gerrard St E",
+      "2480 Gerrard St E"
+    ],
+    sources: ["https://www.kumon.com/ca-en/"]
+  });
+  T({
+    id: "tool-oxford-learning",
+    sub: "tutoring",
+    kind: "business",
+    name: "Oxford Learning",
+    url: "https://www.oxfordlearning.com/",
+    what: "Paid tutoring centres offering help with subjects, study skills and test prep.",
+    who: "Students from preschool to university.",
+    ages: "Preschool to university",
+    cost: "paid",
+    fees: "Hourly rates vary by location and program; ask the centre.",
+    where: "Many centres in Toronto; also across Canada.",
+    signup: "Contact a centre for an assessment.",
+    locations: [
+      "High Park: 2218A Bloor St W, 416-762-4447",
+      "Willowdale: 121 Willowdale Ave, Unit 302, 416-222-9493",
+      "Forest Hill: 481 Eglinton Ave W"
+    ],
+    sources: ["https://www.oxfordlearning.com/"]
+  });
+  T({
+    id: "tool-sylvan",
+    sub: "tutoring",
+    kind: "business",
+    name: "Sylvan Learning",
+    url: "https://www.sylvanlearning.com/",
+    what: "Paid tutoring centres offering reading, math, writing, study skills and test prep.",
+    who: "Students from kindergarten to Grade 12.",
+    ages: "Kindergarten to Grade 12",
+    cost: "paid",
+    fees: "Prices vary by centre and program; ask the centre.",
+    where: "Several centres in Toronto.",
+    signup: "Contact a centre for an assessment.",
+    locations: [
+      "Rosedale: 60 St Clair Ave E, Suite 101",
+      "North Toronto: 3310 Yonge St",
+      "Scarborough: 2466 Eglinton Ave E, Unit 12B"
+    ],
+    sources: ["https://www.sylvanlearning.com/"]
+  });
 
-/* B. Free learning platforms */
-T({ id: "tool-duolingo", sub: "free", kind: "business", name: "Duolingo", url: "https://www.duolingo.com/",
-  what: "Short daily lessons for learning languages, including English and French, plus math and music.",
-  who: "Anyone learning a language.", ages: "All ages",
-  cost: "mixed", fees: "Free with ads. Duolingo Super is a paid subscription with extras.", where: "Online and app, anywhere.", signup: "Free account.",
-  sources: ["https://www.duolingo.com/"] });
-T({ id: "tool-edx", sub: "free", kind: "business", name: "edX", url: "https://www.edx.org/",
-  what: "Online courses from universities and companies.",
-  who: "Adults and older students.", ages: "Teens and adults",
-  cost: "mixed", fees: "Many courses can be audited free. Verified certificates and programs cost money.", where: "Online, anywhere.", signup: "Free account.",
-  sources: ["https://www.edx.org/how-it-works"] });
-T({ id: "tool-ms-learn", sub: "free", kind: "business", name: "Microsoft Learn", url: "https://learn.microsoft.com/training/",
-  what: "Free self-paced training modules on Microsoft tools, cloud, data and AI skills.",
-  who: "Adults building tech and job skills.", ages: "Adults",
-  cost: "mixed", fees: "Training is free. Certification exams cost money.", where: "Online, anywhere.", signup: "Free Microsoft account.",
-  sources: ["https://learn.microsoft.com/training/support/faq"] });
-T({ id: "tool-tpl-computer", sub: "free", kind: "public", name: "Free computer classes (Toronto Public Library)", url: "https://tpl.ca/",
-  what: "Free in-person classes on computer basics, the internet, email and common software.",
-  who: "Adults who want to build digital skills.", ages: "Adults",
-  cost: "free", fees: "Free.", where: "Toronto Public Library branches.", signup: "No library card needed for most classes. Check TPL's programs and events listings.",
-  sources: ["https://tpl.ca/"] });
+  /* B. Free learning platforms */
+  T({
+    id: "tool-duolingo",
+    sub: "free",
+    kind: "business",
+    name: "Duolingo",
+    url: "https://www.duolingo.com/",
+    what: "Short daily lessons for learning languages, including English and French, plus math and music.",
+    who: "Anyone learning a language.",
+    ages: "All ages",
+    cost: "mixed",
+    fees: "Free with ads. Duolingo Super is a paid subscription with extras.",
+    where: "Online and app, anywhere.",
+    signup: "Free account.",
+    sources: ["https://www.duolingo.com/"]
+  });
+  T({
+    id: "tool-edx",
+    sub: "free",
+    kind: "business",
+    name: "edX",
+    url: "https://www.edx.org/",
+    what: "Online courses from universities and companies.",
+    who: "Adults and older students.",
+    ages: "Teens and adults",
+    cost: "mixed",
+    fees: "Many courses can be audited free. Verified certificates and programs cost money.",
+    where: "Online, anywhere.",
+    signup: "Free account.",
+    sources: ["https://www.edx.org/how-it-works"]
+  });
+  T({
+    id: "tool-ms-learn",
+    sub: "free",
+    kind: "business",
+    name: "Microsoft Learn",
+    url: "https://learn.microsoft.com/training/",
+    what: "Free self-paced training modules on Microsoft tools, cloud, data and AI skills.",
+    who: "Adults building tech and job skills.",
+    ages: "Adults",
+    cost: "mixed",
+    fees: "Training is free. Certification exams cost money.",
+    where: "Online, anywhere.",
+    signup: "Free Microsoft account.",
+    sources: ["https://learn.microsoft.com/training/support/faq"]
+  });
+  T({
+    id: "tool-tpl-computer",
+    sub: "free",
+    kind: "public",
+    name: "Free computer classes (Toronto Public Library)",
+    url: "https://tpl.ca/",
+    what: "Free in-person classes on computer basics, the internet, email and common software.",
+    who: "Adults who want to build digital skills.",
+    ages: "Adults",
+    cost: "free",
+    fees: "Free.",
+    where: "Toronto Public Library branches.",
+    signup: "No library card needed for most classes. Check TPL's programs and events listings.",
+    sources: ["https://tpl.ca/"]
+  });
 
-/* C. Children's education and enrichment */
-T({ id: "tool-khan-kids", sub: "kids", kind: "nonprofit", name: "Khan Academy Kids", url: "https://www.khanacademy.org/kids",
-  what: "A free early-learning app with reading, math and social-emotional activities.",
-  who: "Young children and their families.", ages: "Ages 2 to 8",
-  cost: "free", fees: "Free, with no ads or subscriptions.", where: "App, anywhere.", signup: "Download the app.",
-  sources: ["https://www.khanacademy.org/kids"] });
-T({ id: "tool-tvokids", sub: "kids", kind: "public", name: "TVOkids", url: "https://www.tvokids.com/",
-  what: "Free, ad-free educational shows and games from Ontario's public educational broadcaster.",
-  who: "Young children.", ages: "About ages 2 to 11",
-  cost: "free", fees: "Free.", where: "Online, app and TV.", signup: "None.",
-  sources: ["https://www.tvokids.com/"] });
-T({ id: "tool-mpower", sub: "kids", kind: "public", name: "TVO Learn Games (formerly mPower)", url: "https://games.tvolearn.com/",
-  what: "Ad-free learning games from TVO, Ontario's public educational broadcaster, including math games. The site has a grade filter.",
-  who: "Elementary students.", ages: "Elementary grades (filter by grade on the site)",
-  cost: "free", fees: "No fees listed; the math games need no login.", where: "Online, anywhere.", signup: "No login needed for the math games.",
-  sources: ["https://games.tvolearn.com/"] });
-T({ id: "tool-scratch", sub: "kids", kind: "nonprofit", name: "Scratch", url: "https://scratch.mit.edu/",
-  what: "A free coding platform from MIT where children make stories, games and animations. ScratchJr is for younger children.",
-  who: "Children learning to code.", ages: "Ages 8 to 16 (ScratchJr: 5 to 7)",
-  cost: "free", fees: "Free.", where: "Online and app, anywhere.", signup: "Optional free account to share projects.",
-  sources: ["https://scratch.mit.edu/about"] });
-T({ id: "tool-codeorg", sub: "kids", kind: "nonprofit", name: "Code.org", url: "https://code.org/",
-  what: "Free computer science courses and coding activities.",
-  who: "Students and teachers.", ages: "Kindergarten to Grade 12",
-  cost: "free", fees: "Free.", where: "Online, anywhere.", signup: "Optional free account.",
-  sources: ["https://code.org/about"] });
-T({ id: "tool-prodigy", sub: "kids", kind: "business", name: "Prodigy Math", url: "https://www.prodigygame.com/",
-  what: "A math game that follows the school curriculum.",
-  who: "Elementary students.", ages: "Grades 1 to 8",
-  cost: "mixed", fees: "The core math game is free. Paid memberships add extras.", where: "Online and app, anywhere.", signup: "Free account.",
-  sources: ["https://www.prodigygame.com/"] });
+  /* C. Children's education and enrichment */
+  T({
+    id: "tool-khan-kids",
+    sub: "kids",
+    kind: "nonprofit",
+    name: "Khan Academy Kids",
+    url: "https://www.khanacademy.org/kids",
+    what: "A free early-learning app with reading, math and social-emotional activities.",
+    who: "Young children and their families.",
+    ages: "Ages 2 to 8",
+    cost: "free",
+    fees: "Free, with no ads or subscriptions.",
+    where: "App, anywhere.",
+    signup: "Download the app.",
+    sources: ["https://www.khanacademy.org/kids"]
+  });
+  T({
+    id: "tool-tvokids",
+    sub: "kids",
+    kind: "public",
+    name: "TVOkids",
+    url: "https://www.tvokids.com/",
+    what: "Free, ad-free educational shows and games from Ontario's public educational broadcaster.",
+    who: "Young children.",
+    ages: "About ages 2 to 11",
+    cost: "free",
+    fees: "Free.",
+    where: "Online, app and TV.",
+    signup: "None.",
+    sources: ["https://www.tvokids.com/"]
+  });
+  T({
+    id: "tool-mpower",
+    sub: "kids",
+    kind: "public",
+    name: "TVO Learn Games (formerly mPower)",
+    url: "https://games.tvolearn.com/",
+    what: "Ad-free learning games from TVO, Ontario's public educational broadcaster, including math games. The site has a grade filter.",
+    who: "Elementary students.",
+    ages: "Elementary grades (filter by grade on the site)",
+    cost: "free",
+    fees: "No fees listed; the math games need no login.",
+    where: "Online, anywhere.",
+    signup: "No login needed for the math games.",
+    sources: ["https://games.tvolearn.com/"]
+  });
+  T({
+    id: "tool-scratch",
+    sub: "kids",
+    kind: "nonprofit",
+    name: "Scratch",
+    url: "https://scratch.mit.edu/",
+    what: "A free coding platform from MIT where children make stories, games and animations. ScratchJr is for younger children.",
+    who: "Children learning to code.",
+    ages: "Ages 8 to 16 (ScratchJr: 5 to 7)",
+    cost: "free",
+    fees: "Free.",
+    where: "Online and app, anywhere.",
+    signup: "Optional free account to share projects.",
+    sources: ["https://scratch.mit.edu/about"]
+  });
+  T({
+    id: "tool-codeorg",
+    sub: "kids",
+    kind: "nonprofit",
+    name: "Code.org",
+    url: "https://code.org/",
+    what: "Free computer science courses and coding activities.",
+    who: "Students and teachers.",
+    ages: "Kindergarten to Grade 12",
+    cost: "free",
+    fees: "Free.",
+    where: "Online, anywhere.",
+    signup: "Optional free account.",
+    sources: ["https://code.org/about"]
+  });
+  T({
+    id: "tool-prodigy",
+    sub: "kids",
+    kind: "business",
+    name: "Prodigy Math",
+    url: "https://www.prodigygame.com/",
+    what: "A math game that follows the school curriculum.",
+    who: "Elementary students.",
+    ages: "Grades 1 to 8",
+    cost: "mixed",
+    fees: "The core math game is free. Paid memberships add extras.",
+    where: "Online and app, anywhere.",
+    signup: "Free account.",
+    sources: ["https://www.prodigygame.com/"]
+  });
 
-/* D. Parent and family resources */
-T({ id: "tool-childcare-locator", sub: "family", kind: "public", name: "Toronto Child Care Locator", url: "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/child-care-locator/",
-  what: "The City's search tool for licensed child care centres, home child care agencies and before- and after-school programs, including which accept fee subsidy.",
-  who: "Families looking for licensed care.", ages: "Birth to 12",
-  cost: "free", fees: "Free to search. Child care fees vary; programs in the Canada-wide system cap fees for under-6s at $22 a day.", aid: "Child Care Fee Subsidy (416-338-8888).",
-  where: "Toronto.", signup: "None to search; join waitlists online.",
-  sources: ["https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/child-care-locator/", "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/"] });
-T({ id: "tool-tdsb-basp", sub: "family", kind: "public", name: "TDSB before- and after-school programs", url: "https://www.tdsb.on.ca/basp",
-  what: "Over 360 before- and after-school programs in TDSB schools, run by licensed operators, recreation programs or the TDSB Extended Day Program.",
-  who: "TDSB students and families.", ages: "Kindergarten to about Grade 6",
-  cost: "paid", fees: "Fees vary by program. TDSB Extended Day: $42.50 per school day, $65 per non-school day (2025–26).", aid: "Child Care Fee Subsidy can apply.",
-  where: "TDSB schools, Toronto.", signup: "Contact the program at your school. TDSB Child Care Services: 416-394-7965.",
-  sources: ["https://www.tdsb.on.ca/basp", "https://www.tdsb.on.ca/EarlyYears/Extended-Day-Program/Fees-and-Payments"] });
-T({ id: "tool-campto", sub: "family", kind: "public", name: "CampTO (City of Toronto camps)", url: "https://www.toronto.ca/camps",
-  what: "City-run day camps in summer and March Break, with arts, sports and outdoor activities.",
-  who: "Children and youth in Toronto.", ages: "Varies by camp",
-  cost: "paid", fees: "Fees vary by camp.", aid: "The City's Welcome Policy credit can be used for camps.",
-  where: "City community centres, Toronto.", signup: "Register online through the City's recreation registration.",
-  sources: ["https://www.toronto.ca/camps", "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"] });
-T({ id: "tool-welcome-policy", sub: "family", kind: "public", name: "Welcome Policy (recreation fee subsidy)", url: "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/",
-  what: "A yearly credit that low-income Toronto residents can use for City recreation programs, including camps and after-school recreation care.",
-  who: "Toronto residents with household income below the City's limit (for example, $60,510 for a household of 4).", ages: "All ages",
-  cost: "free", fees: "Free to apply.", aid: "The credit itself is the subsidy; it lasts 12 months.",
-  where: "Toronto.", signup: "Apply online or call 311.",
-  sources: ["https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/", "https://www.toronto.ca/wp"] });
-T({ id: "tool-ldatd", sub: "family", kind: "nonprofit", name: "Learning Disabilities Association of Toronto District (LDATD)", url: "https://www.ldatd.on.ca/",
-  what: "Programs for children with learning disabilities, plus guidance and advocacy for parents.",
-  who: "Children with learning disabilities or ADHD and their families.", ages: "Children's programs: ages 5 to 13",
-  cost: "mixed", fees: "Some programs charge fees; advocacy guidance is free.", aid: "Subsidies and payment plans may be available.",
-  where: "Toronto.", signup: "Call 416-229-1680.",
-  locations: ["121 Willowdale Ave, Suite 103, North York"],
-  sources: ["https://www.ldatd.on.ca/"] });
-T({ id: "tool-ldao", sub: "family", kind: "nonprofit", name: "Learning Disabilities Association of Ontario (LDAO)", url: "https://www.ldao.ca/",
-  what: "Information for parents on learning disabilities, special education, IPRCs and IEPs.",
-  who: "Parents, students and educators in Ontario.", ages: "All ages",
-  cost: "free", fees: "Free online resources.", where: "Ontario.", signup: "None.",
-  sources: ["https://www.ldao.ca/"] });
+  /* D. Parent and family resources */
+  T({
+    id: "tool-childcare-locator",
+    sub: "family",
+    kind: "public",
+    name: "Toronto Child Care Locator",
+    url: "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/child-care-locator/",
+    what: "The City's search tool for licensed child care centres, home child care agencies and before- and after-school programs, including which accept fee subsidy.",
+    who: "Families looking for licensed care.",
+    ages: "Birth to 12",
+    cost: "free",
+    fees: "Free to search. Child care fees vary; programs in the Canada-wide system cap fees for under-6s at $22 a day.",
+    aid: "Child Care Fee Subsidy (416-338-8888).",
+    where: "Toronto.",
+    signup: "None to search; join waitlists online.",
+    sources: [
+      "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/child-care-locator/",
+      "https://www.toronto.ca/community-people/children-parenting/children-programs-activities/licensed-child-care/"
+    ]
+  });
+  T({
+    id: "tool-tdsb-basp",
+    sub: "family",
+    kind: "public",
+    name: "TDSB before- and after-school programs",
+    url: "https://www.tdsb.on.ca/basp",
+    what: "Over 360 before- and after-school programs in TDSB schools, run by licensed operators, recreation programs or the TDSB Extended Day Program.",
+    who: "TDSB students and families.",
+    ages: "Kindergarten to about Grade 6",
+    cost: "paid",
+    fees: "Fees vary by program. TDSB Extended Day: $42.50 per school day, $65 per non-school day (2025–26).",
+    aid: "Child Care Fee Subsidy can apply.",
+    where: "TDSB schools, Toronto.",
+    signup: "Contact the program at your school. TDSB Child Care Services: 416-394-7965.",
+    sources: ["https://www.tdsb.on.ca/basp", "https://www.tdsb.on.ca/EarlyYears/Extended-Day-Program/Fees-and-Payments"]
+  });
+  T({
+    id: "tool-campto",
+    sub: "family",
+    kind: "public",
+    name: "CampTO (City of Toronto camps)",
+    url: "https://www.toronto.ca/camps",
+    what: "City-run day camps in summer and March Break, with arts, sports and outdoor activities.",
+    who: "Children and youth in Toronto.",
+    ages: "Varies by camp",
+    cost: "paid",
+    fees: "Fees vary by camp.",
+    aid: "The City's Welcome Policy credit can be used for camps.",
+    where: "City community centres, Toronto.",
+    signup: "Register online through the City's recreation registration.",
+    sources: [
+      "https://www.toronto.ca/camps",
+      "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/"
+    ]
+  });
+  T({
+    id: "tool-welcome-policy",
+    sub: "family",
+    kind: "public",
+    name: "Welcome Policy (recreation fee subsidy)",
+    url: "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/",
+    what: "A yearly credit that low-income Toronto residents can use for City recreation programs, including camps and after-school recreation care.",
+    who: "Toronto residents with household income below the City's limit (for example, $60,510 for a household of 4).",
+    ages: "All ages",
+    cost: "free",
+    fees: "Free to apply.",
+    aid: "The credit itself is the subsidy; it lasts 12 months.",
+    where: "Toronto.",
+    signup: "Apply online or call 311.",
+    sources: [
+      "https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/welcome-policy-application/",
+      "https://www.toronto.ca/wp"
+    ]
+  });
+  T({
+    id: "tool-ldatd",
+    sub: "family",
+    kind: "nonprofit",
+    name: "Learning Disabilities Association of Toronto District (LDATD)",
+    url: "https://www.ldatd.on.ca/",
+    what: "Programs for children with learning disabilities, plus guidance and advocacy for parents.",
+    who: "Children with learning disabilities or ADHD and their families.",
+    ages: "Children's programs: ages 5 to 13",
+    cost: "mixed",
+    fees: "Some programs charge fees; advocacy guidance is free.",
+    aid: "Subsidies and payment plans may be available.",
+    where: "Toronto.",
+    signup: "Call 416-229-1680.",
+    locations: ["121 Willowdale Ave, Suite 103, North York"],
+    sources: ["https://www.ldatd.on.ca/"]
+  });
+  T({
+    id: "tool-ldao",
+    sub: "family",
+    kind: "nonprofit",
+    name: "Learning Disabilities Association of Ontario (LDAO)",
+    url: "https://www.ldao.ca/",
+    what: "Information for parents on learning disabilities, special education, IPRCs and IEPs.",
+    who: "Parents, students and educators in Ontario.",
+    ages: "All ages",
+    cost: "free",
+    fees: "Free online resources.",
+    where: "Ontario.",
+    signup: "None.",
+    sources: ["https://www.ldao.ca/"]
+  });
 
-/* E. Adult education and professional development */
-T({ id: "tool-tdsb-adult", sub: "adult", kind: "public", name: "TDSB adult high schools", url: "https://www.tdsb.on.ca/Adult-Learners/Adult-Credit-Programs/Adult-High-Schools",
-  what: "Five adult high schools where you can earn your Ontario Secondary School Diploma, take ESL credits or prepare for college and university.",
-  who: "Generally adults 21 and older; EdVance serves ages 18 to 20.", ages: "18+",
-  cost: "free", fees: "Free tuition for eligible students.", where: "Toronto.", signup: "Contact an adult high school or TDSB Continuing Education at 416-338-4000.",
-  sources: ["https://www.tdsb.on.ca/Adult-Learners/Adult-Credit-Programs/Adult-High-Schools", "https://www.tdsb.on.ca/portals/0/docs/adult-high-school.pdf"] });
-T({ id: "tool-tpl-literacy", sub: "adult", kind: "public", name: "Adult Literacy Program (Toronto Public Library)", url: "https://tpl.ca/using-the-library/services/adult-literacy/",
-  what: "Free one-on-one tutoring with trained volunteers to improve reading, writing and math.",
-  who: "English-speaking adults.", ages: "19+",
-  cost: "free", fees: "Free.", where: "Toronto Public Library.", signup: "Contact the program to arrange an assessment.",
-  sources: ["https://tpl.ca/using-the-library/services/adult-literacy/"] });
-T({ id: "tool-google-certs", sub: "adult", kind: "business", name: "Google Career Certificates", url: "https://grow.google/certificates/",
-  what: "Online job-training programs in areas like IT support, data analytics, project management and UX design.",
-  who: "Adults preparing for entry-level jobs; no degree needed.", ages: "Adults",
-  cost: "paid", fees: "Offered through Coursera by subscription (US $49 a month in the US and Canada, after a 7-day free trial).", aid: "Financial assistance through Coursera.",
-  where: "Online, anywhere.", signup: "Coursera account.",
-  sources: ["https://grow.google/certificates-coursera"] });
-T({ id: "tool-skilled-trades", sub: "adult", kind: "public", name: "Skilled Trades Ontario", url: "https://www.skilledtradesontario.ca/",
-  what: "Information on Ontario's skilled trades, registering apprenticeships and certification.",
-  who: "Apprentices, people exploring trades, and sponsors.", ages: "16+",
-  cost: "free", fees: "Apprentices pay no fees to Skilled Trades Ontario. Some exams and certificates have fees.", where: "Ontario.", signup: "Registration is done with a sponsor through the STO Portal.",
-  sources: ["https://www.skilledtradesontario.ca/apprenticeship/starting-your-apprenticeship/"] });
+  /* E. Adult education and professional development */
+  T({
+    id: "tool-tdsb-adult",
+    sub: "adult",
+    kind: "public",
+    name: "TDSB adult high schools",
+    url: "https://www.tdsb.on.ca/Adult-Learners/Adult-Credit-Programs/Adult-High-Schools",
+    what: "Five adult high schools where you can earn your Ontario Secondary School Diploma, take ESL credits or prepare for college and university.",
+    who: "Generally adults 21 and older; EdVance serves ages 18 to 20.",
+    ages: "18+",
+    cost: "free",
+    fees: "Free tuition for eligible students.",
+    where: "Toronto.",
+    signup: "Contact an adult high school or TDSB Continuing Education at 416-338-4000.",
+    sources: [
+      "https://www.tdsb.on.ca/Adult-Learners/Adult-Credit-Programs/Adult-High-Schools",
+      "https://www.tdsb.on.ca/portals/0/docs/adult-high-school.pdf"
+    ]
+  });
+  T({
+    id: "tool-tpl-literacy",
+    sub: "adult",
+    kind: "public",
+    name: "Adult Literacy Program (Toronto Public Library)",
+    url: "https://tpl.ca/using-the-library/services/adult-literacy/",
+    what: "Free one-on-one tutoring with trained volunteers to improve reading, writing and math.",
+    who: "English-speaking adults.",
+    ages: "19+",
+    cost: "free",
+    fees: "Free.",
+    where: "Toronto Public Library.",
+    signup: "Contact the program to arrange an assessment.",
+    sources: ["https://tpl.ca/using-the-library/services/adult-literacy/"]
+  });
+  T({
+    id: "tool-google-certs",
+    sub: "adult",
+    kind: "business",
+    name: "Google Career Certificates",
+    url: "https://grow.google/certificates/",
+    what: "Online job-training programs in areas like IT support, data analytics, project management and UX design.",
+    who: "Adults preparing for entry-level jobs; no degree needed.",
+    ages: "Adults",
+    cost: "paid",
+    fees: "Offered through Coursera by subscription (US $49 a month in the US and Canada, after a 7-day free trial).",
+    aid: "Financial assistance through Coursera.",
+    where: "Online, anywhere.",
+    signup: "Coursera account.",
+    sources: ["https://grow.google/certificates-coursera"]
+  });
+  T({
+    id: "tool-skilled-trades",
+    sub: "adult",
+    kind: "public",
+    name: "Skilled Trades Ontario",
+    url: "https://www.skilledtradesontario.ca/",
+    what: "Information on Ontario's skilled trades, registering apprenticeships and certification.",
+    who: "Apprentices, people exploring trades, and sponsors.",
+    ages: "16+",
+    cost: "free",
+    fees: "Apprentices pay no fees to Skilled Trades Ontario. Some exams and certificates have fees.",
+    where: "Ontario.",
+    signup: "Registration is done with a sponsor through the STO Portal.",
+    sources: ["https://www.skilledtradesontario.ca/apprenticeship/starting-your-apprenticeship/"]
+  });
 })();
 
 /* Resources: the 9 main categories (Phase 1). This only regroups existing items by id;
@@ -2029,68 +4926,195 @@ T({ id: "tool-skilled-trades", sub: "adult", kind: "public", name: "Skilled Trad
 (function () {
   const C5 = window.BETWEEN_CONTENT;
   const RES_HOME = [
-    { id: "help", icon: "lifebuoy", tone: "blue", title: "Help & Support",
+    {
+      id: "help",
+      icon: "lifebuoy",
+      tone: "blue",
+      title: "Help & Support",
       sub: "Talk to someone now: crisis lines, helplines and free legal help.",
       subs: [
-        { id: "crisis", title: "Crisis and emotional support", blurb: "Free, confidential lines you can call or text, many 24/7.", items: ["svc-988", "svc-tccs", "svc-khp", "svc-awhl", "svc-connex", "svc-victim-support"] },
-        { id: "helplines", title: "Helplines and information", blurb: "Not sure where to start? These lines connect you to the right service.", items: ["svc-211", "svc-health811", "svc-seniors-helpline", "svc-vac"] },
-        { id: "legal", title: "Free legal help", blurb: "Advice on housing, work and other legal problems at no cost.", items: ["svc-legal-aid", "svc-tenant-hotline", "svc-esa-info", "svc-clasp-id"] } ],
-      journey: ["housing", "health"] },
-    { id: "food", icon: "basket", tone: "sage", title: "Food & Everyday Savings",
+        {
+          id: "crisis",
+          title: "Crisis and emotional support",
+          blurb: "Free, confidential lines you can call or text, many 24/7.",
+          items: ["svc-988", "svc-tccs", "svc-khp", "svc-awhl", "svc-connex", "svc-victim-support"]
+        },
+        {
+          id: "helplines",
+          title: "Helplines and information",
+          blurb: "Not sure where to start? These lines connect you to the right service.",
+          items: ["svc-211", "svc-health811", "svc-seniors-helpline", "svc-vac"]
+        },
+        {
+          id: "legal",
+          title: "Free legal help",
+          blurb: "Advice on housing, work and other legal problems at no cost.",
+          items: ["svc-legal-aid", "svc-tenant-hotline", "svc-esa-info", "svc-clasp-id"]
+        }
+      ],
+      journey: ["housing", "health"]
+    },
+    {
+      id: "food",
+      icon: "basket",
+      tone: "sage",
+      title: "Food & Everyday Savings",
       sub: "Find affordable groceries, food assistance and ways to save money.",
       groups: [
         { title: "Food help", items: ["svc-daily-bread", "svc-211"] },
         { title: "Save on groceries", items: ["tool-tgtg", "tool-flashfood"] },
-        { title: "Lower your bills", items: ["tool-connecting-families", "svc-tpl-wifi"] } ],
-      layers: ["wifi"] },
-    { id: "housing", icon: "home", tone: "sand", title: "Housing & Living",
+        { title: "Lower your bills", items: ["tool-connecting-families", "svc-tpl-wifi"] }
+      ],
+      layers: ["wifi"]
+    },
+    {
+      id: "housing",
+      icon: "home",
+      tone: "sand",
+      title: "Housing & Living",
       sub: "Shelter, help with rent and bills, subsidized housing and your rights as a tenant.",
       subs: [
-        { id: "shelter", title: "Shelter and urgent housing", blurb: "Somewhere safe to stay tonight.", items: ["svc-central-intake", "svc-211"] },
-        { id: "rent", title: "Help paying rent and bills", blurb: "Grants and emergency funds for rent, deposits and utility arrears.", items: ["svc-rent-bank", "svc-eef"] },
+        {
+          id: "shelter",
+          title: "Shelter and urgent housing",
+          blurb: "Somewhere safe to stay tonight.",
+          items: ["svc-central-intake", "svc-211"]
+        },
+        {
+          id: "rent",
+          title: "Help paying rent and bills",
+          blurb: "Grants and emergency funds for rent, deposits and utility arrears.",
+          items: ["svc-rent-bank", "svc-eef"]
+        },
         { id: "subsidized", title: "Subsidized housing", blurb: "Rent based on your income.", items: ["svc-rgi"] },
-        { id: "tenant", title: "Tenant rights and help", blurb: "Notices, rent increases, repairs and hearings.", items: ["svc-ltb", "svc-tenant-hotline", "svc-cics-housing", "svc-legal-aid"] } ],
-      journey: ["housing"], layers: ["cooling"] },
-    { id: "money", icon: "money", tone: "teal", title: "Money & Benefits",
+        {
+          id: "tenant",
+          title: "Tenant rights and help",
+          blurb: "Notices, rent increases, repairs and hearings.",
+          items: ["svc-ltb", "svc-tenant-hotline", "svc-cics-housing", "svc-legal-aid"]
+        }
+      ],
+      journey: ["housing"],
+      layers: ["cooling"]
+    },
+    {
+      id: "money",
+      icon: "money",
+      tone: "teal",
+      title: "Money & Benefits",
       sub: "Discover financial assistance, government benefits, grants and tax credits.",
       groups: [
         { title: "Income support", items: ["svc-ow", "svc-odsp", "svc-ei"] },
         { title: "Family and tax benefits", items: ["svc-ccb", "svc-gst"] },
-        { title: "Free tax help", items: ["tool-cvitp"] } ],
-      journey: ["money"] },
-    { id: "work", icon: "work", tone: "blue", title: "Work & Income",
+        { title: "Free tax help", items: ["tool-cvitp"] }
+      ],
+      journey: ["money"]
+    },
+    {
+      id: "work",
+      icon: "work",
+      tone: "blue",
+      title: "Work & Income",
       sub: "Find a job, pick up flexible work and know your rights at work.",
       subs: [
-        { id: "find", title: "Find a job", blurb: "Free job search help and listings.", items: ["svc-employment-ontario", "tool-jobbank"] },
-        { id: "flexible", title: "Flexible and gig work", blurb: "Delivery, task and freelance platforms. These are businesses, not government services.", items: ["tool-taskrabbit", "tool-ubereats", "tool-doordash", "tool-fiverr", "tool-upwork"], flex: true },
-        { id: "rights", title: "Your rights at work", blurb: "Pay, hours, time off and losing your job.", items: ["svc-esa-info", "svc-ei"] } ],
-      journey: ["work"] },
-    { id: "learning", icon: "book", tone: "sage", title: "Education & Learning",
+        {
+          id: "find",
+          title: "Find a job",
+          blurb: "Free job search help and listings.",
+          items: ["svc-employment-ontario", "tool-jobbank"]
+        },
+        {
+          id: "flexible",
+          title: "Flexible and gig work",
+          blurb: "Delivery, task and freelance platforms. These are businesses, not government services.",
+          items: ["tool-taskrabbit", "tool-ubereats", "tool-doordash", "tool-fiverr", "tool-upwork"],
+          flex: true
+        },
+        {
+          id: "rights",
+          title: "Your rights at work",
+          blurb: "Pay, hours, time off and losing your job.",
+          items: ["svc-esa-info", "svc-ei"]
+        }
+      ],
+      journey: ["work"]
+    },
+    {
+      id: "learning",
+      icon: "book",
+      tone: "sage",
+      title: "Education & Learning",
       sub: "Find tutoring, free courses, academic support and educational opportunities.",
-      fromTools: "learning", journey: ["work"], layers: ["libraries", "earlyon", "childcare"] },
-    { id: "documents", icon: "doc", tone: "sand", title: "Documents & Applications",
+      fromTools: "learning",
+      journey: ["work"],
+      layers: ["libraries", "earlyon", "childcare"]
+    },
+    {
+      id: "documents",
+      icon: "doc",
+      tone: "sand",
+      title: "Documents & Applications",
       sub: "Replace ID, get documents and sign forms online.",
       groups: [
         { title: "ID and government documents", items: ["svc-serviceontario", "svc-clasp-id"] },
-        { title: "Sign documents online", items: ["tool-docusign"] } ],
-      journey: ["id"] },
-    { id: "health", icon: "health", tone: "rose", title: "Health & Family",
+        { title: "Sign documents online", items: ["tool-docusign"] }
+      ],
+      journey: ["id"]
+    },
+    {
+      id: "health",
+      icon: "health",
+      tone: "rose",
+      title: "Health & Family",
       sub: "Health care with or without OHIP, mental health, child care and support for seniors.",
       subs: [
-        { id: "care", title: "Health care", blurb: "Health advice, care without OHIP and care at home.", items: ["svc-health811", "svc-uninsured", "svc-icha", "svc-ohah"] },
-        { id: "mental", title: "Mental health and addictions", blurb: "Crisis support, free therapy and help finding treatment.", items: ["svc-988", "svc-tccs", "svc-connex", "svc-osp"] },
-        { id: "family", title: "Children and families", blurb: "Child care costs, child benefits and support for kids and parents.", items: ["svc-fee-subsidy", "svc-ccb", "svc-khp", "svc-awhl"] },
-        { id: "seniors", title: "Seniors", blurb: "Help at home and a helpline for older adults.", items: ["svc-seniors-helpline", "svc-ohah"] } ],
-      journey: ["health", "family", "seniors"], layers: ["ltc", "retirement"] },
-    { id: "transit", icon: "bus", tone: "blue", title: "Transportation",
+        {
+          id: "care",
+          title: "Health care",
+          blurb: "Health advice, care without OHIP and care at home.",
+          items: ["svc-health811", "svc-uninsured", "svc-icha", "svc-ohah"]
+        },
+        {
+          id: "mental",
+          title: "Mental health and addictions",
+          blurb: "Crisis support, free therapy and help finding treatment.",
+          items: ["svc-988", "svc-tccs", "svc-connex", "svc-osp"]
+        },
+        {
+          id: "family",
+          title: "Children and families",
+          blurb: "Child care costs, child benefits and support for kids and parents.",
+          items: ["svc-fee-subsidy", "svc-ccb", "svc-khp", "svc-awhl"]
+        },
+        {
+          id: "seniors",
+          title: "Seniors",
+          blurb: "Help at home and a helpline for older adults.",
+          items: ["svc-seniors-helpline", "svc-ohah"]
+        }
+      ],
+      journey: ["health", "family", "seniors"],
+      layers: ["ltc", "retirement"]
+    },
+    {
+      id: "transit",
+      icon: "bus",
+      tone: "blue",
+      title: "Transportation",
       sub: "PRESTO cards and fares for getting around Toronto.",
-      groups: [ { title: "Fares and PRESTO", items: ["tool-presto-app", "svc-tpl-presto"] } ],
-      layers: ["presto"] }
+      groups: [{ title: "Fares and PRESTO", items: ["tool-presto-app", "svc-tpl-presto"] }],
+      layers: ["presto"]
+    }
   ];
   // Education keeps its existing five subsections, built from the tools themselves.
   const L = C5.TOOL_CATS.find((c) => c.id === "learning");
   const edu = RES_HOME.find((c) => c.id === "learning");
-  edu.subs = L.subs.map((s) => ({ id: s.id, title: s.title, blurb: s.blurb, items: C5.TOOLS.filter((t) => t.cat === "learning" && (t.sub || L.subs[0].id) === s.id).map((t) => t.id) }));
+  edu.subs = L.subs.map((s) => ({
+    id: s.id,
+    title: s.title,
+    blurb: s.blurb,
+    items: C5.TOOLS.filter((t) => t.cat === "learning" && (t.sub || L.subs[0].id) === s.id).map((t) => t.id)
+  }));
   // Quick links: shortcuts to popular topics (they replace the old category filter buttons).
   const RES_QUICK = [
     { label: "Benefits & Grants", href: "#/resources/benefits" },
@@ -2100,13 +5124,24 @@ T({ id: "tool-skilled-trades", sub: "adult", kind: "public", name: "Skilled Trad
     { label: "Tutoring", href: "#/resources/learning/tutoring" },
     { label: "Free courses", href: "#/resources/learning/free" },
     { label: "Flexible work", href: "#/resources/work/flexible" },
-    { label: "Free tax help", href: "#/resources/money" } ];
+    { label: "Free tax help", href: "#/resources/money" }
+  ];
   // Old filter links (#/resources?type=…) open the matching new category.
-  const RES_TYPE_MAP = { services: "help", food: "food", documents: "documents", learning: "learning", jobs: "work", flexible: "work", money: "money", transit: "transit" };
+  const RES_TYPE_MAP = {
+    services: "help",
+    food: "food",
+    documents: "documents",
+    learning: "learning",
+    jobs: "work",
+    flexible: "work",
+    money: "money",
+    transit: "transit"
+  };
   Object.assign(C5, { RES_HOME, RES_QUICK, RES_TYPE_MAP });
 })();
 
 /* BENEFITS:BEGIN — generated by tools/benefits_data.py from the approved Batch 1 review; edit there, not here. */
+// prettier-ignore
 Object.assign(window.BETWEEN_CONTENT, {
  "BENEFITS": [
   {

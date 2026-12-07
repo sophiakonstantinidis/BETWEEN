@@ -6,6 +6,7 @@ A small local web server imitates the problems GitHub's monthly check reported (
 406, 503, dropped connections, a dash in an address, an email in a website field) and the tests
 confirm each one lands in the right group of the report.
 """
+
 import collections
 import http.server
 import json
@@ -67,7 +68,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if p == "/loop":
             return self.send(302, headers={"Location": "/loop"})
         if p == "/picky":  # 406 unless the client sends a browser-like Accept header
-            return self.send(200, b"<title>ok</title>") if "text/html" in (self.headers.get("Accept") or "") else self.send(406)
+            return (
+                self.send(200, b"<title>ok</title>")
+                if "text/html" in (self.headers.get("Accept") or "")
+                else self.send(406)
+            )
         if p == "/forbidden":
             return self.send(403)
         if p == "/slowdown":
@@ -174,7 +179,9 @@ class CheckerTests(unittest.TestCase):
 
     def test_unknown_domain_is_broken(self):
         r = cl.check("https://no-such-site.invalid/", timeout=2, retries=2, pause=(0.01,))
-        self.assertIn(r["group"], ("broken", "temporary"))  # broken when DNS answers "no such name"; temporary if DNS itself is unreachable
+        self.assertIn(
+            r["group"], ("broken", "temporary")
+        )  # broken when DNS answers "no such name"; temporary if DNS itself is unreachable
 
     def test_same_place(self):
         self.assertTrue(cl.same_place("http://www.a.ca/x/", "https://a.ca/x"))
@@ -183,9 +190,11 @@ class CheckerTests(unittest.TestCase):
     def test_report_and_exit_code_rules(self):
         tmp = tempfile.mkdtemp()
         try:
-            res = {"https://a.ca/1": {"group": "broken", "code": 404, "final": "", "note": "HTTP 404", "tries": 1},
-                   "https://a.ca/2": {"group": "restricted", "code": 403, "final": "", "note": "HTTP 403", "tries": 1},
-                   "https://a.ca/3": {"group": "ok", "code": 200, "final": "https://a.ca/3", "note": "", "tries": 1}}
+            res = {
+                "https://a.ca/1": {"group": "broken", "code": 404, "final": "", "note": "HTTP 404", "tries": 1},
+                "https://a.ca/2": {"group": "restricted", "code": 403, "final": "", "note": "HTTP 403", "tries": 1},
+                "https://a.ca/3": {"group": "ok", "code": 200, "final": "https://a.ca/3", "note": "", "tries": 1},
+            }
             urls = {u: {"src/content.js"} for u in res}
             counts, lines = cl.write_report(res, urls, f"{tmp}/r.md", f"{tmp}/r.json", time.time())
             self.assertEqual(counts["broken"], 1)
@@ -243,7 +252,12 @@ class CorrectionsTests(unittest.TestCase):
 
     def test_hidden_records_keep_location(self):
         for c in self.doc["corrections"]:
-            recs = {r["id"]: r for r in json.load(open(os.path.join(self.root, "data", "layers", f"{c['layer']}.json"), encoding="utf-8"))}
+            recs = {
+                r["id"]: r
+                for r in json.load(
+                    open(os.path.join(self.root, "data", "layers", f"{c['layer']}.json"), encoding="utf-8")
+                )
+            }
             r = recs[c["id"]]
             self.assertTrue(r["name"] and r["address"] and r["lat"] and r["lng"], c["id"])
             if c["action"] == "hide":
@@ -256,7 +270,9 @@ class CorrectionsTests(unittest.TestCase):
         for f in os.listdir(os.path.join(self.root, "data", "layers")):
             text = open(os.path.join(self.root, "data", "layers", f), encoding="utf-8").read()
             self.assertNotIn("liviermiko", text, f)
-        self.assertNotIn("liviermiko", open(os.path.join(self.root, "data", "link-corrections.json"), encoding="utf-8").read())
+        self.assertNotIn(
+            "liviermiko", open(os.path.join(self.root, "data", "link-corrections.json"), encoding="utf-8").read()
+        )
 
 
 class RunTests(unittest.TestCase):
@@ -266,8 +282,8 @@ class RunTests(unittest.TestCase):
     def setUpClass(cls):
         cls.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         port = cls.srv.server_address[1]
-        cls.fast = f"http://127.0.0.1:{port}"   # one "website"
-        cls.slow = f"http://localhost:{port}"   # counted as a different website (different host name)
+        cls.fast = f"http://127.0.0.1:{port}"  # one "website"
+        cls.slow = f"http://localhost:{port}"  # counted as a different website (different host name)
         threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
 
     @classmethod
@@ -279,7 +295,17 @@ class RunTests(unittest.TestCase):
         urls.update({f"{self.slow}/hang{i}": {"x"} for i in range(20)})
         logs = []
         t0 = time.time()
-        run = Run(urls, workers=8, per_site=4, timeout=0.5, retries=2, max_minutes=2, log=logs.append, pause=(0.1,), progress_every=1)
+        run = Run(
+            urls,
+            workers=8,
+            per_site=4,
+            timeout=0.5,
+            retries=2,
+            max_minutes=2,
+            log=logs.append,
+            pause=(0.1,),
+            progress_every=1,
+        )
         res = run.go()
         took = time.time() - t0
         self.assertTrue(all(res[u]["group"] == "ok" for u in urls if "/page" in u))
@@ -294,18 +320,44 @@ class RunTests(unittest.TestCase):
 
     def test_retry_waits_in_line_and_recovers(self):
         STATE["flaky"] = 0
-        run = Run({f"{self.fast}/flaky": {"x"}, f"{self.fast}/ok": {"x"}}, workers=2, per_site=2, timeout=2, retries=3, max_minutes=1, log=lambda m: None, pause=(0.05,))
+        run = Run(
+            {f"{self.fast}/flaky": {"x"}, f"{self.fast}/ok": {"x"}},
+            workers=2,
+            per_site=2,
+            timeout=2,
+            retries=3,
+            max_minutes=1,
+            log=lambda m: None,
+            pause=(0.05,),
+        )
         res = run.go()
         self.assertEqual(res[f"{self.fast}/flaky"]["group"], "ok")
         self.assertEqual(res[f"{self.fast}/flaky"]["tries"], 3)
 
     def test_every_group_still_reported(self):
-        urls = {self.fast + p: {"x"} for p in ["/ok", "/gone", "/soft404", "/moved", "/cookie-loop", "/loop", "/forbidden", "/down"]}
+        urls = {
+            self.fast + p: {"x"}
+            for p in ["/ok", "/gone", "/soft404", "/moved", "/cookie-loop", "/loop", "/forbidden", "/down"]
+        }
         urls["https://someone@example.ca"] = {"x"}
-        res = Run(urls, workers=4, per_site=4, timeout=1, retries=2, max_minutes=1, log=lambda m: None, pause=(0.05,)).go()
+        res = Run(
+            urls, workers=4, per_site=4, timeout=1, retries=2, max_minutes=1, log=lambda m: None, pause=(0.05,)
+        ).go()
         got = {u.replace(self.fast, ""): r["group"] for u, r in res.items()}
-        self.assertEqual(got, {"/ok": "ok", "/gone": "broken", "/soft404": "broken", "/moved": "redirected", "/cookie-loop": "ok",
-                               "/loop": "manual", "/forbidden": "restricted", "/down": "temporary", "https://someone@example.ca": "invalid"})
+        self.assertEqual(
+            got,
+            {
+                "/ok": "ok",
+                "/gone": "broken",
+                "/soft404": "broken",
+                "/moved": "redirected",
+                "/cookie-loop": "ok",
+                "/loop": "manual",
+                "/forbidden": "restricted",
+                "/down": "temporary",
+                "https://someone@example.ca": "invalid",
+            },
+        )
 
     def test_time_budget_saves_partial_report(self):
         tmp = tempfile.mkdtemp()
@@ -318,7 +370,18 @@ class RunTests(unittest.TestCase):
                 note = "Incomplete: time budget ran out." if run.timed_out else ""
                 saved.append(final)
                 return cl.write_report(res, urls, f"{tmp}/r.md", f"{tmp}/r.json", started, note)
-            run = Run(urls, workers=2, per_site=2, timeout=5, retries=1, max_minutes=1 / 60, report=report, log=lambda m: None, save_every=0.5)
+
+            run = Run(
+                urls,
+                workers=2,
+                per_site=2,
+                timeout=5,
+                retries=1,
+                max_minutes=1 / 60,
+                report=report,
+                log=lambda m: None,
+                save_every=0.5,
+            )
             res = run.go()
             report(res, True)
             took = time.time() - started
@@ -343,7 +406,9 @@ class RunTests(unittest.TestCase):
         self.assertTrue(any(r["group"] == "unchecked" and "stopped" in r["note"] for r in res.values()))
 
     def test_workflow_uses_node24_actions_and_saves_report_always(self):
-        wf = open(os.path.join(os.path.dirname(HERE), ".github", "workflows", "link-check.yml"), encoding="utf-8").read()
+        wf = open(
+            os.path.join(os.path.dirname(HERE), ".github", "workflows", "link-check.yml"), encoding="utf-8"
+        ).read()
         for old in ("actions/checkout@v4", "actions/setup-python@v5", "actions/upload-artifact@v4"):
             self.assertNotIn(old, wf)
         self.assertIn("if: always()", wf)
