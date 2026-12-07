@@ -1,0 +1,20 @@
+// Firestore security rules for Between's optional "Save across devices".
+// Paste these into Firebase console > Firestore Database > Rules, then Publish.
+// Each signed-in person can read, write and delete only their own document, users/{their uid}.
+// The document holds only the encrypted blob (unreadable without the person's passphrase),
+// a version number and the time it was saved. Everything else is denied.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['v', 'blob', 'updated'])
+        && request.resource.data.blob is string
+        && request.resource.data.blob.size() < 900000;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

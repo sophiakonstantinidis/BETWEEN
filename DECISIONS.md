@@ -7,6 +7,27 @@ Format: **date — decision.** Why. *Alternatives considered.*
 
 ---
 
+**2026-12-07 — Sign-in offers Google and an email link only (no Microsoft or Apple for now).**
+The email link works with any address, including Outlook and Hotmail, so a Microsoft button adds
+little. It would need a Microsoft app registration whose secret expires every 1–2 years. Sign in with
+Apple needs Apple's paid developer program (about US$99 a year). *Alternative: add Microsoft later if
+people ask for it (the code still supports it).*
+
+**2026-12-06 — Optional sign-in uses Firebase (Google), with end-to-end encrypted sync.**
+Sign-in with Google, Microsoft (Outlook, Hotmail, Live, work and school) or an email link; no passwords
+are stored. Firebase sends the sign-in emails, has a free plan with no credit card, doesn't pause when
+unused and doesn't use Netlify credits (the browser talks to Firebase directly). Saved items, tasks,
+notes and settings are encrypted on the device with the person's sync passphrase before upload, so
+Firebase stores only unreadable data plus the email address (sign-in records may be kept outside
+Canada; synced data in the Toronto region). Never synced: resume, documents, chat, name, location.
+Off by default (`SYNC.enabled` in `src/sync.js`); the Firebase files are self-hosted and load only for
+people who use sign-in. *Alternatives: Supabase (free projects pause after a week unused; email needs
+another service); building on Netlify alone (more security-sensitive code; uses Netlify credits).*
+Signing in with a mailbox-reading permission was rejected: Between never reads people's email.
+Approved with it: Google's sign-in script from `apis.google.com` (loaded only when someone clicks
+Google sign-in; Firebase's popup sign-in can't work without it). Phone sign-in was
+declined: it needs the paid plan, charges per text and would collect phone numbers.
+
 **2026-12-06 — Security phase order: tests, headers, font; AI protections when the AI is switched on.**
 While no API key is set, the AI function stops before anything that costs money, so a shared rate
 limit and stricter AI guardrails protect nothing yet. They must be done before the paid AI is

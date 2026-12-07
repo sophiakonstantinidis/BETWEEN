@@ -12,4 +12,6 @@ mkdir -p dist/screenshots && cp screenshots/*.png dist/screenshots/
 cp -R data dist/data
 # PDF.js for Help Me Understand (reads PDFs inside the visitor's browser; loaded only when a PDF is chosen).
 mkdir -p dist/vendor && cp -R vendor/pdfjs dist/vendor/pdfjs
+# Firebase for the optional "Save across devices" sign-in (loaded only when someone uses it).
+cp -R vendor/firebase dist/vendor/firebase
 echo "Built dist/ with $(find dist -type f | wc -l | tr -d ' ') public files."

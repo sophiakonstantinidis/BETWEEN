@@ -17,16 +17,29 @@ then the font. The rate limit and AI guardrails wait until the paid AI is switch
 - [ ] Run the browser tests on GitHub Actions for every pull request
 - [x] Make `tools/e2e.py` work on Windows and Linux without editing paths
 
-## Later: optional sign-in (Profile tab)
+## Now (in parallel, built locally while Netlify credits are paused): optional sign-in
 
-Requirements: optional; Google, Microsoft and email sign-in; local-first; works offline; synced data
-encrypted on the device (server can't read it); download and delete account at any time; resume and
-documents stay on the device unless the person chooses otherwise.
+Provider: Firebase (see `DECISIONS.md`, 2026-12-06). Code: `src/sync.js`, off by default.
 
-- [ ] Compare sign-in providers (cost, free-tier limits, privacy, effort); owner chooses; record in
-      `DECISIONS.md`
-- [ ] Build behind a switch that is off by default; test accessibility, offline use and privacy
-- [ ] Deploy preview review, then switch on
+- [x] Compare sign-in providers; owner chose Firebase
+- [x] Stage 1: Profile card, encrypted sync with three-way merge, download and delete, tests with a
+      simulated backend (`window.BETWEEN_SYNC = {enabled: true, backend: "fake"}`)
+- [x] Stage 2: owner creates a free Firebase project (Spark plan, no credit card; Firestore in
+      `northamerica-northeast2`, Toronto); enable Google and email-link sign-in; paste
+      `tools/firebase/firestore.rules`; add the web config to `SYNC_DEFAULT` in `src/sync.js`
+- [x] Stage 2: self-host the Firebase compat SDK in `vendor/firebase/` (copy it in
+      `tools/build_site.sh`); update `netlify.toml`: `connect-src` and `frame-src` for Firebase, and
+      `Cross-Origin-Opener-Policy: same-origin-allow-popups` (sign-in popups need it); `script-src`
+      `https://apis.google.com` (approved; Google's sign-in helper)
+- [x] Slim sign-in bar at the top of Profile (Google, and email with a box in the bar); try it at
+      http://localhost:8080/?synctest#/profile
+- [ ] Check the security headers on a deploy preview (local test server sends none)
+- [ ] Later, only if people ask: Microsoft sign-in (free app in Microsoft Entra; secret expires)
+- [ ] Translate the card's text (English only for now, like the resume builder)
+- [ ] Google brand verification (free, a few days): Google Auth Platform > Branding (name "Between",
+      logo, home page, privacy link, authorized domain `betweenapp.netlify.app`; prove ownership in
+      Search Console), so the sign-in window says "Between" instead of `between-app-51779.firebaseapp.com`
+- [ ] Deploy preview review with real accounts, then set `enabled: true`
 
 ## Backlog
 

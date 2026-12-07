@@ -52,6 +52,7 @@
     } catch {
       /* storage unavailable: keep in memory */
     }
+    syncSoon(); // optional Save across devices (src/sync.js); does nothing unless signed in
   }
   function setShared(on) {
     const snapshot = JSON.stringify(S);
@@ -3103,6 +3104,7 @@ You have two tools: search_between (Between's verified guides, services and apps
           (a.due || "9999").localeCompare(b.due || "9999")
       );
       el.innerHTML = `<h1>${esc(t("profile_title"))}</h1>
+        ${syncBar()}
         <div class="card"><div class="field"><label for="nm">${esc(t("display_name"))}</label><input id="nm" type="text" value="${esc(S.name)}" autocomplete="nickname" placeholder="Optional" maxlength="40"></div>
           <p class="small muted" style="margin-top:8px">Optional. Only used to greet you. Stored in this browser. No account or registration.</p></div>
 
@@ -3167,7 +3169,7 @@ You have two tools: search_between (Between's verified guides, services and apps
             <h3>What's stored on this device</h3>
             <p>Your preferred name, tasks, notes, saved items, resume, recently viewed pages and settings are stored in this browser on this device. Between has no accounts, and Between doesn't keep a copy on its own servers.</p>
             <ul class="plain">
-              <li><strong>Other devices:</strong> nothing syncs automatically. To move your information, use a Progress Code.</li>
+              <li><strong>Other devices:</strong> ${SYNC.enabled ? "nothing syncs unless you sign in to Save across devices below (your information is locked with your passphrase first). You can also use a Progress Code." : "nothing syncs automatically. To move your information, use a Progress Code."}</li>
               <li><strong>Other people:</strong> anyone who uses this browser on this device could see it, unless you use Shared Computer Mode.</li>
               <li><strong>Clearing browser data</strong> (cookies and site data) deletes it, and it can't be recovered.</li>
               <li><strong>Not stored:</strong> your Ask Between conversation (kept only while the page is open), anything you add to Help Me Understand (kept only while that page is open, then cleared) and the location you search near (kept only in memory).</li>
@@ -3182,6 +3184,7 @@ You have two tools: search_between (Between's verified guides, services and apps
               <li><strong>Links:</strong> official sites, directions (Google Maps) and apps you open have their own privacy policies.</li>
             </ul>
           </div>
+          ${syncCard()}
           <div class="card" id="pcode"><h3>${esc(t("progress_code"))}</h3>
             <p class="small">A Progress Code is a one-time copy of your Between information that you can paste on another device, or keep as a backup. It is not automatic syncing.</p>
             <fieldset style="border:0;padding:0;margin:10px 0"><legend class="small"><strong>Choose what to include</strong> (your name is never included)</legend>
@@ -3205,6 +3208,7 @@ You have two tools: search_between (Between's verified guides, services and apps
         </section>`;
       $("#ts").value = st.text;
       bind();
+      bindSync();
       if (focusSel) $(focusSel)?.focus();
     };
     const sw = (id, label, on, dis) =>
@@ -3548,6 +3552,7 @@ You have two tools: search_between (Between's verified guides, services and apps
           localStorage.removeItem(SHARED_FLAG);
           sessionStorage.removeItem(KEY);
         } catch {}
+        syncForget();
         S = blank();
         chat = [];
         sessionRef = null;
@@ -3608,9 +3613,12 @@ You have two tools: search_between (Between's verified guides, services and apps
           due: /^\d{4}-\d{2}-\d{2}$/.test(x.due || "") ? x.due : "",
           href: typeof x.href === "string" && x.href.startsWith("#/") ? x.href.slice(0, 100) : "",
           created: String(x.created || "").slice(0, 10),
-          steps: x.steps
-            .slice(0, 40)
-            .map((st) => ({ t: String((st && st.t) || "").slice(0, 400), done: !!(st && st.done) }))
+          steps: x.steps.slice(0, 40).map((st) => ({
+            t: String((st && st.t) || "").slice(0, 400),
+            done: !!(st && st.done),
+            ...(st && /^[\w-]{1,80}$/.test(st.g || "") ? { g: st.g } : {}),
+            ...(st && /^[\w-]{1,80}$/.test(st.s || "") ? { s: st.s } : {})
+          }))
         }));
     if (d.settings && typeof d.settings === "object") {
       const s2 = pick(d.settings, ["text", "contrast", "motion", "readAloud", "lang"]);
@@ -3671,6 +3679,7 @@ You have two tools: search_between (Between's verified guides, services and apps
     );
     return new TextDecoder().decode(pt);
   }
+  /*__SYNC__*/
   /* ---- Calendar reminders (.ics) ---- */
   async function saveIcs(title, dateISO, time, body) {
     if (!dateISO) return;
