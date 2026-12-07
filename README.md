@@ -4,13 +4,25 @@
 
 A free, accessible civic navigation web app for Toronto and Ontario, built on City of Toronto open data. It was built for the 2026 Toronto Open Data Awards (Open Data Applications).
 
+## Documentation
+
+| File | What it's for |
+|---|---|
+| `README.md` | This file: what Between does, folder layout, publishing, data refresh and maintenance |
+| `AGENTS.md` | Rules for AI coding assistants (`CLAUDE.md` loads it for Claude Code) |
+| `DECISIONS.md` | Decisions already made, and why |
+| `PLAN.md` | Current work, next steps, known limitations and the backlog |
+| `SECURITY.md` | What Between protects, known weaknesses, secrets and the publishing checklist |
+
+**Working on the code:** edit `src/`, then rebuild with `python -I tools/build_app.py .` and commit the new `index.html` too. Check formatting with `npm run format:check` (Prettier) and `python -m ruff format --check tools` (Ruff). Details are in `AGENTS.md`.
+
 ## Sections
 
 - **Home**: ask what you're trying to do (typed or spoken); it opens an Ask Between conversation. Eight starting points, Continue where you left off, Your next step, Near you, **Places of worship** (1,368 places from the City's Places of Worship open data, filterable by faith tradition, nearest first, with links to Maps and directions; contact names and phone numbers in the source are never shown), and essential numbers.
 - **Journey**: 67 verified guides by area (Work and school is grouped into six sections: jobs and income, school registration, child care, educational support, school transportation and costs, and education and career development), 8 **Guided tools** (step-by-step plans with key dates, formerly the Navigator page), and My progress.
 - **Maps**: City of Toronto open data on a map and list (formerly called Resources).
 - **Resources**: a calm landing page (title, welcome, search, quick links, Featured tools, then 9 categories). Each category opens its own page with a back arrow; larger ones list topics first (Education keeps its five subsections), smaller ones show their resources directly. A resource can appear in more than one category, so category counts are listings. The 9 categories only regroup the existing services and tools by id (`RES_HOME` at the end of `src/content.js`). Back arrows and scroll memory apply only to the Resources section. Resource cards show cost, fees, availability, sign-up needs and sources. Education and learning has five subsections and labels each listing as a public program, a non-profit or a paid business. It includes a Flexible work explainer. **Featured tools** at the top holds the built-in **resume builder** (`#/resume`): 10 guided steps for people with any background (first job, students, newcomers, returning to work, career changers, freelance and informal work), on-device writing help that turns plain notes into bullet points, job-posting tailoring, 4 templates, a live preview and a real text PDF download. The resume is stored only in this browser, is never included in Progress Codes, and is sent nowhere unless the person presses an AI improvement button and agrees to send the text shown. Those buttons are hidden when no AI service is set up. The builder's own text is in English.
-- **Ask Between** (`#/ai`, the fifth tab): three sections (Tell us what's going on, Help Me Understand, Help me find my next step) above a chat with voice input and read-aloud. On the public site it runs as a free **basic helper** that matches words to verified guides and Benefits & Grants pages; it is clearly labelled as not AI. The sections shrink to compact shortcuts once a conversation starts.
+- **Ask Between** (`#/ai`, the fifth tab): four sections (Tell us what's going on, Help Me Understand, Help me find my next step, Verify Before You Trust) above a dividing line and a chat with voice input and read-aloud. On the public site it runs as a free **basic helper** that matches words to verified guides and Benefits & Grants pages; it is clearly labelled as not AI. The sections shrink to compact shortcuts once a conversation starts.
 - **Help Me Understand** (`#/ai/understand`, inside Ask Between): free and entirely on the device. Photo, upload (image or PDF) or paste. PDFs with a text layer are read in the browser by PDF.js (self-hosted in `vendor/pdfjs/`, loaded only when a PDF is chosen); scanned pages and photos are shown so iPhone Live Text can copy their words. The person checks the words, can hide numbers that look like a SIN, card or bank number, then gets: dates (possible deadlines flagged by wording, never calculated), time limits, amounts, sentences that ask for something, documents requested and contact details, all quoted from the text; plus, labelled as general guidance, term explanations written from official sources (`HU_GLOSS` in `src/understand.js`, checked 2026-12-02), matching Between guides, benefit pages and guided tools, next steps from those guides, a scam warning, and fill-in reply letters in English and French. Nothing is sent, saved or cached; leaving the page or pressing Remove document clears it. It is a pattern finder, not AI, and says so.
 - **Languages**: 21 interface languages. English, French, Spanish, Mandarin and Portuguese are fully translated; the others translate the main navigation and home screen and fall back to English elsewhere. Arabic and Farsi display right to left. Ask Between and Help Me Understand are translated in all 21 languages (machine-assisted; a native-speaker review is recommended). Reply letters are offered in English and French.
 - **Profile**: tasks with deadlines, saved items, notes with calendar reminders, accessibility, language, privacy, Progress Codes (optionally password-encrypted), Shared Computer Mode and Delete everything.
@@ -105,15 +117,15 @@ The scam check (Ask Between → Verify Before You Trust, `#/ai/verify`) runs ent
 
 **Automated link check.** `contacts.json` and `src/verify.js` are in the monthly link check (`tools/check_links.py`), so a moved or removed official page shows up in the report.
 
-### Future maintenance task: native-speaker translation review
+### Translation review
 
-The 2026-12-02 Maps labels and notices (49 strings) were translated into 20 languages without a native speaker's review. The 911 and 9-8-8 numbers are checked automatically in every language. Before the next major release, ask a community reviewer for each language to read the Maps page (and Ask Between, Help Me Understand and Verify Before You Trust), starting with the less common ones: Punjabi, Tamil, Telugu, Malayalam, Somali, Tagalog, Farsi and Arabic. Record who reviewed which language and when, and fix any wording in `src/i18n.js` (the `MAPS_TR` and `MAPS_DESC` blocks).
+A native-speaker review of the machine-assisted translations is planned: see the Backlog in `PLAN.md`.
 
 Known data issues the script fixes: street spelling mistakes (Bathrust, Stelles, Eglington and others), wrong postal codes (hidden when they don't match the pin), Scarborough General's address (3050 Lawrence Ave E, per Scarborough Health Network), and 3 pharmacies left out (2 outside Toronto, 1 pin about 6 km from its address).
 
 ## Testing
 
-The test suite, `tools/e2e.py`, runs in headless Chrome with Playwright and covers 330 checks. They include:
+The test suite, `tools/e2e.py`, runs in headless Chrome with Playwright and covers about 700 checks (see `AGENTS.md` for running it on Windows). They include:
 - Ask Between AI consent on the public website (asked once before the first message, declining sends nothing, remembered on the device);
 - Places of worship: section order on Home, faith filter, Show more, postal-code sorting, directions, opening the exact place on Maps, the Maps faith filter, the privacy limits, and the layer's record count (1,368, all with coordinates, no phones or emails);
 - the resume builder: Featured tools placement, privacy notice, time away from work, on-device bullet writing, AI consent (declining sends nothing), job tailoring, all 4 templates producing valid text PDFs, the download, saving on the device, exclusion from Progress Codes, and Delete my resume;
@@ -135,25 +147,15 @@ The test suite, `tools/e2e.py`, runs in headless Chrome with Playwright and cove
 
 ## Known limitations and next steps
 
-- **Shelters:** the shelter files provided are from 2012, so they aren't mapped. Adding *Daily Shelter & Overnight Service Occupancy & Capacity* would allow a current layer. It would show last-reported dates and never claim a bed is available.
-- **Food programs, warming centres, showers:** there's no official dataset for these among the files used, so BETWEEN points to 211 and Daily Bread instead. A permission request to Daily Bread Food Bank for its agency locations is drafted, not sent.
-- **Walk-in clinics and Employment Ontario offices:** no reliable, freely usable location data, so Maps links to Health811 and the Employment Ontario finder instead.
-- **Translations:** the interface is in English, French, Spanish, Chinese and Portuguese. Guides are English only, and the app says so.
-- **Dataset links:** some source links point to the Open Data catalogue search, because their exact dataset page addresses haven't been confirmed. The Data Sources page marks which ones.
-- **Typeface:** loaded from Google Fonts, with a system-font fallback. Self-host it for extra privacy.
-- **Apartment Building Registration:** reviewed and planned as a tenant building lookup; not built yet.
+See the Backlog in `PLAN.md`.
 
 Guides were checked against official pages on 2026-11-25. Map data © City of Toronto (Open Government Licence – Toronto). Map tiles © OpenStreetMap contributors.
 
 
-## Before you publish (checked 2026-11-27)
+## Maintenance notes
+
+Before publishing, follow the checklist in `SECURITY.md`.
 
 - **Netlify badge:** free Netlify projects show a "Powered by Netlify" badge in the bottom-right corner. Between keeps a clear band for it under the bottom navigation and the chat box, set by `--badge-gap` (60px) at the top of `src/styles.css`. If the badge is ever turned off, set it to `0px` and rebuild.
-- **Secrets:** no API keys or passwords are in this repository. `.gitignore` blocks `.env` files; `.env.example` lists the setting names only. Put the real `ANTHROPIC_API_KEY` in Netlify's environment variables and set a monthly spending limit in the Anthropic Console.
-- **Raw Open Data files are not in the repository** (`raw/` is ignored): the Places of Worship file includes contact names and phone numbers of individuals. Keep the source-data backup private.
-- **Ask Between AI consent:** on the public site, people are told that messages go to Anthropic and asked once before their first message.
-- **Map tiles** come from OpenStreetMap's public tile server, which is meant for light use. Before heavy traffic or the app-store versions, switch to a tile provider (several have free tiers) and update `src/map.js` and the `img-src` line in `netlify.toml`.
 - **Monthly link check:** `.github/workflows/link-check.yml` runs on the 1st of each month (or any time from the repository's **Actions** tab). It tests the checker offline (`tools/test_links.py`), confirms the City-data website corrections still match (`tools/apply_link_corrections.py --check`), then runs `tools/check_links.py --data` with a 30-minute budget inside the 45-minute job limit (16 requests at a time, at most 4 per website, progress every 20 seconds, report saved every minute so a partial report is uploaded even if the run stops early). The run fails (GitHub emails the owner) only when a link is confirmed **broken**; sites that block robots, slow sites and temporary outages are listed in the report without failing. Download the `link-report` artifact from the run page to read `link-report.md`. Run it locally with `python3 tools/check_links.py`.
 - **City-data website corrections:** `data/link-corrections.json` lists every website in the City map data that Between replaced with a verified official page or hid because it no longer works (with the reason and date). The City's original value is kept in each record's `urlSource`. `tools/build_data.py` applies the file automatically after rebuilding the layers.
-- **Private and proprietary:** Between is closed-source. The GitHub repository must stay **private**, and no licence is granted: all rights are reserved by the owner. Don't add a LICENSE file or make the repository public. Visitors can use the website, but they have no right to copy or reuse the code.
-- **What visitors can and can't see:** any website has to send its page code to the browser, so the published `index.html` (the built, combined app) can be viewed by a visitor, as with every website. Nothing else is published: the source files, the AI instructions, the server code and the data tools stay private, and the API key never leaves Netlify's servers.
