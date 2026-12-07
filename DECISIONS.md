@@ -7,6 +7,12 @@ Format: **date — decision.** Why. *Alternatives considered.*
 
 ---
 
+**2026-12-06 — Security phase order: tests, headers, font; AI protections when the AI is switched on.**
+While no API key is set, the AI function stops before anything that costs money, so a shared rate
+limit and stricter AI guardrails protect nothing yet. They must be done before the paid AI is
+switched on. Approved: GitHub Actions for automatic tests (free minutes for private repositories)
+and downloading the font files to self-host them.
+
 **2026-12-06 — Ask Between keeps the free basic helper; the paid AI stays off.**
 The full AI costs money per message. The basic helper is free, private (nothing leaves the device)
 and points people to verified guides and 211. Revisit after the security phase adds a rate limit

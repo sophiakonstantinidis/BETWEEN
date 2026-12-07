@@ -3,11 +3,10 @@
 What's being worked on and what comes next. Tick items off as they're merged into `main`, and move
 finished phases to the "Done" list at the bottom. Decisions behind these items are in `DECISIONS.md`.
 
-## Now: documentation structure
+## Now: security and guardrails (no new paid services)
 
-- [ ] Add `AGENTS.md`, `CLAUDE.md`, `DECISIONS.md`, `PLAN.md`, `SECURITY.md`; trim and update `README.md`
-
-## Next: security and guardrails (no new paid services)
+Order approved 2026-12-06: tests first (so later changes are checked automatically), then headers,
+then the font. The rate limit and AI guardrails wait until the paid AI is switched on.
 
 - [ ] Rate limit for the AI function that works across all of Netlify's servers (needs a shared
       counter, for example Netlify Blobs: free with the existing account, but needs owner approval)
@@ -16,7 +15,7 @@ finished phases to the "Done" list at the bottom. Decisions behind these items a
 - [ ] Self-host the Atkinson Hyperlegible Next font (removes the Google Fonts request on every visit)
 - [ ] Review security headers; plan for removing `'unsafe-inline'` from the Content Security Policy
 - [ ] Run the browser tests on GitHub Actions for every pull request
-- [ ] Make `tools/e2e.py` work on Windows and Linux without editing paths
+- [x] Make `tools/e2e.py` work on Windows and Linux without editing paths
 
 ## Later: optional sign-in (Profile tab)
 
@@ -50,5 +49,6 @@ documents stay on the device unless the person chooses otherwise.
 
 ## Done
 
+- 2026-12-06: Documentation structure (`AGENTS.md`, `CLAUDE.md`, `DECISIONS.md`, `PLAN.md`, `SECURITY.md`)
 - 2026-12-06: Dividing line on the Ask Between page
 - 2026-12-06: Code cleanup (Prettier, Ruff, dead CSS removed), map pin position fix, test fixes
