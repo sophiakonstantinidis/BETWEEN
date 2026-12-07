@@ -30,6 +30,11 @@ for token, name in [
         vsrc = src("verify.js")
         assert "/*__VERIFY_DATA__*/" in vsrc
         body = body.replace("/*__VERIFY__*/", vsrc.replace("/*__VERIFY_DATA__*/", vjs))
+        # Save across devices (optional sign-in with encrypted sync), off unless SYNC.enabled.
+        assert "/*__SYNC__*/" in body, "app.js needs the /*__SYNC__*/ marker"
+        ssrc = src("sync.js")
+        assert "</script" not in ssrc.lower(), "sync.js contains </script"
+        body = body.replace("/*__SYNC__*/", ssrc)
     html = html.replace(token, body)
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="\n").write(html)  # LF on every OS
 # Share the AI instructions with the serverless function so both providers behave the same.

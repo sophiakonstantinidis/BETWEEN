@@ -29,8 +29,8 @@ Read this file first. Other documents (each has one job, so don't copy their con
 
 - Edit the sources in `src/`, never `index.html`. `index.html` is generated:
   `python -I tools/build_app.py .` combines `src/index.template.html`, `styles.css`, `content.js`,
-  `i18n.js`, `map.js` and `app.js` (with `resume.js`, `pdf-widths.js`, `understand.js` and
-  `verify.js` inserted at their `/*__NAME__*/` markers) and also writes
+  `i18n.js`, `map.js` and `app.js` (with `resume.js`, `pdf-widths.js`, `understand.js`, `verify.js`
+  and `sync.js` inserted at their `/*__NAME__*/` markers) and also writes
   `netlify/functions/instructions.mjs` from `AI_INSTRUCTIONS` in `src/content.js`.
 - **Rebuild and commit `index.html` after every change in `src/`.** Netlify does not run
   `build_app.py`; it publishes the committed `index.html` (`tools/build_site.sh` only copies files).

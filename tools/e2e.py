@@ -3955,6 +3955,135 @@ async def main():
         await vd.screenshot(path=f"{VO}/recovery-desktop.png", full_page=True)
         await vdc.close()
 
+        # ---------------- Save across devices (optional sign-in, encrypted sync), with the "fake" backend
+        await page.goto(BASE + "#/profile")
+        await page.wait_for_selector("#pcode")
+        ok("Save across devices: off by default (no sign-in card)", await page.locator("#syncCard").count() == 0)
+        SYNC_ON = "window.BETWEEN_SYNC = {enabled: true, backend: 'fake'};"
+        start = {
+            "name": "Sam",
+            "saved": ["svc-311"],
+            "notes": [],
+            "recent": [],
+            "lastRoute": "",
+            "settings": {"text": "lg", "contrast": False, "motion": False, "readAloud": False, "lang": "en"},
+            "tasks": [
+                {
+                    "id": "t1",
+                    "title": "Find my lease",
+                    "href": "#/guide/housing",
+                    "created": "2026-12-01",
+                    "steps": [{"t": "Look in your email", "done": False, "g": "housing"}],
+                }
+            ],
+        }
+        dA = await b.new_context(viewport={"width": 1100, "height": 900})
+        await dA.add_init_script(SYNC_ON)
+        pa = await dA.new_page()
+        pa.on("pageerror", lambda e: errors.append("syncA: " + str(e)))
+        await pa.goto(BASE + "#/profile")
+        await pa.evaluate("(s) => localStorage.setItem('between.v1', JSON.stringify(s))", start)
+        await pa.reload()
+        await pa.wait_for_selector("#syncCard")
+        card = await pa.inner_text("#syncCard")
+        ok(
+            "Save across devices: card offers Google, Microsoft and an email link, and says what is never synced",
+            await pa.locator("[data-sync-in]").count() == 3 and "Never synced" in card and "resume" in card,
+        )
+        await pa.click("[data-sync-in=email]")
+        ok("Save across devices: email link needs an address", "Enter your email" in await pa.inner_text("#syncCard"))
+        await pa.fill("#syncEmail", "sam@example.com")
+        await pa.click("[data-sync-in=email]")
+        await pa.wait_for_selector("#syncPass2")
+        ok(
+            "Save across devices: first sign-in asks to create a passphrase",
+            "Create a sync passphrase" in await pa.inner_text("#syncCard"),
+        )
+        await pa.fill("#syncPass", "short")
+        await pa.click("#syncUnlock")
+        ok("Save across devices: passphrase needs 8 characters", "at least 8" in await pa.inner_text("#syncCard"))
+        await pa.fill("#syncPass", "river lamp orange")
+        await pa.fill("#syncPass2", "river lamp orange")
+        await pa.click("#syncUnlock")
+        await pa.wait_for_selector("text=Synced at")
+        cloud = await pa.evaluate("localStorage.getItem('between.fakecloud')")
+        ok(
+            "Save across devices: the online copy is encrypted (no readable task, name or settings)",
+            cloud
+            and "blob" in cloud
+            and "Find my lease" not in cloud
+            and "Sam" not in cloud
+            and "svc-311" not in cloud,
+        )
+        # Seed storage on the page already showing Profile, then reload: a route change would let the
+        # running app save its own (empty) state over the seeded one.
+        # Device B: same account, empty browser.
+        dB = await b.new_context(viewport={"width": 390, "height": 844})
+        await dB.add_init_script(SYNC_ON)
+        pb = await dB.new_page()
+        pb.on("pageerror", lambda e: errors.append("syncB: " + str(e)))
+        await pb.goto(BASE + "#/profile")
+        await pb.evaluate("(c) => localStorage.setItem('between.fakecloud', c)", cloud)
+        await pb.reload()
+        await pb.wait_for_selector("#syncCard")
+        await pb.fill("#syncEmail", "sam@example.com")
+        await pb.click("[data-sync-in=email]")
+        await pb.wait_for_selector("#syncPass")
+        ok(
+            "Save across devices: second device asks for the existing passphrase (not a new one)",
+            await pb.locator("#syncPass2").count() == 0 and "Unlock" in await pb.inner_text("#syncCard"),
+        )
+        await pb.fill("#syncPass", "wrong passphrase")
+        await pb.click("#syncUnlock")
+        await pb.wait_for_selector("text=doesn't open")
+        ok("Save across devices: a wrong passphrase is refused", await pb.locator("#syncPass").count() == 1)
+        await pb.fill("#syncPass", "river lamp orange")
+        await pb.click("#syncUnlock")
+        await pb.wait_for_selector("text=Synced at")
+        sb = json.loads(await pb.evaluate("localStorage.getItem('between.v1')"))
+        ok(
+            "Save across devices: tasks, saved items and settings arrive on the other device (guide links kept), name doesn't",
+            [x["title"] for x in sb["tasks"]] == ["Find my lease"]
+            and sb["tasks"][0]["steps"][0].get("g") == "housing"
+            and sb["saved"] == ["svc-311"]
+            and sb["settings"]["text"] == "lg"
+            and not sb.get("name"),
+        )
+        # Delete the task on device B; device A must not bring it back.
+        sb["tasks"] = []
+        await pb.evaluate("(s) => localStorage.setItem('between.v1', JSON.stringify(s))", sb)
+        await pb.reload()
+        await pb.wait_for_selector("text=Synced at")
+        cloud = await pb.evaluate("localStorage.getItem('between.fakecloud')")
+        await pa.evaluate("(c) => localStorage.setItem('between.fakecloud', c)", cloud)
+        await pa.click("#syncGo")
+        await pa.wait_for_timeout(1500)
+        sa = json.loads(await pa.evaluate("localStorage.getItem('between.v1')"))
+        ok(
+            "Save across devices: a task deleted on one device is deleted on the other",
+            sa["tasks"] == [],
+            str(sa["tasks"]),
+        )
+        ok("Save across devices: the name stays on its own device", sa.get("name") == "Sam")
+        await pa.click("#syncDel")
+        await pa.click("#urgentDlg [data-y]")
+        await pa.wait_for_selector("text=were deleted")
+        left = json.loads(await pa.evaluate("localStorage.getItem('between.fakecloud') || '{}'"))
+        ok(
+            "Save across devices: Delete my account removes the online copy and keeps this device's information",
+            left == {} and json.loads(await pa.evaluate("localStorage.getItem('between.v1')")).get("name") == "Sam",
+        )
+        await dB.close()
+        # Shared Computer Mode: sync isn't offered.
+        await pa.evaluate("localStorage.setItem('between.shared', '1')")
+        await pa.reload()
+        await pa.wait_for_selector("#syncCard")
+        ok(
+            "Save across devices: not available in Shared Computer Mode",
+            "Not available in Shared Computer Mode" in await pa.inner_text("#syncCard"),
+        )
+        await dA.close()
+
         ok(
             "no JavaScript errors",
             not [e for e in errors if "net::ERR" not in e and "Failed to load resource" not in e],

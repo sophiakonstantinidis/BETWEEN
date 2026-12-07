@@ -20,6 +20,18 @@ through GitHub (github.com/sophiakonstantinidis). Don't post details publicly.
 - The location search result is never stored (checked by the tests).
 - Places of worship never show the individual contact names or phone numbers in the City's file.
 
+**Save across devices (optional sign-in, `src/sync.js`; off until switched on)**
+- No account is needed for anything. Not offered in Shared Computer Mode.
+- Sign-in with Google, Microsoft or an email link (Firebase). Between never stores passwords and never
+  asks for access to people's mailboxes.
+- Saved items, tasks, notes and settings are encrypted on the device with the person's sync passphrase
+  (the same PBKDF2-SHA256 + AES-GCM as locked Progress Codes) before upload. Firebase stores only that
+  unreadable copy and the email address. The passphrase never leaves the device; it is remembered in
+  this browser only if the person chooses.
+- Never synced: the resume, documents, Ask Between conversations, the name and location.
+- Firestore rules (`tools/firebase/firestore.rules`) let each person read and write only their own copy.
+- People can download their synced information and delete their account at any time.
+
 **The optional AI (`netlify/functions/chat.mjs`)**
 - The API key is a Netlify environment variable and never reaches the browser.
 - People are asked for consent before their first AI message; the resume builder only sends the text

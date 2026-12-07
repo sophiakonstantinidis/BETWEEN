@@ -17,16 +17,22 @@ then the font. The rate limit and AI guardrails wait until the paid AI is switch
 - [ ] Run the browser tests on GitHub Actions for every pull request
 - [x] Make `tools/e2e.py` work on Windows and Linux without editing paths
 
-## Later: optional sign-in (Profile tab)
+## Now (in parallel, built locally while Netlify credits are paused): optional sign-in
 
-Requirements: optional; Google, Microsoft and email sign-in; local-first; works offline; synced data
-encrypted on the device (server can't read it); download and delete account at any time; resume and
-documents stay on the device unless the person chooses otherwise.
+Provider: Firebase (see `DECISIONS.md`, 2026-12-06). Code: `src/sync.js`, off by default.
 
-- [ ] Compare sign-in providers (cost, free-tier limits, privacy, effort); owner chooses; record in
-      `DECISIONS.md`
-- [ ] Build behind a switch that is off by default; test accessibility, offline use and privacy
-- [ ] Deploy preview review, then switch on
+- [x] Compare sign-in providers; owner chose Firebase
+- [x] Stage 1: Profile card, encrypted sync with three-way merge, download and delete, tests with a
+      simulated backend (`window.BETWEEN_SYNC = {enabled: true, backend: "fake"}`)
+- [ ] Stage 2: owner creates a free Firebase project (Spark plan, no credit card; Firestore in
+      `northamerica-northeast1`, Montreal); enable Google and email-link sign-in; paste
+      `tools/firebase/firestore.rules`; add the web config to `SYNC_DEFAULT` in `src/sync.js`
+- [ ] Stage 2: self-host the Firebase compat SDK in `vendor/firebase/` (copy it in
+      `tools/build_site.sh`); update `netlify.toml`: `connect-src` and `frame-src` for Firebase, and
+      `Cross-Origin-Opener-Policy: same-origin-allow-popups` (sign-in popups need it)
+- [ ] Stage 3: Microsoft sign-in (owner registers a free app in Microsoft Entra)
+- [ ] Translate the card's text (English only for now, like the resume builder)
+- [ ] Deploy preview review with real accounts, then set `enabled: true`
 
 ## Backlog
 
