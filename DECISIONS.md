@@ -7,6 +7,16 @@ Format: **date — decision.** Why. *Alternatives considered.*
 
 ---
 
+**2026-12-07 — Host on Cloudflare Pages instead of Netlify.**
+Netlify's free plan now runs on monthly credits; Between used them up, which paused publishing and
+could take the site offline when busy. Cloudflare Pages' free plan has no limit on visitors or
+bandwidth, works the same way with GitHub (previews for pull requests, publishing on merge), sends
+the same security headers (`_headers`) and runs the AI endpoint (`functions/api/chat.js`). Free
+address `*.pages.dev` first; an own domain is optional. Saved information is per address, so people
+move it with a Progress Code (no real users yet). *Alternatives: stay on Netlify (credits); GitHub
+Pages (no headers, no functions, private repositories need a paid plan); Vercel (free plan for
+non-commercial use with limits); Firebase Hosting (small daily transfer limit).*
+
 **2026-12-07 — Sign-in offers Google and an email link only (no Microsoft or Apple for now).**
 The email link works with any address, including Outlook and Hotmail, so a Microsoft button adds
 little. It would need a Microsoft app registration whose secret expires every 1–2 years. Sign in with

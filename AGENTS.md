@@ -31,8 +31,8 @@ Read this file first. Other documents (each has one job, so don't copy their con
   `python -I tools/build_app.py .` combines `src/index.template.html`, `styles.css`, `content.js`,
   `i18n.js`, `map.js` and `app.js` (with `resume.js`, `pdf-widths.js`, `understand.js`, `verify.js`
   and `sync.js` inserted at their `/*__NAME__*/` markers) and also writes
-  `netlify/functions/instructions.mjs` from `AI_INSTRUCTIONS` in `src/content.js`.
-- **Rebuild and commit `index.html` after every change in `src/`.** Netlify does not run
+  `server/instructions.mjs` from `AI_INSTRUCTIONS` in `src/content.js`.
+- **Rebuild and commit `index.html` after every change in `src/`.** The host does not run
   `build_app.py`; it publishes the committed `index.html` (`tools/build_site.sh` only copies files).
 - Generated sections inside source files: edit their generator, not the section.
   - `src/content.js` between `BENEFITS:BEGIN` and `BENEFITS:END`: `tools/benefits_data.py`
@@ -60,10 +60,12 @@ Read this file first. Other documents (each has one job, so don't copy their con
   reply on the clipboard" fails on Windows, on the original code too.
 - For CSS changes, compare computed styles before and after, or take screenshots at phone and desktop
   widths, with large text and high contrast.
-- The AI chat (`netlify/functions/chat.mjs`) only runs on Netlify; check it on a deploy preview.
+- Hosting: Cloudflare Pages (moving from Netlify; see `DECISIONS.md`). Security headers are in
+  `_headers`. The AI chat (`server/chat.mjs`, run by `functions/api/chat.js`) only runs on the host;
+  check it on a preview.
 
 ## Environment notes (owner's Windows computer)
 
 - Git Bash and PowerShell are available. `gh` (GitHub CLI) is not installed: the owner opens and
-  merges pull requests on github.com. Netlify builds a deploy preview for each pull request.
+  merges pull requests on github.com. The host builds a preview for each pull request.
 - Node.js LTS, Python 3, Prettier (in `node_modules/`), Ruff and Playwright are installed.

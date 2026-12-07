@@ -1,7 +1,9 @@
 /* BETWEEN service worker: keeps the app and data usable on weak connections.
  * App shell and data: network first, cached copy as fallback. Map tiles: not cached here. */
-const CACHE = "between-v15";
-const CORE = ["./", "index.html", "manifest.webmanifest", "icon.svg", "data/sources.json", "data/postal.json"];
+const CACHE = "between-v16";
+// The app is cached as "./" only: Cloudflare Pages redirects /index.html to /, and a redirected
+// copy can't be used to open the app offline.
+const CORE = ["./", "manifest.webmanifest", "icon.svg", "data/sources.json", "data/postal.json"];
 self.addEventListener("install", (e) => {
   e.waitUntil(
     caches
@@ -30,6 +32,6 @@ self.addEventListener("fetch", (e) => {
         }
         return r;
       })
-      .catch(() => caches.match(e.request).then((m) => m || caches.match("index.html")))
+      .catch(() => caches.match(e.request).then((m) => m || caches.match("./")))
   );
 });

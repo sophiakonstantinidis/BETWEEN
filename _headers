@@ -1,0 +1,27 @@
+# Security headers for every page, read by Cloudflare Pages (and Netlify) from the published folder.
+# tools/build_site.sh copies this file into dist/. Keep each header on one line, and keep comments
+# up here, outside the rule blocks.
+#
+# Permissions-Policy: location and microphone only for Between itself; camera, payments and USB off.
+#   (Help Me Understand's "Take a photo" uses the phone's file picker, which this doesn't block.)
+# Cross-Origin-Opener-Policy and X-Frame-Options: other sites' windows can't reach into Between's
+#   page, and it can't be shown inside other sites. "allow-popups" lets the Google sign-in window
+#   report back to Between.
+# Content-Security-Policy: only Between's own scripts, plus apis.google.com (Google's sign-in helper,
+#   loaded only when someone clicks Google sign-in). connect-src and frame-src allow Firebase sign-in
+#   and storage for the optional "Save across devices". object-src 'none' blocks browser plugins.
+#   Images: only Between itself, data: images and map tiles (the City photo links in
+#   data/layers/pops.json are not displayed, so www.toronto.ca isn't allowed).
+# /data/*: browsers may reuse data files for an hour.
+
+/*
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), microphone=(self), camera=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; frame-src https://between-app-51779.firebaseapp.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+
+/data/*
+  Cache-Control: public, max-age=3600

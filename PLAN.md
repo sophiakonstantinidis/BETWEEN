@@ -17,7 +17,21 @@ then the font. The rate limit and AI guardrails wait until the paid AI is switch
 - [ ] Run the browser tests on GitHub Actions for every pull request
 - [x] Make `tools/e2e.py` work on Windows and Linux without editing paths
 
-## Now (in parallel, built locally while Netlify credits are paused): optional sign-in
+## Now: move hosting from Netlify to Cloudflare Pages (see `DECISIONS.md`, 2026-12-07)
+
+- [x] Pause Netlify builds (owner); merge the sign-in work (PR #6)
+- [x] Security headers in `_headers`; AI endpoint shared in `server/chat.mjs` (Cloudflare:
+      `functions/api/chat.js`); offline cache uses `./` (Cloudflare redirects `/index.html`)
+- [ ] Owner: free Cloudflare account, connect GitHub (Between repository only), create the Pages
+      project (settings in `README.md`), pick the address (for example `betweenapp.pages.dev`)
+- [ ] Add the new address to Firebase's authorized domains
+- [ ] Check the preview: headers (`csp_check`), pages, map, Ask Between basic mode, sign-in, offline
+- [ ] Merge; Between is live on Cloudflare. Then set `--badge-gap` to `0px` (no Netlify badge there)
+- [ ] When Netlify credits reset: one last Netlify deploy that redirects to the new address, then
+      remove `netlify.toml` and `netlify/`
+- [ ] Optional: own domain (for example a `.ca`, about $20 a year), before sharing Between widely
+
+## Optional sign-in
 
 Provider: Firebase (see `DECISIONS.md`, 2026-12-06). Code: `src/sync.js`, off by default.
 
@@ -37,7 +51,7 @@ Provider: Firebase (see `DECISIONS.md`, 2026-12-06). Code: `src/sync.js`, off by
 - [ ] Later, only if people ask: Microsoft sign-in (free app in Microsoft Entra; secret expires)
 - [ ] Translate the card's text (English only for now, like the resume builder)
 - [ ] Google brand verification (free, a few days): Google Auth Platform > Branding (name "Between",
-      logo, home page, privacy link, authorized domain `betweenapp.netlify.app`; prove ownership in
+      logo, home page, privacy link, authorized domain: the final address; prove ownership in
       Search Console), so the sign-in window says "Between" instead of `between-app-51779.firebaseapp.com`
 - [ ] Deploy preview review with real accounts, then set `enabled: true`
 
