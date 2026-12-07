@@ -29,7 +29,7 @@ jobs:
       - name: Built files match the sources
         run: |
           python3 -I tools/build_app.py .
-          git diff --exit-code -- index.html netlify/functions/instructions.mjs \
+          git diff --exit-code -- index.html server/instructions.mjs \
             || { echo "::error::index.html is out of date. Run: python -I tools/build_app.py . and commit it."; exit 1; }
 
       - name: Install development tools

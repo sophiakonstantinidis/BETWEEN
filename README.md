@@ -40,32 +40,42 @@ Old links keep working: `#/navigator` goes to Journey → Guided tools, and old 
 | `src/understand.js` | Help Me Understand (inlined into `index.html` by the build) |
 | `vendor/pdfjs/` | PDF.js 6.2.108 (Apache 2.0), served from Between's own site for Help Me Understand |
 | `tools/fixtures/` | Made-up sample files used by the tests |
-| `netlify/functions/chat.mjs` | The optional AI endpoint for Ask Between, which keeps the API key on the server |
-| `netlify/functions/instructions.mjs` | Ask Between AI's instructions, generated from `src/content.js` by the build script (don't edit by hand) |
-| `netlify.toml` | Hosting configuration and security headers |
+| `server/chat.mjs` | The optional AI endpoint for Ask Between, which keeps the API key on the server |
+| `server/instructions.mjs` | Ask Between AI's instructions, generated from `src/content.js` by the build script (don't edit by hand) |
+| `functions/api/chat.js` | Cloudflare Pages runs the AI endpoint from here, at `/api/chat` |
+| `_headers` | Security headers (copied into `dist/`; read by Cloudflare Pages and Netlify) |
+| `netlify.toml`, `netlify/functions/chat.mjs` | Netlify settings, kept until Between has fully moved to Cloudflare Pages |
 | `sw.js`, `manifest.webmanifest`, `icon*`, `apple-touch-icon.png`, `screenshots/` | Lets people install the app to their home screen (iPhone and Android) and use it on weak connections. The Profile page explains how to install it. If the design changes, retake the screenshots at 780×1688 (phone) and 1280×800 (wide) |
 | `src/` | Source files: `content.js` (verified guides), `app.js`, `resume.js` (resume builder and PDF writer, inlined into `app.js` at build time), `pdf-widths.js` (standard PDF font metrics), `map.js`, `i18n.js`, `styles.css` |
-| `tools/build_site.sh` | Copies only the public files into `dist/` for Netlify (run automatically on each deploy) |
+| `tools/build_site.sh` | Copies only the public files into `dist/` (the host runs it automatically on each deploy) |
 | `tools/` | The data pipeline (`build_data.py`, `shpread.py`), the build script and the browser test suite |
 
-## Publish it for free on Netlify
+## Publish it for free on Cloudflare Pages
 
-1. Create a free account at netlify.com.
-2. Choose **Add new site → Import an existing project → GitHub**, give Netlify access to the private `between` repository only, and select it. Netlify reads `netlify.toml` and fills in the settings itself (build command `sh tools/build_site.sh`, publish folder `dist`). Every push to GitHub then redeploys automatically.
-   - **Don't use drag-and-drop deploys.** They skip the build step, so the whole folder, including the source code and AI instructions, would be published.
-   - Only the 7 public items in `dist/` are served: `index.html`, `sw.js`, `manifest.webmanifest`, the icons, `screenshots/`, `data/` and `vendor/pdfjs/`. The source code (`src/`), the AI function and its instructions (`netlify/functions/`), `tools/`, this README, `.github/` and `.env.example` are never on the website.
-3. **Optional, paid: turn on AI for Ask Between** (not used on the free public site): go to **Site configuration → Environment variables** and add `ANTHROPIC_API_KEY`, with a key from console.anthropic.com as its value. Then redeploy (**Deploys → Trigger deploy**).
+Cloudflare Pages' free plan has no limit on visitors or bandwidth (Netlify's free plan uses credits;
+see `DECISIONS.md`).
+
+1. Create a free account at cloudflare.com.
+2. Go to **Workers & Pages → Create → Pages → Connect to Git**, give Cloudflare access to the private `between` repository only, and select it. Settings:
+   - Production branch: `main`. Framework preset: **None**.
+   - Build command: `sh tools/build_site.sh`. Build output directory: `dist`. Root directory: leave empty.
+
+   Every merge into `main` then publishes automatically, and each pull request gets a preview address.
+   - **Don't use direct upload (drag-and-drop).** It skips the build step, so the whole folder, including the source code and AI instructions, would be published.
+   - Only the public files in `dist/` are served: `index.html`, `_headers`, `sw.js`, `manifest.webmanifest`, the icons, `screenshots/`, `data/` and `vendor/`. The source code (`src/`), the AI endpoint and its instructions (`server/`, `functions/`), `tools/`, this README, `.github/` and `.env.example` are never on the website.
+3. In Firebase (Authentication → Settings → Authorized domains), add the new address so sign-in works there.
+4. **Optional, paid: turn on AI for Ask Between** (not used on the free public site): in the Pages project go to **Settings → Variables and Secrets** and add `ANTHROPIC_API_KEY` (type **Secret**), with a key from console.anthropic.com as its value. Then redeploy (**Deployments → Retry deployment**).
    - Set a monthly spending limit in the Anthropic console.
    - Optional: `ALLOWED_ORIGIN` set to your site URL, and `BETWEEN_MODEL` to change the model.
-4. Until a key is added, everything works except AI conversations. The chat screen clearly says it is in **basic mode**, which matches your words to verified guides and is not AI.
+5. Until a key is added, everything works except AI conversations. The chat screen clearly says it is in **basic mode**, which matches your words to verified guides and is not AI.
    - **Running free, with no key:** don't create `ANTHROPIC_API_KEY` at all, or delete it. A blank, placeholder or invalid value is treated the same as no key, and so is a key Anthropic refuses (for example, no credit). In basic mode the app doesn't ask the AI consent question, because nothing is sent to Anthropic.
    - If the AI has a passing fault, Between answers that message from basic mode instead of showing an error.
 
-GitHub Pages is not suitable: it can't run the AI function, and on most plans it requires the repository to be public.
+GitHub Pages is not suitable: it can't run the AI function or send security headers, and on most plans it requires the repository to be public.
 
 ## Why the AI needs a server
 
-A static website sends all of its code to every visitor, so an API key in the page could be copied and misused. The Netlify Function runs on Netlify's servers and reads the key from a hidden setting.
+A static website sends all of its code to every visitor, so an API key in the page could be copied and misused. The AI endpoint (`server/chat.mjs`) runs on the host's servers and reads the key from a hidden setting.
 
 When someone chats, the browser sends their messages and a short list of matching BETWEEN records. The function adds instructions, calls the AI, and sends back only the reply. It limits each visitor to 20 messages every 5 minutes.
 
@@ -156,6 +166,6 @@ Guides were checked against official pages on 2026-11-25. Map data © City of To
 
 Before publishing, follow the checklist in `SECURITY.md`.
 
-- **Netlify badge:** free Netlify projects show a "Powered by Netlify" badge in the bottom-right corner. Between keeps a clear band for it under the bottom navigation and the chat box, set by `--badge-gap` (60px) at the top of `src/styles.css`. If the badge is ever turned off, set it to `0px` and rebuild.
+- **Netlify badge (Netlify only; Cloudflare Pages shows none):** free Netlify projects show a "Powered by Netlify" badge in the bottom-right corner. Between keeps a clear band for it under the bottom navigation and the chat box, set by `--badge-gap` (60px) at the top of `src/styles.css`. If the badge is ever turned off, set it to `0px` and rebuild.
 - **Monthly link check:** `.github/workflows/link-check.yml` runs on the 1st of each month (or any time from the repository's **Actions** tab). It tests the checker offline (`tools/test_links.py`), confirms the City-data website corrections still match (`tools/apply_link_corrections.py --check`), then runs `tools/check_links.py --data` with a 30-minute budget inside the 45-minute job limit (16 requests at a time, at most 4 per website, progress every 20 seconds, report saved every minute so a partial report is uploaded even if the run stops early). The run fails (GitHub emails the owner) only when a link is confirmed **broken**; sites that block robots, slow sites and temporary outages are listed in the report without failing. Download the `link-report` artifact from the run page to read `link-report.md`. Run it locally with `python3 tools/check_links.py`.
 - **City-data website corrections:** `data/link-corrections.json` lists every website in the City map data that Between replaced with a verified official page or hid because it no longer works (with the reason and date). The City's original value is kept in each record's `urlSource`. `tools/build_data.py` applies the file automatically after rebuilding the layers.

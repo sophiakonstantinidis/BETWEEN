@@ -33,14 +33,14 @@ through GitHub (github.com/sophiakonstantinidis). Don't post details publicly.
 - People can download their synced information and delete their account at any time.
 - The Firebase web settings in `src/sync.js` are public by design (they name the project); the rules
   above decide access. Firebase's own files are self-hosted in `vendor/firebase/` (version 13.4.0).
-- Allowed in `netlify.toml` for sign-in: `apis.google.com` (script, only after a Google sign-in
+- Allowed in `_headers` for sign-in: `apis.google.com` (script, only after a Google sign-in
   click), Firebase's three `googleapis.com` addresses, the project's `firebaseapp.com` sign-in frame,
   and `Cross-Origin-Opener-Policy: same-origin-allow-popups` so sign-in windows can report back.
 - Email/Password is switched on in Firebase only because the email link needs it; Between never asks
   for a password. Phone sign-in stays off (charged per text message and needs the paid plan).
 
-**The optional AI (`netlify/functions/chat.mjs`)**
-- The API key is a Netlify environment variable and never reaches the browser.
+**The optional AI (`server/chat.mjs`)**
+- The API key is a secret setting at the host (Cloudflare Pages) and never reaches the browser.
 - People are asked for consent before their first AI message; the resume builder only sends the text
   shown, after the person agrees. Without a key, the free basic helper runs and nothing is sent.
 - The function accepts only `user`/`assistant` messages, keeps the last 40, cuts each to 4,000
@@ -54,13 +54,13 @@ through GitHub (github.com/sophiakonstantinidis). Don't post details publicly.
   `manifest.webmanifest`, the icons, `screenshots/`, `data/` and `vendor/pdfjs/`.
 - Source code, AI instructions, the serverless function code, `tools/`, documentation, `.github/` and
   `.env.example` are never served. Like every website, the built `index.html` can be viewed by visitors.
-- Never use Netlify's drag-and-drop deploy: it skips the build and would publish the whole folder.
+- Never use the host's drag-and-drop or direct-upload deploy: it skips the build and would publish the whole folder.
 
-**Security headers** (`netlify.toml`): `Content-Security-Policy` (only Between's own files, map
+**Security headers** (`_headers`, read by Cloudflare Pages and Netlify): `Content-Security-Policy` (only Between's own files, map
 tiles and Google Fonts; no plugins: `object-src 'none'`; can't be embedded: `frame-ancestors 'none'`),
 `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`,
 `Permissions-Policy` (location and microphone only for Between itself; camera, payments and USB off),
-`Cross-Origin-Opener-Policy: same-origin` and `X-Frame-Options: DENY`.
+`Cross-Origin-Opener-Policy: same-origin-allow-popups` and `X-Frame-Options: DENY`.
 
 ## Known weaknesses
 
@@ -76,14 +76,14 @@ tiles and Google Fonts; no plugins: `object-src 'none'`; can't be embedded: `fra
 
 - No API keys or passwords are in the repository. `.gitignore` blocks `.env` files; `.env.example`
   lists setting names only.
-- Real keys go in Netlify: **Site configuration → Environment variables**.
+- Real keys go in the host's settings: Cloudflare Pages **Settings → Variables and Secrets** (type Secret).
 - If the paid AI is ever switched on, set a monthly spending limit in the Anthropic Console first.
 - Raw City Open Data downloads stay out of the repository (`raw/` is ignored), because the Places of
   Worship file contains individuals' names and phone numbers. Keep that backup private.
 
 ## Before you publish: checklist
 
-- [ ] The change was made on a branch and reviewed on a Netlify deploy preview
+- [ ] The change was made on a branch and reviewed on a preview (Cloudflare Pages)
 - [ ] `index.html` was rebuilt with `tools/build_app.py` and committed
 - [ ] No secrets, personal data or raw data files are in the commit
 - [ ] Anything new that sends data off the device asks for consent first and is described here

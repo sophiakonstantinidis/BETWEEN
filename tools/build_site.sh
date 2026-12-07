@@ -2,12 +2,12 @@
 # Copies ONLY the files visitors need into dist/, which is what Netlify publishes.
 # Everything else (src/, tools/, netlify/functions/, README, .github, .env.example)
 # stays private: it is never served from the website.
-# Netlify runs this automatically on every deploy (see netlify.toml).
+# The host (Cloudflare Pages; Netlify before) runs this automatically on every deploy.
 set -e
 cd "$(dirname "$0")/.."
 rm -rf dist
 mkdir -p dist
-cp index.html sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png dist/
+cp index.html _headers sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png dist/
 mkdir -p dist/screenshots && cp screenshots/*.png dist/screenshots/
 cp -R data dist/data
 # PDF.js for Help Me Understand (reads PDFs inside the visitor's browser; loaded only when a PDF is chosen).
