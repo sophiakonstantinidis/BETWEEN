@@ -1,8 +1,29 @@
-import asyncio, json, sys, os
+import asyncio, json, sys, os, shutil
 from playwright.async_api import async_playwright
 
-BASE = "http://localhost:8080/index.html"
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/shots"
+# Paths are worked out from this file, so the tests run from any folder on Windows, macOS or Linux.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # the project folder
+BASE = "http://localhost:8080/index.html"  # serve the project folder on port 8080 first
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "shots")  # screenshots (ignored by Git)
+
+
+def find_chrome():
+    """Chrome to test with: BETWEEN_CHROME if set, else an installed Chrome, else Playwright's own Chromium."""
+    if os.environ.get("BETWEEN_CHROME"):
+        return os.environ["BETWEEN_CHROME"]
+    local = os.environ.get("LOCALAPPDATA", "")
+    for c in [
+        "/usr/bin/google-chrome",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        os.path.join(local, "Google", "Chrome", "Application", "chrome.exe") if local else "",
+    ]:
+        if c and os.path.isfile(c):
+            return c
+    return shutil.which("google-chrome") or shutil.which("chrome")  # None: use Playwright's Chromium
+
+
 os.makedirs(OUT, exist_ok=True)
 results = []
 
@@ -46,7 +67,7 @@ window.claude = { use: async (name) => {
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        b = await p.chromium.launch(executable_path=find_chrome(), args=["--no-sandbox"])
         ctx = await b.new_context(
             viewport={"width": 1280, "height": 860},
             geolocation={"latitude": 43.6545, "longitude": -79.3807},
@@ -1666,7 +1687,11 @@ async def main():
             await page.locator("a[href='#/guide/fair-pass']").count() == 1,
         )
         await page.click("a[href='#/guide/fair-pass']")
-        await page.wait_for_selector("h1")
+        # Wait for the new heading: the previous page's <h1> is still there for a moment after the click.
+        try:
+            await page.locator("h1", has_text="Fair Pass").wait_for(timeout=5000)
+        except Exception:
+            pass
         ok("Fair Pass link opens the Fair Pass guide", "Fair Pass" in await page.inner_text("h1"))
         await page.goto(BASE + "#/resources/benefits/p/medical-tax-credits")
         await page.wait_for_selector(".ben-table")
@@ -2736,9 +2761,7 @@ async def main():
         await m.close()
 
         # ---------------- Phase 3: Ask Between (renamed, redesigned) and Help Me Understand (on-device)
-        FIX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
-        if not os.path.isdir(FIX):
-            FIX = "/home/claude/between/tools/fixtures"
+        FIX = os.path.join(ROOT, "tools", "fixtures")
         N4_TXT = (
             "NOTICE TO END YOUR TENANCY FOR NON-PAYMENT OF RENT (Form N4)\nFrom: Example Property Management Inc.\n"
             "This notice was given on December 1, 2026.\nI believe you owe me $1,450.00 in rent arrears.\n"
@@ -3417,10 +3440,10 @@ async def main():
             + "#/place/hosp-"
             + str(
                 __import__("json")
-                .load(open("/home/claude/between/data/layers/hospitals.json"))[
+                .load(open(os.path.join(ROOT, "data", "layers", "hospitals.json")))[
                     [
                         h["name"]
-                        for h in __import__("json").load(open("/home/claude/between/data/layers/hospitals.json"))
+                        for h in __import__("json").load(open(os.path.join(ROOT, "data", "layers", "hospitals.json")))
                     ].index("Women's College Hospital")
                 ]["id"]
                 .split("-", 1)[1]
@@ -3942,3 +3965,5 @@ async def main():
 
 
 asyncio.run(main())
+# Exit code 1 when any check failed, so GitHub Actions shows a red X instead of a green tick.
+sys.exit(0 if results and all(r[1] for r in results) else 1)

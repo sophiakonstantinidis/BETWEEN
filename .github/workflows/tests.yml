@@ -1,0 +1,52 @@
+# Runs on every pull request (and on demand from the Actions tab). A red X means: don't merge yet.
+# 1. index.html and instructions.mjs must match src/ (catches a forgotten tools/build_app.py run)
+# 2. Code follows the formatting rules (Prettier and Ruff)
+# 3. The browser test suite (tools/e2e.py, about 700 checks) passes against a local copy of the site
+# Uses GitHub's free Actions minutes; nothing is published and no secrets are used.
+name: Tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Built files match the sources
+        run: |
+          python3 -I tools/build_app.py .
+          git diff --exit-code -- index.html netlify/functions/instructions.mjs \
+            || { echo "::error::index.html is out of date. Run: python -I tools/build_app.py . and commit it."; exit 1; }
+
+      - name: Install development tools
+        run: |
+          python3 -m pip install --quiet -r requirements-dev.txt
+          npm ci --no-audit --no-fund
+
+      - name: Formatting (Prettier and Ruff)
+        run: |
+          npm run -s format:check
+          python3 -m ruff format --check tools
+
+      - name: Browser for the tests
+        run: command -v google-chrome || python3 -m playwright install --with-deps chromium
+
+      - name: Browser tests
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 > /dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -sf http://localhost:8080/index.html > /dev/null && break; sleep 1; done
+          python3 tools/e2e.py "$RUNNER_TEMP/shots"

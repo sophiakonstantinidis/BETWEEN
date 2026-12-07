@@ -53,11 +53,11 @@ Read this file first. Other documents (each has one job, so don't copy their con
 
 - Serve the folder locally: `python -I -m http.server 8080 --bind 127.0.0.1`, open
   http://localhost:8080/.
-- Browser tests: `tools/e2e.py` (Playwright, about 700 checks). It was written for Linux: it expects
-  Chrome at `/usr/bin/google-chrome` and fixtures under `/home/claude/between/`. On Windows run a
-  temporary copy with those paths changed, and start Python with `-E -P` (not `-I`, which hides the
-  user-installed Playwright package). Known: "Copy letter puts the reply on the clipboard" fails in
-  this setup on the original code too.
+- Browser tests: `python -E -P tools/e2e.py` with the local server running (Playwright, about 700
+  checks). It finds the project folder and Chrome by itself on Windows, macOS and Linux; set
+  `BETWEEN_CHROME` to use another browser. Use `-E -P`, not `-I`, which hides the user-installed
+  Playwright package. Screenshots go to `shots/` (ignored by Git). Known: "Copy letter puts the
+  reply on the clipboard" fails on Windows, on the original code too.
 - For CSS changes, compare computed styles before and after, or take screenshots at phone and desktop
   widths, with large text and high contrast.
 - The AI chat (`netlify/functions/chat.mjs`) only runs on Netlify; check it on a deploy preview.
