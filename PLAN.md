@@ -26,8 +26,11 @@ then the font. The rate limit and AI guardrails wait until the paid AI is switch
 - [x] New address added to Firebase's authorized domains
 - [x] Preview checked (headers, pages, map, Ask Between basic mode); merged (PR #7)
 - [x] `--badge-gap` set to `0px` (no badge on Cloudflare)
-- [x] Netlify files removed; the old Netlify project is deleted by the owner (no redirect needed:
-      no real users yet). No own domain for now (owner's choice)
+- [x] Netlify files removed from the code. No own domain for now (owner's choice)
+- [ ] **Keep the Netlify project (betweenapp.netlify.app) online, unchanged, with builds off:** it is the
+      address submitted to the Toronto Open Data Awards (deadline 2026-12-04). Don't delete it or turn
+      builds back on (the code no longer has Netlify's settings) until judging is over. Watch its
+      credits: if they run out, Netlify may pause the site
 
 ## Optional sign-in
 
