@@ -3050,11 +3050,7 @@ async def main():
             (m, u)
             for (m, u) in p3_req
             if m != "GET"
-            or not (
-                u.startswith("http://localhost:8080")
-                or u.startswith("data:")
-                or u.startswith("blob:")
-            )
+            or not (u.startswith("http://localhost:8080") or u.startswith("data:") or u.startswith("blob:"))
         ]
         ok("Help Me Understand: nothing is sent anywhere (only Between's own files are loaded)", not bad, str(bad[:3]))
         ok(
