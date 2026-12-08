@@ -3054,7 +3054,6 @@ async def main():
                 u.startswith("http://localhost:8080")
                 or u.startswith("data:")
                 or u.startswith("blob:")
-                or "fonts.googleapis.com" in u
             )
         ]
         ok("Help Me Understand: nothing is sent anywhere (only Between's own files are loaded)", not bad, str(bad[:3]))
@@ -3925,7 +3924,7 @@ async def main():
         await vp.screenshot(path=f"{VO}/ask-between-mobile.png", full_page=True)
         ok(
             "Verify: no requests leave the device",
-            not [u for u in vf_req if not u.startswith("http://localhost:8080") and "fonts.g" not in u],
+            not [u for u in vf_req if not u.startswith("http://localhost:8080")],
             str([u for u in vf_req if not u.startswith("http://localhost")][:3]),
         )
         ok("Verify: no JavaScript errors", not vf_err, "; ".join(vf_err[:3]))

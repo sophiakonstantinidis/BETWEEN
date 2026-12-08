@@ -12,7 +12,7 @@ then the font. The rate limit and AI guardrails wait until the paid AI is switch
       counter, for example Netlify Blobs: free with the existing account, but needs owner approval)
 - [ ] AI guardrails: stricter input checks, refuse attempts to override Between's instructions,
       confirm AI replies are always shown as plain text
-- [ ] Self-host the Atkinson Hyperlegible Next font (removes the Google Fonts request on every visit)
+- [x] Self-host the Atkinson Hyperlegible Next font in `vendor/fonts/` (no Google Fonts request)
 - [ ] Review security headers; plan for removing `'unsafe-inline'` from the Content Security Policy
 - [ ] Run the browser tests on GitHub Actions for every pull request
 - [x] Make `tools/e2e.py` work on Windows and Linux without editing paths
