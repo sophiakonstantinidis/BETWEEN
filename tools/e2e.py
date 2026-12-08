@@ -791,14 +791,21 @@ async def main():
             "section[aria-labelledby=ja] .tile", "els => els.map(e => Math.round(e.getBoundingClientRect().top))"
         )
         ok("Categories stay one under another on a phone", len(ctops) > 3 and len(set(ctops)) == len(ctops), str(ctops))
-        # Bottom navigation clears the bottom-right badge area (60px band) on phone sizes
+        # Bottom navigation is fully on screen and clears the host badge band (--badge-gap; 0px on Cloudflare)
+        gap = await p4.evaluate(
+            "parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--badge-gap')) || 0"
+        )
         for w, h in [(320, 568), (375, 667), (390, 844), (430, 932), (360, 800), (412, 915)]:
             await p4.set_viewport_size({"width": w, "height": h})
             await p4.wait_for_timeout(100)
             lowest = await p4.evaluate(
                 "Math.max(...[...document.querySelectorAll('.rail a')].map(a => a.getBoundingClientRect().bottom))"
             )
-            ok(f"bottom navigation sits above the badge area at {w}x{h}", lowest <= h - 60, f"lowest {lowest}")
+            ok(
+                f"bottom navigation is fully on screen, above any badge band, at {w}x{h}",
+                h - gap - 90 < lowest <= h - gap,
+                f"lowest {lowest}, gap {gap}",
+            )
         await p4.goto(BASE + "#/ai")
         await p4.wait_for_selector(".composer")
         await p4.set_viewport_size({"width": 390, "height": 844})
