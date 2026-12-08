@@ -8,8 +8,8 @@ finished phases to the "Done" list at the bottom. Decisions behind these items a
 Order approved 2026-12-06: tests first (so later changes are checked automatically), then headers,
 then the font. The rate limit and AI guardrails wait until the paid AI is switched on.
 
-- [ ] Rate limit for the AI function that works across all of Netlify's servers (needs a shared
-      counter, for example Netlify Blobs: free with the existing account, but needs owner approval)
+- [ ] Rate limit for the AI function that works across all of the host's servers (needs a shared
+      counter, for example Cloudflare KV or Durable Objects; needs owner approval)
 - [ ] AI guardrails: stricter input checks, refuse attempts to override Between's instructions,
       confirm AI replies are always shown as plain text
 - [x] Self-host the Atkinson Hyperlegible Next font in `vendor/fonts/` (no Google Fonts request)
@@ -17,19 +17,17 @@ then the font. The rate limit and AI guardrails wait until the paid AI is switch
 - [ ] Run the browser tests on GitHub Actions for every pull request
 - [x] Make `tools/e2e.py` work on Windows and Linux without editing paths
 
-## Now: move hosting from Netlify to Cloudflare Pages (see `DECISIONS.md`, 2026-12-07)
+## Done: moved hosting from Netlify to Cloudflare Pages (see `DECISIONS.md`, 2026-12-07)
 
 - [x] Pause Netlify builds (owner); merge the sign-in work (PR #6)
 - [x] Security headers in `_headers`; AI endpoint shared in `server/chat.mjs` (Cloudflare:
       `functions/api/chat.js`); offline cache uses `./` (Cloudflare redirects `/index.html`)
-- [ ] Owner: free Cloudflare account, connect GitHub (Between repository only), create the Pages
-      project (settings in `README.md`), pick the address (for example `betweenapp.pages.dev`)
-- [ ] Add the new address to Firebase's authorized domains
-- [ ] Check the preview: headers (`csp_check`), pages, map, Ask Between basic mode, sign-in, offline
-- [ ] Merge; Between is live on Cloudflare. Then set `--badge-gap` to `0px` (no Netlify badge there)
-- [ ] When Netlify credits reset: one last Netlify deploy that redirects to the new address, then
-      remove `netlify.toml` and `netlify/`
-- [ ] Optional: own domain (for example a `.ca`, about $20 a year), before sharing Between widely
+- [x] Owner: Cloudflare account and Pages project; live at https://betweenapp.pages.dev
+- [x] New address added to Firebase's authorized domains
+- [x] Preview checked (headers, pages, map, Ask Between basic mode); merged (PR #7)
+- [x] `--badge-gap` set to `0px` (no badge on Cloudflare)
+- [x] Netlify files removed; the old Netlify project is deleted by the owner (no redirect needed:
+      no real users yet). No own domain for now (owner's choice)
 
 ## Optional sign-in
 

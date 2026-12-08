@@ -44,8 +44,7 @@ Old links keep working: `#/navigator` goes to Journey → Guided tools, and old 
 | `server/chat.mjs` | The optional AI endpoint for Ask Between, which keeps the API key on the server |
 | `server/instructions.mjs` | Ask Between AI's instructions, generated from `src/content.js` by the build script (don't edit by hand) |
 | `functions/api/chat.js` | Cloudflare Pages runs the AI endpoint from here, at `/api/chat` |
-| `_headers` | Security headers (copied into `dist/`; read by Cloudflare Pages and Netlify) |
-| `netlify.toml`, `netlify/functions/chat.mjs` | Netlify settings, kept until Between has fully moved to Cloudflare Pages |
+| `_headers` | Security headers (copied into `dist/` and read by Cloudflare Pages) |
 | `sw.js`, `manifest.webmanifest`, `icon*`, `apple-touch-icon.png`, `screenshots/` | Lets people install the app to their home screen (iPhone and Android) and use it on weak connections. The Profile page explains how to install it. If the design changes, retake the screenshots at 780×1688 (phone) and 1280×800 (wide) |
 | `src/` | Source files: `content.js` (verified guides), `app.js`, `resume.js` (resume builder and PDF writer, inlined into `app.js` at build time), `pdf-widths.js` (standard PDF font metrics), `map.js`, `i18n.js`, `styles.css` |
 | `tools/build_site.sh` | Copies only the public files into `dist/` (the host runs it automatically on each deploy) |
@@ -167,6 +166,6 @@ Guides were checked against official pages on 2026-11-25. Map data © City of To
 
 Before publishing, follow the checklist in `SECURITY.md`.
 
-- **Netlify badge (Netlify only; Cloudflare Pages shows none):** free Netlify projects show a "Powered by Netlify" badge in the bottom-right corner. Between keeps a clear band for it under the bottom navigation and the chat box, set by `--badge-gap` at the top of `src/styles.css`: `0px` on Cloudflare Pages, `60px` if Between is ever back on Netlify's free plan.
+- **Badge space:** `--badge-gap` at the top of `src/styles.css` keeps space clear at the bottom-right for a host's badge. Cloudflare Pages shows none, so it is `0px`.
 - **Monthly link check:** `.github/workflows/link-check.yml` runs on the 1st of each month (or any time from the repository's **Actions** tab). It tests the checker offline (`tools/test_links.py`), confirms the City-data website corrections still match (`tools/apply_link_corrections.py --check`), then runs `tools/check_links.py --data` with a 30-minute budget inside the 45-minute job limit (16 requests at a time, at most 4 per website, progress every 20 seconds, report saved every minute so a partial report is uploaded even if the run stops early). The run fails (GitHub emails the owner) only when a link is confirmed **broken**; sites that block robots, slow sites and temporary outages are listed in the report without failing. Download the `link-report` artifact from the run page to read `link-report.md`. Run it locally with `python3 tools/check_links.py`.
 - **City-data website corrections:** `data/link-corrections.json` lists every website in the City map data that Between replaced with a verified official page or hid because it no longer works (with the reason and date). The City's original value is kept in each record's `urlSource`. `tools/build_data.py` applies the file automatically after rebuilding the layers.

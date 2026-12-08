@@ -3035,7 +3035,7 @@ You have two tools: search_between (Between's verified guides, services and apps
         }
       }
     }
-    // 2) Public site: the secure Netlify function (API key stays on the server).
+    // 2) Public site: the secure server function at /api/chat (API key stays on the server).
     let fellBack = false;
     if (aiMode !== "basic") {
       try {

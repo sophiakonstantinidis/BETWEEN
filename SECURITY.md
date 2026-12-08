@@ -56,7 +56,7 @@ through GitHub (github.com/sophiakonstantinidis). Don't post details publicly.
   `.env.example` are never served. Like every website, the built `index.html` can be viewed by visitors.
 - Never use the host's drag-and-drop or direct-upload deploy: it skips the build and would publish the whole folder.
 
-**Security headers** (`_headers`, read by Cloudflare Pages and Netlify): `Content-Security-Policy` (only Between's own files, map
+**Security headers** (`_headers`, read by Cloudflare Pages): `Content-Security-Policy` (only Between's own files, map
 tiles; the font is self-hosted; no plugins: `object-src 'none'`; can't be embedded: `frame-ancestors 'none'`),
 `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`,
 `Permissions-Policy` (location and microphone only for Between itself; camera, payments and USB off),

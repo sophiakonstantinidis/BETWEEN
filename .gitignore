@@ -1,4 +1,4 @@
-# Secrets: never commit real keys. Set them in Netlify's environment variables instead.
+# Secrets: never commit real keys. Set them in the host's settings (Cloudflare Pages) instead.
 .env
 .env.*
 !.env.example
