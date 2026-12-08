@@ -2537,11 +2537,42 @@
       tts.speak(words.slice(0, 2000)).catch(() => {});
       return;
     }
-    if (!window.speechSynthesis) return;
-    stopSpeech();
+    const ss = window.speechSynthesis;
+    if (!ss) return;
+    const lang = speechLang[S.settings.lang] || "en-CA";
     const u = new SpeechSynthesisUtterance(words);
-    u.lang = speechLang[S.settings.lang] || "en-CA";
-    speechSynthesis.speak(u);
+    u.lang = lang;
+    // Pick an installed voice for the language when there is one (some phones stay silent otherwise).
+    const voices = ss.getVoices() || [];
+    const base = lang.split("-")[0].toLowerCase();
+    u.voice =
+      voices.find((v) => v.lang && v.lang.toLowerCase() === lang.toLowerCase()) ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().split(/[-_]/)[0] === base) ||
+      null;
+    speakingNow = u; // keeps the utterance alive until it ends (Chrome can drop it otherwise)
+    u.onend = u.onerror = () => speakingNow === u && (speakingNow = null);
+    // Chrome ignores speak() straight after cancel(), so only cancel when something is playing, then wait.
+    const go = () => {
+      try {
+        ss.resume();
+      } catch {}
+      ss.speak(u);
+    };
+    if (ss.speaking || ss.pending) {
+      ss.cancel();
+      setTimeout(go, 120);
+    } else go();
+  }
+  let speakingNow = null;
+  // iPhone and iPad only allow speech that starts from a tap. Called during the tap that sends a message
+  // (or turns reading on), it plays a silent, empty utterance so the reply can be read when it arrives.
+  function primeSpeech() {
+    if (!S.settings.readAloud || capReady.tts || !window.speechSynthesis) return;
+    try {
+      const u = new SpeechSynthesisUtterance(" ");
+      u.volume = 0;
+      speechSynthesis.speak(u);
+    } catch {}
   }
   function stopSpeech() {
     try {
@@ -2663,6 +2694,7 @@
     async function send(text) {
       text = text.trim();
       if (!text || busy) return;
+      primeSpeech(); // before any await, while this still counts as the person's tap
       await checkAI();
       // Public website: ask once before any message is sent to the AI provider (PIPEDA consent; App Store 5.1.2).
       if (!window.claude && aiMode !== "basic" && !S.settings.aiOk) {
@@ -2733,6 +2765,7 @@
       e.currentTarget.setAttribute("aria-pressed", S.settings.readAloud);
       e.currentTarget.textContent = `${t("read_aloud")}: ${S.settings.readAloud ? t("ab_on") : t("ab_off")}`;
       if (!S.settings.readAloud) stopSpeech();
+      else primeSpeech();
     };
     $("#hush").onclick = stopSpeech;
     paint();

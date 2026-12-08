@@ -3962,6 +3962,28 @@ async def main():
         await vd.screenshot(path=f"{VO}/recovery-desktop.png", full_page=True)
         await vdc.close()
 
+        # ---------------- Read replies aloud (Ask Between): records what the app asks the browser to say
+        tc = await b.new_context(viewport={"width": 390, "height": 844})
+        await tc.add_init_script(
+            """window.__said = []; Object.defineProperty(window, 'speechSynthesis', { value: {
+              speak(u) { window.__said.push(u.text); }, cancel() { window.__said.push('<cancel>'); },
+              resume() {}, getVoices() { return []; }, speaking: false, pending: false } });"""
+        )
+        tp = await tc.new_page()
+        tp.on("pageerror", lambda e: errors.append("tts: " + str(e)))
+        await tp.goto(BASE + "#/ai")
+        await tp.wait_for_selector("#readToggle")
+        await tp.click("#readToggle")
+        await tp.fill("#cf textarea, #cf input", "I need help finding a food bank")
+        await tp.press("#cf textarea, #cf input", "Enter")
+        await tp.wait_for_function("window.__said.some((x) => x.length > 20)", timeout=8000)
+        said = await tp.evaluate("window.__said")
+        ok(
+            "Read aloud: unlocks speech during the tap, then reads the reply (no stop right before speaking)",
+            " " in said and said[-1].startswith("Here") and said[-2] != "<cancel>",
+            str(said),
+        )
+        await tc.close()
         # ---------------- Save across devices (optional sign-in, encrypted sync), with the "fake" backend
         await page.goto(BASE + "#/profile")
         await page.wait_for_selector("#pcode")
