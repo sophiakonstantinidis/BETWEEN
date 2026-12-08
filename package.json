@@ -3,7 +3,7 @@
   "private": true,
   "description": "Development tools for Between. Not part of the published site.",
   "scripts": {
-    "format:check": "prettier --check src sw.js server/chat.mjs functions netlify/functions/chat.mjs",
+    "format:check": "prettier --check src sw.js server/chat.mjs functions",
     "build": "python -I tools/build_app.py ."
   },
   "devDependencies": {

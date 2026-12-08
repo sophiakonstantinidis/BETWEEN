@@ -1,6 +1,5 @@
 /* BETWEEN AI – secure serverless endpoint, shared by the hosting providers.
- * Cloudflare Pages runs it through functions/api/chat.js (and Netlify through
- * netlify/functions/chat.mjs), both at /api/chat.
+ * Cloudflare Pages runs it through functions/api/chat.js, at /api/chat.
  *
  * The browser never sees the API key. It sends the conversation plus a short list of
  * verified BETWEEN records ("candidates"); this function adds the system prompt, calls

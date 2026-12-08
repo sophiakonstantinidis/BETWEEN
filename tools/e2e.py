@@ -566,7 +566,7 @@ async def main():
                 "#msgs .msg.bot"
             ).last.locator(".mini a").all_inner_texts()
 
-        async def no_key(r):  # the real Netlify function with no ANTHROPIC_API_KEY
+        async def no_key(r):  # the real server function with no ANTHROPIC_API_KEY
             if r.request.method == "GET":
                 await r.fulfill(status=200, content_type="application/json", body='{"ai":false}')
             else:

@@ -1,4 +1,4 @@
-# Security headers for every page, read by Cloudflare Pages (and Netlify) from the published folder.
+# Security headers for every page, read by Cloudflare Pages from the published folder.
 # tools/build_site.sh copies this file into dist/. Keep each header on one line, and keep comments
 # up here, outside the rule blocks.
 #
