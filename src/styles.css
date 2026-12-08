@@ -2,9 +2,9 @@
    Concept: a route line. You are between two stops; the interface draws the line to the next one.
    Ink slate, route teal, signage yellow (used only on dark ink), cool paper. */
 :root {
-  /* Space kept clear in the bottom-right for the "Powered by Netlify" badge (free plan).
-     Raise or lower this one number to adjust; set it to 0px if the badge is ever turned off. */
-  --badge-gap: 60px;
+  /* Extra space kept clear at the bottom-right for a host's badge. Cloudflare Pages shows none, so 0px.
+     (It was 60px for the "Powered by Netlify" badge on Netlify's free plan.) */
+  --badge-gap: 0px;
   --ink: #1a2b33;
   --ink-2: #3d5360;
   --ink-3: #5e7380;
