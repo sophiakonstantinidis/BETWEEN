@@ -45,8 +45,8 @@ Provider: Firebase (see `DECISIONS.md`, 2026-12-06). Code: `src/sync.js`, off by
       `tools/build_site.sh`); update `netlify.toml`: `connect-src` and `frame-src` for Firebase, and
       `Cross-Origin-Opener-Policy: same-origin-allow-popups` (sign-in popups need it); `script-src`
       `https://apis.google.com` (approved; Google's sign-in helper)
-- [x] Slim sign-in bar at the top of Profile (Google, and email with a box in the bar); try it at
-      http://localhost:8080/?synctest#/profile
+- [x] Slim sign-in bar at the top of Profile (Google, and email with a box in the bar); try it by
+      adding ?synctest to the address (https://betweenapp.pages.dev/?synctest#/profile)
 - [ ] Check the security headers on a deploy preview (local test server sends none)
 - [ ] Later, only if people ask: Microsoft sign-in (free app in Microsoft Entra; secret expires)
 - [ ] Translate the card's text (English only for now, like the resume builder)

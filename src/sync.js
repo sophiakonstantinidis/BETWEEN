@@ -10,10 +10,11 @@
  * window.BETWEEN_SYNC overrides SYNC_DEFAULT (used by the tests). Inserted into app.js at build time. */
 // The Firebase web settings are public by design (they name the project; they are not a password).
 // Who can read or write what is decided by tools/firebase/firestore.rules.
-// Until sign-in is switched on for everyone, it can be tried on this computer only:
-// http://localhost:8080/?synctest
+// Until sign-in is switched on for everyone, it can be tried by adding ?synctest to the address
+// (for example https://betweenapp.pages.dev/?synctest or http://localhost:8080/?synctest).
+// Firebase only accepts sign-ins from its authorized domains (localhost and betweenapp.pages.dev).
 const SYNC_DEFAULT = {
-  enabled: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has("synctest"),
+  enabled: new URLSearchParams(location.search).has("synctest"),
   backend: "firebase",
   firebase: {
     apiKey: "AIzaSyBb3kZLp7GKwdN8EPb3u1-MWgnxwjxMJqc",
