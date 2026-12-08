@@ -34588,7 +34588,7 @@ You have two tools: search_between (Between's verified guides, services and apps
   }
   /* ================================================================ Save across devices (optional)
  * Optional sign-in (Google or an email link, which works with any address) that keeps saved items, tasks, notes and
- * settings in step across devices. Off unless SYNC.enabled: everything works without an account.
+ * settings in step across devices. Optional: everything works without an account.
  * Privacy: the data is encrypted on this device with the person's sync passphrase (encryptText:
  * PBKDF2-SHA256 + AES-GCM, the same as locked Progress Codes) before it is saved online, so the
  * sign-in service only ever stores unreadable data. The resume, documents, chat, name and location
@@ -34598,11 +34598,11 @@ You have two tools: search_between (Between's verified guides, services and apps
  * window.BETWEEN_SYNC overrides SYNC_DEFAULT (used by the tests). Inserted into app.js at build time. */
 // The Firebase web settings are public by design (they name the project; they are not a password).
 // Who can read or write what is decided by tools/firebase/firestore.rules.
-// Until sign-in is switched on for everyone, it can be tried by adding ?synctest to the address
-// (for example https://betweenapp.pages.dev/?synctest or http://localhost:8080/?synctest).
-// Firebase only accepts sign-ins from its authorized domains (localhost and betweenapp.pages.dev).
+// Switched on for everyone (2026-12-07). Firebase only accepts sign-ins from its authorized domains
+// (localhost and betweenapp.pages.dev); add any new address there too. Set enabled to false to hide it.
+// Firebase's files load only when someone signs in (or has signed in on this device).
 const SYNC_DEFAULT = {
-  enabled: new URLSearchParams(location.search).has("synctest"),
+  enabled: true,
   backend: "firebase",
   firebase: {
     apiKey: "AIzaSyBb3kZLp7GKwdN8EPb3u1-MWgnxwjxMJqc",

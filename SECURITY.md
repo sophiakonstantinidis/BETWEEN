@@ -20,7 +20,7 @@ through GitHub (github.com/sophiakonstantinidis). Don't post details publicly.
 - The location search result is never stored (checked by the tests).
 - Places of worship never show the individual contact names or phone numbers in the City's file.
 
-**Save across devices (optional sign-in, `src/sync.js`; off until switched on)**
+**Save across devices (optional sign-in, `src/sync.js`; on since 2026-12-07)**
 - No account is needed for anything. Not offered in Shared Computer Mode.
 - Sign-in with Google or an email link (Firebase). Between never stores passwords and never
   asks for access to people's mailboxes.
