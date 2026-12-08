@@ -53,7 +53,7 @@ Provider: Firebase (see `DECISIONS.md`, 2026-12-06). Code: `src/sync.js`, off by
 - [ ] Google brand verification (free, a few days): Google Auth Platform > Branding (name "Between",
       logo, home page, privacy link, authorized domain: the final address; prove ownership in
       Search Console), so the sign-in window says "Between" instead of `between-app-51779.firebaseapp.com`
-- [ ] Deploy preview review with real accounts, then set `enabled: true`
+- [x] Tried on the live site with `?synctest`, then switched on for everyone (2026-12-07)
 
 ## Backlog
 

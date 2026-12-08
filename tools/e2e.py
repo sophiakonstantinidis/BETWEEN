@@ -3987,7 +3987,12 @@ async def main():
         # ---------------- Save across devices (optional sign-in, encrypted sync), with the "fake" backend
         await page.goto(BASE + "#/profile")
         await page.wait_for_selector("#pcode")
-        ok("Save across devices: off by default (no sign-in card)", await page.locator("#syncCard").count() == 0)
+        ok(
+            "Save across devices: offered on Profile (bar and card), without loading Firebase",
+            await page.locator("#syncCard").count() == 1
+            and await page.locator("#syncBar").count() == 1
+            and await page.evaluate("typeof window.firebase") == "undefined",
+        )
         SYNC_ON = "window.BETWEEN_SYNC = {enabled: true, backend: 'fake'};"
         start = {
             "name": "Sam",
