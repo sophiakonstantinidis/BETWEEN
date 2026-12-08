@@ -24,6 +24,6 @@ trim_trailing_whitespace = false
 insert_final_newline = unset
 
 # Generated or third-party files: edit their sources, not these files.
-[{index.html,dist/**,vendor/**,netlify/functions/instructions.mjs}]
+[{index.html,dist/**,vendor/**,server/instructions.mjs}]
 insert_final_newline = unset
 trim_trailing_whitespace = unset

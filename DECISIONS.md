@@ -115,4 +115,4 @@ ignored).
 
 **2026-11-27 — OpenStreetMap's public tile server for now.**
 Free and suitable for light use. Switch to a tile provider before heavy traffic or app-store versions
-(update `src/map.js` and `img-src` in `netlify.toml`).
+(update `src/map.js` and `img-src` in `_headers`).

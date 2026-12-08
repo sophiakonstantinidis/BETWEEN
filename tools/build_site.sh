@@ -1,8 +1,8 @@
 #!/bin/sh
-# Copies ONLY the files visitors need into dist/, which is what Netlify publishes.
-# Everything else (src/, tools/, netlify/functions/, README, .github, .env.example)
+# Copies ONLY the files visitors need into dist/, which is what Cloudflare Pages publishes.
+# Everything else (src/, server/, functions/, tools/, README, .github, .env.example)
 # stays private: it is never served from the website.
-# The host (Cloudflare Pages; Netlify before) runs this automatically on every deploy.
+# Cloudflare Pages runs this automatically on every deploy.
 set -e
 cd "$(dirname "$0")/.."
 rm -rf dist

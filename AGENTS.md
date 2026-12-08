@@ -60,7 +60,7 @@ Read this file first. Other documents (each has one job, so don't copy their con
   reply on the clipboard" fails on Windows, on the original code too.
 - For CSS changes, compare computed styles before and after, or take screenshots at phone and desktop
   widths, with large text and high contrast.
-- Hosting: Cloudflare Pages (moving from Netlify; see `DECISIONS.md`). Security headers are in
+- Hosting: Cloudflare Pages (see `DECISIONS.md`). Security headers are in
   `_headers`. The AI chat (`server/chat.mjs`, run by `functions/api/chat.js`) only runs on the host;
   check it on a preview.
 
