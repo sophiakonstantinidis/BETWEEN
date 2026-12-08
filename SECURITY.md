@@ -57,7 +57,7 @@ through GitHub (github.com/sophiakonstantinidis). Don't post details publicly.
 - Never use the host's drag-and-drop or direct-upload deploy: it skips the build and would publish the whole folder.
 
 **Security headers** (`_headers`, read by Cloudflare Pages): `Content-Security-Policy` (only Between's own files, map
-tiles and Google Fonts; no plugins: `object-src 'none'`; can't be embedded: `frame-ancestors 'none'`),
+tiles; the font is self-hosted; no plugins: `object-src 'none'`; can't be embedded: `frame-ancestors 'none'`),
 `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`,
 `Permissions-Policy` (location and microphone only for Between itself; camera, payments and USB off),
 `Cross-Origin-Opener-Policy: same-origin-allow-popups` and `X-Frame-Options: DENY`.
@@ -68,7 +68,6 @@ tiles and Google Fonts; no plugins: `object-src 'none'`; can't be embedded: `fra
 |---|---|---|
 | The AI rate limit is counted per server instance | If the paid AI is on, someone could exceed the limit and raise the bill | Shared counter (see `PLAN.md`) before the AI is ever switched on |
 | CSP allows `'unsafe-inline'` scripts and styles | Weaker protection if a script injection bug ever appears | Needed by the one-file build today; plan a nonce- or hash-based policy |
-| Google Fonts is loaded on every visit | Google learns who visits | Self-host the font |
 | OpenStreetMap's public tile server | Not meant for heavy use; tile requests reveal the area viewed | Switch to a tile provider before heavy traffic |
 | Browser tests only run by hand | A security regression could be merged unnoticed | Run them on GitHub Actions for every pull request |
 

@@ -14,4 +14,6 @@ cp -R data dist/data
 mkdir -p dist/vendor && cp -R vendor/pdfjs dist/vendor/pdfjs
 # Firebase for the optional "Save across devices" sign-in (loaded only when someone uses it).
 cp -R vendor/firebase dist/vendor/firebase
+# The Atkinson Hyperlegible Next typeface (and its licence), served by Between itself.
+cp -R vendor/fonts dist/vendor/fonts
 echo "Built dist/ with $(find dist -type f | wc -l | tr -d ' ') public files."

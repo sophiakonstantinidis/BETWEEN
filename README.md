@@ -39,6 +39,7 @@ Old links keep working: `#/navigator` goes to Journey → Guided tools, and old 
 | `data/postal.json` | Postal-code and neighbourhood lookup, worked out from the open data itself |
 | `src/understand.js` | Help Me Understand (inlined into `index.html` by the build) |
 | `vendor/pdfjs/` | PDF.js 6.2.108 (Apache 2.0), served from Between's own site for Help Me Understand |
+| `vendor/fonts/` | The Atkinson Hyperlegible Next typeface (SIL Open Font License, `OFL.txt`), served from Between's own site |
 | `tools/fixtures/` | Made-up sample files used by the tests |
 | `server/chat.mjs` | The optional AI endpoint for Ask Between, which keeps the API key on the server |
 | `server/instructions.mjs` | Ask Between AI's instructions, generated from `src/content.js` by the build script (don't edit by hand) |
